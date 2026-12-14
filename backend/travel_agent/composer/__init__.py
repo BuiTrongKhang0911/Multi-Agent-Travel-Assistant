@@ -1,0 +1,1 @@
+"""Evidence-grounded response composition."""
