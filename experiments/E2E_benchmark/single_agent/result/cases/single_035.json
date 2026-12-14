@@ -1,0 +1,1709 @@
+{
+  "case": {
+    "case_id": "single_035",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Chọn giúp 3 chỗ tham quan ngoài trời mở chiều thứ Bảy, không lấy bảo tàng và giá vé không quá 200.000 đồng.",
+    "features": [
+      "cost",
+      "exclude",
+      "sight",
+      "time"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Chọn giúp 3 chỗ tham quan ngoài trời mở chiều thứ Bảy, không lấy bảo tàng và giá vé không quá 200.000 đồng.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Chọn giúp 3 chỗ tham quan ngoài trời mở chiều thứ Bảy, không lấy bảo tàng và giá vé không quá 200.000 đồng.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "sight",
+              "requested_count": 3,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "ngoai_troi"
+                ],
+                "exclude_tags": [
+                  "bao_tang"
+                ],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": null,
+              "text_query": null,
+              "time": {
+                "mode": "day_period",
+                "day_of_week": "saturday",
+                "period": "afternoon",
+                "start_time": null,
+                "end_time": null
+              },
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 200000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "sight",
+            "requested_count": 3,
+            "count_explicit": true,
+            "candidate_count": 61,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "ngoai_troi"
+              ],
+              "exclude_tags": [
+                "bao_tang"
+              ],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "699afffb5923645a73146bda",
+                "canonical_name": "Công viên Vinhomes Grand Park",
+                "category": "urban_park",
+                "family": [
+                  "nature_outdoor",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Công viên Vinhomes Grand Park là không gian cảnh quan ven sông trong đại đô thị tại Long Bình, phía đông Thành phố Hồ Chí Minh. Công viên được giới thiệu với quy mô khoảng 36 ha, sử dụng mặt nước, thảm cỏ, cây xanh và những khu cảnh quan theo chủ đề để tạo một điểm nhấn cho khu đô thị. Không gian đèn trang trí và các cấu trúc cảnh quan tạo nên hình ảnh khác nhau giữa ban ngày và buổi tối.\n\nDu khách có thể tìm hiểu cách một khu đô thị mới tổ chức không gian ngoài trời phục vụ nghỉ ngơi, đi dạo và hoạt động cộng đồng. Giá trị của địa điểm thuộc về cảnh quan đô thị đương đại, không phải một di tích lịch sử. Cần phân biệt công viên cảnh quan với những dịch vụ vui chơi có vé, các chương trình sự kiện và tiện ích dành riêng cho cư dân trong cùng đại đô thị. Việc tiếp cận từng khu, tham gia trò chơi hoặc sử dụng tiện ích phải theo quy định của đơn vị vận hành, không suy rằng mọi hoạt động đều miễn phí.\n\nTrong cùng cụm đi chơi Vinhomes Grand Park còn có Công viên thể dục gần The Opus One – The Beverly và Quảng trường Golden Eagle. Theo các ghim đã đối chiếu trên bản đồ, hai điểm lần lượt cách ghim công viên chính khoảng 330 m và 610 m theo đường thẳng. Golden Eagle ở phía bắc, gần Vincom Mega Mall, là điểm cảnh quan lân cận; không coi mọi tiện ích trong đại đô thị đều nằm trong ranh giới công viên 36 ha. Hồ sơ này gom các điểm cảnh quan và vận động cùng cụm để tránh giới thiệu thành nhiều công viên độc lập. Việc sử dụng thiết bị thể thao hoặc không gian nội khu theo quy định tiếp cận thực tế. VinWonders Grand Park là dịch vụ vui chơi có vé riêng; Vincom Mega Mall là trung tâm thương mại riêng, không áp dụng giờ hay giá trong hồ sơ này cho hai địa điểm đó.",
+                "phone": null,
+                "links": [
+                  {
+                    "url": "https://market.vinhomes.vn/blog/cong-vien-vinhomes-grand-park",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Grand+Park/data=!4m7!3m6!1s0x31752125b9d6162b:0x60be6fb71f89fe69!8m2!3d10.8398883!4d106.8456016!16s%2Fg%2F11wq7kglsn!19sChIJKxbWuSUhdTERaf6JH7dvvmA?authuser=0&hl=en&g_ep=EgoyMDI2MTAxOC4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://vinhomes.vn/vi/vinhomes-grand-park",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vinhomes.vn/vi/co-gi-choi-tai-cong-vien-36ha-vinhomes-grand-park",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://market.vinhomes.vn/tien-ich/quang-truong-golden-eagle",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://market.vinhomes.vn/en/blog/quang-truong-golden-eagle-hanh-trinh-tu-cong-truong-den-bieu-tuong-song-ly-tuong-tai-vinhomes-grand-",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://localvietnam.net/vi/b/quang-truong-golden-eagle-long-binh",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Qu%E1%BA%A3ng+tr%C6%B0%E1%BB%9Dng+Golden+Eagle/@10.844369,106.842595,16z/data=!4m6!3m5!1s0x317521f783e96825:0x1e8d5a9f93b17d44!8m2!3d10.8449238!4d106.8432249!16s%2Fg%2F11kjmcbq0w?entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://truevirtualtours.com/panorama/p-opus-3-14-a",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://market.vinhomes.vn/blog/toa-be3-vinhomes-grand-park",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://thuevinhomesgrandpark.vn/khu-phuc-hop-the-thao-gym-ngoai-troi/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/C%C3%B4ng+vi%C3%AAn+th%E1%BB%83+d%E1%BB%A5c+Vinhomes+Grand+Park/data=!4m7!3m6!1s0x31752131e7df6205:0xa2dda53058f98ddc!8m2!3d10.8428445!4d106.8449826!16s%2Fg%2F11shm734p9!19sChIJBWLf5zEhdTER3I35WDCl3aI?authuser=0&hl=en&g_ep=EgoyMDI2MTAxOC4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.8398883,
+                "longitude": 106.8456016,
+                "address": "Đường D2, khu đô thị Vinhomes Grand Park, Phường Long Bình, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Long Bình",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "walking",
+                  "sightseeing",
+                  "photography",
+                  "relaxation",
+                  "landscape_viewing"
+                ],
+                "facilities": [
+                  "green_space",
+                  "walking_paths",
+                  "landscaped_gardens",
+                  "decorative_lighting",
+                  "lakeside_walkway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "05:00",
+                      "closes_at": "21:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes.",
+                    "currency_code": "VND",
+                    "amount": 0,
+                    "range": null,
+                    "unit": "person"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vào cổng tự do, không thu phí tham quan công viên",
+                    "currency_code": "VND",
+                    "amount": 0,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true,
+                    "price_basis": "project_estimate_free_public_space",
+                    "source_url": null,
+                    "retrieved_at": "2026-11-25",
+                    "variant": "cong_vao",
+                    "covers": [
+                      "cong_vao"
+                    ]
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.9,
+                    "scale": 5,
+                    "review_count": 8921,
+                    "source_url": "https://www.google.com/maps?cid=6971132105514942057&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 30,
+                  "max_minutes": 75,
+                  "basis": "project_category_default_v1",
+                  "scope": null,
+                  "source_urls": [],
+                  "reviewed_at": "2026-11-25",
+                  "reviewed_by": "rule"
+                },
+                "labels": [
+                  {
+                    "tag": "cong_vien",
+                    "relation": "D",
+                    "evidence": "Công viên Vinhomes Grand Park là không gian cảnh quan ven sông",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "ngoai_troi",
+                    "relation": "D",
+                    "evidence": "sử dụng mặt nước, thảm cỏ, cây xanh",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "song_nuoc",
+                    "relation": "S",
+                    "evidence": "là không gian cảnh quan ven sông",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "ve_dem",
+                    "relation": "S",
+                    "evidence": "tạo nên hình ảnh khác nhau giữa ban ngày và buổi tối",
+                    "source": "llm_offline"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes.",
+                  "currency_code": "VND",
+                  "amount": 0.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "variant": null,
+                  "covers": [],
+                  "date": "2026-11-28",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes.",
+                    "currency_code": "VND",
+                    "amount": 0.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "variant": null,
+                    "covers": [],
+                    "date": "2026-11-28",
+                    "assumed_residency": false
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vào cổng tự do, không thu phí tham quan công viên",
+                    "currency_code": "VND",
+                    "amount": 0.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "price_basis": "project_estimate_free_public_space",
+                    "source_url": null,
+                    "retrieved_at": "2026-11-25",
+                    "variant": "cong_vao",
+                    "covers": [
+                      "cong_vao"
+                    ],
+                    "date": "2026-11-28",
+                    "assumed_residency": false
+                  }
+                ]
+              },
+              {
+                "_id": "4e1d4de3b0fb93d2d0613a66",
+                "canonical_name": "Thảo Cầm Viên Sài Gòn",
+                "category": "zoo_botanical_garden",
+                "family": [
+                  "attractions_entertainment",
+                  "nature_outdoor"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Giai đoạn đầu, Louis Adolphe Germain được giao tổ chức khu vườn trên vùng đất gần xưởng hải quân; sau đó nhà thực vật học Jean Baptiste Louis Pierre có vai trò phát triển sưu tập và trồng thử nghiệm nhiều loài cây. Lịch sử nơi đây gắn với quá trình sưu tầm động, thực vật, nghiên cứu thích nghi và hình thành một khu vườn công cộng giữa đô thị. Hiện Thảo Cầm Viên kết hợp chăm sóc, bảo tồn động vật với duy trì bộ sưu tập thực vật và giáo dục cộng đồng về đa dạng sinh học. Cây cổ thụ, những tuyến dạo bộ, khu chuồng nuôi và hệ thống cảnh quan tạo trải nghiệm vừa quan sát thiên nhiên vừa tìm hiểu lịch sử phát triển thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng. Không phải mọi hoạt động đều bao gồm trong vé vào cổng hoặc diễn ra mỗi ngày. Số lượng loài và cá thể có thể thay đổi theo công tác chăm sóc, bảo tồn và trao đổi, nên không dùng một con số cố định để khẳng định cho mọi thời điểm. Đây là điểm đến nổi tiếng nhờ kết hợp giá trị di sản đô thị với vai trò bảo tồn và học tập; khách cần tuân thủ hướng dẫn, không tự ý cho thú ăn hay vượt rào khu chăm sóc.",
+                "phone": "02838291425",
+                "links": [
+                  {
+                    "url": "https://saigonzoo.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Saigon+Zoo+%26+Botanical+Gardens/@10.7904581,106.7055804,17z/data=!4m6!3m5!1s0x31752f4b3330bcc7:0x4db964d76bf6e18e!8m2!3d10.7873344!4d106.7050566!16s%2Fm%2F02pxd7b?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.saigonzoo.vn/p/cau-hoi-thuong-gap-hp16.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://saigonzoo.vn/ve-tham-quan",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://saigonzoo.vn/nhung-cau-hoi-ve-thong-tin-can-biet-khi-tham-quan-thao-cam-vien-sai-gon-47.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://saigonzoo.vn/en/saigon-zoo-and-botanical-gardens-formation-and-development-133.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.saigonzoo.vn/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7873344,
+                "longitude": 106.7050566,
+                "address": "2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "wildlife_viewing",
+                  "botanical_garden_walking",
+                  "animal_education"
+                ],
+                "facilities": [
+                  "electric_cart_tours",
+                  "food_outlets",
+                  "children_play_area",
+                  "wheelchair_accessible_entrance",
+                  "wheelchair_accessible_parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                    "currency_code": "VND",
+                    "amount": 60000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true,
+                    "variant": "cong_vao",
+                    "covers": [
+                      "cong_vao"
+                    ],
+                    "min_height_cm": 130,
+                    "price_basis": "official_site",
+                    "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                    "retrieved_at": "2026-11-25"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 37087,
+                    "source_url": "https://www.google.com/maps?cid=5600618488004010382&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 240,
+                  "max_minutes": 360,
+                  "basis": "source_informed_total_estimate",
+                  "scope": "ngoại lệ: onsite_meals_when_window_overlaps",
+                  "source_urls": [
+                    "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/saigon-zoo-and-botanical-garden-10521719",
+                    "https://saigonzoo.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "onsite_dining": {
+                  "meal_periods": [
+                    "lunch"
+                  ],
+                  "cost_per_person_vnd": {
+                    "min_amount": 42000.0,
+                    "max_amount": 165000.0
+                  },
+                  "cost_source_url": null,
+                  "approved_by": "user",
+                  "note": "Từ ONSITE_MEAL_POI_IDS; chưa tìm được giá ăn nội khu. Giá ước tính theo khoảng tứ phân vị 25–75% bữa chính của các quán cùng thành phố (peer_imputation_v1).",
+                  "dish_tags": []
+                },
+                "labels": [
+                  {
+                    "tag": "so_thu_dong_vat",
+                    "relation": "D",
+                    "evidence": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "ngoai_troi",
+                    "relation": "D",
+                    "evidence": "Khách có thể xem động vật ở các khu nuôi, nhận diện cây",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "sinh_thai_thien_nhien",
+                    "relation": "S",
+                    "evidence": "Cây cổ thụ, những tuyến dạo bộ",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Vườn thú và vườn thực vật từ năm 1864, là thiết chế văn hóa lâu đời của thành phố.",
+                    "source": "description_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                  "currency_code": "VND",
+                  "amount": 60000.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": "cong_vao",
+                  "covers": [
+                    "cong_vao"
+                  ],
+                  "min_height_cm": 130,
+                  "price_basis": "official_site",
+                  "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                  "retrieved_at": "2026-11-25",
+                  "date": "2026-11-28",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                    "currency_code": "VND",
+                    "amount": 60000.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": "cong_vao",
+                    "covers": [
+                      "cong_vao"
+                    ],
+                    "min_height_cm": 130,
+                    "price_basis": "official_site",
+                    "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                    "retrieved_at": "2026-11-25",
+                    "date": "2026-11-28",
+                    "assumed_residency": false
+                  }
+                ]
+              },
+              {
+                "_id": "aae40b2e3bbdc90b54f577e8",
+                "canonical_name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+                "category": "amusement_park",
+                "family": [
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Đầm Sen là điểm trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen tại khu vực đường Hòa Bình, TP.HCM. Phạm vi hồ sơ gồm cả hai công viên theo sản phẩm vé combo “1 Điểm Đến – 2 Công Viên”. Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung và các chương trình biểu diễn theo lịch; khu nước có hồ tạo sóng, hồ thiếu nhi, dòng sông lơ đãng và các đường trượt nước. Thời lượng 5–8 giờ dành cho trải nghiệm kết hợp, gồm vui chơi, đi lại giữa các khu, nghỉ ngơi, chụp ảnh và ăn nội khu khi trùng khung bữa.\n\nGiá mặc định sử dụng vé combo hai công viên cho khách cao trên 1,4 m; vé riêng khu nước và vé trẻ em được lưu thành các lựa chọn khác. Các trò chơi áp dụng điều kiện chiều cao, sức khỏe và an toàn; vé combo không mặc định bao gồm mọi dịch vụ phụ, xe điện hoặc trò chơi liên doanh. Giờ hoạt động và lịch biểu diễn của từng công viên cần được đối chiếu khi sử dụng. Lịch giờ phục vụ trong hồ sơ dùng khung của khu nước để bố trí chuyến kết hợp; khu nước nghỉ thứ Ba, ngừng trò chơi lúc 17:30 và ngừng bán vé lúc 16:30.",
+                "phone": "02838588418",
+                "links": [
+                  {
+                    "url": "https://damsenwaterpark.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://damsenwaterpark.com.vn/gio-hoat-dong-dam-sen-nuoc/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://damsenwaterpark.com.vn/gioi-thieu/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7686947,
+                "longitude": 106.6361507,
+                "address": "3 Hòa Bình, Phường Bình Thới, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bình Thới",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "water_slides",
+                  "swimming",
+                  "wave_pool",
+                  "family_entertainment",
+                  "amusement_rides",
+                  "aquarium_visit",
+                  "live_performances"
+                ],
+                "facilities": [
+                  "water_slides",
+                  "wave_pool",
+                  "children_pool",
+                  "lazy_river"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "09:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "09:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "09:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "09:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "09:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:30",
+                      "closes_at": "18:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                    "currency_code": "VND",
+                    "amount": 160000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true,
+                    "variant": "khu_kho",
+                    "covers": [
+                      "khu_kho"
+                    ],
+                    "min_height_cm": 140,
+                    "price_basis": "official_site",
+                    "source_url": "https://damsenpark.vn/",
+                    "retrieved_at": "2026-11-25"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 36066,
+                    "source_url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                    "retrieved_at": "2026-10-26"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 300,
+                  "max_minutes": 480,
+                  "basis": "source_informed_project_total_estimate",
+                  "scope": "Trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen theo vé combo hai công viên; 5–8 giờ là khoảng thời lượng ước lượng của dự án.; ngoại lệ: onsite_meals_when_window_overlaps",
+                  "source_urls": [
+                    "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                    "https://damsenpark.vn/",
+                    "https://damsenwaterpark.com.vn/"
+                  ],
+                  "reviewed_at": "2026-11-13",
+                  "reviewed_by": "llm_web_research",
+                  "by_variant": {
+                    "khu_nuoc": {
+                      "min_minutes": 180,
+                      "max_minutes": 300
+                    },
+                    "khu_kho": {
+                      "min_minutes": 180,
+                      "max_minutes": 300
+                    }
+                  }
+                },
+                "onsite_dining": {
+                  "meal_periods": [
+                    "lunch"
+                  ],
+                  "cost_per_person_vnd": {
+                    "min_amount": 240000,
+                    "max_amount": 249000
+                  },
+                  "cost_source_url": "https://damsenpark.vn/",
+                  "approved_by": "user",
+                  "note": "Buffet nhà hàng Thủy Tạ (người lớn >1,4 m): 240.000đ mua tại nhà hàng, 249.000đ mua kèm vé cổng; ngoài ra có món ăn đường phố trong công viên chưa có giá.",
+                  "dish_tags": []
+                },
+                "labels": [
+                  {
+                    "tag": "cong_vien_nuoc",
+                    "relation": "D",
+                    "evidence": "các đường trượt nước",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "ngoai_troi",
+                    "relation": "D",
+                    "evidence": "khu nước có hồ tạo sóng, hồ thiếu nhi",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "khu_vui_choi",
+                    "relation": "S",
+                    "evidence": "Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "phu_hop_tre_em",
+                    "relation": "S",
+                    "evidence": "hồ thiếu nhi",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Điểm vui chơi quy mô thành phố, có hai công viên với trải nghiệm riêng và hơn 36.000 lượt đánh giá trong một nguồn lưu ở hồ sơ.",
+                    "source": "description_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 160000.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": "khu_kho",
+                  "covers": [
+                    "khu_kho"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenpark.vn/",
+                  "retrieved_at": "2026-11-25",
+                  "date": "2026-11-28",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                    "currency_code": "VND",
+                    "amount": 160000.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": "khu_kho",
+                    "covers": [
+                      "khu_kho"
+                    ],
+                    "min_height_cm": 140,
+                    "price_basis": "official_site",
+                    "source_url": "https://damsenpark.vn/",
+                    "retrieved_at": "2026-11-25",
+                    "date": "2026-11-28",
+                    "assumed_residency": false
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_catalogue",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "output_count": 121
+            },
+            "missing_price_or_hours": 2,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "699afffb5923645a73146bda",
+            "canonical_name": "Công viên Vinhomes Grand Park",
+            "category": "urban_park",
+            "family": [
+              "nature_outdoor",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Công viên Vinhomes Grand Park là không gian cảnh quan ven sông trong đại đô thị tại Long Bình, phía đông Thành phố Hồ Chí Minh. Công viên được giới thiệu với quy mô khoảng 36 ha, sử dụng mặt nước, thảm cỏ, cây xanh và những khu cảnh quan theo chủ đề để tạo một điểm nhấn cho khu đô thị. Không gian đèn trang trí và các cấu trúc cảnh quan tạo nên hình ảnh khác nhau giữa ban ngày và buổi tối.\n\nDu khách có thể tìm hiểu cách một khu đô thị mới tổ chức không gian ngoài trời phục vụ nghỉ ngơi, đi dạo và hoạt động cộng đồng. Giá trị của địa điểm thuộc về cảnh quan đô thị đương đại, không phải một di tích lịch sử. Cần phân biệt công viên cảnh quan với những dịch vụ vui chơi có vé, các chương trình sự kiện và tiện ích dành riêng cho cư dân trong cùng đại đô thị. Việc tiếp cận từng khu, tham gia trò chơi hoặc sử dụng tiện ích phải theo quy định của đơn vị vận hành, không suy rằng mọi hoạt động đều miễn phí.\n\nTrong cùng cụm đi chơi Vinhomes Grand Park còn có Công viên thể dục gần The Opus One – The Beverly và Quảng trường Golden Eagle. Theo các ghim đã đối chiếu trên bản đồ, hai điểm lần lượt cách ghim công viên chính khoảng 330 m và 610 m theo đường thẳng. Golden Eagle ở phía bắc, gần Vincom Mega Mall, là điểm cảnh quan lân cận; không coi mọi tiện ích trong đại đô thị đều nằm trong ranh giới công viên 36 ha. Hồ sơ này gom các điểm cảnh quan và vận động cùng cụm để tránh giới thiệu thành nhiều công viên độc lập. Việc sử dụng thiết bị thể thao hoặc không gian nội khu theo quy định tiếp cận thực tế. VinWonders Grand Park là dịch vụ vui chơi có vé riêng; Vincom Mega Mall là trung tâm thương mại riêng, không áp dụng giờ hay giá trong hồ sơ này cho hai địa điểm đó.",
+            "phone": null,
+            "links": [
+              {
+                "url": "https://market.vinhomes.vn/blog/cong-vien-vinhomes-grand-park",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Grand+Park/data=!4m7!3m6!1s0x31752125b9d6162b:0x60be6fb71f89fe69!8m2!3d10.8398883!4d106.8456016!16s%2Fg%2F11wq7kglsn!19sChIJKxbWuSUhdTERaf6JH7dvvmA?authuser=0&hl=en&g_ep=EgoyMDI2MTAxOC4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              },
+              {
+                "url": "https://vinhomes.vn/vi/vinhomes-grand-park",
+                "kind": "other"
+              },
+              {
+                "url": "https://vinhomes.vn/vi/co-gi-choi-tai-cong-vien-36ha-vinhomes-grand-park",
+                "kind": "other"
+              },
+              {
+                "url": "https://market.vinhomes.vn/tien-ich/quang-truong-golden-eagle",
+                "kind": "other"
+              },
+              {
+                "url": "https://market.vinhomes.vn/en/blog/quang-truong-golden-eagle-hanh-trinh-tu-cong-truong-den-bieu-tuong-song-ly-tuong-tai-vinhomes-grand-",
+                "kind": "other"
+              },
+              {
+                "url": "https://localvietnam.net/vi/b/quang-truong-golden-eagle-long-binh",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Qu%E1%BA%A3ng+tr%C6%B0%E1%BB%9Dng+Golden+Eagle/@10.844369,106.842595,16z/data=!4m6!3m5!1s0x317521f783e96825:0x1e8d5a9f93b17d44!8m2!3d10.8449238!4d106.8432249!16s%2Fg%2F11kjmcbq0w?entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://truevirtualtours.com/panorama/p-opus-3-14-a",
+                "kind": "other"
+              },
+              {
+                "url": "https://market.vinhomes.vn/blog/toa-be3-vinhomes-grand-park",
+                "kind": "other"
+              },
+              {
+                "url": "https://thuevinhomesgrandpark.vn/khu-phuc-hop-the-thao-gym-ngoai-troi/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps/place/C%C3%B4ng+vi%C3%AAn+th%E1%BB%83+d%E1%BB%A5c+Vinhomes+Grand+Park/data=!4m7!3m6!1s0x31752131e7df6205:0xa2dda53058f98ddc!8m2!3d10.8428445!4d106.8449826!16s%2Fg%2F11shm734p9!19sChIJBWLf5zEhdTER3I35WDCl3aI?authuser=0&hl=en&g_ep=EgoyMDI2MTAxOC4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.8398883,
+            "longitude": 106.8456016,
+            "address": "Đường D2, khu đô thị Vinhomes Grand Park, Phường Long Bình, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Long Bình",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "walking",
+              "sightseeing",
+              "photography",
+              "relaxation",
+              "landscape_viewing"
+            ],
+            "facilities": [
+              "green_space",
+              "walking_paths",
+              "landscaped_gardens",
+              "decorative_lighting",
+              "lakeside_walkway"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "05:00",
+                  "closes_at": "21:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes.",
+                "currency_code": "VND",
+                "amount": 0,
+                "range": null,
+                "unit": "person"
+              },
+              {
+                "type": "entrance",
+                "description": "Vào cổng tự do, không thu phí tham quan công viên",
+                "currency_code": "VND",
+                "amount": 0,
+                "range": null,
+                "unit": "person",
+                "is_default": true,
+                "price_basis": "project_estimate_free_public_space",
+                "source_url": null,
+                "retrieved_at": "2026-11-25",
+                "variant": "cong_vao",
+                "covers": [
+                  "cong_vao"
+                ]
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.9,
+                "scale": 5,
+                "review_count": 8921,
+                "source_url": "https://www.google.com/maps?cid=6971132105514942057&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "basis": "project_category_default_v1",
+              "scope": null,
+              "source_urls": [],
+              "reviewed_at": "2026-11-25",
+              "reviewed_by": "rule"
+            },
+            "labels": [
+              {
+                "tag": "cong_vien",
+                "relation": "D",
+                "evidence": "Công viên Vinhomes Grand Park là không gian cảnh quan ven sông",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "ngoai_troi",
+                "relation": "D",
+                "evidence": "sử dụng mặt nước, thảm cỏ, cây xanh",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "song_nuoc",
+                "relation": "S",
+                "evidence": "là không gian cảnh quan ven sông",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "ve_dem",
+                "relation": "S",
+                "evidence": "tạo nên hình ảnh khác nhau giữa ban ngày và buổi tối",
+                "source": "llm_offline"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes.",
+              "currency_code": "VND",
+              "amount": 0.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "variant": null,
+              "covers": [],
+              "date": "2026-11-28",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes.",
+                "currency_code": "VND",
+                "amount": 0.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "variant": null,
+                "covers": [],
+                "date": "2026-11-28",
+                "assumed_residency": false
+              },
+              {
+                "type": "entrance",
+                "description": "Vào cổng tự do, không thu phí tham quan công viên",
+                "currency_code": "VND",
+                "amount": 0.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "price_basis": "project_estimate_free_public_space",
+                "source_url": null,
+                "retrieved_at": "2026-11-25",
+                "variant": "cong_vao",
+                "covers": [
+                  "cong_vao"
+                ],
+                "date": "2026-11-28",
+                "assumed_residency": false
+              }
+            ]
+          },
+          {
+            "_id": "4e1d4de3b0fb93d2d0613a66",
+            "canonical_name": "Thảo Cầm Viên Sài Gòn",
+            "category": "zoo_botanical_garden",
+            "family": [
+              "attractions_entertainment",
+              "nature_outdoor"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Giai đoạn đầu, Louis Adolphe Germain được giao tổ chức khu vườn trên vùng đất gần xưởng hải quân; sau đó nhà thực vật học Jean Baptiste Louis Pierre có vai trò phát triển sưu tập và trồng thử nghiệm nhiều loài cây. Lịch sử nơi đây gắn với quá trình sưu tầm động, thực vật, nghiên cứu thích nghi và hình thành một khu vườn công cộng giữa đô thị. Hiện Thảo Cầm Viên kết hợp chăm sóc, bảo tồn động vật với duy trì bộ sưu tập thực vật và giáo dục cộng đồng về đa dạng sinh học. Cây cổ thụ, những tuyến dạo bộ, khu chuồng nuôi và hệ thống cảnh quan tạo trải nghiệm vừa quan sát thiên nhiên vừa tìm hiểu lịch sử phát triển thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng. Không phải mọi hoạt động đều bao gồm trong vé vào cổng hoặc diễn ra mỗi ngày. Số lượng loài và cá thể có thể thay đổi theo công tác chăm sóc, bảo tồn và trao đổi, nên không dùng một con số cố định để khẳng định cho mọi thời điểm. Đây là điểm đến nổi tiếng nhờ kết hợp giá trị di sản đô thị với vai trò bảo tồn và học tập; khách cần tuân thủ hướng dẫn, không tự ý cho thú ăn hay vượt rào khu chăm sóc.",
+            "phone": "02838291425",
+            "links": [
+              {
+                "url": "https://saigonzoo.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Saigon+Zoo+%26+Botanical+Gardens/@10.7904581,106.7055804,17z/data=!4m6!3m5!1s0x31752f4b3330bcc7:0x4db964d76bf6e18e!8m2!3d10.7873344!4d106.7050566!16s%2Fm%2F02pxd7b?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.saigonzoo.vn/p/cau-hoi-thuong-gap-hp16.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://saigonzoo.vn/ve-tham-quan",
+                "kind": "other"
+              },
+              {
+                "url": "https://saigonzoo.vn/nhung-cau-hoi-ve-thong-tin-can-biet-khi-tham-quan-thao-cam-vien-sai-gon-47.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://saigonzoo.vn/en/saigon-zoo-and-botanical-gardens-formation-and-development-133.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.saigonzoo.vn/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7873344,
+            "longitude": 106.7050566,
+            "address": "2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "wildlife_viewing",
+              "botanical_garden_walking",
+              "animal_education"
+            ],
+            "facilities": [
+              "electric_cart_tours",
+              "food_outlets",
+              "children_play_area",
+              "wheelchair_accessible_entrance",
+              "wheelchair_accessible_parking"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                "currency_code": "VND",
+                "amount": 60000,
+                "range": null,
+                "unit": "person",
+                "is_default": true,
+                "variant": "cong_vao",
+                "covers": [
+                  "cong_vao"
+                ],
+                "min_height_cm": 130,
+                "price_basis": "official_site",
+                "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                "retrieved_at": "2026-11-25"
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 37087,
+                "source_url": "https://www.google.com/maps?cid=5600618488004010382&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 240,
+              "max_minutes": 360,
+              "basis": "source_informed_total_estimate",
+              "scope": "ngoại lệ: onsite_meals_when_window_overlaps",
+              "source_urls": [
+                "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/saigon-zoo-and-botanical-garden-10521719",
+                "https://saigonzoo.vn/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "onsite_dining": {
+              "meal_periods": [
+                "lunch"
+              ],
+              "cost_per_person_vnd": {
+                "min_amount": 42000.0,
+                "max_amount": 165000.0
+              },
+              "cost_source_url": null,
+              "approved_by": "user",
+              "note": "Từ ONSITE_MEAL_POI_IDS; chưa tìm được giá ăn nội khu. Giá ước tính theo khoảng tứ phân vị 25–75% bữa chính của các quán cùng thành phố (peer_imputation_v1).",
+              "dish_tags": []
+            },
+            "labels": [
+              {
+                "tag": "so_thu_dong_vat",
+                "relation": "D",
+                "evidence": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "ngoai_troi",
+                "relation": "D",
+                "evidence": "Khách có thể xem động vật ở các khu nuôi, nhận diện cây",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "sinh_thai_thien_nhien",
+                "relation": "S",
+                "evidence": "Cây cổ thụ, những tuyến dạo bộ",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "dia_diem_bieu_tuong",
+                "relation": "D",
+                "evidence": "Vườn thú và vườn thực vật từ năm 1864, là thiết chế văn hóa lâu đời của thành phố.",
+                "source": "description_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+              "currency_code": "VND",
+              "amount": 60000.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": "cong_vao",
+              "covers": [
+                "cong_vao"
+              ],
+              "min_height_cm": 130,
+              "price_basis": "official_site",
+              "source_url": "https://saigonzoo.vn/ve-tham-quan",
+              "retrieved_at": "2026-11-25",
+              "date": "2026-11-28",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                "currency_code": "VND",
+                "amount": 60000.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": "cong_vao",
+                "covers": [
+                  "cong_vao"
+                ],
+                "min_height_cm": 130,
+                "price_basis": "official_site",
+                "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                "retrieved_at": "2026-11-25",
+                "date": "2026-11-28",
+                "assumed_residency": false
+              }
+            ]
+          },
+          {
+            "_id": "aae40b2e3bbdc90b54f577e8",
+            "canonical_name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "category": "amusement_park",
+            "family": [
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Đầm Sen là điểm trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen tại khu vực đường Hòa Bình, TP.HCM. Phạm vi hồ sơ gồm cả hai công viên theo sản phẩm vé combo “1 Điểm Đến – 2 Công Viên”. Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung và các chương trình biểu diễn theo lịch; khu nước có hồ tạo sóng, hồ thiếu nhi, dòng sông lơ đãng và các đường trượt nước. Thời lượng 5–8 giờ dành cho trải nghiệm kết hợp, gồm vui chơi, đi lại giữa các khu, nghỉ ngơi, chụp ảnh và ăn nội khu khi trùng khung bữa.\n\nGiá mặc định sử dụng vé combo hai công viên cho khách cao trên 1,4 m; vé riêng khu nước và vé trẻ em được lưu thành các lựa chọn khác. Các trò chơi áp dụng điều kiện chiều cao, sức khỏe và an toàn; vé combo không mặc định bao gồm mọi dịch vụ phụ, xe điện hoặc trò chơi liên doanh. Giờ hoạt động và lịch biểu diễn của từng công viên cần được đối chiếu khi sử dụng. Lịch giờ phục vụ trong hồ sơ dùng khung của khu nước để bố trí chuyến kết hợp; khu nước nghỉ thứ Ba, ngừng trò chơi lúc 17:30 và ngừng bán vé lúc 16:30.",
+            "phone": "02838588418",
+            "links": [
+              {
+                "url": "https://damsenwaterpark.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                "kind": "other"
+              },
+              {
+                "url": "https://damsenwaterpark.com.vn/gio-hoat-dong-dam-sen-nuoc/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                "kind": "map"
+              },
+              {
+                "url": "https://damsenwaterpark.com.vn/gioi-thieu/",
+                "kind": "other"
+              },
+              {
+                "url": "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7686947,
+            "longitude": 106.6361507,
+            "address": "3 Hòa Bình, Phường Bình Thới, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bình Thới",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "water_slides",
+              "swimming",
+              "wave_pool",
+              "family_entertainment",
+              "amusement_rides",
+              "aquarium_visit",
+              "live_performances"
+            ],
+            "facilities": [
+              "water_slides",
+              "wave_pool",
+              "children_pool",
+              "lazy_river"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "09:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "09:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "09:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "09:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "09:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "08:30",
+                  "closes_at": "18:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                "currency_code": "VND",
+                "amount": 160000,
+                "range": null,
+                "unit": "person",
+                "is_default": true,
+                "variant": "khu_kho",
+                "covers": [
+                  "khu_kho"
+                ],
+                "min_height_cm": 140,
+                "price_basis": "official_site",
+                "source_url": "https://damsenpark.vn/",
+                "retrieved_at": "2026-11-25"
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 36066,
+                "source_url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                "retrieved_at": "2026-10-26"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 300,
+              "max_minutes": 480,
+              "basis": "source_informed_project_total_estimate",
+              "scope": "Trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen theo vé combo hai công viên; 5–8 giờ là khoảng thời lượng ước lượng của dự án.; ngoại lệ: onsite_meals_when_window_overlaps",
+              "source_urls": [
+                "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                "https://damsenpark.vn/",
+                "https://damsenwaterpark.com.vn/"
+              ],
+              "reviewed_at": "2026-11-13",
+              "reviewed_by": "llm_web_research",
+              "by_variant": {
+                "khu_nuoc": {
+                  "min_minutes": 180,
+                  "max_minutes": 300
+                },
+                "khu_kho": {
+                  "min_minutes": 180,
+                  "max_minutes": 300
+                }
+              }
+            },
+            "onsite_dining": {
+              "meal_periods": [
+                "lunch"
+              ],
+              "cost_per_person_vnd": {
+                "min_amount": 240000,
+                "max_amount": 249000
+              },
+              "cost_source_url": "https://damsenpark.vn/",
+              "approved_by": "user",
+              "note": "Buffet nhà hàng Thủy Tạ (người lớn >1,4 m): 240.000đ mua tại nhà hàng, 249.000đ mua kèm vé cổng; ngoài ra có món ăn đường phố trong công viên chưa có giá.",
+              "dish_tags": []
+            },
+            "labels": [
+              {
+                "tag": "cong_vien_nuoc",
+                "relation": "D",
+                "evidence": "các đường trượt nước",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "ngoai_troi",
+                "relation": "D",
+                "evidence": "khu nước có hồ tạo sóng, hồ thiếu nhi",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "khu_vui_choi",
+                "relation": "S",
+                "evidence": "Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "phu_hop_tre_em",
+                "relation": "S",
+                "evidence": "hồ thiếu nhi",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "dia_diem_bieu_tuong",
+                "relation": "D",
+                "evidence": "Điểm vui chơi quy mô thành phố, có hai công viên với trải nghiệm riêng và hơn 36.000 lượt đánh giá trong một nguồn lưu ở hồ sơ.",
+                "source": "description_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+              "currency_code": "VND",
+              "amount": 160000.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": "khu_kho",
+              "covers": [
+                "khu_kho"
+              ],
+              "min_height_cm": 140,
+              "price_basis": "official_site",
+              "source_url": "https://damsenpark.vn/",
+              "retrieved_at": "2026-11-25",
+              "date": "2026-11-28",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                "currency_code": "VND",
+                "amount": 160000.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": "khu_kho",
+                "covers": [
+                  "khu_kho"
+                ],
+                "min_height_cm": 140,
+                "price_basis": "official_site",
+                "source_url": "https://damsenpark.vn/",
+                "retrieved_at": "2026-11-25",
+                "date": "2026-11-28",
+                "assumed_residency": false
+              }
+            ]
+          }
+        ],
+        "answer": "## Tham quan\n\n### 1. Công viên Vinhomes Grand Park\n\nCông viên Vinhomes Grand Park là không gian cảnh quan ven sông trong đại đô thị tại Long Bình, phía đông Thành phố Hồ Chí Minh. Du khách có thể tìm hiểu cách một khu đô thị mới tổ chức không gian ngoài trời phục vụ nghỉ ngơi, đi dạo và hoạt động cộng đồng.\n\n- **Giá tham khảo:** 0 VND/vé người lớn — Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes. (2026-11-28)\n\n- **Giá tham khảo:** 0 VND/vé người lớn — Vào cổng tự do, không thu phí tham quan công viên (2026-11-28)\n\n- **Địa chỉ:** Đường D2, khu đô thị Vinhomes Grand Park, Phường Long Bình, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 05:00–21:30\n\n- **Đánh giá:** google_maps: 4.9/5 (8,921 đánh giá)\n\n### 2. Thảo Cầm Viên Sài Gòn\n\nThảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng.\n\n- **Giá tham khảo:** 60,000 VND/vé người lớn — Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn. (2026-11-28)\n\n- **Địa chỉ:** 2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–18:30\n\n- **Đánh giá:** google_maps: 4.3/5 (37,087 đánh giá)\n\n- **Điện thoại:** 02838291425\n\n### 3. Đầm Sen – Công viên Văn hóa và Công viên Nước\n\nĐầm Sen là điểm trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen tại khu vực đường Hòa Bình, TP.HCM. Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung và các chương trình biểu diễn theo lịch; khu nước có hồ tạo sóng, hồ thiếu nhi, dòng sông lơ đãng và các đường trượt nước.\n\n- **Giá tham khảo:** 160,000 VND/vé người lớn — Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày. (2026-11-28)\n\n- **Địa chỉ:** 3 Hòa Bình, Phường Bình Thới, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy: 09:00–18:00; Chủ nhật: 08:30–18:00\n\n- **Đánh giá:** google_maps: 4.3/5 (36,066 đánh giá)\n\n- **Điện thoại:** 02838588418"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "sight",
+            "requested_count": 3,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "ngoai_troi"
+              ],
+              "exclude_tags": [
+                "bao_tang"
+              ],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": null,
+            "text_query": null,
+            "time": {
+              "mode": "day_period",
+              "day_of_week": "saturday",
+              "period": "afternoon",
+              "start_time": null,
+              "end_time": null
+            },
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 200000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời đã chọn chính xác 3 địa điểm tham quan ngoài trời, mở cửa chiều thứ Bảy, không phải bảo tàng và có giá vé không vượt quá 200.000 đồng theo đúng yêu cầu của người dùng.",
+    "claims": [
+      {
+        "quote": "Công viên Vinhomes Grand Park là không gian cảnh quan ven sông trong đại đô thị tại Long Bình, phía đông Thành phố Hồ Chí Minh. Du khách có thể tìm hiểu cách một khu đô thị mới tổ chức không gian ngoài trời phục vụ nghỉ ngơi, đi dạo và hoạt động cộng đồng.",
+        "supported": true,
+        "evidence_id": "699afffb5923645a73146bda"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 0 VND/vé người lớn — Vào tham quan đại công viên Vinhomes Grand Park miễn phí theo Vinhomes. (2026-11-28)",
+        "supported": true,
+        "evidence_id": "699afffb5923645a73146bda"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 0 VND/vé người lớn — Vào cổng tự do, không thu phí tham quan công viên (2026-11-28)",
+        "supported": true,
+        "evidence_id": "699afffb5923645a73146bda"
+      },
+      {
+        "quote": "- **Địa chỉ:** Đường D2, khu đô thị Vinhomes Grand Park, Phường Long Bình, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "699afffb5923645a73146bda"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 05:00–21:30",
+        "supported": true,
+        "evidence_id": "699afffb5923645a73146bda"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.9/5 (8,921 đánh giá)",
+        "supported": true,
+        "evidence_id": "699afffb5923645a73146bda"
+      },
+      {
+        "quote": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng.",
+        "supported": true,
+        "evidence_id": "4e1d4de3b0fb93d2d0613a66"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 60,000 VND/vé người lớn — Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn. (2026-11-28)",
+        "supported": true,
+        "evidence_id": "4e1d4de3b0fb93d2d0613a66"
+      },
+      {
+        "quote": "- **Địa chỉ:** 2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4e1d4de3b0fb93d2d0613a66"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–18:30",
+        "supported": true,
+        "evidence_id": "4e1d4de3b0fb93d2d0613a66"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.3/5 (37,087 đánh giá)",
+        "supported": true,
+        "evidence_id": "4e1d4de3b0fb93d2d0613a66"
+      },
+      {
+        "quote": "- **Điện thoại:** 02838291425",
+        "supported": true,
+        "evidence_id": "4e1d4de3b0fb93d2d0613a66"
+      },
+      {
+        "quote": "Đầm Sen là điểm trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen tại khu vực đường Hòa Bình, TP.HCM. Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung và các chương trình biểu diễn theo lịch; khu nước có hồ tạo sóng, hồ thiếu nhi, dòng sông lơ đãng và các đường trượt nước.",
+        "supported": true,
+        "evidence_id": "aae40b2e3bbdc90b54f577e8"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 160,000 VND/vé người lớn — Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày. (2026-11-28)",
+        "supported": true,
+        "evidence_id": "aae40b2e3bbdc90b54f577e8"
+      },
+      {
+        "quote": "- **Địa chỉ:** 3 Hòa Bình, Phường Bình Thới, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "aae40b2e3bbdc90b54f577e8"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy: 09:00–18:00; Chủ nhật: 08:30–18:00",
+        "supported": true,
+        "evidence_id": "aae40b2e3bbdc90b54f577e8"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.3/5 (36,066 đánh giá)",
+        "supported": true,
+        "evidence_id": "aae40b2e3bbdc90b54f577e8"
+      },
+      {
+        "quote": "- **Điện thoại:** 02838588418",
+        "supported": true,
+        "evidence_id": "aae40b2e3bbdc90b54f577e8"
+      }
+    ],
+    "review_id": "da72f54bc027a78258d4e7100f592bdd5520ad54d3cd2d90db213733692e4fe9"
+  },
+  "score": {
+    "case_id": "single_035",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "time": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "699afffb5923645a73146bda",
+          "name": "Công viên Vinhomes Grand Park",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4e1d4de3b0fb93d2d0613a66",
+          "name": "Thảo Cầm Viên Sài Gòn",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "aae40b2e3bbdc90b54f577e8",
+          "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "time": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 18,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

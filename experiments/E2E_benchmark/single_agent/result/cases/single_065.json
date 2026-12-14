@@ -1,0 +1,133 @@
+{
+  "case": {
+    "case_id": "single_065",
+    "agent": "tour_guide",
+    "difficulty": "hard",
+    "query": "Highlands Coffee tại số 9999 đường Mạc Đĩnh Chi, Quận 1 mở cửa lúc nào?",
+    "features": [
+      "not_found",
+      "unavailable",
+      "wrong_address"
+    ],
+    "lookup_difficulty": "hard",
+    "answer_difficulty": null
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Highlands Coffee tại số 9999 đường Mạc Đĩnh Chi, Quận 1 mở cửa lúc nào?",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Highlands Coffee tại số 9999 đường Mạc Đĩnh Chi, Quận 1 mở cửa lúc nào?",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Highlands Coffee",
+            "status": "not_found",
+            "reason": "Candidates p1_1 matches the name Highlands Coffee and is located on Mạc Đĩnh Chi street in District 1, matching the user's location hint. Candidate p1_2 is on Lê Lợi street. [Code: removed IDs whose address conflicts with location_hint.]",
+            "matches": []
+          }
+        ],
+        "pois": [],
+        "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Highlands Coffee, 9999 đường Mạc Đĩnh Chi, Quận 1”.",
+        "targets": [
+          {
+            "name": "Highlands Coffee",
+            "address_hint": "9999 đường Mạc Đĩnh Chi",
+            "ward": null,
+            "district": "Quận 1",
+            "city": null
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "place_lookup_input.json": {
+        "request_context": "Highlands Coffee tại số 9999 đường Mạc Đĩnh Chi, Quận 1 mở cửa lúc nào?",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Highlands Coffee",
+            "location_hint": "9999 đường Mạc Đĩnh Chi",
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công "
+              },
+              {
+                "_id": "p1_2",
+                "canonical_name": "Highlands Coffee – SG Centre",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "65 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee – SG Centre là chi nhánh của chuỗi cà phê Việt Nam tại số 65 Lê Lợi, bên trong Saigon Centre. Cửa hàng phục vụ cà phê truyền thống, trà, đồ uống Freeze, bánh mì que và bánh ngọt. Khách có thể dùng đồ uống, nghỉ chân khi mua sắm hoặc gặp gỡ bạn bè. Cửa hàng có Wi-"
+              }
+            ],
+            "verified_area": {
+              "district": "Quận 1"
+            }
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [],
+        "reason": "Candidates p1_1 matches the name Highlands Coffee and is located on Mạc Đĩnh Chi street in District 1, matching the user's location hint. Candidate p1_2 is on Lê Lợi street. [Code: removed IDs whose address conflicts with location_hint.]",
+        "status": "not_found",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Dữ liệu tra cứu xác định địa điểm không tồn tại (not_found), và câu trả lời đã thông báo chính xác rằng cơ sở dữ liệu chưa có thông tin về địa điểm này theo đúng yêu cầu unavailable.",
+    "claims": [
+      {
+        "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Highlands Coffee, 9999 đường Mạc Đĩnh Chi, Quận 1”.",
+        "supported": true,
+        "evidence_id": "lookup"
+      }
+    ],
+    "review_id": "4ab21ef53b41f4870e87cae36501fd98c8f249c33aa9b7864e73dd3e66c690cf"
+  },
+  "score": {
+    "case_id": "single_065",
+    "agent": "tour_guide",
+    "difficulty": "hard",
+    "branch": {
+      "exact_match": 1,
+      "passed": true,
+      "statuses": [
+        "not_found"
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 1,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

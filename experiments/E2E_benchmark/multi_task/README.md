@@ -1,0 +1,28 @@
+# Multi-task benchmark
+
+Each question contains two or three tasks in one turn. The runner processes one question at a time. Independent tasks within a question follow the backend scheduler.
+
+| Difficulty | Cases | Dependency structure |
+| --- | ---: | --- |
+| Easy | 30 | Ten independent cases per specialist pair |
+| Medium | 46 | Ten independent triples and six cases per directed specialist pair |
+| Hard | 54 | Thirty chains, twelve fan-outs, six joins with independent sources and six joins with linked sources |
+
+The suite defines 324 tasks, including six expected dependency skips. Cases 001–032 adapt single-agent scenarios. Cases 033–130 use newly written questions and gold. See the [evaluation guide](../../README.md) for specialist difficulty, metrics and published results.
+
+## Scoring dependencies
+
+The runner matches tasks by specialist. Missing, extra or duplicate specialists fail the case. The evaluator resolves gold references against actual upstream outputs independently of the orchestrator's selections. Positions start at 1 and -1 selects the last item. Schedule references filter by day and sightseeing type before sorting by visit time. Planning placeholders `@0` and `@1` refer to the first two resolved references.
+
+If gold expects an ambiguous or missing source, the dependent task must return `skipped_dependency`. Expected skips count toward correct control flow and are excluded from specialist metrics. Unexpected missing sources fail the case. Only gradable branches contribute specialist scores.
+
+## Run from the repository root
+
+```powershell
+python -B -X utf8 experiments/E2E_benchmark/multi_task/validate.py
+python -B -X utf8 experiments/E2E_benchmark/multi_task/run.py --resume
+python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py
+python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py --verify
+```
+
+Validation uses simulated upstream results to check reference binding, candidates and grading. Actual schedules can differ when the upstream POIs change. The runner writes [scores](result/summary.json) and local checkpoints under `result/cache/`. Export writes one file per scored case into [cases](result/cases/).

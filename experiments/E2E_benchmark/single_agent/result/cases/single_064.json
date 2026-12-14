@@ -1,0 +1,96 @@
+{
+  "case": {
+    "case_id": "single_064",
+    "agent": "tour_guide",
+    "difficulty": "hard",
+    "query": "Morico ở Saigon Pearl mở cửa khung giờ nào và số liên hệ là gì?",
+    "features": [
+      "branch_hint",
+      "matched",
+      "opening_hours",
+      "phone"
+    ],
+    "lookup_difficulty": "hard",
+    "answer_difficulty": "medium"
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Morico ở Saigon Pearl mở cửa khung giờ nào và số liên hệ là gì?",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Morico ở Saigon Pearl mở cửa khung giờ nào và số liên hệ là gì?",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Morico",
+            "status": "not_found",
+            "reason": "No name candidates",
+            "matches": []
+          }
+        ],
+        "pois": [],
+        "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Morico, Saigon Pearl”.",
+        "targets": [
+          {
+            "name": "Morico",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": "Saigon Pearl"
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {}
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Hệ thống ghi nhận trạng thái not_found cho địa điểm Morico Saigon Pearl, và câu trả lời final_answer đã phản hồi chính xác rằng cơ sở dữ liệu chưa có thông tin về địa điểm này.",
+    "claims": [
+      {
+        "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Morico, Saigon Pearl”.",
+        "supported": true,
+        "evidence_id": "lookup"
+      }
+    ],
+    "review_id": "8fc91a95fd684fd6882b6a4b792d360b3119efb20b3fdf54422e68f61d8604b1"
+  },
+  "score": {
+    "case_id": "single_064",
+    "agent": "tour_guide",
+    "difficulty": "hard",
+    "branch": {
+      "exact_match": 0,
+      "passed": false,
+      "statuses": [
+        "not_found"
+      ]
+    },
+    "final": {
+      "code_pass": false,
+      "judge_pass": true,
+      "answer_correctness": 0,
+      "groundedness": 1.0,
+      "claims": 1,
+      "unsupported_claims": 0
+    },
+    "status": "failed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

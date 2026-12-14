@@ -62,7 +62,7 @@ Luồng Recommendation khi Planner trả `location.mode = near_place`:
 4. Code kiểm tra ID thuộc tập ứng viên, đọc tọa độ từ POI gốc và lọc bán kính.
    Mặc định 3.000 m nếu không có bán kính cụ thể. GPS ứng dụng không bị ghi đè.
 5. Lọc tiếp theo nhãn, giờ và giá. Bộ truy xuất chuyển các POI có điểm rating cao
-   nhất trong phạm vi đã lọc cho Composer.
+   nhất trong phạm vi đã lọc cho người dùng.
 
 Không có ứng viên thì không gọi agent định danh. Không tìm được mốc, còn mơ hồ
 hoặc thiếu tọa độ thì dừng task Recommendation. Câu trả lời cuối nêu tên mốc không

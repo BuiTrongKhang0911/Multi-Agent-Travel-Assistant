@@ -1,0 +1,3275 @@
+{
+  "case": {
+    "case_id": "single_107",
+    "agent": "planning",
+    "difficulty": "hard",
+    "query": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Hai. Sắp lịch giúp mình nhé. Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn. Đi Dinh Độc Lập trước Chợ Bến Thành. Khách sạn cách Chợ Bến Thành tối đa 3 km. Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng. Khách sạn phải có máy lạnh trong phòng.",
+    "features": [
+      "count",
+      "named_place",
+      "near",
+      "new_tag",
+      "only",
+      "order",
+      "price_cap",
+      "visit"
+    ],
+    "condition_count": 8
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "planning",
+        "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Hai. Sắp lịch giúp mình nhé. Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn. Đi Dinh Độc Lập trước Chợ Bến Thành. Khách sạn cách Chợ Bến Thành tối đa 3 km. Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng. Khách sạn phải có máy lạnh trong phòng.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "planning",
+      "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Hai. Sắp lịch giúp mình nhé. Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn. Đi Dinh Độc Lập trước Chợ Bến Thành. Khách sạn cách Chợ Bến Thành tối đa 3 km. Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng. Khách sạn phải có máy lạnh trong phòng.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "answer": "Mình đã sắp xếp lịch trình 2 ngày tại TP.HCM cho hai bạn theo đúng các điểm tham quan đã chọn.\n\n**Khách sạn:** Hotel Nikko Saigon (5 sao) — 1 phòng × 1 đêm, 2.667.600đ\nPhòng: DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n### Ngày 1 — Thứ Hai\n- 09:00 rời khách sạn\n- 09:15–13:15 **Dinh Độc Lập** (đi xe 7 phút) — vé giới hạn 80.000đ\n- 13:22–14:22 Ăn trưa: **Texas Chicken - Nguyễn Thái Học** (đi xe 7 phút) — gà rán, burger, món khô, khoảng 258.000đ cho cả đoàn\n- 19:30–20:30 Ăn tối: **Bánh mì Huỳnh Hoa** (đi xe 5 phút) — bánh mì, món khô, đặc sản sài gòn, khoảng 103.000đ cho cả đoàn\n- 20:38 về khách sạn\n\n### Ngày 2 — Thứ Ba\n- 09:00 rời khách sạn\n- 09:16–10:16 **Bưu điện Trung tâm Sài Gòn** (đi xe 9 phút) — miễn phí\n- 11:00–12:00 Ăn trưa: **Morico — Lê Lợi** (đi xe 7 phút) — món nhật, tráng miệng, khoảng 235.000đ cho cả đoàn\n- 12:12–15:12 **Chợ Bến Thành** (đi xe 5 phút) — miễn phí\n- 19:30–20:30 Ăn tối: **Hủ Tiếu Hồng Phát — Võ Văn Tần** (đi xe 7 phút) — hủ tiếu, mì, vịt, khoảng 310.000đ cho cả đoàn\n- 20:37 về khách sạn\n\n**Vì sao chọn**\n- Phòng Deluxe King ở Hotel Nikko Saigon có bồn tắm và máy lạnh.\n- Ngày đầu tiên, mình xếp Dinh Độc Lập vào buổi sáng trước khi ghé Chợ Bến Thành vào ngày thứ hai.\n- Bữa trưa ngày đầu, mình chọn quán có gà rán tại Texas Chicken - Nguyễn Thái Học.\n\n**Chi phí ước tính cho cả đoàn:** tổng 3.924.682đ (khách sạn 2.667.600đ, vé 80.000đ, ăn uống 906.000đ, xe 271.082đ).\n\n**Kiểm tra yêu cầu**\n- Đạt: “Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn.” — ngày 1, 09:15–13:15; ngày 2, 12:12–15:12; ngày 2, 09:16–10:16; place_1, place_2, place_3: mọi mục trong phạm vi đều thỏa\n- Đạt: “Đi Dinh Độc Lập trước Chợ Bến Thành.”\n- Đạt: “Khách sạn cách Chợ Bến Thành tối đa 3 km.”\n- Đạt: “Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng.”\n- Đạt: “Khách sạn phải có máy lạnh trong phòng.” — hạng phòng đã chọn có máy lạnh\n\n**Ghi nhận, không phải điều kiện của lịch**\n- “Sắp lịch giúp mình nhé.”\n\n_Giờ đi lại là ước tính; giá lấy từ dữ liệu tham khảo, chưa kiểm tra chỗ trống thực tế._",
+        "planning_status": "complete",
+        "plan": {
+          "status": "OPTIMAL",
+          "solver_seconds": 0.25,
+          "objective": 68664.0,
+          "hotel": {
+            "poi_id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "rooms": 1,
+            "nights": 1,
+            "room": {
+              "type": "room",
+              "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 2667600,
+              "range": null,
+              "room": {
+                "capacity_adults": 3,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "shower",
+                  "television",
+                  "in_room_safe",
+                  "hair_dryer",
+                  "desk",
+                  "bathrobes"
+                ],
+                "area_m2": 40.0,
+                "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  }
+                ]
+              }
+            },
+            "cost_vnd": 2667600,
+            "star": [
+              5,
+              "platform_listed"
+            ],
+            "estimate": false
+          },
+          "days": [
+            {
+              "day": 1,
+              "weekday": "monday",
+              "leave": 540,
+              "return": 1238,
+              "return_travel_minutes": 8,
+              "return_fare_vnd": 28473,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "name": "Dinh Độc Lập",
+                  "arrival": 547,
+                  "start": 555,
+                  "end": 795,
+                  "duration": 240,
+                  "travel_minutes": 7,
+                  "travel_km": 2.221,
+                  "fare_vnd": 30643,
+                  "wait_minutes": 1,
+                  "ticket_variant": "gioi_han",
+                  "ticket_covers": [],
+                  "cost_vnd": 80000,
+                  "max_person_vnd": 40000,
+                  "estimate": false,
+                  "quality": 91.92,
+                  "onsite_meals": [],
+                  "onsite_cost_vnd": 0
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "116dba49d9ec475461647a33",
+                  "name": "Texas Chicken - Nguyễn Thái Học",
+                  "arrival": 802,
+                  "start": 802,
+                  "end": 862,
+                  "duration": 60,
+                  "travel_minutes": 7,
+                  "travel_km": 1.545,
+                  "fare_vnd": 28473,
+                  "wait_minutes": 0,
+                  "cost_vnd": 258000,
+                  "dish_tags": [
+                    "gà rán",
+                    "burger",
+                    "món khô"
+                  ],
+                  "quality": 94.29
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cbacc4890c9a143f4f590d6",
+                  "name": "Bánh mì Huỳnh Hoa",
+                  "arrival": 867,
+                  "start": 1170,
+                  "end": 1230,
+                  "duration": 60,
+                  "travel_minutes": 5,
+                  "travel_km": 0.617,
+                  "fare_vnd": 28473,
+                  "wait_minutes": 303,
+                  "cost_vnd": 103000,
+                  "dish_tags": [
+                    "bánh mì",
+                    "món khô",
+                    "đặc sản sài gòn"
+                  ],
+                  "quality": 87.54
+                }
+              ],
+              "missing_meals": []
+            },
+            {
+              "day": 2,
+              "weekday": "tuesday",
+              "leave": 540,
+              "return": 1237,
+              "return_travel_minutes": 7,
+              "return_fare_vnd": 28473,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "7eca9635583347659215fa41",
+                  "name": "Bưu điện Trung tâm Sài Gòn",
+                  "arrival": 549,
+                  "start": 556,
+                  "end": 616,
+                  "duration": 60,
+                  "travel_minutes": 9,
+                  "travel_km": 3.289,
+                  "fare_vnd": 41128,
+                  "wait_minutes": 0,
+                  "ticket_variant": null,
+                  "ticket_covers": [],
+                  "cost_vnd": 0,
+                  "max_person_vnd": 0,
+                  "estimate": false,
+                  "quality": 83.29,
+                  "onsite_meals": [],
+                  "onsite_cost_vnd": 0
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "name": "Morico — Lê Lợi",
+                  "arrival": 623,
+                  "start": 660,
+                  "end": 720,
+                  "duration": 60,
+                  "travel_minutes": 7,
+                  "travel_km": 1.145,
+                  "fare_vnd": 28473,
+                  "wait_minutes": 37,
+                  "cost_vnd": 235000,
+                  "dish_tags": [
+                    "món nhật",
+                    "tráng miệng"
+                  ],
+                  "quality": 89.29
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "name": "Chợ Bến Thành",
+                  "arrival": 725,
+                  "start": 732,
+                  "end": 912,
+                  "duration": 180,
+                  "travel_minutes": 5,
+                  "travel_km": 0.345,
+                  "fare_vnd": 28473,
+                  "wait_minutes": 0,
+                  "ticket_variant": null,
+                  "ticket_covers": [],
+                  "cost_vnd": 0,
+                  "max_person_vnd": 0,
+                  "estimate": false,
+                  "quality": 88.0,
+                  "onsite_meals": [],
+                  "onsite_cost_vnd": 0
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c2ffa62a0ced13a7392116e",
+                  "name": "Hủ Tiếu Hồng Phát — Võ Văn Tần",
+                  "arrival": 919,
+                  "start": 1170,
+                  "end": 1230,
+                  "duration": 60,
+                  "travel_minutes": 7,
+                  "travel_km": 1.966,
+                  "fare_vnd": 28473,
+                  "wait_minutes": 251,
+                  "cost_vnd": 310000,
+                  "dish_tags": [
+                    "hủ tiếu",
+                    "mì",
+                    "vịt",
+                    "món hoa",
+                    "món nước"
+                  ],
+                  "quality": 90.43
+                }
+              ],
+              "missing_meals": []
+            }
+          ],
+          "costs": {
+            "hotel": 2667600,
+            "tickets": 80000,
+            "food": 906000,
+            "transport": 271082,
+            "total": 3924682
+          },
+          "violated": []
+        },
+        "dependency_events": [
+          {
+            "kind": "sight",
+            "start": 555,
+            "end": 795,
+            "ticket_variant": "gioi_han",
+            "ticket_covers": [],
+            "cost_vnd": 80000,
+            "day": 1,
+            "weekday": "monday",
+            "poi": {
+              "_id": "4b653c9af964a52015ea2ae3",
+              "canonical_name": "Dinh Độc Lập",
+              "category": "historic_palace",
+              "family": [
+                "culture_heritage",
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+              "phone": "02838223652",
+              "links": [
+                {
+                  "url": "https://dinhdoclap.gov.vn/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://dinhdoclap.gov.vn/lien-he/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://mapcarta.com/24884854",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://dinhdoclap.gov.vn/trung-bay/trien-lam-tu-dinh-norodom-den-dinh-doc-lap/",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.776975,
+              "longitude": 106.695377,
+              "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Bến Thành",
+              "district": "Quận 1",
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "historical_site_visiting",
+                "exhibition_visiting"
+              ],
+              "facilities": [
+                "audio_guide",
+                "tour_guide_service",
+                "paid_parking",
+                "wheelchair_accessible_entrance",
+                "wheelchair_accessible_parking",
+                "wheelchair_accessible_restroom",
+                "wheelchair_accessible_seating"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "07:00",
+                    "closes_at": "18:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Vé toàn bộ Dinh và Nhà Trưng bày, 18–59 tuổi; áp dụng từ 01/01/2026.",
+                  "currency_code": "VND",
+                  "amount": 80000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "toan_bo",
+                  "min_age": 18,
+                  "max_age": 59
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé toàn bộ, từ 60 tuổi; áp dụng từ 01/01/2026.",
+                  "currency_code": "VND",
+                  "amount": 40000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "toan_bo",
+                  "min_age": 60,
+                  "audience": "senior"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé toàn bộ, sinh viên Việt Nam; áp dụng từ 01/01/2026.",
+                  "currency_code": "VND",
+                  "amount": 40000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "toan_bo",
+                  "audience": "student",
+                  "residency": "vn"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé toàn bộ, 6–17 tuổi; áp dụng từ 01/01/2026.",
+                  "currency_code": "VND",
+                  "amount": 20000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "toan_bo",
+                  "min_age": 6,
+                  "max_age": 17,
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé giới hạn chỉ Dinh hoặc Nhà Trưng bày, 18–59 tuổi.",
+                  "currency_code": "VND",
+                  "amount": 40000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "gioi_han",
+                  "min_age": 18,
+                  "max_age": 59
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé giới hạn, từ 60 tuổi.",
+                  "currency_code": "VND",
+                  "amount": 20000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "gioi_han",
+                  "min_age": 60,
+                  "audience": "senior"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé giới hạn, sinh viên Việt Nam.",
+                  "currency_code": "VND",
+                  "amount": 20000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "gioi_han",
+                  "audience": "student",
+                  "residency": "vn"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé giới hạn, 6–17 tuổi.",
+                  "currency_code": "VND",
+                  "amount": 10000,
+                  "range": null,
+                  "unit": "person",
+                  "variant": "gioi_han",
+                  "min_age": 6,
+                  "max_age": 17,
+                  "audience": "child"
+                },
+                {
+                  "type": "service",
+                  "description": "Vé xe điện một lượt/người, áp dụng từ 01/01/2026.",
+                  "currency_code": "VND",
+                  "amount": 25000,
+                  "range": null
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.5,
+                  "scale": 5,
+                  "review_count": 48853,
+                  "source_url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                  "retrieved_at": "2026-10-13"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 150,
+                "max_minutes": 240,
+                "basis": "source_informed_total_estimate",
+                "scope": null,
+                "source_urls": [
+                  "https://sg.trip.com/travel-guide/attraction/ho-chi-minh-city/independence-palace-78927",
+                  "https://dinhdoclap.gov.vn/"
+                ],
+                "reviewed_at": "2026-11-02",
+                "reviewed_by": "human"
+              },
+              "labels": [
+                {
+                  "tag": "di_tich_lich_su",
+                  "relation": "D",
+                  "evidence": "Dinh Độc Lập là di tích lịch sử tại trung tâm",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "trong_nha",
+                  "relation": "D",
+                  "evidence": "Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "bao_tang",
+                  "relation": "S",
+                  "evidence": "giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "dia_diem_bieu_tuong",
+                  "relation": "D",
+                  "evidence": "Di tích ở trung tâm thành phố, gắn trực tiếp với sự kiện 30/4/1975.",
+                  "source": "description_rule"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "lunch",
+            "start": 802,
+            "end": 862,
+            "dish_tags": [
+              "gà rán",
+              "burger",
+              "món khô"
+            ],
+            "cost_vnd": 258000,
+            "day": 1,
+            "weekday": "monday",
+            "poi": {
+              "_id": "116dba49d9ec475461647a33",
+              "canonical_name": "Texas Chicken - Nguyễn Thái Học",
+              "category": "fried_chicken_restaurant",
+              "family": [
+                "food_drink"
+              ],
+              "planning_role": "food",
+              "description": "Texas Chicken - Nguyễn Thái Học là nhà hàng gà rán thuộc chuỗi Texas Chicken, tọa lạc tại số 113–115 Nguyễn Thái Học, phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh. Nhà hàng phục vụ các món gà rán truyền thống, gà sốt bơ tỏi và thảo mộc, gà sốt Tom Yum, burger, bánh cuộn cùng các món ăn kèm như khoai tây chiên và khoai tây nghiền. Khách có thể ăn tại chỗ, mua mang về hoặc đặt giao hàng qua các ứng dụng. Chi nhánh có chỗ ngồi phục vụ khách dùng bữa, nhà vệ sinh và khu vực gửi xe.",
+              "phone": "02862728699",
+              "links": [
+                {
+                  "url": "https://texaschicken.com/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://food.be.com.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc-7419?dish=220759",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.momo.vn/page/9872670",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://www.momo.vn/page/9812580",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://www.foody.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://www.viet-biz.com/en/texas-chicken_38r-028-6272-8699",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://hcm360.net/post/cua-hang-texas-chicken",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.767637,
+              "longitude": 106.69587,
+              "address": "113-115 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Cầu Ông Lãnh",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "fried_chicken_dining",
+                "fast_food_dining",
+                "lunch",
+                "dinner",
+                "takeaway",
+                "food_delivery"
+              ],
+              "facilities": [
+                "indoor_seating",
+                "takeaway",
+                "delivery",
+                "toilets",
+                "free_motorbike_parking"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "10:00",
+                    "closes_at": "22:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "food_item",
+                  "description": "Một miếng gà rán truyền thống không cay, kèm một phần tương ớt; giá hiển thị tại chi nhánh trên beFood.",
+                  "currency_code": "VND",
+                  "amount": 39000,
+                  "range": null,
+                  "unit": "dish"
+                },
+                {
+                  "type": "food_item",
+                  "description": "Khoai tây chiên cỡ vừa kèm một phần tương ớt, giá trên beFood.",
+                  "currency_code": "VND",
+                  "amount": 29000,
+                  "range": null,
+                  "unit": "dish"
+                },
+                {
+                  "type": "food_item",
+                  "description": "Một miếng gà sốt bơ tỏi và thảo mộc kèm tương ớt, giá trên beFood.",
+                  "currency_code": "VND",
+                  "amount": 49000,
+                  "range": null
+                },
+                {
+                  "type": "food_item",
+                  "description": "Một miếng gà sốt Tom Yum kèm tương cà, giá trên beFood.",
+                  "currency_code": "VND",
+                  "amount": 49000,
+                  "range": null
+                },
+                {
+                  "type": "meal_set",
+                  "description": "Combo hai miếng gà sốt bơ tỏi và thảo mộc, một bánh quy bơ mật ong, một món ăn kèm tiêu chuẩn tự chọn và một chai Coca-Cola Zero Sugar 390 ml. Giá ưu đãi hiển thị trên beFood khi tra cứu, không mặc định là giá niêm yết lâu dài.",
+                  "currency_code": "VND",
+                  "amount": 129000,
+                  "range": null
+                }
+              ],
+              "rating": [
+                {
+                  "source": "befood",
+                  "via": null,
+                  "score": 4.9,
+                  "scale": 5,
+                  "review_count": 4120,
+                  "source_url": "https://food.be.com.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc-7419?dish=220759",
+                  "retrieved_at": "2026-10-12"
+                },
+                {
+                  "source": "momo",
+                  "via": null,
+                  "score": 4,
+                  "scale": 5,
+                  "review_count": 213,
+                  "source_url": "https://www.momo.vn/page/9872670",
+                  "retrieved_at": "2026-10-12"
+                },
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.1,
+                  "scale": 5,
+                  "review_count": 1915,
+                  "source_url": "https://www.google.com/maps?cid=6399505655330186430&hl=vi",
+                  "retrieved_at": "2026-10-25"
+                }
+              ],
+              "dining": {
+                "serves_main_meal": true,
+                "dish_tags": [
+                  {
+                    "tag": "gà rán",
+                    "evidence": "gà rán truyền thống",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "burger",
+                    "evidence": "burger",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "món khô",
+                    "evidence": "gà rán truyền thống",
+                    "source": "catalogue_review_20261214"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "dinner",
+            "start": 1170,
+            "end": 1230,
+            "dish_tags": [
+              "bánh mì",
+              "món khô",
+              "đặc sản sài gòn"
+            ],
+            "cost_vnd": 103000,
+            "day": 1,
+            "weekday": "monday",
+            "poi": {
+              "_id": "4cbacc4890c9a143f4f590d6",
+              "canonical_name": "Bánh mì Huỳnh Hoa",
+              "category": "banh_mi_shop",
+              "family": [
+                "food_drink"
+              ],
+              "planning_role": "food",
+              "description": "Bánh mì Huỳnh Hoa trên đường Lê Thị Riêng là địa chỉ được nhiều hướng dẫn ẩm thực nhắc đến với ổ bánh có lượng nhân dày. Phần nhân kết hợp các loại thịt nguội, thịt heo, pa-tê, bơ cùng rau và đồ chua, tạo nhiều lớp vị béo, mặn, chua và cay trong một ổ bánh vỏ giòn. Đây là nét nhận diện rõ hơn việc chỉ gọi chung là quán bánh mì nổi tiếng.\n\nĐịa điểm có thể được dùng để giới thiệu cách bánh mì Việt Nam phát triển từ bánh baguette thành món ăn riêng, khi kết hợp kỹ thuật làm bánh với nguyên liệu và thói quen ăn của địa phương. Việc xếp nhiều lớp nhân cũng cho thấy sự phong phú của kiểu bánh mì thịt tại Sài Gòn. Trải nghiệm chính là mua bánh và thưởng thức món ăn, không phải tham quan một không gian trưng bày. Khi tư vấn cần chú ý thành phần thịt, pa-tê và khẩu vị của khách; mức độ đầy đặn không đồng nghĩa món phù hợp với mọi chế độ ăn.",
+              "phone": "1900 8021",
+              "links": [
+                {
+                  "url": "https://banhmihuynhhoa.vn/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://banhmihuynhhoa.vn/lien-he/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://banhmihuynhhoa.vn/wp-content/uploads/2026/01/BO-CHINH-SACH-QUY-DINH-BMHH-.pdf",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://heritagevietnamairlines.cdn.vccloud.vn/wp-content/uploads/2023/12/HCMGUIDE_printingfile_15Dec23_ENG_Smallest.pdf",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://food.be.com.vn/ho-chi-minh/banh-mi-huynh-hoa-26-le-thi-rieng-13314?dish=454510",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.tripadvisor.de/Restaurant_Review-g293925-d5484355-Reviews-Banh_Mi_Huynh_Hoa-Ho_Chi_Minh_City.html",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://vn.trip.com/restaurant/vietnam/ho-chi-minh-city/detail/bnh-m-huynh-hoa-15012972/",
+                  "kind": "booking"
+                },
+                {
+                  "url": "https://image.vietnam.travel/things-to-do/eating-local-hcmc",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.771417653263347,
+              "longitude": 106.6923903774189,
+              "address": "26–32 Lê Thị Riêng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Bến Thành",
+              "district": "Quận 1 (địa giới cũ)",
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "banh_mi_dining",
+                "takeaway",
+                "food_delivery_ordering"
+              ],
+              "facilities": [
+                "takeaway",
+                "delivery"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "06:00",
+                    "closes_at": "22:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "food_item",
+                  "description": "Bánh mì truyền thống cỡ M, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                  "currency_code": "VND",
+                  "amount": 65000,
+                  "range": null
+                },
+                {
+                  "type": "food_item",
+                  "description": "Bánh mì truyền thống cỡ L (đặc biệt), giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                  "currency_code": "VND",
+                  "amount": 82000,
+                  "range": null
+                },
+                {
+                  "type": "food_item",
+                  "description": "Bánh bao Huỳnh Hoa, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                  "currency_code": "VND",
+                  "amount": 38000,
+                  "range": null
+                },
+                {
+                  "type": "food_item",
+                  "description": "Bánh mì không nhân cỡ L, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                  "currency_code": "VND",
+                  "amount": 8000,
+                  "range": null
+                }
+              ],
+              "rating": [
+                {
+                  "source": "tripadvisor",
+                  "via": null,
+                  "score": 4.3,
+                  "scale": 5,
+                  "review_count": 1189,
+                  "source_url": "https://www.tripadvisor.de/Restaurant_Review-g293925-d5484355-Reviews-Banh_Mi_Huynh_Hoa-Ho_Chi_Minh_City.html",
+                  "retrieved_at": "2026-10-12"
+                },
+                {
+                  "source": "trip_com",
+                  "via": null,
+                  "score": 4.4,
+                  "scale": 5,
+                  "review_count": 45,
+                  "source_url": "https://vn.trip.com/restaurant/vietnam/ho-chi-minh-city/detail/bnh-m-huynh-hoa-15012972/",
+                  "retrieved_at": "2026-10-12"
+                },
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.1,
+                  "scale": 5,
+                  "review_count": 7791,
+                  "source_url": "https://www.google.com/maps?cid=7665333571196675420&hl=vi",
+                  "retrieved_at": "2026-10-25"
+                }
+              ],
+              "dining": {
+                "serves_main_meal": true,
+                "dish_tags": [
+                  {
+                    "tag": "bánh mì",
+                    "evidence": "Bánh mì Huỳnh Hoa",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "món khô",
+                    "evidence": "Bánh mì Huỳnh Hoa",
+                    "source": "catalogue_review_20261214"
+                  },
+                  {
+                    "tag": "đặc sản sài gòn",
+                    "evidence": "Bánh mì Huỳnh Hoa Bánh mì Huỳnh",
+                    "source": "catalogue_review_20261214"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "sight",
+            "start": 556,
+            "end": 616,
+            "ticket_variant": null,
+            "ticket_covers": [],
+            "cost_vnd": 0,
+            "day": 2,
+            "weekday": "tuesday",
+            "poi": {
+              "_id": "7eca9635583347659215fa41",
+              "canonical_name": "Bưu điện Trung tâm Sài Gòn",
+              "category": "historic_post_office",
+              "family": [
+                "culture_heritage",
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Bưu điện Trung tâm Sài Gòn tại số 2 Công trường Công xã Paris là công trình bưu chính lịch sử nằm đối diện Nhà thờ Đức Bà. Tòa nhà hiện nay được xây dựng từ năm 1886 đến năm 1891, thuộc giai đoạn Sài Gòn phát triển các thiết chế và hạ tầng đô thị thời Pháp. Mặt tiền có bố cục cân xứng, đồng hồ lớn phía trên lối vào và những dãy cửa vòm; đại sảnh bên trong gây ấn tượng bởi mái vòm cao, kết cấu kim loại, sàn lát và các quầy phục vụ chạy dọc hai bên. Các bản đồ lịch sử trên tường và những buồng điện thoại gỗ gợi lại thời kỳ liên lạc bằng thư tín, điện báo và điện thoại đường dài. Bưu điện không chỉ là một công trình để ngắm kiến trúc mà vẫn có chức năng phục vụ bưu chính: khách có thể mua bưu thiếp, tem, gửi thư hoặc bưu phẩm tại các quầy đang hoạt động. Những gian hàng lưu niệm là dịch vụ riêng trong khu vực đón khách. Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX và tiếp tục duy trì công năng giữa trung tâm thành phố hiện đại. Du khách có thể quan sát không gian công cộng, tìm hiểu lịch sử thông tin liên lạc, chụp ảnh và kết hợp Nhà thờ Đức Bà, Đường sách trong cùng hành trình. Cần tôn trọng khu làm việc, khách đang giao dịch và những vị trí hạn chế tiếp cận.",
+              "phone": "02838296862",
+              "links": [
+                {
+                  "url": "https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/buu-dien-trung-tam-sai-gon-cong-trinh-kien-truc-dac-biet-o-thanh-pho-ho-chi-minh-1528452.vov5",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://sites.google.com/view/hochiminhcompass/sightseeing/ho-chi-minh-city-post-office",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://s5saigon.com/page/cua-hang.html",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps/dir//Saigon+Central+Post+Office,+02+C%C3%B4ng+tr%C6%B0%E1%BB%9Dng+C%C3%B4ng+x%C3%A3+Paris,+B%E1%BA%BFn+Ngh%C3%A9,+Qu%E1%BA%ADn+1,+H%E1%BB%93+Ch%C3%AD+Minh+70000,+Vietnam/@10.7799129,106.699902,17z/data=!4m16!1m7!3m6!1s0x31752e8e801c1a47:0xb0f8d5737b239bb2!2sSaigon+Central+Post+Office!8m2!3d10.7799129!4d106.699902!16s%2Fm%2F02px4y6!4m7!1m0!1m5!1m1!1s0x31752e8e801c1a47:0xb0f8d5737b239bb2!2m2!1d106.6998457!2d10.7798523?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://svhtt.hochiminhcity.gov.vn/documents/10184/428712/Ban%2Bchot_ban%2Bphu%2Bluc%2Bso%2Blieu.pdf/c0efdbf8-7e2f-488e-b62a-5aa34c2240f0",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://vnexpress.net/lich-su-cac-cong-trinh-dau-tien-o-sai-gon-4386601-p11.html",
+                  "kind": "news"
+                }
+              ],
+              "latitude": 10.7799129,
+              "longitude": 106.699902,
+              "address": "2 Công trường Công xã Paris, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Sài Gòn",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "architecture_sightseeing",
+                "heritage_exploration",
+                "photography",
+                "postcard_mailing",
+                "souvenir_shopping"
+              ],
+              "facilities": [
+                "postal_service_counters",
+                "souvenir_stalls",
+                "indoor_visitor_area"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "07:30",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "07:30",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "07:30",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "07:30",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "07:30",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "07:30",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "08:00",
+                    "closes_at": "17:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Tham quan Bưu điện Trung tâm Sài Gòn miễn phí theo Ho Chi Minh Compass.",
+                  "currency_code": "VND",
+                  "amount": 0,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.4,
+                  "scale": 5,
+                  "review_count": 5941,
+                  "source_url": "https://www.google.com/maps?cid=12752177036863445938&hl=vi",
+                  "retrieved_at": "2026-10-22"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 30,
+                "max_minutes": 60,
+                "basis": "source_informed_total_estimate",
+                "scope": null,
+                "source_urls": [
+                  "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/saigon-central-post-office-10558858/"
+                ],
+                "reviewed_at": "2026-11-02",
+                "reviewed_by": "human"
+              },
+              "labels": [
+                {
+                  "tag": "kien_truc_co",
+                  "relation": "D",
+                  "evidence": "Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "trong_nha",
+                  "relation": "D",
+                  "evidence": "đại sảnh bên trong gây ấn tượng bởi mái vòm cao",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "mua_sam_dia_phuong",
+                  "relation": "S",
+                  "evidence": "khách có thể mua bưu thiếp, tem",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "song_ao_chup_anh",
+                  "relation": "S",
+                  "evidence": "chụp ảnh và kết hợp Nhà thờ Đức Bà",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "dia_diem_bieu_tuong",
+                  "relation": "D",
+                  "evidence": "Công trình bưu chính thời Pháp có vị trí và kiến trúc nhận diện tại Công trường Công xã Paris.",
+                  "source": "description_rule"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "lunch",
+            "start": 660,
+            "end": 720,
+            "dish_tags": [
+              "món nhật",
+              "tráng miệng"
+            ],
+            "cost_vnd": 235000,
+            "day": 2,
+            "weekday": "tuesday",
+            "poi": {
+              "_id": "4c0e22efc700c9b6a755a3dd",
+              "canonical_name": "Morico — Lê Lợi",
+              "category": "japanese_restaurant_cafe",
+              "family": [
+                "food_drink"
+              ],
+              "planning_role": "food",
+              "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này.",
+              "phone": "0903034041",
+              "links": [
+                {
+                  "url": "https://morico.life/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://vneconomy.vn/morico-ten-goi-moi-cua-thien-duong-trang-mieng-mof-sai-gon.htm",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.moriconcepts.co/pages/he-thong-cua-hang",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://morico.life/menu/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi/binh-luan-18160034",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://morico.life/portfolio-item/morico-le-loi/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps?cid=15905664982102823802",
+                  "kind": "map"
+                }
+              ],
+              "latitude": 10.7743207,
+              "longitude": 106.7006484,
+              "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Sài Gòn",
+              "district": "Quận 1",
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "japanese_dining",
+                "dessert_dining"
+              ],
+              "facilities": [
+                "free_wifi",
+                "seating",
+                "delivery"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "food_item",
+                  "description": "Khoảng giá địa điểm do Foody công bố cho Morico Lê Lợi.",
+                  "currency_code": "VND",
+                  "amount": null,
+                  "range": {
+                    "min_amount": 70000,
+                    "max_amount": 165000
+                  }
+                }
+              ],
+              "rating": [
+                {
+                  "source": "foody",
+                  "via": null,
+                  "score": 7.7,
+                  "scale": 10,
+                  "review_count": 1422,
+                  "source_url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                  "retrieved_at": "2026-10-13"
+                },
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.6,
+                  "scale": 5,
+                  "review_count": 2962,
+                  "source_url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                  "retrieved_at": "2026-10-13"
+                }
+              ],
+              "dining": {
+                "serves_main_meal": true,
+                "dish_tags": [
+                  {
+                    "tag": "món nhật",
+                    "evidence": "nhà hàng và café Nhật Bản",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "tráng miệng",
+                    "evidence": "uống và món tráng miệng tại chi nhánh trung tâm",
+                    "source": "catalogue_review_20261214"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "sight",
+            "start": 732,
+            "end": 912,
+            "ticket_variant": null,
+            "ticket_covers": [],
+            "cost_vnd": 0,
+            "day": 2,
+            "weekday": "tuesday",
+            "poi": {
+              "_id": "4bb0afc2f964a520e6543ce3",
+              "canonical_name": "Chợ Bến Thành",
+              "category": "traditional_market",
+              "family": [
+                "shopping_local_life",
+                "culture_heritage",
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+              "phone": "02838292096",
+              "links": [
+                {
+                  "url": "https://www.foody.vn/ho-chi-minh/cho-ben-thanh",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://visithcmc.vn/vi/tin-tuc/top-20-places-you-need-to-visit-in-ho-chi-minh-city",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.vietnamairlines.com/sg/vi/plan-book/travel/travel-guide/ben-thanh-market",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://benthanhmarket.com.vn/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.ben-thanh-market.com/opening-hours",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.phunuonline.com.vn/bat-ngo-voi-nha-ve-sinh-o-cho-ben-thanh-tan-dinh-dan-sinh-a1488965.html",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps/search/?api=1&query=Ben+Thanh+Market",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://www.google.com/maps?cid=10190288580948819760&hl=vi",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://benthanhmarket.com.vn/about/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://vietnamtourism.vn/en/index.php/tourism/items/511",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.vietnamairlines.com/go/vi/plan-book/travel/travel-guide/ben-thanh-market",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.772499,
+              "longitude": 106.698033,
+              "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": null,
+              "district": "Quận 1",
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "market_shopping",
+                "souvenir_shopping",
+                "local_food_dining",
+                "photography"
+              ],
+              "facilities": [
+                "toilets",
+                "wheelchair_accessible_entrance",
+                "wheelchair_accessible_restroom"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "06:00",
+                    "closes_at": "18:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Tham quan chợ miễn phí theo nguồn du lịch; mua hàng/đồ ăn tính riêng.",
+                  "currency_code": "VND",
+                  "amount": 0,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true
+                }
+              ],
+              "rating": [
+                {
+                  "source": "foody",
+                  "via": null,
+                  "score": 7.5,
+                  "scale": 10,
+                  "review_count": 29,
+                  "source_url": "https://www.foody.vn/ho-chi-minh/cho-ben-thanh",
+                  "retrieved_at": "2026-10-22"
+                },
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.0,
+                  "scale": 5,
+                  "review_count": 88083,
+                  "source_url": "https://www.google.com/maps?cid=10190288580948819760&hl=vi",
+                  "retrieved_at": "2026-10-25"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 75,
+                "max_minutes": 180,
+                "basis": "source_informed_total_estimate",
+                "scope": null,
+                "source_urls": [
+                  "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/ben-thanh-market-102883"
+                ],
+                "reviewed_at": "2026-11-02",
+                "reviewed_by": "human"
+              },
+              "labels": [
+                {
+                  "tag": "cho",
+                  "relation": "D",
+                  "evidence": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "trong_nha",
+                  "relation": "D",
+                  "evidence": "Chợ trong nhà và các hoạt động quanh chợ buổi tối",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "mua_sam_dia_phuong",
+                  "relation": "S",
+                  "evidence": "khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "song_ao_chup_anh",
+                  "relation": "S",
+                  "evidence": "tìm hiểu sản vật, mua quà và chụp ảnh",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "am_thuc_duong_pho",
+                  "relation": "S",
+                  "evidence": "Khu ăn uống giới thiệu nhiều món Việt",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "kien_truc_co",
+                  "relation": "S",
+                  "evidence": "sự kết hợp giữa kiến trúc đầu thế kỷ XX",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "dia_diem_bieu_tuong",
+                  "relation": "D",
+                  "evidence": "Tháp đồng hồ cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM.",
+                  "source": "description_rule"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "dinner",
+            "start": 1170,
+            "end": 1230,
+            "dish_tags": [
+              "hủ tiếu",
+              "mì",
+              "vịt",
+              "món hoa",
+              "món nước"
+            ],
+            "cost_vnd": 310000,
+            "day": 2,
+            "weekday": "tuesday",
+            "poi": {
+              "_id": "4c2ffa62a0ced13a7392116e",
+              "canonical_name": "Hủ Tiếu Hồng Phát — Võ Văn Tần",
+              "category": "hu_tieu_restaurant",
+              "family": [
+                "food_drink"
+              ],
+              "planning_role": "food",
+              "description": "Hủ Tiếu Hồng Phát tại 389–391 Võ Văn Tần mở từ năm 1975, chuyên hủ tiếu Nam Vang, bên cạnh mì vịt tiềm và bánh bao. Quán đạt danh hiệu Bib Gourmand trong hướng dẫn Michelin, có Wi-Fi và phục vụ 06:30–22:30 hằng ngày.",
+              "phone": "02838390187",
+              "links": [
+                {
+                  "url": "https://hutieuhongphat.com/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://hutieuhongphat.com/en/hong-phat-district-3/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://food.be.com.vn/ho-chi-minh/hu-tieu-hong-phat-vo-van-tan-119339",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.foody.vn/ho-chi-minh/hu-tieu-hong-phat",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://www.google.com/maps/search/?api=1&query=H%E1%BB%A7+Ti%E1%BA%BFu+H%E1%BB%93ng+Ph%C3%A1t+%E2%80%94+V%C3%B5+V%C4%83n+T%E1%BA%A7n+389%E2%80%93391+V%C3%B5+V%C4%83n+T%E1%BA%A7n+Ho+Chi+Minh+City",
+                  "kind": "map"
+                }
+              ],
+              "latitude": 10.770517020737989,
+              "longitude": 106.68475519486513,
+              "address": "389 Võ Văn Tần, Phường Bàn Cờ, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Bàn Cờ",
+              "district": "Quận 3",
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "hu_tieu_dining",
+                "breakfast",
+                "dinner"
+              ],
+              "facilities": [
+                "free_wifi",
+                "delivery",
+                "wheelchair_accessible_restroom"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "06:30",
+                    "closes_at": "22:30"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "food_item",
+                  "description": "Hủ tiếu Nam Vang — giá thực đơn giao hàng beFood.",
+                  "currency_code": "VND",
+                  "amount": 155000,
+                  "range": null
+                },
+                {
+                  "type": "food_item",
+                  "description": "Mì vịt tiềm — giá thực đơn giao hàng beFood.",
+                  "currency_code": "VND",
+                  "amount": 188000,
+                  "range": null
+                },
+                {
+                  "type": "food_item",
+                  "description": "Bánh bao Hồng Phát đặc biệt — giá thực đơn giao hàng beFood.",
+                  "currency_code": "VND",
+                  "amount": 68000,
+                  "range": null
+                }
+              ],
+              "rating": [
+                {
+                  "source": "befood",
+                  "via": null,
+                  "score": 4.6,
+                  "scale": 5,
+                  "review_count": 16,
+                  "source_url": "https://food.be.com.vn/ho-chi-minh/hu-tieu-hong-phat-vo-van-tan-119339",
+                  "retrieved_at": "2026-10-13"
+                },
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.6,
+                  "scale": 5,
+                  "review_count": 3836,
+                  "source_url": "https://www.google.com/maps/search/?api=1&query=H%E1%BB%A7+Ti%E1%BA%BFu+H%E1%BB%93ng+Ph%C3%A1t+%E2%80%94+V%C3%B5+V%C4%83n+T%E1%BA%A7n+389%E2%80%93391+V%C3%B5+V%C4%83n+T%E1%BA%A7n+Ho+Chi+Minh+City",
+                  "retrieved_at": "2026-10-13"
+                }
+              ],
+              "dining": {
+                "serves_main_meal": true,
+                "dish_tags": [
+                  {
+                    "tag": "hủ tiếu",
+                    "evidence": "hủ tiếu Nam Vang",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "mì",
+                    "evidence": "mì vịt tiềm",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "vịt",
+                    "evidence": "mì vịt tiềm",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "món hoa",
+                    "evidence": "mì vịt tiềm và bánh bao",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "món nước",
+                    "evidence": "hủ tiếu Nam Vang",
+                    "source": "catalogue_review_20261214"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "hotel",
+            "poi": {
+              "_id": "4e8acbec9a524097dc39a5cc",
+              "canonical_name": "Hotel Nikko Saigon",
+              "category": "hotel",
+              "family": [
+                "accommodation"
+              ],
+              "planning_role": "lodging",
+              "description": "Hotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản tại Thành phố Hồ Chí Minh. Tòa nhà cao 23 tầng, được giới thiệu với 334 phòng và suite cùng 53 căn hộ dịch vụ. Thiết kế thiên về đường nét gọn, màu sắc tiết chế và không gian phòng rộng; tinh thần Omotenashi, tức sự chu đáo trong đón tiếp, là một phần bản sắc mà khách sạn sử dụng để giới thiệu dịch vụ.\n\nNgoài lưu trú, nơi đây có nhà hàng La Brasserie, nhà hàng Hoa Ming Court và không gian lounge. Các khu vực hội nghị, phòng tiệc và sân vườn phục vụ sự kiện, trong khi hồ bơi, phòng tập và spa bổ sung hoạt động nghỉ ngơi cho khách. Giá trị giới thiệu nằm ở sự kết hợp giữa phong cách phục vụ Nhật Bản với một khách sạn quốc tế trong đô thị Việt Nam. Các nhà hàng, khu lưu trú và tiện ích có điều kiện tiếp cận riêng; không phải toàn bộ tòa nhà là không gian tham quan công cộng.",
+              "phone": null,
+              "links": [
+                {
+                  "url": "https://hotelnikkosaigon.com.vn/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://www.google.com/maps/place/Hotel+Nikko+Saigon/@10.7637487,106.6829428,17z/data=!4m9!3m8!1s0x31752f1bc01bd717:0x358e347ff4f609c5!5m2!4m1!1i2!8m2!3d10.764387!4d106.682954!16s%2Fg%2F1v16mt3y?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://hotelnikkosaigon.com.vn/accommodations/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://hotelnikkosaigon.com.vn/contact/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://ohdidi.vn/hotel/hotel-nikko-saigon",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.764387,
+              "longitude": 106.682954,
+              "address": "235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Cầu Ông Lãnh",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "overnight_stay",
+                "swimming"
+              ],
+              "facilities": [
+                "free_wifi",
+                "outdoor_pool",
+                "air_conditioning",
+                "free_parking",
+                "wheelchair_accessible",
+                "24_hour_front_desk"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "room",
+                  "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 2667600,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk",
+                      "bathrobes"
+                    ],
+                    "area_m2": 40.0,
+                    "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "room",
+                  "description": "NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 4064100,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "tea_coffee_facilities",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk"
+                    ],
+                    "area_m2": 40.0,
+                    "room_id": "2c607e0a64e95cd4aae198f57fbc80a8",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "room",
+                  "description": "NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 4064100,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "tea_coffee_facilities",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk"
+                    ],
+                    "area_m2": 40.0,
+                    "room_id": "d6d8b2be2ee85d7a9936a4f9f9474069",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "room",
+                  "description": "NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 5323800,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "tea_coffee_facilities",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk"
+                    ],
+                    "area_m2": 60.0,
+                    "room_id": "e99b122f65485dbb948e4d6a3050e9d7",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "room",
+                  "description": "NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 5916600,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "tea_coffee_facilities",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk"
+                    ],
+                    "area_m2": 69.0,
+                    "room_id": "f8a5ea803cba5fd7bfbae1962c8c9e6b",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.7,
+                  "scale": 5,
+                  "review_count": 9878,
+                  "source_url": "https://www.google.com/maps?cid=3859079654878349765&hl=vi",
+                  "retrieved_at": "2026-10-22"
+                }
+              ],
+              "star_rating": {
+                "value": 5,
+                "status": "platform_listed",
+                "source_url": "https://www.booking.com/hotel/vn/nikko-saigon.html",
+                "retrieved_at": "2026-11-25",
+                "evidence": "Booking.com describes the Nguyen Van Cu property as a 5-star hotel."
+              },
+              "labels": [
+                {
+                  "tag": "ho_boi",
+                  "relation": "D",
+                  "evidence": "facilities: outdoor_pool",
+                  "source": "facility_rule"
+                },
+                {
+                  "tag": "bai_do_xe",
+                  "relation": "D",
+                  "evidence": "facilities: free_parking",
+                  "source": "facility_rule"
+                },
+                {
+                  "tag": "le_tan_24h",
+                  "relation": "D",
+                  "evidence": "facilities: 24_hour_front_desk",
+                  "source": "facility_rule"
+                },
+                {
+                  "tag": "xe_lan",
+                  "relation": "D",
+                  "evidence": "facilities: wheelchair_accessible",
+                  "source": "facility_rule"
+                }
+              ]
+            },
+            "room": {
+              "type": "room",
+              "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 2667600,
+              "range": null,
+              "room": {
+                "capacity_adults": 3,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "shower",
+                  "television",
+                  "in_room_safe",
+                  "hair_dryer",
+                  "desk",
+                  "bathrobes"
+                ],
+                "area_m2": 40.0,
+                "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  }
+                ]
+              }
+            },
+            "cost_vnd": 2667600
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "spec.json": {
+        "spec": {
+          "core": {
+            "city": "TP.HCM",
+            "days": 2,
+            "start_weekday": "monday",
+            "start_date": null,
+            "party": {
+              "adults": 2,
+              "children": [],
+              "seniors": 0,
+              "students": 0
+            },
+            "arrival_time": null,
+            "departure_time": null,
+            "day_start": null,
+            "day_end": null,
+            "pace": "normal"
+          },
+          "requirements": [
+            {
+              "id": "r1",
+              "kind": "hard",
+              "priority": 2,
+              "template": "visit",
+              "params": {
+                "target": "sight",
+                "name": "place_1",
+                "day": null,
+                "meal": null,
+                "start_after": null,
+                "end_before": null,
+                "min_minutes": null,
+                "max_minutes": null,
+                "zones": null,
+                "forbid_zones": null
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r2",
+              "kind": "hard",
+              "priority": 2,
+              "template": "visit",
+              "params": {
+                "target": "sight",
+                "name": "place_2",
+                "day": null,
+                "meal": null,
+                "start_after": null,
+                "end_before": null,
+                "min_minutes": null,
+                "max_minutes": null,
+                "zones": null,
+                "forbid_zones": null
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r3",
+              "kind": "hard",
+              "priority": 2,
+              "template": "visit",
+              "params": {
+                "target": "sight",
+                "name": "place_3",
+                "day": null,
+                "meal": null,
+                "start_after": null,
+                "end_before": null,
+                "min_minutes": null,
+                "max_minutes": null,
+                "zones": null,
+                "forbid_zones": null
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r4",
+              "kind": "hard",
+              "priority": 2,
+              "template": "only",
+              "params": {
+                "target": "sight",
+                "filter": {
+                  "tags": [],
+                  "dishes": [],
+                  "names": [
+                    "place_1",
+                    "place_2",
+                    "place_3"
+                  ],
+                  "zones": [],
+                  "match": "any",
+                  "area": null
+                },
+                "scope": {
+                  "days": null,
+                  "meals": [],
+                  "per_day": false
+                }
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r5",
+              "kind": "hard",
+              "priority": 2,
+              "template": "order",
+              "params": {
+                "first": "place_1",
+                "second": "place_2"
+              },
+              "source_text": "Đi Dinh Độc Lập trước Chợ Bến Thành."
+            },
+            {
+              "id": "r6",
+              "kind": "hard",
+              "priority": 2,
+              "template": "near",
+              "params": {
+                "target": "hotel",
+                "place": "place_2",
+                "km": 3.0,
+                "filter": null,
+                "scope": null
+              },
+              "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km."
+            },
+            {
+              "id": "r7",
+              "kind": "hard",
+              "priority": 2,
+              "template": "price_cap",
+              "params": {
+                "target": "hotel",
+                "unit": "night_room",
+                "amount": 3000000.0,
+                "filter": null,
+                "scope": null
+              },
+              "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng."
+            },
+            {
+              "id": "r8",
+              "kind": "hard",
+              "priority": 2,
+              "template": "hotel_has",
+              "params": {
+                "tags": [
+                  "may_lanh"
+                ]
+              },
+              "source_text": "Khách sạn phải có máy lạnh trong phòng."
+            }
+          ],
+          "unsupported": [],
+          "ambiguities": [],
+          "ignored": [
+            {
+              "source_text": "Sắp lịch giúp mình nhé.",
+              "reason": "instruction"
+            }
+          ],
+          "missing": [],
+          "core_source_texts": [
+            "2 người lớn",
+            "2 ngày từ thứ Hai",
+            "TP.HCM"
+          ],
+          "removed": [],
+          "named_places": {
+            "place_1": {
+              "name": "Dinh Độc Lập",
+              "address_hint": null,
+              "ward": null,
+              "district": null,
+              "city": null
+            },
+            "place_2": {
+              "name": "Chợ Bến Thành",
+              "address_hint": null,
+              "ward": null,
+              "district": null,
+              "city": null
+            },
+            "place_3": {
+              "name": "Bưu điện Trung tâm Sài Gòn",
+              "address_hint": null,
+              "ward": null,
+              "district": null,
+              "city": null
+            }
+          }
+        },
+        "parsed": {
+          "core": {
+            "city": "TP.HCM",
+            "days": 2,
+            "start_weekday": "monday",
+            "start_date": null,
+            "party": {
+              "adults": 2,
+              "children": [],
+              "seniors": 0,
+              "students": 0
+            },
+            "arrival_time": null,
+            "departure_time": null,
+            "day_start": null,
+            "day_end": null,
+            "pace": "normal"
+          },
+          "requirements": [
+            {
+              "id": "r1",
+              "kind": "hard",
+              "priority": 2,
+              "template": "visit",
+              "params": {
+                "target": "sight",
+                "name": "place_1",
+                "day": null,
+                "meal": null,
+                "start_after": null,
+                "end_before": null,
+                "min_minutes": null,
+                "max_minutes": null,
+                "zones": null,
+                "forbid_zones": null
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r2",
+              "kind": "hard",
+              "priority": 2,
+              "template": "visit",
+              "params": {
+                "target": "sight",
+                "name": "place_2",
+                "day": null,
+                "meal": null,
+                "start_after": null,
+                "end_before": null,
+                "min_minutes": null,
+                "max_minutes": null,
+                "zones": null,
+                "forbid_zones": null
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r3",
+              "kind": "hard",
+              "priority": 2,
+              "template": "visit",
+              "params": {
+                "target": "sight",
+                "name": "place_3",
+                "day": null,
+                "meal": null,
+                "start_after": null,
+                "end_before": null,
+                "min_minutes": null,
+                "max_minutes": null,
+                "zones": null,
+                "forbid_zones": null
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r4",
+              "kind": "hard",
+              "priority": 2,
+              "template": "only",
+              "params": {
+                "target": "sight",
+                "filter": {
+                  "tags": [],
+                  "dishes": [],
+                  "names": [
+                    "place_1",
+                    "place_2",
+                    "place_3"
+                  ],
+                  "zones": [],
+                  "new_tags": [],
+                  "match": "any",
+                  "area": null
+                },
+                "scope": {
+                  "days": null,
+                  "meals": [],
+                  "per_day": false
+                }
+              },
+              "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+            },
+            {
+              "id": "r5",
+              "kind": "hard",
+              "priority": 2,
+              "template": "order",
+              "params": {
+                "first": "place_1",
+                "second": "place_2"
+              },
+              "source_text": "Đi Dinh Độc Lập trước Chợ Bến Thành."
+            },
+            {
+              "id": "r6",
+              "kind": "hard",
+              "priority": 2,
+              "template": "near",
+              "params": {
+                "target": "hotel",
+                "place": "place_2",
+                "km": 3.0,
+                "filter": null,
+                "scope": null
+              },
+              "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km."
+            },
+            {
+              "id": "r7",
+              "kind": "hard",
+              "priority": 2,
+              "template": "price_cap",
+              "params": {
+                "target": "hotel",
+                "unit": "night_room",
+                "amount": 3000000.0,
+                "filter": null,
+                "scope": null
+              },
+              "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng."
+            },
+            {
+              "id": "r8",
+              "kind": "hard",
+              "priority": 2,
+              "template": "hotel_has",
+              "params": {
+                "tags": [
+                  "may_lanh"
+                ]
+              },
+              "source_text": "Khách sạn phải có máy lạnh trong phòng."
+            }
+          ],
+          "unsupported": [],
+          "ambiguities": [],
+          "ignored": [
+            {
+              "source_text": "Sắp lịch giúp mình nhé.",
+              "reason": "instruction"
+            }
+          ],
+          "missing": [],
+          "core_source_texts": [
+            "2 người lớn",
+            "2 ngày từ thứ Hai",
+            "TP.HCM"
+          ],
+          "removed": [],
+          "named_places": {
+            "place_1": {
+              "name": "Dinh Độc Lập",
+              "address_hint": null,
+              "ward": null,
+              "district": null,
+              "city": null
+            },
+            "place_2": {
+              "name": "Chợ Bến Thành",
+              "address_hint": null,
+              "ward": null,
+              "district": null,
+              "city": null
+            },
+            "place_3": {
+              "name": "Bưu điện Trung tâm Sài Gòn",
+              "address_hint": null,
+              "ward": null,
+              "district": null,
+              "city": null
+            }
+          }
+        },
+        "attempts": [
+          {
+            "raw": {
+              "core": {
+                "city": "TP.HCM",
+                "days": 2,
+                "start_weekday": "monday",
+                "start_date": null,
+                "party": {
+                  "adults": 2,
+                  "children": [],
+                  "seniors": 0,
+                  "students": 0
+                },
+                "arrival_time": null,
+                "departure_time": null,
+                "day_start": null,
+                "day_end": null,
+                "pace": "normal"
+              },
+              "core_source_texts": [
+                "2 người lớn",
+                "2 ngày từ thứ Hai",
+                "TP.HCM"
+              ],
+              "named_places": {
+                "place_1": {
+                  "name": "Dinh Độc Lập",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "place_2": {
+                  "name": "Chợ Bến Thành",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "place_3": {
+                  "name": "Bưu điện Trung tâm Sài Gòn",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                }
+              },
+              "requirements": [
+                {
+                  "id": "r1",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "visit",
+                  "params": {
+                    "target": "sight",
+                    "name": "place_1",
+                    "day": null,
+                    "meal": null,
+                    "start_after": null,
+                    "end_before": null,
+                    "min_minutes": null,
+                    "max_minutes": null,
+                    "zones": null,
+                    "forbid_zones": null
+                  },
+                  "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+                },
+                {
+                  "id": "r2",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "visit",
+                  "params": {
+                    "target": "sight",
+                    "name": "place_2",
+                    "day": null,
+                    "meal": null,
+                    "start_after": null,
+                    "end_before": null,
+                    "min_minutes": null,
+                    "max_minutes": null,
+                    "zones": null,
+                    "forbid_zones": null
+                  },
+                  "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+                },
+                {
+                  "id": "r3",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "visit",
+                  "params": {
+                    "target": "sight",
+                    "name": "place_3",
+                    "day": null,
+                    "meal": null,
+                    "start_after": null,
+                    "end_before": null,
+                    "min_minutes": null,
+                    "max_minutes": null,
+                    "zones": null,
+                    "forbid_zones": null
+                  },
+                  "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+                },
+                {
+                  "id": "r4",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "only",
+                  "params": {
+                    "target": "sight",
+                    "filter": {
+                      "tags": [],
+                      "dishes": [],
+                      "names": [
+                        "place_1",
+                        "place_2",
+                        "place_3"
+                      ],
+                      "zones": [],
+                      "new_tags": [],
+                      "match": "any",
+                      "area": null
+                    },
+                    "scope": {
+                      "days": null,
+                      "meals": [],
+                      "per_day": false
+                    }
+                  },
+                  "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn."
+                },
+                {
+                  "id": "r5",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "order",
+                  "params": {
+                    "first": "place_1",
+                    "second": "place_2"
+                  },
+                  "source_text": "Đi Dinh Độc Lập trước Chợ Bến Thành."
+                },
+                {
+                  "id": "r6",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "near",
+                  "params": {
+                    "target": "hotel",
+                    "place": "place_2",
+                    "km": 3.0,
+                    "filter": null,
+                    "scope": null
+                  },
+                  "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km."
+                },
+                {
+                  "id": "r7",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "price_cap",
+                  "params": {
+                    "target": "hotel",
+                    "unit": "night_room",
+                    "amount": 3000000.0,
+                    "filter": null,
+                    "scope": null
+                  },
+                  "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng."
+                },
+                {
+                  "id": "r8",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "hotel_has",
+                  "params": {
+                    "tags": [
+                      "may_lanh"
+                    ]
+                  },
+                  "source_text": "Khách sạn phải có máy lạnh trong phòng."
+                }
+              ],
+              "unsupported": [],
+              "ambiguities": [],
+              "removed": [],
+              "ignored": [
+                {
+                  "source_text": "Sắp lịch giúp mình nhé.",
+                  "reason": "instruction"
+                }
+              ]
+            },
+            "errors": [],
+            "kind": "ok"
+          }
+        ]
+      },
+      "grounding.json": {
+        "days": [
+          {
+            "index": 1,
+            "weekday": "monday",
+            "start": 540,
+            "end": 1260,
+            "meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_start": 540,
+            "base_end": 1260,
+            "env_meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_env_meals": [
+              "lunch",
+              "dinner"
+            ]
+          },
+          {
+            "index": 2,
+            "weekday": "tuesday",
+            "start": 540,
+            "end": 1260,
+            "meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_start": 540,
+            "base_end": 1260,
+            "env_meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_env_meals": [
+              "lunch",
+              "dinner"
+            ]
+          }
+        ],
+        "travelers": 2,
+        "people": [
+          {
+            "kind": "adult"
+          },
+          {
+            "kind": "adult"
+          }
+        ],
+        "resolved": {
+          "place_1": [
+            "4b653c9af964a52015ea2ae3"
+          ],
+          "place_2": [
+            "4bb0afc2f964a520e6543ce3"
+          ],
+          "place_3": [
+            "7eca9635583347659215fa41"
+          ]
+        },
+        "unresolved": [],
+        "ambiguous": {},
+        "support": {
+          "r1": {
+            "template": "visit",
+            "matching": 1
+          },
+          "r2": {
+            "template": "visit",
+            "matching": 1
+          },
+          "r3": {
+            "template": "visit",
+            "matching": 1
+          },
+          "r4": {
+            "template": "only",
+            "matching": 3,
+            "pool": 121
+          },
+          "r5": {
+            "template": "order"
+          },
+          "r6": {
+            "template": "near",
+            "matching": 361,
+            "pool": 361
+          },
+          "r7": {
+            "template": "price_cap",
+            "matching": 361,
+            "pool": 361
+          },
+          "r8": {
+            "template": "hotel_has",
+            "matching": 331
+          }
+        },
+        "areas": {}
+      },
+      "candidates.json": {
+        "sights": [
+          "7eca9635583347659215fa41",
+          "4b653c9af964a52015ea2ae3",
+          "4bb0afc2f964a520e6543ce3"
+        ],
+        "foods": [
+          "116dba49d9ec475461647a33",
+          "4c2ffa62a0ced13a7392116e",
+          "4c0e22efc700c9b6a755a3dd",
+          "4b9c9c1ff964a520a27236e3",
+          "4c0f7609336220a1fcc0cd77",
+          "4cbacc4890c9a143f4f590d6",
+          "4e159f37b61c42e7c54c7b01",
+          "4e1afa71d4c0993513ea19c0",
+          "4cbee541a0c4f04d2cb75131",
+          "4b5e7d71f964a520b49029e3",
+          "4e16e7d562e1ccb5024844d9",
+          "4e05690ed1640223a48ff922",
+          "4bdfad600ee3a5933d2335b0",
+          "65be5d8e7a80b819b26e874e",
+          "4c5501b6479fc928213d1494",
+          "4e03099ad22d034599edb273",
+          "4c5d66b02815c928279eb467",
+          "4e0c77fb6284f2bbda59631f",
+          "4ce4b48d637c6ea813095a42",
+          "d9eadced4872ed428e5f3db0",
+          "4cb870284c60a09339f138ca",
+          "4e00856d45dd1e4999dad5d0",
+          "7b6bef2cb8f2a4e5a520743d",
+          "4c96081ef7cfa1cdfe87c215",
+          "4bf8b4444a67c92895ed25cf",
+          "4c5faa9c832fa5935c26eed3",
+          "4c3aa885def90f4782cdfc2d",
+          "4c84ccd251ada1cd18da3110",
+          "4c8dc5fa5a329c74b5483312",
+          "4cc95e8f7151721eee2e6637",
+          "4e1acdb988777e9647861981",
+          "654509af103c1a5552587aaf",
+          "4e033017b61ce80e5d6787ec",
+          "4ca1e7b754c8a1cd37ceab4b",
+          "4c07896042d4b71372aef445",
+          "4d1c2bb9ddc85481c63ec660",
+          "4e427cde45dd4a1e043a809a",
+          "4bb1f386f964a520eaac3ce3",
+          "4cbb948743ec6dcbc2e8ab31",
+          "4d00be4b6923721e3431c63b"
+        ],
+        "hotels": [
+          {
+            "poi_id": "659040889e34553825c1ba07",
+            "name": "Saigon Chill Hostel",
+            "cost_vnd": 1100000,
+            "rooms": 1,
+            "violates": []
+          },
+          {
+            "poi_id": "63f5de068520ba1bd8e9c706",
+            "name": "Au Lac Charner Hotel",
+            "cost_vnd": 2680225,
+            "rooms": 1,
+            "violates": []
+          },
+          {
+            "poi_id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "cost_vnd": 2667600,
+            "rooms": 1,
+            "violates": []
+          },
+          {
+            "poi_id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "cost_vnd": 2755000,
+            "rooms": 1,
+            "violates": []
+          },
+          {
+            "poi_id": "52297d32498e848be0376868",
+            "name": "Liberty Central Saigon Riverside",
+            "cost_vnd": 1876800,
+            "rooms": 1,
+            "violates": []
+          },
+          {
+            "poi_id": "5162b5a8e4b04c5098e123d6",
+            "name": "Minh Hiếu Hotel – Lê Hồng Phong",
+            "cost_vnd": 200000,
+            "rooms": 1,
+            "violates": [
+              "r8"
+            ]
+          },
+          {
+            "poi_id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "cost_vnd": 230794,
+            "rooms": 1,
+            "violates": [
+              "r6"
+            ]
+          },
+          {
+            "poi_id": "4cc16304d363721e469c59c9",
+            "name": "Sunrise Central Hotel (trước đây là Thanh Liên Hotel)",
+            "cost_vnd": 3116531,
+            "rooms": 1,
+            "violates": [
+              "r7"
+            ]
+          }
+        ],
+        "hotels_relaxed": false,
+        "food_violates": {},
+        "tickets": {
+          "4b653c9af964a52015ea2ae3@1": [
+            {
+              "variant": "gioi_han",
+              "total_vnd": 80000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 40000,
+              "violates": []
+            },
+            {
+              "variant": "toan_bo",
+              "total_vnd": 160000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 80000,
+              "violates": []
+            }
+          ],
+          "4b653c9af964a52015ea2ae3@2": [
+            {
+              "variant": "gioi_han",
+              "total_vnd": 80000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 40000,
+              "violates": []
+            },
+            {
+              "variant": "toan_bo",
+              "total_vnd": 160000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 80000,
+              "violates": []
+            }
+          ],
+          "4bb0afc2f964a520e6543ce3@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4bb0afc2f964a520e6543ce3@2": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "7eca9635583347659215fa41@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "7eca9635583347659215fa41@2": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ]
+        },
+        "excluded": {
+          "0b1757f59a1b9a010628f093": "only:r4",
+          "10abfe62cb4232a4c2f4ba02": "only:r4",
+          "229323e5aafb02328b383df3": "only:r4",
+          "251853307634d7d0bd48c74e": "only:r4",
+          "2b16c808a5cc507c15db4751": "only:r4",
+          "333c772611c14142fca15add": "only:r4",
+          "39106c545339c434c95abaa3": "only:r4",
+          "39e93ae3027973eb76b6fc71": "only:r4",
+          "3aeb6b031f4f99c761b56193": "only:r4",
+          "3f4c29c18234d6211757dbf2": "only:r4",
+          "4bc13e4af8219c74c52eb310": "only:r4",
+          "4bf20c0b3506ef3bc878bd22": "only:r4",
+          "4c0f8100336220a1e7d0cd77": "only:r4",
+          "4c1ca0ce63750f471dd6b667": "only:r4",
+          "4c3c456e5418897cb2860803": "only:r4",
+          "4c5247bf99ecc9b63c8ea55a": "only:r4",
+          "4c5e7c5085a1e21e316e5c11": "only:r4",
+          "4c8af9d452a98cfa521932e9": "only:r4",
+          "4ca28a411ee76dcbfcb0f1dd": "only:r4",
+          "4cd9efab34bb8cfa3c7abbbf": "only:r4",
+          "4cef9f6c821254811d786aa1": "only:r4",
+          "4d0cd85e7d28721e364ff520": "only:r4",
+          "4d1ea29470ca60fc63c62b5e": "only:r4",
+          "4d46718d1911a093d37debd8": "only:r4",
+          "4d4a3f12183f224ba87ee6a8": "only:r4",
+          "4d5f661ad7206ea8449ce8f1": "only:r4",
+          "4da12364bf22a1433a9495f8": "only:r4",
+          "4daaf6e28154abafc2b7d1b5": "only:r4",
+          "4dce3b56fa7664b7c6a2b79d": "only:r4",
+          "4dd744c2d1647fcf3e475af7": "only:r4",
+          "4de5a784d22d7fddb9c5da10": "only:r4",
+          "4dfa0f8a8130130a73b69168": "only:r4",
+          "4e014e59b0fbdf39a4572202": "only:r4",
+          "4e03f05ab61c7592ae6dfe15": "only:r4",
+          "4e0c5342aeb7af850d677a87": "only:r4",
+          "4e1117bd1495c8d31bc43585": "only:r4",
+          "4e15136afa764fb14ae4950c": "only:r4",
+          "4e1d4de3b0fb93d2d0613a66": "only:r4",
+          "4e2114ec45dd950bb021fc70": "only:r4",
+          "4e2be94445dd3272c817dfa0": "only:r4",
+          "4e351968d22d86185a68a8a3": "only:r4",
+          "4e842b5af790d5a6f97ee778": "only:r4",
+          "4e86d208775b326975c83efe": "only:r4",
+          "4e95b612dab450040c6eb5ae": "only:r4",
+          "4eb26b70d3e370c914202b4a": "only:r4",
+          "4f3001eee4b07ca317e1574d": "only:r4",
+          "4f39fa614fc608dcafc4e4d5": "only:r4",
+          "4f52cb97e4b07c31b3d529ae": "only:r4",
+          "4f805385e4b06d09f90d6b55": "only:r4",
+          "4fb4ddffe282aad0e44b5313": "only:r4",
+          "4fffd610e4b064f07dc51961": "only:r4",
+          "500f64bdeea6cbda207427f7": "only:r4",
+          "504033a9e4b00690b9b4a20e": "only:r4",
+          "50e839e9e4b0ae33c2f5324d": "only:r4",
+          "5121fbcbe4b03cb4cfbb41c7": "only:r4",
+          "5447fa544792d93be7a5f1d1": "only:r4",
+          "5690fd49498ee87ddde54d30": "only:r4",
+          "57907ee4498e9e09403d8805": "only:r4",
+          "57c8e320498e17c45307cee1": "only:r4",
+          "58d6044051666a07434c552f": "only:r4",
+          "58d60f29469aef70909c7211": "only:r4",
+          "58e1fe9e4886996c4ed596c4": "only:r4",
+          "58e346e444587f6a51cc09a1": "only:r4",
+          "5901a90c286fda74de193886": "only:r4",
+          "5901b30475cb8c3b601d46c0": "only:r4",
+          "5909999add12f87f2b47a205": "only:r4",
+          "590ae94e286fda4cc5940027": "only:r4",
+          "591ea615364d975479be98c8": "only:r4",
+          "596a19277564f7435fcc10a6": "only:r4",
+          "598eb4e39fca56393406035d": "only:r4",
+          "5ac04ec14c954c34ab4cf9d3": "only:r4",
+          "5be7b4b5c0af57002c512e4a": "only:r4",
+          "5bfe59f6c36588003997c391": "only:r4",
+          "5c2049f20802d4003932e1e5": "only:r4",
+          "5c47ffa0ab42d9002c8ea067": "only:r4",
+          "5c4bb8657a0eff0032487a79": "only:r4",
+          "5c7d0c708194fc002ca7f1f6": "only:r4",
+          "5cefd967d89e418b2bb23537": "only:r4",
+          "5f847b57b70817260ceabcc3": "only:r4",
+          "619238f07d5c697decef4a27": "only:r4",
+          "626d90d883e04b32f4b7b0ce": "only:r4",
+          "62a6f28df8f79c5a1f29c109": "only:r4",
+          "63f9d6bf19c5be091873057a": "only:r4",
+          "649bab8c5258a87e0607ddbe": "only:r4",
+          "649fc692969b3f67ff1de085": "only:r4",
+          "6578796f837fd47f57cb4c31": "only:r4",
+          "658e99bec7ab2b558e5d8efe": "only:r4",
+          "658ef2da59df2b49ce177aa0": "only:r4",
+          "65e86c17ea74fd7332859b24": "only:r4",
+          "6692213f7fd8204f58915d9d": "only:r4",
+          "67693f1141a91575f026e2a1": "only:r4",
+          "680297ad792b0b310d842062": "only:r4",
+          "6874c637517e214669435521": "only:r4",
+          "68c4365bb190fe32acfcf203": "only:r4",
+          "69192104469f4a48b5f24a5e": "only:r4",
+          "69804213e6a2e93e101807c8": "only:r4",
+          "699afffb5923645a73146bda": "only:r4",
+          "69baa45109b02a65c9e590c8": "only:r4",
+          "6eca3c26d80ad3aa9301d627": "only:r4",
+          "71282e766909814f6288f7e5": "only:r4",
+          "752413b5d8cd43263ca52dbf": "only:r4",
+          "79a024f439317230416ec841": "only:r4",
+          "8c5a6f9ddb4c12d5ae014e16": "only:r4",
+          "8d027cb8c44e1933511db9aa": "only:r4",
+          "a1083ce51863fe22721141a4": "only:r4",
+          "aae40b2e3bbdc90b54f577e8": "only:r4",
+          "b93ba34bc6ee3b9df1f0ec47": "only:r4",
+          "ba672532e1a149ab5366ef24": "only:r4",
+          "beaad0305b1e195180950d12": "only:r4",
+          "c0fc3f28c9fe74a7c23e3392": "only:r4",
+          "c4102ca2ccf2f265c2eeedf2": "only:r4",
+          "d650333723838606616fe348": "only:r4",
+          "dfdc98327d18b2e899b091c0": "only:r4",
+          "e41a5ac7dcb59b1cfa4a9a1b": "only:r4",
+          "e4426eea28b15a31ff5e1579": "only:r4",
+          "e66f8358872bf529f2892f88": "only:r4",
+          "e71280da1e9f8e6d6cad1540": "only:r4",
+          "f773cfecd40f4e99c5146ea3": "only:r4"
+        },
+        "notes": []
+      },
+      "check.json": {
+        "requirements": [
+          {
+            "id": "r1",
+            "kind": "hard",
+            "template": "visit",
+            "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn.",
+            "status": "pass",
+            "evidence": "ngày 1, 09:15–13:15"
+          },
+          {
+            "id": "r2",
+            "kind": "hard",
+            "template": "visit",
+            "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn.",
+            "status": "pass",
+            "evidence": "ngày 2, 12:12–15:12"
+          },
+          {
+            "id": "r3",
+            "kind": "hard",
+            "template": "visit",
+            "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn.",
+            "status": "pass",
+            "evidence": "ngày 2, 09:16–10:16"
+          },
+          {
+            "id": "r4",
+            "kind": "hard",
+            "template": "only",
+            "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn.",
+            "status": "pass",
+            "evidence": "mọi mục trong phạm vi đều thỏa"
+          },
+          {
+            "id": "r5",
+            "kind": "hard",
+            "template": "order",
+            "source_text": "Đi Dinh Độc Lập trước Chợ Bến Thành.",
+            "status": "pass",
+            "evidence": ""
+          },
+          {
+            "id": "r6",
+            "kind": "hard",
+            "template": "near",
+            "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km.",
+            "status": "pass",
+            "evidence": ""
+          },
+          {
+            "id": "r7",
+            "kind": "hard",
+            "template": "price_cap",
+            "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng.",
+            "status": "pass",
+            "evidence": ""
+          },
+          {
+            "id": "r8",
+            "kind": "hard",
+            "template": "hotel_has",
+            "source_text": "Khách sạn phải có máy lạnh trong phòng.",
+            "status": "pass",
+            "evidence": "hạng phòng đã chọn có máy lạnh"
+          }
+        ],
+        "environment_errors": [],
+        "hard_passed": 8,
+        "hard_total": 8,
+        "hard_unverified": 0,
+        "environment_ok": true,
+        "all_hard_ok": true
+      },
+      "feasibility.json": {
+        "conflicts": [],
+        "adjustments": [],
+        "warnings": []
+      }
+    }
+  },
+  "judgment": null,
+  "score": {
+    "case_id": "single_107",
+    "agent": "planning",
+    "difficulty": "hard",
+    "branch": {
+      "delivered": true,
+      "environment": {
+        "trip_shape": {
+          "status": "pass",
+          "errors": []
+        },
+        "poi_role": {
+          "status": "pass",
+          "errors": []
+        },
+        "opening_hours": {
+          "status": "pass",
+          "errors": []
+        },
+        "chronology": {
+          "status": "pass",
+          "errors": []
+        },
+        "routing": {
+          "status": "pass",
+          "errors": []
+        },
+        "meal_service": {
+          "status": "pass",
+          "errors": []
+        },
+        "visit_duration": {
+          "status": "pass",
+          "errors": []
+        },
+        "unique_pois": {
+          "status": "pass",
+          "errors": []
+        },
+        "lodging": {
+          "status": "pass",
+          "errors": []
+        },
+        "costs": {
+          "status": "pass",
+          "errors": []
+        },
+        "tickets": {
+          "status": "pass",
+          "errors": []
+        }
+      },
+      "logical": {
+        "g1": {
+          "id": "g1",
+          "kind": "hard",
+          "template": "visit",
+          "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn",
+          "status": "pass",
+          "evidence": "ngày 1, 09:15–13:15"
+        },
+        "g2": {
+          "id": "g2",
+          "kind": "hard",
+          "template": "visit",
+          "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn",
+          "status": "pass",
+          "evidence": "ngày 2, 12:12–15:12"
+        },
+        "g3": {
+          "id": "g3",
+          "kind": "hard",
+          "template": "visit",
+          "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn",
+          "status": "pass",
+          "evidence": "ngày 2, 09:16–10:16"
+        },
+        "g4": {
+          "id": "g4",
+          "kind": "hard",
+          "template": "only",
+          "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn",
+          "status": "pass",
+          "evidence": "mọi mục trong phạm vi đều thỏa"
+        },
+        "g5": {
+          "id": "g5",
+          "kind": "hard",
+          "template": "order",
+          "source_text": "Đi Dinh Độc Lập trước Chợ Bến Thành",
+          "status": "pass",
+          "evidence": ""
+        },
+        "g6": {
+          "id": "g6",
+          "kind": "hard",
+          "template": "near",
+          "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km",
+          "status": "pass",
+          "evidence": ""
+        },
+        "g7": {
+          "id": "g7",
+          "kind": "hard",
+          "template": "price_cap",
+          "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng",
+          "status": "pass",
+          "evidence": ""
+        },
+        "g8": {
+          "id": "g8",
+          "kind": "hard",
+          "template": "count",
+          "source_text": "Khách sạn phải có máy lạnh trong phòng",
+          "status": "pass",
+          "evidence": "đếm được 1"
+        }
+      },
+      "environment_ok": true,
+      "logical_ok": true,
+      "final_pass": true,
+      "passed": true
+    },
+    "final": {
+      "code_pass": true
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "code"
+}

@@ -10,7 +10,7 @@ Mỗi agent nhận `task.request` cùng dữ kiện từ các nguồn được c
 
 Planning dùng pipeline và snapshot của Planning, cùng cấu hình Gemini từ
 `--env-file`. `--data` áp dụng cho Recommendation và Tour Guide. Nếu Planning
-cần hỏi lại, câu hỏi làm rõ được chuyển đến Composer như một câu trả lời của task.
+cần hỏi lại, câu hỏi làm rõ là câu trả lời của task.
 Chi tiết Planning lưu trong `tasks/<task_id>/`, gồm `response.md` và các file
 phân tích hoặc xếp lịch thu được.
 
@@ -34,10 +34,7 @@ Router ghi vị trí nguồn vào `source_tasks`. Code đổi vị trí thành I
 
 ### Soạn câu trả lời cuối
 
-Composer giữ nguyên các câu trả lời có liên kết và lịch đã kiểm tra. Với các
-phần cần viết lại, runner kiểm tra có đúng một phần cho mỗi task. Nếu Composer
-lỗi hoặc trả thiếu phần, runner ghép bản gốc và lưu `fallback_error_type` trong
-`composer_input`. Câu trả lời cuối cũng cho biết task nào xử lý thất bại.
+Runner trả từng kết quả trong `task_results`. Ứng dụng hiển thị từng khung theo task. Trường `answer` ghép văn bản theo thứ tự để hỗ trợ các client chỉ đọc văn bản.
 
 ```sh
 .venv/bin/python run_pipeline.py --provider gemini \

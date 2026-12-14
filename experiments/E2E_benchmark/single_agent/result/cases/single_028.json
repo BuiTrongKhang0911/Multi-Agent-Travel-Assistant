@@ -1,0 +1,1440 @@
+{
+  "case": {
+    "case_id": "single_028",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Tìm 3 quán cà phê mở sáng thứ Hai trong bán kính 3 km từ Morico số 30 Lê Lợi, mỗi món tối đa 100.000 đồng.",
+    "features": [
+      "anchor",
+      "cost",
+      "location",
+      "meal",
+      "time"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Tìm 3 quán cà phê mở sáng thứ Hai trong bán kính 3 km từ Morico số 30 Lê Lợi, mỗi món tối đa 100.000 đồng.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Tìm 3 quán cà phê mở sáng thứ Hai trong bán kính 3 km từ Morico số 30 Lê Lợi, mỗi món tối đa 100.000 đồng.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "meal",
+              "requested_count": 3,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "quan_ca_phe"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Morico",
+                  "address_hint": "số 30 Lê Lợi",
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 3000,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": {
+                "mode": "day_period",
+                "day_of_week": "monday",
+                "period": "morning",
+                "start_time": null,
+                "end_time": null
+              },
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 100000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "meal",
+            "requested_count": 3,
+            "count_explicit": true,
+            "candidate_count": 12,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "quan_ca_phe"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "4e224f8e1f6effe84f7b2406",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                "phone": "02873000110",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "tea_drinking"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "parking",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 9000,
+                      "max_amount": 65000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 2145,
+                    "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 37000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4c6e7e1a4d24b60cb1bed8d8",
+                "canonical_name": "343 Cafe - Cafe Văn Phòng",
+                "category": "cafe_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "343 Cafe là quán cà phê kết hợp phục vụ ăn uống tại số 343 Nguyễn Trãi, Quận 1, Thành phố Hồ Chí Minh. Quán có không gian trong nhà và ngoài trời, khu vực máy lạnh cùng nhiều chỗ ngồi để gặp gỡ bạn bè, tiếp khách hoặc thư giãn. Ngoài cà phê, thực đơn từng có nước ép, sinh tố, kem cà phê, kem chiên và các món ăn như hủ tiếu, phở, bò kho, cơm sườn. Khách có thể thưởng thức bữa sáng, dùng bữa trưa hoặc uống cà phê trong không gian có nhạc và hồ nước trang trí.",
+                "phone": "+842839200988",
+                "links": [
+                  {
+                    "url": "https://cafe343.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/343-cafe/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://travelm.de/en-US/place/chijczgmcv0udterdljfdk9facy-en-cafe-343",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://acchcm.vn/top-10-quan-cafe-nguyen-trai-quan-1/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cafe343.com/gioi-thieu",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cafe343.com/san-pham",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.waze.com/live-map/directions/vn/ho-chi-minh/thanh-pho-ho-chi-minh/cafe-343?to=place.ChIJcZgMcv0udTERDljfDK9faCY",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://varplus.vn/top-10-quan-cafe-xem-bong-da-tai-tphcm/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.761286224062216,
+                "longitude": 106.68621634973977,
+                "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "beverage_drinking",
+                  "juice_drinking",
+                  "smoothie_drinking",
+                  "coffee_ice_cream_tasting",
+                  "fried_ice_cream_tasting",
+                  "breakfast",
+                  "office_lunch",
+                  "socializing",
+                  "guest_entertaining"
+                ],
+                "facilities": [
+                  "indoor_seating",
+                  "outdoor_seating",
+                  "air_conditioning",
+                  "free_wifi",
+                  "decorative_pond"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống 50.000–110.000 VND được hiển thị trên Foody của 343 Cafe tại 343 Nguyễn Trãi.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 50000,
+                      "max_amount": 110000
+                    }
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Một phần cơm sườn chả ốp la, giá tham khảo 70.000 VND theo trải nghiệm khách hàng ngày 16/12/2019 trên Foody.",
+                    "currency_code": "VND",
+                    "amount": 70000,
+                    "range": null,
+                    "unit": "dish"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "foody",
+                    "via": null,
+                    "score": 7.1,
+                    "scale": 10,
+                    "review_count": 35,
+                    "source_url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                    "retrieved_at": "2026-10-22"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 1070,
+                    "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20343&query_place_id=ChIJcZgMcv0udTERDljfDK9faCY",
+                    "retrieved_at": "2026-10-24"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "hủ tiếu",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "phở",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "cơm",
+                      "evidence": "cơm sườn",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "kem",
+                      "evidence": "kem cà phê, kem chiên",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "cơm sườn",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "kem cà phê, kem chiên",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 75000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4ca6ea01b0b8236adc34a4e6",
+                "canonical_name": "Highlands Coffee - The Manor",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee – The Manor là chi nhánh của chuỗi cà phê Highlands Coffee tại khu dân cư The Manor, số 91 Nguyễn Hữu Cảnh, Bình Thạnh. Quán phục vụ cà phê phin Việt Nam, các dòng PhinDi, trà, đồ uống đá xay Freeze và một số loại bánh. Những món nằm tại chi nhánh gồm cà phê sữa đá, trà sen vàng, trà đào, Caramel Phin Freeze và bánh mì que. Theo trải nghiệm của khách hàng, đây từng là một trong những chi nhánh có không gian tương đối yên tĩnh, phù hợp để gặp gỡ bạn bè, thư giãn hoặc ngồi làm việc.",
+                "phone": "+842835143198",
+                "links": [
+                  {
+                    "url": "https://www.highlandscoffee.com.vn/vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.highlandscoffee.com.vn/vn/tri-an-khach-hang-highlands-coffee.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-the-manor",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://shopeefood.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-the-manor?source_url=foody_ordernow_pc",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://webreview.vn/highlands-coffee-the-manor.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://hcm360.net/post/highlands-coffee",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://diadiem247.com/tp-ho-chi-minh/highlands-coffee-the-manor-l421813.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=16310713344155846077&hl=vi",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.794078749167163,
+                "longitude": 106.71797599296805,
+                "address": "The Manor, 91 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Thạnh Mỹ Tây",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "vietnamese_filter_coffee_drinking",
+                  "phindi_and_freeze_drinking",
+                  "tea_drinking",
+                  "beverage_drinking",
+                  "banh_mi_stick_dining",
+                  "pastry_tasting",
+                  "socializing",
+                  "studying",
+                  "working"
+                ],
+                "facilities": [
+                  "indoor_cafe_seating",
+                  "delivery"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Phin Sữa Đá, giá tham khảo 29.000 VND theo bảng sản phẩm lịch sử của WebReview tại Highlands Coffee The Manor.",
+                    "currency_code": "VND",
+                    "amount": 29000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Trà Sen Vàng, giá tham khảo 45.000 VND theo bảng sản phẩm lịch sử của WebReview tại chi nhánh The Manor.",
+                    "currency_code": "VND",
+                    "amount": 45000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Bánh Mì Que Pate, giá tham khảo 19.000 VND từ bảng sản phẩm lịch sử của WebReview cho Highlands Coffee The Manor.",
+                    "currency_code": "VND",
+                    "amount": 19000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 636,
+                    "source_url": "https://www.google.com/maps?cid=16310713344155846077&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "một số loại bánh",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "một số loại bánh",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "n Freeze và bánh mì que. Theo trải nghiệm của k",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 29000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "landmark_resolution": {
+                "status": "resolved",
+                "poi_id": "4c0e22efc700c9b6a755a3dd",
+                "name": "Morico — Lê Lợi",
+                "latitude": 10.7743207,
+                "longitude": 106.7006484,
+                "reason": "Morico — Lê Lợi tại 30 Lê Lợi khớp chính xác với truy vấn và địa điểm trong location_hint."
+              },
+              "anchor_poi_id": "4c0e22efc700c9b6a755a3dd",
+              "radius_m": 3000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Morico",
+                  "address_hint": "số 30 Lê Lợi",
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 3000,
+                "anchor_ref": null
+              },
+              "output_count": 143
+            },
+            "missing_price_or_hours": 1,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4e224f8e1f6effe84f7b2406",
+            "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+            "category": "coffee_shop",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+            "phone": "02873000110",
+            "links": [
+              {
+                "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                "kind": "review"
+              },
+              {
+                "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                "kind": "review"
+              },
+              {
+                "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7854157,
+            "longitude": 106.6986876,
+            "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": null,
+            "district": "Quận 1",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "coffee_drinking",
+              "tea_drinking"
+            ],
+            "facilities": [
+              "outdoor_seating",
+              "parking",
+              "takeaway"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:00",
+                  "closes_at": "22:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 9000,
+                  "max_amount": 65000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.1,
+                "scale": 5,
+                "review_count": 2145,
+                "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": false,
+              "dish_tags": [
+                {
+                  "tag": "bánh ngọt",
+                  "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                  "source": "description"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 37000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4c6e7e1a4d24b60cb1bed8d8",
+            "canonical_name": "343 Cafe - Cafe Văn Phòng",
+            "category": "cafe_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "343 Cafe là quán cà phê kết hợp phục vụ ăn uống tại số 343 Nguyễn Trãi, Quận 1, Thành phố Hồ Chí Minh. Quán có không gian trong nhà và ngoài trời, khu vực máy lạnh cùng nhiều chỗ ngồi để gặp gỡ bạn bè, tiếp khách hoặc thư giãn. Ngoài cà phê, thực đơn từng có nước ép, sinh tố, kem cà phê, kem chiên và các món ăn như hủ tiếu, phở, bò kho, cơm sườn. Khách có thể thưởng thức bữa sáng, dùng bữa trưa hoặc uống cà phê trong không gian có nhạc và hồ nước trang trí.",
+            "phone": "+842839200988",
+            "links": [
+              {
+                "url": "https://cafe343.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/343-cafe/binh-luan",
+                "kind": "review"
+              },
+              {
+                "url": "https://travelm.de/en-US/place/chijczgmcv0udterdljfdk9facy-en-cafe-343",
+                "kind": "other"
+              },
+              {
+                "url": "https://acchcm.vn/top-10-quan-cafe-nguyen-trai-quan-1/",
+                "kind": "other"
+              },
+              {
+                "url": "https://cafe343.com/gioi-thieu",
+                "kind": "other"
+              },
+              {
+                "url": "https://cafe343.com/san-pham",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.waze.com/live-map/directions/vn/ho-chi-minh/thanh-pho-ho-chi-minh/cafe-343?to=place.ChIJcZgMcv0udTERDljfDK9faCY",
+                "kind": "other"
+              },
+              {
+                "url": "https://varplus.vn/top-10-quan-cafe-xem-bong-da-tai-tphcm/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.761286224062216,
+            "longitude": 106.68621634973977,
+            "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Cầu Ông Lãnh",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "coffee_drinking",
+              "beverage_drinking",
+              "juice_drinking",
+              "smoothie_drinking",
+              "coffee_ice_cream_tasting",
+              "fried_ice_cream_tasting",
+              "breakfast",
+              "office_lunch",
+              "socializing",
+              "guest_entertaining"
+            ],
+            "facilities": [
+              "indoor_seating",
+              "outdoor_seating",
+              "air_conditioning",
+              "free_wifi",
+              "decorative_pond"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá ăn uống 50.000–110.000 VND được hiển thị trên Foody của 343 Cafe tại 343 Nguyễn Trãi.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 50000,
+                  "max_amount": 110000
+                }
+              },
+              {
+                "type": "food_item",
+                "description": "Một phần cơm sườn chả ốp la, giá tham khảo 70.000 VND theo trải nghiệm khách hàng ngày 16/12/2019 trên Foody.",
+                "currency_code": "VND",
+                "amount": 70000,
+                "range": null,
+                "unit": "dish"
+              }
+            ],
+            "rating": [
+              {
+                "source": "foody",
+                "via": null,
+                "score": 7.1,
+                "scale": 10,
+                "review_count": 35,
+                "source_url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                "retrieved_at": "2026-10-22"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.1,
+                "scale": 5,
+                "review_count": 1070,
+                "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20343&query_place_id=ChIJcZgMcv0udTERDljfDK9faCY",
+                "retrieved_at": "2026-10-24"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "hủ tiếu",
+                  "evidence": "hủ tiếu, phở",
+                  "source": "description",
+                  "periods": [
+                    "breakfast",
+                    "lunch"
+                  ]
+                },
+                {
+                  "tag": "phở",
+                  "evidence": "hủ tiếu, phở",
+                  "source": "description",
+                  "periods": [
+                    "breakfast",
+                    "lunch"
+                  ]
+                },
+                {
+                  "tag": "cơm",
+                  "evidence": "cơm sườn",
+                  "source": "description",
+                  "periods": [
+                    "breakfast",
+                    "lunch"
+                  ]
+                },
+                {
+                  "tag": "kem",
+                  "evidence": "kem cà phê, kem chiên",
+                  "source": "description",
+                  "periods": [
+                    "breakfast",
+                    "lunch"
+                  ]
+                },
+                {
+                  "tag": "món nước",
+                  "evidence": "hủ tiếu, phở",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "cơm sườn",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": "kem cà phê, kem chiên",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 75000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4ca6ea01b0b8236adc34a4e6",
+            "canonical_name": "Highlands Coffee - The Manor",
+            "category": "coffee_shop",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Highlands Coffee – The Manor là chi nhánh của chuỗi cà phê Highlands Coffee tại khu dân cư The Manor, số 91 Nguyễn Hữu Cảnh, Bình Thạnh. Quán phục vụ cà phê phin Việt Nam, các dòng PhinDi, trà, đồ uống đá xay Freeze và một số loại bánh. Những món nằm tại chi nhánh gồm cà phê sữa đá, trà sen vàng, trà đào, Caramel Phin Freeze và bánh mì que. Theo trải nghiệm của khách hàng, đây từng là một trong những chi nhánh có không gian tương đối yên tĩnh, phù hợp để gặp gỡ bạn bè, thư giãn hoặc ngồi làm việc.",
+            "phone": "+842835143198",
+            "links": [
+              {
+                "url": "https://www.highlandscoffee.com.vn/vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.highlandscoffee.com.vn/vn/tri-an-khach-hang-highlands-coffee.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-the-manor",
+                "kind": "review"
+              },
+              {
+                "url": "https://shopeefood.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-the-manor?source_url=foody_ordernow_pc",
+                "kind": "review"
+              },
+              {
+                "url": "https://webreview.vn/highlands-coffee-the-manor.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://hcm360.net/post/highlands-coffee",
+                "kind": "other"
+              },
+              {
+                "url": "https://diadiem247.com/tp-ho-chi-minh/highlands-coffee-the-manor-l421813.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=16310713344155846077&hl=vi",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.794078749167163,
+            "longitude": 106.71797599296805,
+            "address": "The Manor, 91 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Thạnh Mỹ Tây",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "vietnamese_filter_coffee_drinking",
+              "phindi_and_freeze_drinking",
+              "tea_drinking",
+              "beverage_drinking",
+              "banh_mi_stick_dining",
+              "pastry_tasting",
+              "socializing",
+              "studying",
+              "working"
+            ],
+            "facilities": [
+              "indoor_cafe_seating",
+              "delivery"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:00",
+                  "closes_at": "23:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Phin Sữa Đá, giá tham khảo 29.000 VND theo bảng sản phẩm lịch sử của WebReview tại Highlands Coffee The Manor.",
+                "currency_code": "VND",
+                "amount": 29000,
+                "range": null
+              },
+              {
+                "type": "food_item",
+                "description": "Trà Sen Vàng, giá tham khảo 45.000 VND theo bảng sản phẩm lịch sử của WebReview tại chi nhánh The Manor.",
+                "currency_code": "VND",
+                "amount": 45000,
+                "range": null
+              },
+              {
+                "type": "food_item",
+                "description": "Bánh Mì Que Pate, giá tham khảo 19.000 VND từ bảng sản phẩm lịch sử của WebReview cho Highlands Coffee The Manor.",
+                "currency_code": "VND",
+                "amount": 19000,
+                "range": null
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 636,
+                "source_url": "https://www.google.com/maps?cid=16310713344155846077&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": false,
+              "dish_tags": [
+                {
+                  "tag": "bánh ngọt",
+                  "evidence": "một số loại bánh",
+                  "source": "description"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": "một số loại bánh",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "n Freeze và bánh mì que. Theo trải nghiệm của k",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 29000.0,
+              "unit": "dish"
+            }
+          }
+        ],
+        "answer": "## Ăn uống\n\n### 1. Highlands Coffee AQ - Mạc Đĩnh Chi\n\nHighlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Cửa hàng có khu ngồi ngoài trời và sân vườn, là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm.\n\n- **Giá tham khảo:** 37,000 VND/món đại diện\n\n- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00\n\n- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)\n\n- **Điện thoại:** 02873000110\n\n### 2. 343 Cafe - Cafe Văn Phòng\n\n343 Cafe tại số 343 Nguyễn Trãi kết hợp phục vụ ăn uống với không gian trong nhà, ngoài trời, máy lạnh và hồ nước trang trí. Quán phục vụ cà phê, nước ép, sinh tố, kem cùng các món ăn như hủ tiếu, phở, bò kho và cơm sườn.\n\n- **Giá tham khảo:** 75,000 VND/món đại diện\n\n- **Địa chỉ:** 343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–21:00\n\n- **Đánh giá:** foody: 7.1/10 (35 đánh giá); google_maps: 4.1/5 (1,070 đánh giá)\n\n- **Điện thoại:** +842839200988\n\n### 3. Highlands Coffee - The Manor\n\nHighlands Coffee – The Manor tại khu dân cư The Manor phục vụ cà phê phin Việt Nam, các dòng PhinDi, trà, đồ uống đá xay Freeze, bánh mì que và một số loại bánh. Chi nhánh có không gian tương đối yên tĩnh, phù hợp để gặp gỡ bạn bè, thư giãn hoặc ngồi làm việc.\n\n- **Giá tham khảo:** 29,000 VND/món đại diện\n\n- **Địa chỉ:** The Manor, 91 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00\n\n- **Đánh giá:** google_maps: 4.3/5 (636 đánh giá)\n\n- **Điện thoại:** +842835143198"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "meal",
+            "requested_count": 3,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "quan_ca_phe"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": {
+                "name": "Morico",
+                "address_hint": "số 30 Lê Lợi",
+                "ward": null,
+                "district": null,
+                "city": null
+              },
+              "radius_m": 3000,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": {
+              "mode": "day_period",
+              "day_of_week": "monday",
+              "period": "morning",
+              "start_time": null,
+              "end_time": null
+            },
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 100000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      },
+      "place_lookup_input.json": {
+        "request_context": "Tìm 3 quán cà phê mở sáng thứ Hai trong bán kính 3 km từ Morico số 30 Lê Lợi, mỗi món tối đa 100.000 đồng.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Morico",
+            "location_hint": "số 30 Lê Lợi",
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Morico — Lê Lợi",
+                "aliases": null,
+                "category": "japanese_restaurant_cafe",
+                "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này."
+              },
+              {
+                "_id": "p1_2",
+                "canonical_name": "Morico - Saigon Pearl",
+                "aliases": null,
+                "category": "japanese_restaurant_cafe",
+                "address": "92 Nguyễn Hữu Cảnh, Saigon Pearl, Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Morico Saigon Pearl là nhà hàng và café Nhật tại 92 Nguyễn Hữu Cảnh, tiếp nối thương hiệu MOF sau đợt đổi tên năm 2017. Thực đơn có sushi, món gà teriyaki, mì và các món tráng miệng như matcha parfait, houjicha. Nhà hàng có Wi-Fi và lối vào hỗ trợ xe lăn."
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4c0e22efc700c9b6a755a3dd"
+        ],
+        "reason": "Morico — Lê Lợi tại 30 Lê Lợi khớp chính xác với truy vấn và địa điểm trong location_hint.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời đã cung cấp chính xác 3 quán cà phê đáp ứng đầy đủ các tiêu chí về thời gian mở cửa sáng thứ Hai, khoảng cách, mức giá tối đa mỗi món và số lượng quán theo yêu cầu. Các thông tin về tên, địa chỉ, giờ mở cửa, giá tham khảo, đánh giá và điện thoại của từng quán đều khớp hoàn toàn với dữ liệu thực tế.",
+    "claims": [
+      {
+        "quote": "### 1. Highlands Coffee AQ - Mạc Đĩnh Chi",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Cửa hàng có khu ngồi ngoài trời và sân vườn, là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm.",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 37,000 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "- **Điện thoại:** 02873000110",
+        "supported": true,
+        "evidence_id": "4e224f8e1f6effe84f7b2406"
+      },
+      {
+        "quote": "### 2. 343 Cafe - Cafe Văn Phòng",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "343 Cafe tại số 343 Nguyễn Trãi kết hợp phục vụ ăn uống với không gian trong nhà, ngoài trời, máy lạnh và hồ nước trang trí. Quán phục vụ cà phê, nước ép, sinh tố, kem cùng các món ăn như hủ tiếu, phở, bò kho và cơm sườn.",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 75,000 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "- **Địa chỉ:** 343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–21:00",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "- **Đánh giá:** foody: 7.1/10 (35 đánh giá); google_maps: 4.1/5 (1,070 đánh giá)",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "- **Điện thoại:** +842839200988",
+        "supported": true,
+        "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+      },
+      {
+        "quote": "### 3. Highlands Coffee - The Manor",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      },
+      {
+        "quote": "Highlands Coffee – The Manor tại khu dân cư The Manor phục vụ cà phê phin Việt Nam, các dòng PhinDi, trà, đồ uống đá xay Freeze, bánh mì que và một số loại bánh. Chi nhánh có không gian tương đối yên tĩnh, phù hợp để gặp gỡ bạn bè, thư giãn hoặc ngồi làm việc.",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 29,000 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      },
+      {
+        "quote": "- **Địa chỉ:** The Manor, 91 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.3/5 (636 đánh giá)",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      },
+      {
+        "quote": "- **Điện thoại:** +842835143198",
+        "supported": true,
+        "evidence_id": "4ca6ea01b0b8236adc34a4e6"
+      }
+    ],
+    "review_id": "4858da1cb6e90f23718b08ee8f9712fe8f0ba79263468822d61092fc2ccfa2bd"
+  },
+  "score": {
+    "case_id": "single_028",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "time": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "4e224f8e1f6effe84f7b2406",
+          "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4c6e7e1a4d24b60cb1bed8d8",
+          "name": "343 Cafe - Cafe Văn Phòng",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4ca6ea01b0b8236adc34a4e6",
+          "name": "Highlands Coffee - The Manor",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 21,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

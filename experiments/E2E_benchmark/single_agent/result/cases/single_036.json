@@ -1,0 +1,1452 @@
+{
+  "case": {
+    "case_id": "single_036",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Từ Chợ Bến Thành tìm 2 khách sạn 3 sao trong vòng 3 km có thang máy, phòng cho hai người lớn tối đa 2 triệu mỗi đêm.",
+    "features": [
+      "anchor",
+      "cost",
+      "hotel",
+      "hotel_star",
+      "location",
+      "room_capacity_min"
+    ],
+    "condition_count": 5
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Từ Chợ Bến Thành tìm 2 khách sạn 3 sao trong vòng 3 km có thang máy, phòng cho hai người lớn tối đa 2 triệu mỗi đêm.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Từ Chợ Bến Thành tìm 2 khách sạn 3 sao trong vòng 3 km có thang máy, phòng cho hai người lớn tối đa 2 triệu mỗi đêm.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "thang_may"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Chợ Bến Thành",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 3000,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 2000000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "room_capacity_min": 2,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 12,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "thang_may"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "687b189735f149799a48506b",
+                "canonical_name": "Express by M Village Lê Văn Sỹ",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Express by M Village Lê Văn Sỹ nằm trong hẻm 359/1 Lê Văn Sỹ, thuộc khu vực Quận 3, Thành phố Hồ Chí Minh. Tòa nhà có thiết kế hiện đại với tông màu xám và cam, cung cấp phòng nghỉ cùng các không gian sinh hoạt chung. Du khách có thể sử dụng bếp chung để chuẩn bị bữa ăn, giặt đồ tại khu giặt miễn phí hoặc thư giãn trong vườn cây trên sân thượng. Cơ sở có Wi-Fi tốc độ cao, dịch vụ dọn phòng hằng tuần và quầy lễ tân 24 giờ. Vị trí trên đường Lê Văn Sỹ cũng thuận tiện khám phá ẩm thực và mua sắm.",
+                "phone": "19003311",
+                "links": [
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-le-van-sy/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-tran-quoc-thao/?brand=express",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.traveloka.com/vi-vn/hotel/vietnam/m-village-living-le-van-sy-9000001202394",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.google.com/travel/hotels/entity/CgsI3YfAjvftkfe2ARAB",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Express+by+M+Village+L%C3%AA+V%C4%83n+S%E1%BB%B9,+a+brand+of+Modern+Village+Lifestyle/@10.78838,106.676363,17z/data=!3m1!4b1!4m9!3m8!1s0x31752f42daf2233d:0xb6ee476f71d003dd!5m2!4m1!1i2!8m2!3d10.78838!4d106.676363!16s%2Fg%2F11sb2rpv0j?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.78838,
+                "longitude": 106.676363,
+                "address": "359/1 Lê Văn Sỹ, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Nhiêu Lộc",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "hotel_accommodation",
+                  "self_catering",
+                  "laundry",
+                  "rooftop_garden_relaxation"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "shared_kitchen",
+                  "common_area",
+                  "free_laundry",
+                  "rooftop_garden",
+                  "weekly_housekeeping",
+                  "24_hour_front_desk",
+                  "elevator",
+                  "airport_shuttle"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+                    "currency_code": "VND",
+                    "amount": 1100000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "imputed_peer",
+                      "room_id": "5648895442225d6e9d3b99688a284016",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "facilities của cơ sở: shared_kitchen; hạng phòng không có dữ liệu tiện ích riêng",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_hotels",
+                    "via": null,
+                    "score": 4.9,
+                    "scale": 5,
+                    "review_count": 577,
+                    "source_url": "https://www.google.com/travel/hotels/entity/CgsI3YfAjvftkfe2ARAB",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "traveloka",
+                    "via": null,
+                    "score": 9.0,
+                    "scale": 10,
+                    "review_count": 98,
+                    "source_url": "https://www.traveloka.com/vi-vn/hotel/vietnam/m-village-living-le-van-sy-9000001202394",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.9,
+                    "scale": 5,
+                    "review_count": 579,
+                    "source_url": "https://www.google.com/maps?cid=13181551703336420317&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 3,
+                  "status": "text_mention",
+                  "source_url": "https://express-by-m-village-le-van-sy.hochiminhhotels.com/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator page dated 2026-10-11 titles Express by M Village Le Van Sy a 3-star hotel in District 3."
+                },
+                "provenance": {
+                  "notes": [
+                    "capacity_adults=2 assumed for a priced room without stated capacity (peer_imputation_v1)"
+                  ]
+                },
+                "labels": [
+                  {
+                    "tag": "bep",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: shared_kitchen; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "thang_may",
+                    "relation": "D",
+                    "evidence": "facilities: elevator",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+                  "currency_code": "VND",
+                  "amount": 1100000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "imputed_peer",
+                    "room_id": "5648895442225d6e9d3b99688a284016",
+                    "labels": [
+                      {
+                        "tag": "bep",
+                        "relation": "D",
+                        "evidence": "facilities của cơ sở: shared_kitchen; hạng phòng không có dữ liệu tiện ích riêng",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+                    "currency_code": "VND",
+                    "amount": 1100000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "imputed_peer",
+                      "room_id": "5648895442225d6e9d3b99688a284016",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "facilities của cơ sở: shared_kitchen; hạng phòng không có dữ liệu tiện ích riêng",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "667584d9d1a0267fee7905e9",
+                "canonical_name": "Express by M Village Nguyễn Du",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Express by M Village Nguyễn Du thuộc hệ thống Modern Village Lifestyle, nằm tại 157 Nguyễn Du, khu vực trung tâm Thành phố Hồ Chí Minh. Cơ sở có phòng Economy, Studio, Deluxe, căn một phòng ngủ và phòng Duplex, phù hợp cho một hoặc hai khách. Một số phòng có cửa sổ đón ánh sáng tự nhiên, bàn làm việc, bếp nhỏ và phòng tắm riêng. Khách lưu trú có thể sử dụng Wi-Fi tốc độ cao, sân thượng, khu giặt đồ miễn phí, thang máy và dịch vụ dọn phòng. Quầy lễ tân phục vụ 24 giờ, thuận tiện cho việc khám phá công viên Tao Đàn và Dinh Độc Lập.",
+                "phone": "19003311",
+                "links": [
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/?brand=express",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-thach-thi-thanh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Express+by+M+Village+Nguy%E1%BB%85n+Du,+a+brand+of+Modern+Village+Lifestyle/data=!4m10!3m9!1s0x31752f63ba334aab:0xc2694d9b0b7daddc!5m2!4m1!1i2!8m2!3d10.7722731!4d106.6929065!16s%2Fg%2F11tj85g2sq!19sChIJq0ozumMvdTER3K19C5tNacI?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7722731,
+                "longitude": 106.6929065,
+                "address": "157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "hotel_stay",
+                  "self_catering",
+                  "rooftop_relaxation",
+                  "city_exploration"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "kitchenette",
+                  "rooftop_terrace",
+                  "free_laundry",
+                  "daily_housekeeping",
+                  "elevator",
+                  "24_hour_front_desk",
+                  "security_24h",
+                  "airport_shuttle"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1197432,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1217815,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "traveloka",
+                    "via": null,
+                    "score": 9.4,
+                    "scale": 10,
+                    "review_count": 37,
+                    "source_url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "booking_com",
+                    "via": null,
+                    "score": 8.6,
+                    "scale": 10,
+                    "review_count": 166,
+                    "source_url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.8,
+                    "scale": 5,
+                    "review_count": 677,
+                    "source_url": "https://www.google.com/maps?cid=14008813444220693980&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 3,
+                  "status": "text_mention",
+                  "source_url": "https://m-village-nguyen-du.ho-chi-minh-city-hotels.com/tw/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator sites describe Express by M Village Nguyen Du as 3-star."
+                },
+                "labels": [
+                  {
+                    "tag": "bep",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: kitchenette; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "thang_may",
+                    "relation": "D",
+                    "evidence": "facilities: elevator",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 1197432.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "kitchenette",
+                      "private_bathroom",
+                      "air_conditioning",
+                      "free_wifi"
+                    ],
+                    "area_m2": 22.0,
+                    "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                    "labels": [
+                      {
+                        "tag": "bep",
+                        "relation": "D",
+                        "evidence": "room.facilities: kitchenette",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1197432.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1217815.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "landmark_resolution": {
+                "status": "resolved",
+                "poi_id": "4bb0afc2f964a520e6543ce3",
+                "name": "Chợ Bến Thành",
+                "latitude": 10.772499,
+                "longitude": 106.698033,
+                "reason": "Ứng viên p1_1 khớp chính xác tên Chợ Bến Thành và nằm đúng tại Quận 1, Thành phố Hồ Chí Minh."
+              },
+              "anchor_poi_id": "4bb0afc2f964a520e6543ce3",
+              "radius_m": 3000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Chợ Bến Thành",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 3000,
+                "anchor_ref": null
+              },
+              "output_count": 236
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "687b189735f149799a48506b",
+            "canonical_name": "Express by M Village Lê Văn Sỹ",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Express by M Village Lê Văn Sỹ nằm trong hẻm 359/1 Lê Văn Sỹ, thuộc khu vực Quận 3, Thành phố Hồ Chí Minh. Tòa nhà có thiết kế hiện đại với tông màu xám và cam, cung cấp phòng nghỉ cùng các không gian sinh hoạt chung. Du khách có thể sử dụng bếp chung để chuẩn bị bữa ăn, giặt đồ tại khu giặt miễn phí hoặc thư giãn trong vườn cây trên sân thượng. Cơ sở có Wi-Fi tốc độ cao, dịch vụ dọn phòng hằng tuần và quầy lễ tân 24 giờ. Vị trí trên đường Lê Văn Sỹ cũng thuận tiện khám phá ẩm thực và mua sắm.",
+            "phone": "19003311",
+            "links": [
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-le-van-sy/",
+                "kind": "official"
+              },
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-tran-quoc-thao/?brand=express",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.traveloka.com/vi-vn/hotel/vietnam/m-village-living-le-van-sy-9000001202394",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/travel/hotels/entity/CgsI3YfAjvftkfe2ARAB",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Express+by+M+Village+L%C3%AA+V%C4%83n+S%E1%BB%B9,+a+brand+of+Modern+Village+Lifestyle/@10.78838,106.676363,17z/data=!3m1!4b1!4m9!3m8!1s0x31752f42daf2233d:0xb6ee476f71d003dd!5m2!4m1!1i2!8m2!3d10.78838!4d106.676363!16s%2Fg%2F11sb2rpv0j?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.78838,
+            "longitude": 106.676363,
+            "address": "359/1 Lê Văn Sỹ, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Nhiêu Lộc",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "hotel_accommodation",
+              "self_catering",
+              "laundry",
+              "rooftop_garden_relaxation"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "shared_kitchen",
+              "common_area",
+              "free_laundry",
+              "rooftop_garden",
+              "weekly_housekeeping",
+              "24_hour_front_desk",
+              "elevator",
+              "airport_shuttle"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+                "currency_code": "VND",
+                "amount": 1100000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "imputed_peer",
+                  "room_id": "5648895442225d6e9d3b99688a284016",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "facilities của cơ sở: shared_kitchen; hạng phòng không có dữ liệu tiện ích riêng",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_hotels",
+                "via": null,
+                "score": 4.9,
+                "scale": 5,
+                "review_count": 577,
+                "source_url": "https://www.google.com/travel/hotels/entity/CgsI3YfAjvftkfe2ARAB",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "traveloka",
+                "via": null,
+                "score": 9.0,
+                "scale": 10,
+                "review_count": 98,
+                "source_url": "https://www.traveloka.com/vi-vn/hotel/vietnam/m-village-living-le-van-sy-9000001202394",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.9,
+                "scale": 5,
+                "review_count": 579,
+                "source_url": "https://www.google.com/maps?cid=13181551703336420317&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 3,
+              "status": "text_mention",
+              "source_url": "https://express-by-m-village-le-van-sy.hochiminhhotels.com/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator page dated 2026-10-11 titles Express by M Village Le Van Sy a 3-star hotel in District 3."
+            },
+            "provenance": {
+              "notes": [
+                "capacity_adults=2 assumed for a priced room without stated capacity (peer_imputation_v1)"
+              ]
+            },
+            "labels": [
+              {
+                "tag": "bep",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: shared_kitchen; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "thang_may",
+                "relation": "D",
+                "evidence": "facilities: elevator",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+              "currency_code": "VND",
+              "amount": 1100000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "imputed_peer",
+                "room_id": "5648895442225d6e9d3b99688a284016",
+                "labels": [
+                  {
+                    "tag": "bep",
+                    "relation": "D",
+                    "evidence": "facilities của cơ sở: shared_kitchen; hạng phòng không có dữ liệu tiện ích riêng",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+                "currency_code": "VND",
+                "amount": 1100000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "imputed_peer",
+                  "room_id": "5648895442225d6e9d3b99688a284016",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "facilities của cơ sở: shared_kitchen; hạng phòng không có dữ liệu tiện ích riêng",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "667584d9d1a0267fee7905e9",
+            "canonical_name": "Express by M Village Nguyễn Du",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Express by M Village Nguyễn Du thuộc hệ thống Modern Village Lifestyle, nằm tại 157 Nguyễn Du, khu vực trung tâm Thành phố Hồ Chí Minh. Cơ sở có phòng Economy, Studio, Deluxe, căn một phòng ngủ và phòng Duplex, phù hợp cho một hoặc hai khách. Một số phòng có cửa sổ đón ánh sáng tự nhiên, bàn làm việc, bếp nhỏ và phòng tắm riêng. Khách lưu trú có thể sử dụng Wi-Fi tốc độ cao, sân thượng, khu giặt đồ miễn phí, thang máy và dịch vụ dọn phòng. Quầy lễ tân phục vụ 24 giờ, thuận tiện cho việc khám phá công viên Tao Đàn và Dinh Độc Lập.",
+            "phone": "19003311",
+            "links": [
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/",
+                "kind": "official"
+              },
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/?brand=express",
+                "kind": "other"
+              },
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-thach-thi-thanh/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Express+by+M+Village+Nguy%E1%BB%85n+Du,+a+brand+of+Modern+Village+Lifestyle/data=!4m10!3m9!1s0x31752f63ba334aab:0xc2694d9b0b7daddc!5m2!4m1!1i2!8m2!3d10.7722731!4d106.6929065!16s%2Fg%2F11tj85g2sq!19sChIJq0ozumMvdTER3K19C5tNacI?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7722731,
+            "longitude": 106.6929065,
+            "address": "157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "hotel_stay",
+              "self_catering",
+              "rooftop_relaxation",
+              "city_exploration"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "private_bathroom",
+              "kitchenette",
+              "rooftop_terrace",
+              "free_laundry",
+              "daily_housekeeping",
+              "elevator",
+              "24_hour_front_desk",
+              "security_24h",
+              "airport_shuttle"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1197432,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1217815,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "traveloka",
+                "via": null,
+                "score": 9.4,
+                "scale": 10,
+                "review_count": 37,
+                "source_url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "booking_com",
+                "via": null,
+                "score": 8.6,
+                "scale": 10,
+                "review_count": 166,
+                "source_url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.8,
+                "scale": 5,
+                "review_count": 677,
+                "source_url": "https://www.google.com/maps?cid=14008813444220693980&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 3,
+              "status": "text_mention",
+              "source_url": "https://m-village-nguyen-du.ho-chi-minh-city-hotels.com/tw/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator sites describe Express by M Village Nguyen Du as 3-star."
+            },
+            "labels": [
+              {
+                "tag": "bep",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: kitchenette; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "thang_may",
+                "relation": "D",
+                "evidence": "facilities: elevator",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 1197432.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "kitchenette",
+                  "private_bathroom",
+                  "air_conditioning",
+                  "free_wifi"
+                ],
+                "area_m2": 22.0,
+                "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                "labels": [
+                  {
+                    "tag": "bep",
+                    "relation": "D",
+                    "evidence": "room.facilities: kitchenette",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1197432.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1217815.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Express by M Village Lê Văn Sỹ\n\nExpress by M Village Lê Văn Sỹ cung cấp các phòng nghỉ hiện đại cùng nhiều tiện ích như thang máy, bếp chung và khu giặt miễn phí. Du khách có thể thư giãn tại vườn cây trên sân thượng hoặc dễ dàng khám phá ẩm thực và mua sắm xung quanh.\n\n- **Giá tham khảo:** 1,100,000 VND/phòng/đêm — Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.\n\n- **Địa chỉ:** 359/1 Lê Văn Sỹ, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_hotels: 4.9/5 (577 đánh giá); traveloka: 9.0/10 (98 đánh giá); google_maps: 4.9/5 (579 đánh giá)\n\n- **Điện thoại:** 19003311\n\n### 2. Express by M Village Nguyễn Du\n\nExpress by M Village Nguyễn Du tọa lạc tại vị trí trung tâm, trang bị thang máy, Wi-Fi tốc độ cao và khu giặt đồ miễn phí cho khách lưu trú. Khách sạn có các loại phòng phù hợp cho một hoặc hai người với bếp nhỏ tiện lợi.\n\n- **Giá tham khảo:** 1,197,432 VND/phòng/đêm — Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,217,815 VND/phòng/đêm — Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** traveloka: 9.4/10 (37 đánh giá); booking_com: 8.6/10 (166 đánh giá); google_maps: 4.8/5 (677 đánh giá)\n\n- **Điện thoại:** 19003311"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "thang_may"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": {
+                "name": "Chợ Bến Thành",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              },
+              "radius_m": 3000,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 2000000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": {
+              "min": 3.0,
+              "max": 3.0
+            },
+            "room_capacity_min": 2,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      },
+      "place_lookup_input.json": {
+        "request_context": "Từ Chợ Bến Thành tìm 2 khách sạn 3 sao trong vòng 3 km có thang máy, phòng cho hai người lớn tối đa 2 triệu mỗi đêm.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Chợ Bến Thành",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Chợ Bến Thành",
+                "aliases": null,
+                "category": "traditional_market",
+                "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4bb0afc2f964a520e6543ce3"
+        ],
+        "reason": "Ứng viên p1_1 khớp chính xác tên Chợ Bến Thành và nằm đúng tại Quận 1, Thành phố Hồ Chí Minh.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Các thông tin về tên khách sạn, địa chỉ, giờ mở cửa, đánh giá, điện thoại và các phương án giá của cả hai địa điểm đều khớp chính xác với dữ liệu nguồn được cung cấp.",
+    "claims": [
+      {
+        "quote": "Express by M Village Lê Văn Sỹ",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "Express by M Village Lê Văn Sỹ cung cấp các phòng nghỉ hiện đại cùng nhiều tiện ích như thang máy, bếp chung và khu giặt miễn phí. Du khách có thể thư giãn tại vườn cây trên sân thượng hoặc dễ dàng khám phá ẩm thực và mua sắm xung quanh.",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "1,100,000 VND/phòng/đêm — Giá phòng từ 1.100.000 VND/đêm, đã bao gồm thuế phí, theo M Village.",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "359/1 Lê Văn Sỹ, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "google_hotels: 4.9/5 (577 đánh giá); traveloka: 9.0/10 (98 đánh giá); google_maps: 4.9/5 (579 đánh giá)",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "19003311",
+        "supported": true,
+        "evidence_id": "687b189735f149799a48506b"
+      },
+      {
+        "quote": "Express by M Village Nguyễn Du",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "Express by M Village Nguyễn Du tọa lạc tại vị trí trung tâm, trang bị thang máy, Wi-Fi tốc độ cao và khu giặt đồ miễn phí cho khách lưu trú. Khách sạn có các loại phòng phù hợp cho một hoặc hai người với bếp nhỏ tiện lợi.",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "1,197,432 VND/phòng/đêm — Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "1,217,815 VND/phòng/đêm — Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "traveloka: 9.4/10 (37 đánh giá); booking_com: 8.6/10 (166 đánh giá); google_maps: 4.8/5 (677 đánh giá)",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "19003311",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      }
+    ],
+    "review_id": "bbb72ea6e1207593f627e840404983255b997a00a1e015d71a3b39237d63efc8"
+  },
+  "score": {
+    "case_id": "single_036",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "cost": true,
+        "hotel_star": true,
+        "room_capacity": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "687b189735f149799a48506b",
+          "name": "Express by M Village Lê Văn Sỹ",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "hotel_star": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "667584d9d1a0267fee7905e9",
+          "name": "Express by M Village Nguyễn Du",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "hotel_star": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 15,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8_price_options"
+}

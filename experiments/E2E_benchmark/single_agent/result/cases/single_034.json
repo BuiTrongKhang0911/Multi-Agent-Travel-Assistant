@@ -1,0 +1,1042 @@
+{
+  "case": {
+    "case_id": "single_034",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Tối thứ Bảy, gợi ý 2 quán món Nhật hoặc món Âu mở cửa trong bán kính 4 km quanh Highlands số 39 Mạc Đĩnh Chi, tối đa 250.000 đồng một món.",
+    "features": [
+      "anchor",
+      "any",
+      "cost",
+      "location",
+      "meal",
+      "time"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Tối thứ Bảy, gợi ý 2 quán món Nhật hoặc món Âu mở cửa trong bán kính 4 km quanh Highlands số 39 Mạc Đĩnh Chi, tối đa 250.000 đồng một món.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Tối thứ Bảy, gợi ý 2 quán món Nhật hoặc món Âu mở cửa trong bán kính 4 km quanh Highlands số 39 Mạc Đĩnh Chi, tối đa 250.000 đồng một món.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "meal",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "món nhật",
+                  "món âu"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "any"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Highlands số 39 Mạc Đĩnh Chi",
+                  "address_hint": "số 39 Mạc Đĩnh Chi",
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 4000,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": {
+                "mode": "day_period",
+                "day_of_week": "saturday",
+                "period": "evening",
+                "start_time": null,
+                "end_time": null
+              },
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 250000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 10,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "món nhật",
+                "món âu"
+              ],
+              "exclude_tags": [],
+              "match": "any"
+            },
+            "pois": [
+              {
+                "_id": "4c0e22efc700c9b6a755a3dd",
+                "canonical_name": "Morico — Lê Lợi",
+                "category": "japanese_restaurant_cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này.",
+                "phone": "0903034041",
+                "links": [
+                  {
+                    "url": "https://morico.life/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://vneconomy.vn/morico-ten-goi-moi-cua-thien-duong-trang-mieng-mof-sai-gon.htm",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.moriconcepts.co/pages/he-thong-cua-hang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://morico.life/menu/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi/binh-luan-18160034",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://morico.life/portfolio-item/morico-le-loi/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=15905664982102823802",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7743207,
+                "longitude": 106.7006484,
+                "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "japanese_dining",
+                  "dessert_dining"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "seating",
+                  "delivery"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá địa điểm do Foody công bố cho Morico Lê Lợi.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 70000,
+                      "max_amount": 165000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "foody",
+                    "via": null,
+                    "score": 7.7,
+                    "scale": 10,
+                    "review_count": 1422,
+                    "source_url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                    "retrieved_at": "2026-10-13"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.6,
+                    "scale": 5,
+                    "review_count": 2962,
+                    "source_url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                    "retrieved_at": "2026-10-13"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "món nhật",
+                      "evidence": "nhà hàng và café Nhật Bản",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "uống và món tráng miệng tại chi nhánh trung tâm",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 117500.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e03099ad22d034599edb273",
+                "canonical_name": "Morico - Saigon Pearl",
+                "category": "japanese_restaurant_cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Morico Saigon Pearl là nhà hàng và café Nhật tại 92 Nguyễn Hữu Cảnh, tiếp nối thương hiệu MOF sau đợt đổi tên năm 2017. Thực đơn có sushi, món gà teriyaki, mì và các món tráng miệng như matcha parfait, houjicha. Nhà hàng có Wi-Fi và lối vào hỗ trợ xe lăn.",
+                "phone": "02835149790",
+                "links": [
+                  {
+                    "url": "https://morico.life/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Morico+Saigon+Pearl/data=!4m7!3m6!1s0x317528ab75455557:0xd87fbc4f1acebd8!8m2!3d10.7908858!4d106.7187283!16s%2Fg%2F11df7jmhyd!19sChIJV1VFdasodTER2Ous8cT7hw0?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-saigon-pearl",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://cafebiz.vn/ra-mat-thuong-hieu-nha-hang-cafe-phong-cach-duong-dai-nhat-y-tuong-kinh-doanh-tu-long-biet-on-voi-nguoi-dong-hanh-kham-pha-khu-rung-20180825093049429.chn",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Morico-Saigon-Pearl-Ho-Chi-Minh-City",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.moriconcepts.co/pages/he-thong-cua-hang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-saigon-pearl/binh-luan-2784100",
+                    "kind": "review"
+                  }
+                ],
+                "latitude": 10.7908858,
+                "longitude": 106.7187283,
+                "address": "92 Nguyễn Hữu Cảnh, Saigon Pearl, Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Bình Thạnh",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "japanese_dining",
+                  "dessert_tasting",
+                  "coffee_drinking"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "wheelchair_accessible_entrance"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "09:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống tham khảo của Morico Saigon Pearl theo Foody.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 70000,
+                      "max_amount": 165000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.6,
+                    "scale": 5,
+                    "review_count": 1370,
+                    "source_url": "https://www.google.com/maps?cid=975024667635805144&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "món nhật",
+                      "evidence": "nhà hàng và café Nhật",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "sushi",
+                      "evidence": "Thực đơn có sushi",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "gà",
+                      "evidence": "món gà teriyaki",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "mì",
+                      "evidence": "món gà teriyaki, mì",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "Thực đơn có sushi",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": " và các món tráng miệng như matcha parfait, hou",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 117500.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "landmark_resolution": {
+                "status": "resolved",
+                "poi_id": "4e224f8e1f6effe84f7b2406",
+                "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "reason": "Candidate p1_1 matches the name Highlands and is located at 39 Mạc Đĩnh Chi, matching the query."
+              },
+              "anchor_poi_id": "4e224f8e1f6effe84f7b2406",
+              "radius_m": 4000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Highlands số 39 Mạc Đĩnh Chi",
+                  "address_hint": "số 39 Mạc Đĩnh Chi",
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 4000,
+                "anchor_ref": null
+              },
+              "output_count": 178
+            },
+            "missing_price_or_hours": 3,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4c0e22efc700c9b6a755a3dd",
+            "canonical_name": "Morico — Lê Lợi",
+            "category": "japanese_restaurant_cafe",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này.",
+            "phone": "0903034041",
+            "links": [
+              {
+                "url": "https://morico.life/",
+                "kind": "official"
+              },
+              {
+                "url": "https://vneconomy.vn/morico-ten-goi-moi-cua-thien-duong-trang-mieng-mof-sai-gon.htm",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.moriconcepts.co/pages/he-thong-cua-hang",
+                "kind": "other"
+              },
+              {
+                "url": "https://morico.life/menu/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi/binh-luan-18160034",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                "kind": "map"
+              },
+              {
+                "url": "https://morico.life/portfolio-item/morico-le-loi/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=15905664982102823802",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7743207,
+            "longitude": 106.7006484,
+            "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": "Quận 1",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "japanese_dining",
+              "dessert_dining"
+            ],
+            "facilities": [
+              "free_wifi",
+              "seating",
+              "delivery"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá địa điểm do Foody công bố cho Morico Lê Lợi.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 70000,
+                  "max_amount": 165000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "foody",
+                "via": null,
+                "score": 7.7,
+                "scale": 10,
+                "review_count": 1422,
+                "source_url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                "retrieved_at": "2026-10-13"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.6,
+                "scale": 5,
+                "review_count": 2962,
+                "source_url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                "retrieved_at": "2026-10-13"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "món nhật",
+                  "evidence": "nhà hàng và café Nhật Bản",
+                  "source": "description"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": "uống và món tráng miệng tại chi nhánh trung tâm",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 117500.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4e03099ad22d034599edb273",
+            "canonical_name": "Morico - Saigon Pearl",
+            "category": "japanese_restaurant_cafe",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Morico Saigon Pearl là nhà hàng và café Nhật tại 92 Nguyễn Hữu Cảnh, tiếp nối thương hiệu MOF sau đợt đổi tên năm 2017. Thực đơn có sushi, món gà teriyaki, mì và các món tráng miệng như matcha parfait, houjicha. Nhà hàng có Wi-Fi và lối vào hỗ trợ xe lăn.",
+            "phone": "02835149790",
+            "links": [
+              {
+                "url": "https://morico.life/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Morico+Saigon+Pearl/data=!4m7!3m6!1s0x317528ab75455557:0xd87fbc4f1acebd8!8m2!3d10.7908858!4d106.7187283!16s%2Fg%2F11df7jmhyd!19sChIJV1VFdasodTER2Ous8cT7hw0?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-saigon-pearl",
+                "kind": "review"
+              },
+              {
+                "url": "https://cafebiz.vn/ra-mat-thuong-hieu-nha-hang-cafe-phong-cach-duong-dai-nhat-y-tuong-kinh-doanh-tu-long-biet-on-voi-nguoi-dong-hanh-kham-pha-khu-rung-20180825093049429.chn",
+                "kind": "other"
+              },
+              {
+                "url": "https://restaurantguru.com/Morico-Saigon-Pearl-Ho-Chi-Minh-City",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.moriconcepts.co/pages/he-thong-cua-hang",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-saigon-pearl/binh-luan-2784100",
+                "kind": "review"
+              }
+            ],
+            "latitude": 10.7908858,
+            "longitude": 106.7187283,
+            "address": "92 Nguyễn Hữu Cảnh, Saigon Pearl, Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": null,
+            "district": "Bình Thạnh",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "japanese_dining",
+              "dessert_tasting",
+              "coffee_drinking"
+            ],
+            "facilities": [
+              "free_wifi",
+              "wheelchair_accessible_entrance"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "09:00",
+                  "closes_at": "22:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá ăn uống tham khảo của Morico Saigon Pearl theo Foody.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 70000,
+                  "max_amount": 165000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.6,
+                "scale": 5,
+                "review_count": 1370,
+                "source_url": "https://www.google.com/maps?cid=975024667635805144&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "món nhật",
+                  "evidence": "nhà hàng và café Nhật",
+                  "source": "description"
+                },
+                {
+                  "tag": "sushi",
+                  "evidence": "Thực đơn có sushi",
+                  "source": "description"
+                },
+                {
+                  "tag": "gà",
+                  "evidence": "món gà teriyaki",
+                  "source": "description"
+                },
+                {
+                  "tag": "mì",
+                  "evidence": "món gà teriyaki, mì",
+                  "source": "description"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "Thực đơn có sushi",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": " và các món tráng miệng như matcha parfait, hou",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 117500.0,
+              "unit": "dish"
+            }
+          }
+        ],
+        "answer": "## Ăn uống\n\n### 1. Morico — Lê Lợi\n\nMorico Lê Lợi là nhà hàng và café Nhật Bản tọa lạc tại trung tâm với khu Khoảng Sân mang dấu ấn Nhật Bản. Quán cung cấp dịch vụ dùng bữa, thưởng thức đồ uống và món tráng miệng.\n\n- **Giá tham khảo:** 117,500 VND/món đại diện\n\n- **Địa chỉ:** 30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 09:00–22:00\n\n- **Đánh giá:** foody: 7.7/10 (1,422 đánh giá); google_maps: 4.6/5 (2,962 đánh giá)\n\n- **Điện thoại:** 0903034041\n\n### 2. Morico - Saigon Pearl\n\nMorico Saigon Pearl là nhà hàng và café Nhật Bản phục vụ đa dạng các món ăn như sushi, gà teriyaki, mì và tráng miệng. Quán có trang bị Wi-Fi và lối vào hỗ trợ xe lăn.\n\n- **Giá tham khảo:** 117,500 VND/món đại diện\n\n- **Địa chỉ:** 92 Nguyễn Hữu Cảnh, Saigon Pearl, Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 09:00–22:00\n\n- **Đánh giá:** google_maps: 4.6/5 (1,370 đánh giá)\n\n- **Điện thoại:** 02835149790"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "món nhật",
+                "món âu"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "any"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": {
+                "name": "Highlands số 39 Mạc Đĩnh Chi",
+                "address_hint": "số 39 Mạc Đĩnh Chi",
+                "ward": null,
+                "district": null,
+                "city": null
+              },
+              "radius_m": 4000,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": {
+              "mode": "day_period",
+              "day_of_week": "saturday",
+              "period": "evening",
+              "start_time": null,
+              "end_time": null
+            },
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 250000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      },
+      "place_lookup_input.json": {
+        "request_context": "Tối thứ Bảy, gợi ý 2 quán món Nhật hoặc món Âu mở cửa trong bán kính 4 km quanh Highlands số 39 Mạc Đĩnh Chi, tối đa 250.000 đồng một món.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Highlands số 39 Mạc Đĩnh Chi",
+            "location_hint": "số 39 Mạc Đĩnh Chi",
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công "
+              },
+              {
+                "_id": "p1_2",
+                "canonical_name": "Highlands Coffee - The Manor",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "The Manor, 91 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee – The Manor là chi nhánh của chuỗi cà phê Highlands Coffee tại khu dân cư The Manor, số 91 Nguyễn Hữu Cảnh, Bình Thạnh. Quán phục vụ cà phê phin Việt Nam, các dòng PhinDi, trà, đồ uống đá xay Freeze và một số loại bánh. Những món nằm tại chi nhánh gồm cà phê sữa "
+              },
+              {
+                "_id": "p1_3",
+                "canonical_name": "Highlands Coffee – Garden Plaza",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "SB-01, Garden Plaza, 22 Tôn Dật Tiên, Phường Tân Phong, Quận 7, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee – Garden Plaza là chi nhánh của chuỗi cà phê Highlands tại khu Garden Plaza, số 22 Tôn Dật Tiên, Phường Tân Phong, Quận 7. Quán phục vụ cà phê, trà và các thức uống đặc trưng của thương hiệu; khu vực Phú Mỹ Hưng phù hợp để ghé nghỉ chân khi tham quan Hồ Bán Nguyệ"
+              },
+              {
+                "_id": "p1_4",
+                "canonical_name": "Highlands Coffee — Big C Hoàng Văn Thụ",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "202B Hoàng Văn Thụ, Phường 9, Quận Phú Nhuận, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee — Big C Hoàng Văn Thụ nằm tại 202B Hoàng Văn Thụ. Quán nằm trong khu mua sắm, phù hợp để ghé uống cà phê hoặc gặp gỡ sau khi shopping. Thực đơn thương hiệu có cà phê phin, bạc xỉu, latte và trà. Lịch 07:00–23:00 tham khảo chi nhánh 213 Hoàng Văn Thụ cùng hệ thống"
+              },
+              {
+                "_id": "p1_5",
+                "canonical_name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                "aliases": null,
+                "category": "cafe",
+                "address": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay. Tòa nhà hiện có tên Menas Mall Saigon Airport, vì vậy hãy hỏi quầy thông tin về vị "
+              },
+              {
+                "_id": "p1_6",
+                "canonical_name": "Highlands Coffee – SG Centre",
+                "aliases": null,
+                "category": "coffee_shop",
+                "address": "65 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Highlands Coffee – SG Centre là chi nhánh của chuỗi cà phê Việt Nam tại số 65 Lê Lợi, bên trong Saigon Centre. Cửa hàng phục vụ cà phê truyền thống, trà, đồ uống Freeze, bánh mì que và bánh ngọt. Khách có thể dùng đồ uống, nghỉ chân khi mua sắm hoặc gặp gỡ bạn bè. Cửa hàng có Wi-"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4e224f8e1f6effe84f7b2406"
+        ],
+        "reason": "Candidate p1_1 matches the name Highlands and is located at 39 Mạc Đĩnh Chi, matching the query.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Mô hình đã trả lời đúng 2 quán món Nhật đáp ứng đủ các tiêu chí về khoảng cách, thời gian mở cửa, mức giá và số lượng theo yêu cầu.",
+    "claims": [
+      {
+        "quote": "Morico — Lê Lợi",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "Morico Lê Lợi là nhà hàng và café Nhật Bản tọa lạc tại trung tâm với khu Khoảng Sân mang dấu ấn Nhật Bản. Quán cung cấp dịch vụ dùng bữa, thưởng thức đồ uống và món tráng miệng.",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "117,500 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 09:00–22:00",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "foody: 7.7/10 (1,422 đánh giá); google_maps: 4.6/5 (2,962 đánh giá)",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "0903034041",
+        "supported": true,
+        "evidence_id": "4c0e22efc700c9b6a755a3dd"
+      },
+      {
+        "quote": "Morico - Saigon Pearl",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      },
+      {
+        "quote": "Morico Saigon Pearl là nhà hàng và café Nhật Bản phục vụ đa dạng các món ăn như sushi, gà teriyaki, mì và tráng miệng. Quán có trang bị Wi-Fi và lối vào hỗ trợ xe lăn.",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      },
+      {
+        "quote": "117,500 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      },
+      {
+        "quote": "92 Nguyễn Hữu Cảnh, Saigon Pearl, Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 09:00–22:00",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      },
+      {
+        "quote": "google_maps: 4.6/5 (1,370 đánh giá)",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      },
+      {
+        "quote": "02835149790",
+        "supported": true,
+        "evidence_id": "4e03099ad22d034599edb273"
+      }
+    ],
+    "review_id": "6266034c101b7e4230da1c603a6bca19831973cc222b3cd271a9d041ea4bd119"
+  },
+  "score": {
+    "case_id": "single_034",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "time": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "4c0e22efc700c9b6a755a3dd",
+          "name": "Morico — Lê Lợi",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4e03099ad22d034599edb273",
+          "name": "Morico - Saigon Pearl",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 14,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

@@ -1,0 +1,1357 @@
+{
+  "case": {
+    "case_id": "single_033",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Tìm 2 khách sạn có hồ bơi cách Dinh Độc Lập tối đa 4 km, phòng có bồn tắm cho 2 người lớn và giá tối đa 3 triệu một đêm.",
+    "features": [
+      "anchor",
+      "cost",
+      "hotel",
+      "location",
+      "room_capacity_min"
+    ],
+    "condition_count": 5
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Tìm 2 khách sạn có hồ bơi cách Dinh Độc Lập tối đa 4 km, phòng có bồn tắm cho 2 người lớn và giá tối đa 3 triệu một đêm.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Tìm 2 khách sạn có hồ bơi cách Dinh Độc Lập tối đa 4 km, phòng có bồn tắm cho 2 người lớn và giá tối đa 3 triệu một đêm.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "ho_boi",
+                  "bon_tam"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Dinh Độc Lập",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 4000,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 3000000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": 2,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 7,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "ho_boi",
+                "bon_tam"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "4e8acbec9a524097dc39a5cc",
+                "canonical_name": "Hotel Nikko Saigon",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Hotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản tại Thành phố Hồ Chí Minh. Tòa nhà cao 23 tầng, được giới thiệu với 334 phòng và suite cùng 53 căn hộ dịch vụ. Thiết kế thiên về đường nét gọn, màu sắc tiết chế và không gian phòng rộng; tinh thần Omotenashi, tức sự chu đáo trong đón tiếp, là một phần bản sắc mà khách sạn sử dụng để giới thiệu dịch vụ.\n\nNgoài lưu trú, nơi đây có nhà hàng La Brasserie, nhà hàng Hoa Ming Court và không gian lounge. Các khu vực hội nghị, phòng tiệc và sân vườn phục vụ sự kiện, trong khi hồ bơi, phòng tập và spa bổ sung hoạt động nghỉ ngơi cho khách. Giá trị giới thiệu nằm ở sự kết hợp giữa phong cách phục vụ Nhật Bản với một khách sạn quốc tế trong đô thị Việt Nam. Các nhà hàng, khu lưu trú và tiện ích có điều kiện tiếp cận riêng; không phải toàn bộ tòa nhà là không gian tham quan công cộng.",
+                "phone": null,
+                "links": [
+                  {
+                    "url": "https://hotelnikkosaigon.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Hotel+Nikko+Saigon/@10.7637487,106.6829428,17z/data=!4m9!3m8!1s0x31752f1bc01bd717:0x358e347ff4f609c5!5m2!4m1!1i2!8m2!3d10.764387!4d106.682954!16s%2Fg%2F1v16mt3y?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://hotelnikkosaigon.com.vn/accommodations/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://hotelnikkosaigon.com.vn/contact/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://ohdidi.vn/hotel/hotel-nikko-saigon",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.764387,
+                "longitude": 106.682954,
+                "address": "235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "swimming"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "outdoor_pool",
+                  "air_conditioning",
+                  "free_parking",
+                  "wheelchair_accessible",
+                  "24_hour_front_desk"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2667600,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk",
+                        "bathrobes"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.7,
+                    "scale": 5,
+                    "review_count": 9878,
+                    "source_url": "https://www.google.com/maps?cid=3859079654878349765&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 5,
+                  "status": "platform_listed",
+                  "source_url": "https://www.booking.com/hotel/vn/nikko-saigon.html",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Booking.com describes the Nguyen Van Cu property as a 5-star hotel."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: free_parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "xe_lan",
+                    "relation": "D",
+                    "evidence": "facilities: wheelchair_accessible",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 2667600.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk",
+                      "bathrobes"
+                    ],
+                    "area_m2": 40.0,
+                    "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2667600.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk",
+                        "bathrobes"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "5f1974f3daa871763b4d1cee",
+                "canonical_name": "La Vela Saigon Hotel",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "La Vela Saigon có phòng nghỉ và suite với minibar, dụng cụ pha trà cà phê và phòng tắm có bồn tắm. Khách sạn có hồ bơi vô cực trên sân thượng, Terra Gym, spa, Club Lounge, nhà hàng và quầy bar. Cơ sở có dịch vụ đưa đón, phục vụ phòng và chỗ đậu xe.",
+                "phone": "02836222280",
+                "links": [
+                  {
+                    "url": "https://lavelasaigon.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/La+Vela+Saigon+Hotel/@10.788657,106.68552,17z/data=!4m9!3m8!1s0x31752f2d1f5cd9e7:0xd2284b6940329fcf!5m2!4m1!1i2!8m2!3d10.7886593!4d106.6854837!16s%2Fg%2F11h9kpyf0z?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D#",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://lavelasaigon.com/facilities/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7886593,
+                "longitude": 106.6854837,
+                "address": "280 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Xuân Hòa",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "swimming",
+                  "on_site_dining",
+                  "fitness_training",
+                  "spa_treatment",
+                  "bar_drinking"
+                ],
+                "facilities": [
+                  "infinity_pool",
+                  "gym",
+                  "spa",
+                  "restaurant",
+                  "bar",
+                  "minibar",
+                  "bathtub",
+                  "club_lounge",
+                  "free_wifi",
+                  "breakfast_included",
+                  "free_parking",
+                  "air_conditioning",
+                  "wheelchair_accessible",
+                  "outdoor_pool",
+                  "laundry_service",
+                  "airport_shuttle",
+                  "room_service",
+                  "business_center"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+                    "currency_code": "VND",
+                    "amount": 2673000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "facilities của cơ sở: breakfast_included; hạng phòng không có dữ liệu tiện ích riêng",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "facilities của cơ sở: bathtub; hạng phòng không có dữ liệu tiện ích riêng",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 4701,
+                    "source_url": "https://www.google.com/maps?cid=15143436662454001615&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 5,
+                  "status": "text_mention",
+                  "source_url": "https://lavelasaigon.5starhotels.in/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator describes La Vela Saigon at 280 Nam Ky Khoi Nghia as a 5-star hotel."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: infinity_pool, outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: spa",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bua_sang",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bon_tam",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: bathtub; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: free_parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "xe_lan",
+                    "relation": "D",
+                    "evidence": "facilities: wheelchair_accessible",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+                  "currency_code": "VND",
+                  "amount": 2673000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "facilities của cơ sở: breakfast_included; hạng phòng không có dữ liệu tiện ích riêng",
+                        "source": "facility_rule"
+                      },
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "facilities của cơ sở: bathtub; hạng phòng không có dữ liệu tiện ích riêng",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+                    "currency_code": "VND",
+                    "amount": 2673000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "facilities của cơ sở: breakfast_included; hạng phòng không có dữ liệu tiện ích riêng",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "facilities của cơ sở: bathtub; hạng phòng không có dữ liệu tiện ích riêng",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "landmark_resolution": {
+                "status": "resolved",
+                "poi_id": "4b653c9af964a52015ea2ae3",
+                "name": "Dinh Độc Lập",
+                "latitude": 10.776975,
+                "longitude": 106.695377,
+                "reason": "Candidat p1_1 khop ten Dinh Độc Lập va dung dia diem."
+              },
+              "anchor_poi_id": "4b653c9af964a52015ea2ae3",
+              "radius_m": 4000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Dinh Độc Lập",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 4000,
+                "anchor_ref": null
+              },
+              "output_count": 261
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4e8acbec9a524097dc39a5cc",
+            "canonical_name": "Hotel Nikko Saigon",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Hotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản tại Thành phố Hồ Chí Minh. Tòa nhà cao 23 tầng, được giới thiệu với 334 phòng và suite cùng 53 căn hộ dịch vụ. Thiết kế thiên về đường nét gọn, màu sắc tiết chế và không gian phòng rộng; tinh thần Omotenashi, tức sự chu đáo trong đón tiếp, là một phần bản sắc mà khách sạn sử dụng để giới thiệu dịch vụ.\n\nNgoài lưu trú, nơi đây có nhà hàng La Brasserie, nhà hàng Hoa Ming Court và không gian lounge. Các khu vực hội nghị, phòng tiệc và sân vườn phục vụ sự kiện, trong khi hồ bơi, phòng tập và spa bổ sung hoạt động nghỉ ngơi cho khách. Giá trị giới thiệu nằm ở sự kết hợp giữa phong cách phục vụ Nhật Bản với một khách sạn quốc tế trong đô thị Việt Nam. Các nhà hàng, khu lưu trú và tiện ích có điều kiện tiếp cận riêng; không phải toàn bộ tòa nhà là không gian tham quan công cộng.",
+            "phone": null,
+            "links": [
+              {
+                "url": "https://hotelnikkosaigon.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Hotel+Nikko+Saigon/@10.7637487,106.6829428,17z/data=!4m9!3m8!1s0x31752f1bc01bd717:0x358e347ff4f609c5!5m2!4m1!1i2!8m2!3d10.764387!4d106.682954!16s%2Fg%2F1v16mt3y?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://hotelnikkosaigon.com.vn/accommodations/",
+                "kind": "other"
+              },
+              {
+                "url": "https://hotelnikkosaigon.com.vn/contact/",
+                "kind": "other"
+              },
+              {
+                "url": "https://ohdidi.vn/hotel/hotel-nikko-saigon",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.764387,
+            "longitude": 106.682954,
+            "address": "235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Cầu Ông Lãnh",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "swimming"
+            ],
+            "facilities": [
+              "free_wifi",
+              "outdoor_pool",
+              "air_conditioning",
+              "free_parking",
+              "wheelchair_accessible",
+              "24_hour_front_desk"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2667600,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk",
+                    "bathrobes"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.7,
+                "scale": 5,
+                "review_count": 9878,
+                "source_url": "https://www.google.com/maps?cid=3859079654878349765&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 5,
+              "status": "platform_listed",
+              "source_url": "https://www.booking.com/hotel/vn/nikko-saigon.html",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Booking.com describes the Nguyen Van Cu property as a 5-star hotel."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: free_parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "xe_lan",
+                "relation": "D",
+                "evidence": "facilities: wheelchair_accessible",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 2667600.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 3,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "shower",
+                  "television",
+                  "in_room_safe",
+                  "hair_dryer",
+                  "desk",
+                  "bathrobes"
+                ],
+                "area_m2": 40.0,
+                "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2667600.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk",
+                    "bathrobes"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "5f1974f3daa871763b4d1cee",
+            "canonical_name": "La Vela Saigon Hotel",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "La Vela Saigon có phòng nghỉ và suite với minibar, dụng cụ pha trà cà phê và phòng tắm có bồn tắm. Khách sạn có hồ bơi vô cực trên sân thượng, Terra Gym, spa, Club Lounge, nhà hàng và quầy bar. Cơ sở có dịch vụ đưa đón, phục vụ phòng và chỗ đậu xe.",
+            "phone": "02836222280",
+            "links": [
+              {
+                "url": "https://lavelasaigon.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/La+Vela+Saigon+Hotel/@10.788657,106.68552,17z/data=!4m9!3m8!1s0x31752f2d1f5cd9e7:0xd2284b6940329fcf!5m2!4m1!1i2!8m2!3d10.7886593!4d106.6854837!16s%2Fg%2F11h9kpyf0z?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D#",
+                "kind": "map"
+              },
+              {
+                "url": "https://lavelasaigon.com/facilities/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7886593,
+            "longitude": 106.6854837,
+            "address": "280 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Xuân Hòa",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "swimming",
+              "on_site_dining",
+              "fitness_training",
+              "spa_treatment",
+              "bar_drinking"
+            ],
+            "facilities": [
+              "infinity_pool",
+              "gym",
+              "spa",
+              "restaurant",
+              "bar",
+              "minibar",
+              "bathtub",
+              "club_lounge",
+              "free_wifi",
+              "breakfast_included",
+              "free_parking",
+              "air_conditioning",
+              "wheelchair_accessible",
+              "outdoor_pool",
+              "laundry_service",
+              "airport_shuttle",
+              "room_service",
+              "business_center"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+                "currency_code": "VND",
+                "amount": 2673000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "facilities của cơ sở: breakfast_included; hạng phòng không có dữ liệu tiện ích riêng",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "facilities của cơ sở: bathtub; hạng phòng không có dữ liệu tiện ích riêng",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 4701,
+                "source_url": "https://www.google.com/maps?cid=15143436662454001615&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 5,
+              "status": "text_mention",
+              "source_url": "https://lavelasaigon.5starhotels.in/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator describes La Vela Saigon at 280 Nam Ky Khoi Nghia as a 5-star hotel."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: infinity_pool, outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: spa",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bua_sang",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bon_tam",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: bathtub; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: free_parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "xe_lan",
+                "relation": "D",
+                "evidence": "facilities: wheelchair_accessible",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+              "currency_code": "VND",
+              "amount": 2673000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "facilities của cơ sở: breakfast_included; hạng phòng không có dữ liệu tiện ích riêng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "facilities của cơ sở: bathtub; hạng phòng không có dữ liệu tiện ích riêng",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+                "currency_code": "VND",
+                "amount": 2673000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "facilities của cơ sở: breakfast_included; hạng phòng không có dữ liệu tiện ích riêng",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "facilities của cơ sở: bathtub; hạng phòng không có dữ liệu tiện ích riêng",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Hotel Nikko Saigon\n\nHotel Nikko Saigon mang dấu ấn dịch vụ Nhật Bản với các phòng nghỉ rộng rãi và tiện nghi hồ bơi, phòng tập cùng spa. Khách sạn kết hợp phong cách phục vụ chu đáo của Nhật Bản với tiêu chuẩn quốc tế tại Thành phố Hồ Chí Minh.\n\n- **Giá tham khảo:** 2,667,600 VND/phòng/đêm — DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.7/5 (9,878 đánh giá)\n\n### 2. La Vela Saigon Hotel\n\nLa Vela Saigon Hotel cung cấp các phòng nghỉ và suite tiện nghi cùng hồ bơi vô cực trên sân thượng. Khách sạn còn có các dịch vụ và tiện ích như nhà hàng, quầy bar, phòng gym và spa.\n\n- **Giá tham khảo:** 2,673,000 VND/phòng/đêm — Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.\n\n- **Địa chỉ:** 280 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.3/5 (4,701 đánh giá)\n\n- **Điện thoại:** 02836222280"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "ho_boi",
+                "bon_tam"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": {
+                "name": "Dinh Độc Lập",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              },
+              "radius_m": 4000,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 3000000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": 2,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      },
+      "place_lookup_input.json": {
+        "request_context": "Tìm 2 khách sạn có hồ bơi cách Dinh Độc Lập tối đa 4 km, phòng có bồn tắm cho 2 người lớn và giá tối đa 3 triệu một đêm.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Dinh Độc Lập",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Dinh Độc Lập",
+                "aliases": null,
+                "category": "historic_palace",
+                "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiế"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4b653c9af964a52015ea2ae3"
+        ],
+        "reason": "Candidat p1_1 khop ten Dinh Độc Lập va dung dia diem.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời đã cung cấp chính xác 2 khách sạn đáp ứng các yêu cầu về hồ bơi, khoảng cách, giá cả, sức chứa và bồn tắm. Các thông tin về giá, địa chỉ, giờ mở cửa, đánh giá và số điện thoại đều khớp hoàn toàn với dữ liệu gốc trong evidence.",
+    "claims": [
+      {
+        "quote": "Hotel Nikko Saigon mang dấu ấn dịch vụ Nhật Bản với các phòng nghỉ rộng rãi và tiện nghi hồ bơi, phòng tập cùng spa. Khách sạn kết hợp phong cách phục vụ chu đáo của Nhật Bản với tiêu chuẩn quốc tế tại Thành phố Hồ Chí Minh.",
+        "supported": true,
+        "evidence_id": "4e8acbec9a524097dc39a5cc"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 2,667,600 VND/phòng/đêm — DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "4e8acbec9a524097dc39a5cc"
+      },
+      {
+        "quote": "- **Địa chỉ:** 235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4e8acbec9a524097dc39a5cc"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "4e8acbec9a524097dc39a5cc"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.7/5 (9,878 đánh giá)",
+        "supported": true,
+        "evidence_id": "4e8acbec9a524097dc39a5cc"
+      },
+      {
+        "quote": "La Vela Saigon Hotel cung cấp các phòng nghỉ và suite tiện nghi cùng hồ bơi vô cực trên sân thượng. Khách sạn còn có các dịch vụ và tiện ích như nhà hàng, quầy bar, phòng gym và spa.",
+        "supported": true,
+        "evidence_id": "5f1974f3daa871763b4d1cee"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 2,673,000 VND/phòng/đêm — Giá phòng tham khảo mỗi đêm cho 2 khách theo trang đặt phòng khách sạn qua Google Maps.",
+        "supported": true,
+        "evidence_id": "5f1974f3daa871763b4d1cee"
+      },
+      {
+        "quote": "- **Địa chỉ:** 280 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "5f1974f3daa871763b4d1cee"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "5f1974f3daa871763b4d1cee"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.3/5 (4,701 đánh giá)",
+        "supported": true,
+        "evidence_id": "5f1974f3daa871763b4d1cee"
+      },
+      {
+        "quote": "- **Điện thoại:** 02836222280",
+        "supported": true,
+        "evidence_id": "5f1974f3daa871763b4d1cee"
+      }
+    ],
+    "review_id": "0be57e2566ed6ad324f69b3191760a3a1d990725eed5f215ad8e10a194be8b97"
+  },
+  "score": {
+    "case_id": "single_033",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "cost": true,
+        "room_capacity": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "4e8acbec9a524097dc39a5cc",
+          "name": "Hotel Nikko Saigon",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "5f1974f3daa871763b4d1cee",
+          "name": "La Vela Saigon Hotel",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 11,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

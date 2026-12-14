@@ -60,7 +60,7 @@ class ExecutionResumeTests(unittest.TestCase):
         self.assertEqual(events, [('run', 'a'), ('score', 'a'), ('run', 'b'), ('score', 'b')])
         self.assertEqual(console.getvalue(), '')
 
-    def test_mixed_intents_run_all_agents_before_one_composer_call(self):
+    def test_mixed_intents_run_all_agents_in_task_order(self):
         self.check_mixed_intents(gemini_agent_keys=False)
 
     def test_dedicated_gemini_key_routing_has_no_model_cooldown(self):
@@ -87,12 +87,7 @@ class ExecutionResumeTests(unittest.TestCase):
                 if name == 'router':
                     return {'status': 'route', 'tasks': [{'agent': agent, 'request': questions[agent]}
                             for agent in ('planning', 'recommendation', 'tour_guide')]}
-                self.assertEqual(name, 'response_composer')
-                events.append('composer')
-                tasks = json.loads(payload)['tasks']
-                self.assertEqual({task['agent']: task['answer'] for task in tasks}, answers)
-                return {'intro': 'Đây là kết quả theo từng yêu cầu.', 'answer_task_ids': [task['task_id'] for task in tasks],
-                        'transitions': [{'before_task_id': tasks[2]['task_id'], 'text': 'Về lịch trình.'}]}
+                self.fail(name)
             return respond
 
         async def recommend(request, *args, **kwargs):
@@ -134,13 +129,12 @@ class ExecutionResumeTests(unittest.TestCase):
                     'dependency_selection': 'GEMINI_API_KEY_ORCHESTRATOR',
                     'place_name_resolver': 'GEMINI_API_KEY_RECOMMENDATION',
                     'recommendation_search_planner': 'GEMINI_API_KEY_RECOMMENDATION',
-                    'recommendation_composer': 'GEMINI_API_KEY_RECOMMENDATION',
+                    'recommendation_narration': 'GEMINI_API_KEY_RECOMMENDATION',
                     'recommendation_label': 'GEMINI_API_KEY_RECOMMENDATION',
                     'recommendation_label_check': 'GEMINI_API_KEY_RECOMMENDATION',
                     'tour_guide_targets': 'GEMINI_API_KEY_TOUR_GUIDE',
                     'tour_guide_identity': 'GEMINI_API_KEY_TOUR_GUIDE',
                     'tour_guide_narration': 'GEMINI_API_KEY_TOUR_GUIDE',
-                    'response_composer': 'GEMINI_API_KEY_ORCHESTRATOR',
                 })
                 self.assertTrue(all(options['model'] == 'gemini-3.5-flash-lite' for options in client_options.values()))
                 gemini.assert_called_once_with(env_file=args.env_file, model='gemini-3.5-flash-lite',
@@ -150,14 +144,12 @@ class ExecutionResumeTests(unittest.TestCase):
                 gemini.assert_called_once_with(env_file=args.env_file)
             saved = json.loads((out / 'mixed' / 'result.json').read_text())
 
-        self.assertEqual(events, ['recommendation', 'tour_guide', 'planning', 'composer'])
+        self.assertEqual(events, ['recommendation', 'tour_guide', 'planning'])
         self.assertEqual(saved['status'], 'completed')
         result = saved['result']
         self.assertEqual(result['intent_counts'], dict.fromkeys(questions, 1))
         self.assertEqual(result['task_results'][-1]['result']['planning_status'], 'asked_user')
-        self.assertEqual(result['answer'], '\n\n'.join(['Đây là kết quả theo từng yêu cầu.',
-                                                        answers['recommendation'], answers['tour_guide'],
-                                                        'Về lịch trình.', answers['planning']]))
+        self.assertEqual(result['answer'], '\n\n'.join(answers[a] for a in ('recommendation', 'tour_guide', 'planning')))
 
     def test_planning_uses_only_the_linked_source_and_asks_if_it_is_short(self):
         import travel_agent.planning.kb.store as planning_store
@@ -186,9 +178,7 @@ class ExecutionResumeTests(unittest.TestCase):
                     references = json.loads(payload)['linked_references']
                     self.assertEqual([row['_id'] for row in references.values()], ids)
                     return {'poi_refs': list(references)}
-                self.assertEqual(name, 'response_composer')
-                return {'intro': '', 'transitions': [],
-                        'answer_task_ids': [task['task_id'] for task in json.loads(payload)['tasks']]}
+                self.fail(name)
             return respond
 
         async def recommend(request, *args, **kwargs):

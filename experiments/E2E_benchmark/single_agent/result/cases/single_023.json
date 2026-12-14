@@ -1,0 +1,1855 @@
+{
+  "case": {
+    "case_id": "single_023",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "query": "Gợi ý hai khách sạn hạng 4 sao có dịch vụ giặt đồ hoặc nhận giữ hành lý.",
+    "features": [
+      "any",
+      "hotel",
+      "hotel_star"
+    ],
+    "condition_count": 2
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Gợi ý hai khách sạn hạng 4 sao có dịch vụ giặt đồ hoặc nhận giữ hành lý.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Gợi ý hai khách sạn hạng 4 sao có dịch vụ giặt đồ hoặc nhận giữ hành lý.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "dich_vu_giat_do",
+                  "giu_hanh_ly"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "any"
+              },
+              "location": null,
+              "text_query": null,
+              "time": null,
+              "cost": null,
+              "hotel_star": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 25,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "dich_vu_giat_do",
+                "giu_hanh_ly"
+              ],
+              "exclude_tags": [],
+              "match": "any"
+            },
+            "pois": [
+              {
+                "_id": "64c63fbb43cb1a0052c340b4",
+                "canonical_name": "Sotetsu Grand Fresa Saigon",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Sotetsu Grand Fresa Saigon có Wi-Fi, hệ thống lọc nước toàn khách sạn và khóa thẻ không tiếp xúc. Khách có thể dùng máy tự nhận/trả phòng, tủ gửi hành lý miễn phí, phòng họp, hồ bơi sân thượng và phòng tập. Hồ bơi và phòng tập dành cho khách lưu trú.",
+                "phone": "02835352840",
+                "links": [
+                  {
+                    "url": "https://grandfresa-saigon.sotetsu-hotels.com/en/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/SOTETSU+GRAND+FR%C3%89SA+SAIGON/@10.78175,106.705508,17z/data=!4m9!3m8!1s0x31752f60ead03083:0xec26460e6d073657!5m2!4m1!1i2!8m2!3d10.7824943!4d106.7049544!16s%2Fg%2F11sss8rgn8?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://grandfresa-saigon.sotetsu-hotels.com/en/facilities/",
+                    "kind": "booking"
+                  }
+                ],
+                "latitude": 10.7824943,
+                "longitude": 106.7049544,
+                "address": "8 Lý Tự Trọng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "swimming",
+                  "fitness_training"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "water_purification_system",
+                  "keycard_access",
+                  "self_check_in",
+                  "self_service_lockers",
+                  "meeting_rooms",
+                  "rooftop_pool",
+                  "gym",
+                  "free_parking",
+                  "parking",
+                  "air_conditioning",
+                  "wheelchair_accessible",
+                  "swimming_pool"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 6100000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "non_smoking",
+                        "city_view",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 23.0,
+                      "room_id": "9632a317fb575fddbacf9adf0597706d",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.9,
+                    "scale": 5,
+                    "review_count": 1002,
+                    "source_url": "https://www.google.com/maps?cid=17016365269838673495&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 4,
+                  "status": "text_mention",
+                  "source_url": "https://sotetsu-grand-fresa-saigon.hochiminhhotels.com/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregators describe Sotetsu Grand Fresa Saigon, 8 Ly Tu Trong, as 4-star."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: rooftop_pool, swimming_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: free_parking, parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "xe_lan",
+                    "relation": "D",
+                    "evidence": "facilities: wheelchair_accessible",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                  "currency_code": "VND",
+                  "amount": 6100000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "private_bathroom",
+                      "air_conditioning",
+                      "free_wifi",
+                      "non_smoking",
+                      "city_view",
+                      "hair_dryer"
+                    ],
+                    "area_m2": 23.0,
+                    "room_id": "9632a317fb575fddbacf9adf0597706d",
+                    "labels": [
+                      {
+                        "tag": "view_thanh_pho",
+                        "relation": "D",
+                        "evidence": "room.facilities: city_view",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 6100000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "non_smoking",
+                        "city_view",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 23.0,
+                      "room_id": "9632a317fb575fddbacf9adf0597706d",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "66265a708e17327be6206535",
+                "canonical_name": "The Concept Hotel HCMC - City Center",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "The Concept Hotel HCMC – City Center nằm tại 160Bis Bùi Thị Xuân, gần phố Bùi Viện và công viên 23 Tháng 9. Khách sạn có các loại phòng giường Queen, phòng Twin, phòng đôi cao cấp và suite, với máy lạnh, TV thông minh, Wi-Fi và phòng tắm riêng. Du khách có thể sử dụng phòng tập miễn phí, khu giặt đồ, thang máy và dịch vụ giữ hành lý. Lễ tân trực 24 giờ để hỗ trợ nhận phòng và các nhu cầu lưu trú. Khách sạn phù hợp cho việc khám phá các hàng quán và địa điểm tham quan ở khu trung tâm.",
+                "phone": "0392025070",
+                "links": [
+                  {
+                    "url": "https://www.trip.com/hotels/ho-chi-minh-city-hotel-detail-117484641/the-concept-hotel-hcmc-city-center/",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.booking.com/hotel/vn/the-concept-city-center.html",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/dir//The+Concept+Hotel+HCMC+-+City+Center,+160Bis+B%C3%B9i+Th%E1%BB%8B+Xu%C3%A2n,+B%E1%BA%BFn+Th%C3%A0nh,+H%E1%BB%93+Ch%C3%AD+Minh+700000,+Vietnam/@10.7685568,106.6869903,17z/data=!4m19!1m10!3m9!1s0x31752f22a394b22f:0x50408dfcf6aa777c!2sThe+Concept+Hotel+HCMC+-+City+Center!5m2!4m1!1i2!8m2!3d10.7685568!4d106.6869903!16s%2Fg%2F11vr9nn_dp!4m7!1m0!1m5!1m1!1s0x31752f22a394b22f:0x50408dfcf6aa777c!2m2!1d106.6869756!2d10.7685755?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7685568,
+                "longitude": 106.6869903,
+                "address": "160Bis Bùi Thị Xuân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "hotel_stay",
+                  "gym_workout",
+                  "city_exploration"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "television",
+                  "gym",
+                  "guest_laundry",
+                  "elevator",
+                  "luggage_storage",
+                  "24_hour_front_desk",
+                  "room_service"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1576967,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 23.0,
+                      "room_id": "6cb7860b80895d2eb86751470e970ef4",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Standard Queen Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1576967,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 23.0,
+                      "room_id": "56732c333d595f3dbb15e32802222c50",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Queen Suite. Diện tích 26 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1663659,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "4fcb0774dd915e3a9e8876255834f344",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "King Suite. Diện tích 26 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1750609,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "c48a599ab40c52e3b7437d6f7ae27c5c",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Suite with Hot Tub. Diện tích 32 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1967855,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "hot_tub",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 32.0,
+                      "room_id": "b7636763ed7153b69d503879eaf74d11",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Deluxe King Suite. Diện tích 28 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2097893,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 28.0,
+                      "room_id": "27a471066215546a9d4738a4020de3c3",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "trip_com",
+                    "via": null,
+                    "score": 8.6,
+                    "scale": 10,
+                    "review_count": 120,
+                    "source_url": "https://www.trip.com/hotels/ho-chi-minh-city-hotel-detail-117484641/the-concept-hotel-hcmc-city-center/",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.8,
+                    "scale": 5,
+                    "review_count": 1113,
+                    "source_url": "https://www.google.com/maps?cid=5782778039153358716&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 4,
+                  "status": "text_mention",
+                  "source_url": "https://the-concept-hotel-hcmc-city-center.hochiminhhotels.com/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Page dated Oct 2026 describes The Concept Hotel HCMC City Center on Bui Thi Xuan as 4-star; Momondo agrees."
+                },
+                "labels": [
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "thang_may",
+                    "relation": "D",
+                    "evidence": "facilities: elevator",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 1576967.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "private_bathroom",
+                      "air_conditioning",
+                      "free_wifi",
+                      "television",
+                      "soundproof_rooms",
+                      "minibar",
+                      "city_view"
+                    ],
+                    "area_m2": 23.0,
+                    "room_id": "6cb7860b80895d2eb86751470e970ef4",
+                    "labels": [
+                      {
+                        "tag": "view_thanh_pho",
+                        "relation": "D",
+                        "evidence": "room.facilities: city_view",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1576967.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 23.0,
+                      "room_id": "6cb7860b80895d2eb86751470e970ef4",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Standard Queen Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1576967.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 23.0,
+                      "room_id": "56732c333d595f3dbb15e32802222c50",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Queen Suite. Diện tích 26 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1663659.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "4fcb0774dd915e3a9e8876255834f344",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "King Suite. Diện tích 26 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1750609.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "c48a599ab40c52e3b7437d6f7ae27c5c",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Suite with Hot Tub. Diện tích 32 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1967855.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "hot_tub",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 32.0,
+                      "room_id": "b7636763ed7153b69d503879eaf74d11",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Deluxe King Suite. Diện tích 28 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2097893.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "soundproof_rooms",
+                        "minibar",
+                        "city_view"
+                      ],
+                      "area_m2": 28.0,
+                      "room_id": "27a471066215546a9d4738a4020de3c3",
+                      "labels": [
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_catalogue",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "output_count": 192
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "64c63fbb43cb1a0052c340b4",
+            "canonical_name": "Sotetsu Grand Fresa Saigon",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Sotetsu Grand Fresa Saigon có Wi-Fi, hệ thống lọc nước toàn khách sạn và khóa thẻ không tiếp xúc. Khách có thể dùng máy tự nhận/trả phòng, tủ gửi hành lý miễn phí, phòng họp, hồ bơi sân thượng và phòng tập. Hồ bơi và phòng tập dành cho khách lưu trú.",
+            "phone": "02835352840",
+            "links": [
+              {
+                "url": "https://grandfresa-saigon.sotetsu-hotels.com/en/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/SOTETSU+GRAND+FR%C3%89SA+SAIGON/@10.78175,106.705508,17z/data=!4m9!3m8!1s0x31752f60ead03083:0xec26460e6d073657!5m2!4m1!1i2!8m2!3d10.7824943!4d106.7049544!16s%2Fg%2F11sss8rgn8?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://grandfresa-saigon.sotetsu-hotels.com/en/facilities/",
+                "kind": "booking"
+              }
+            ],
+            "latitude": 10.7824943,
+            "longitude": 106.7049544,
+            "address": "8 Lý Tự Trọng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "swimming",
+              "fitness_training"
+            ],
+            "facilities": [
+              "free_wifi",
+              "water_purification_system",
+              "keycard_access",
+              "self_check_in",
+              "self_service_lockers",
+              "meeting_rooms",
+              "rooftop_pool",
+              "gym",
+              "free_parking",
+              "parking",
+              "air_conditioning",
+              "wheelchair_accessible",
+              "swimming_pool"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                "currency_code": "VND",
+                "amount": 6100000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "non_smoking",
+                    "city_view",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 23.0,
+                  "room_id": "9632a317fb575fddbacf9adf0597706d",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.9,
+                "scale": 5,
+                "review_count": 1002,
+                "source_url": "https://www.google.com/maps?cid=17016365269838673495&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 4,
+              "status": "text_mention",
+              "source_url": "https://sotetsu-grand-fresa-saigon.hochiminhhotels.com/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregators describe Sotetsu Grand Fresa Saigon, 8 Ly Tu Trong, as 4-star."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: rooftop_pool, swimming_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: free_parking, parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "xe_lan",
+                "relation": "D",
+                "evidence": "facilities: wheelchair_accessible",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+              "currency_code": "VND",
+              "amount": 6100000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "private_bathroom",
+                  "air_conditioning",
+                  "free_wifi",
+                  "non_smoking",
+                  "city_view",
+                  "hair_dryer"
+                ],
+                "area_m2": 23.0,
+                "room_id": "9632a317fb575fddbacf9adf0597706d",
+                "labels": [
+                  {
+                    "tag": "view_thanh_pho",
+                    "relation": "D",
+                    "evidence": "room.facilities: city_view",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                "currency_code": "VND",
+                "amount": 6100000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "non_smoking",
+                    "city_view",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 23.0,
+                  "room_id": "9632a317fb575fddbacf9adf0597706d",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "66265a708e17327be6206535",
+            "canonical_name": "The Concept Hotel HCMC - City Center",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "The Concept Hotel HCMC – City Center nằm tại 160Bis Bùi Thị Xuân, gần phố Bùi Viện và công viên 23 Tháng 9. Khách sạn có các loại phòng giường Queen, phòng Twin, phòng đôi cao cấp và suite, với máy lạnh, TV thông minh, Wi-Fi và phòng tắm riêng. Du khách có thể sử dụng phòng tập miễn phí, khu giặt đồ, thang máy và dịch vụ giữ hành lý. Lễ tân trực 24 giờ để hỗ trợ nhận phòng và các nhu cầu lưu trú. Khách sạn phù hợp cho việc khám phá các hàng quán và địa điểm tham quan ở khu trung tâm.",
+            "phone": "0392025070",
+            "links": [
+              {
+                "url": "https://www.trip.com/hotels/ho-chi-minh-city-hotel-detail-117484641/the-concept-hotel-hcmc-city-center/",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.booking.com/hotel/vn/the-concept-city-center.html",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/maps/dir//The+Concept+Hotel+HCMC+-+City+Center,+160Bis+B%C3%B9i+Th%E1%BB%8B+Xu%C3%A2n,+B%E1%BA%BFn+Th%C3%A0nh,+H%E1%BB%93+Ch%C3%AD+Minh+700000,+Vietnam/@10.7685568,106.6869903,17z/data=!4m19!1m10!3m9!1s0x31752f22a394b22f:0x50408dfcf6aa777c!2sThe+Concept+Hotel+HCMC+-+City+Center!5m2!4m1!1i2!8m2!3d10.7685568!4d106.6869903!16s%2Fg%2F11vr9nn_dp!4m7!1m0!1m5!1m1!1s0x31752f22a394b22f:0x50408dfcf6aa777c!2m2!1d106.6869756!2d10.7685755?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7685568,
+            "longitude": 106.6869903,
+            "address": "160Bis Bùi Thị Xuân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "hotel_stay",
+              "gym_workout",
+              "city_exploration"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "private_bathroom",
+              "television",
+              "gym",
+              "guest_laundry",
+              "elevator",
+              "luggage_storage",
+              "24_hour_front_desk",
+              "room_service"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1576967,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 23.0,
+                  "room_id": "6cb7860b80895d2eb86751470e970ef4",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Standard Queen Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1576967,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 23.0,
+                  "room_id": "56732c333d595f3dbb15e32802222c50",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Queen Suite. Diện tích 26 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1663659,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "4fcb0774dd915e3a9e8876255834f344",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "King Suite. Diện tích 26 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1750609,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "c48a599ab40c52e3b7437d6f7ae27c5c",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Suite with Hot Tub. Diện tích 32 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1967855,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "hot_tub",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 32.0,
+                  "room_id": "b7636763ed7153b69d503879eaf74d11",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Deluxe King Suite. Diện tích 28 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2097893,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 28.0,
+                  "room_id": "27a471066215546a9d4738a4020de3c3",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "trip_com",
+                "via": null,
+                "score": 8.6,
+                "scale": 10,
+                "review_count": 120,
+                "source_url": "https://www.trip.com/hotels/ho-chi-minh-city-hotel-detail-117484641/the-concept-hotel-hcmc-city-center/",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.8,
+                "scale": 5,
+                "review_count": 1113,
+                "source_url": "https://www.google.com/maps?cid=5782778039153358716&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 4,
+              "status": "text_mention",
+              "source_url": "https://the-concept-hotel-hcmc-city-center.hochiminhhotels.com/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Page dated Oct 2026 describes The Concept Hotel HCMC City Center on Bui Thi Xuan as 4-star; Momondo agrees."
+            },
+            "labels": [
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "thang_may",
+                "relation": "D",
+                "evidence": "facilities: elevator",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 1576967.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "private_bathroom",
+                  "air_conditioning",
+                  "free_wifi",
+                  "television",
+                  "soundproof_rooms",
+                  "minibar",
+                  "city_view"
+                ],
+                "area_m2": 23.0,
+                "room_id": "6cb7860b80895d2eb86751470e970ef4",
+                "labels": [
+                  {
+                    "tag": "view_thanh_pho",
+                    "relation": "D",
+                    "evidence": "room.facilities: city_view",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1576967.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 23.0,
+                  "room_id": "6cb7860b80895d2eb86751470e970ef4",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Standard Queen Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1576967.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 23.0,
+                  "room_id": "56732c333d595f3dbb15e32802222c50",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Queen Suite. Diện tích 26 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1663659.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "4fcb0774dd915e3a9e8876255834f344",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "King Suite. Diện tích 26 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1750609.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "c48a599ab40c52e3b7437d6f7ae27c5c",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Suite with Hot Tub. Diện tích 32 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1967855.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "hot_tub",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 32.0,
+                  "room_id": "b7636763ed7153b69d503879eaf74d11",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Deluxe King Suite. Diện tích 28 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2097893.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "soundproof_rooms",
+                    "minibar",
+                    "city_view"
+                  ],
+                  "area_m2": 28.0,
+                  "room_id": "27a471066215546a9d4738a4020de3c3",
+                  "labels": [
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Sotetsu Grand Fresa Saigon\n\nSotetsu Grand Fresa Saigon có Wi-Fi, hệ thống lọc nước toàn khách sạn và khóa thẻ không tiếp xúc. Khách có thể dùng máy tự nhận/trả phòng, tủ gửi hành lý miễn phí, phòng họp, hồ bơi sân thượng và phòng tập.\n\n- **Giá tham khảo:** 6,100,000 VND/phòng/đêm — Premier Double Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.\n\n- **Địa chỉ:** 8 Lý Tự Trọng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.9/5 (1,002 đánh giá)\n\n- **Điện thoại:** 02835352840\n\n### 2. The Concept Hotel HCMC - City Center\n\nThe Concept Hotel HCMC – City Center nằm tại 160Bis Bùi Thị Xuân, gần phố Bùi Viện và công viên 23 Tháng 9. Du khách có thể sử dụng phòng tập miễn phí, khu giẺt đồ, thang máy và dỌh vụ giữ hành lý.\n\n- **Giá tham khảo:** 1,576,967 VND/phòng/đêm — Standard Twin Room. Diện tích 23 m². Giường: 2 giường đơn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,576,967 VND/phòng/đêm — Standard Queen Room. Diện tích 23 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,663,659 VND/phòng/đêm — Queen Suite. Diện tích 26 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,750,609 VND/phòng/đêm — King Suite. Diện tích 26 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,967,855 VND/phòng/đêm — Suite with Hot Tub. Diện tích 32 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 2,097,893 VND/phòng/đêm — Deluxe King Suite. Diện tích 28 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 160Bis Bùi Thị Xuân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** trip_com: 8.6/10 (120 đánh giá); google_maps: 4.8/5 (1,113 đánh giá)\n\n- **Điện thoại:** 0392025070"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "dich_vu_giat_do",
+                "giu_hanh_ly"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "any"
+            },
+            "location": null,
+            "text_query": null,
+            "time": null,
+            "cost": null,
+            "hotel_star": {
+              "min": 4.0,
+              "max": 4.0
+            },
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": false,
+    "reason": "Trong mô tả của The Concept Hotel HCMC - City Center, câu 'Du khách có thể sử dụng phòng tập miễn phí, khu giẺt đồ, thang máy và dỌh vụ giữ hành lý.' có lỗi chính tả ('giẺt đồ', 'dỌh vụ'), không khớp với dữ liệu gốc ('khu giặt đồ', 'dịch vụ giữ hành lý').",
+    "claims": [
+      {
+        "quote": "Sotetsu Grand Fresa Saigon có Wi-Fi, hệ thống lọc nước toàn khách sạn và khóa thẻ không tiếp xúc.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Khách có thể dùng máy tự nhận/trả phòng, tủ gửi hành lý miễn phí, phòng họp, hồ bơi sân thượng và phòng tập.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "6,100,000 VND/phòng/đêm — Premier Double Room.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Diện tích 23 m².",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Giường: 1 giường đôi.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Gói dành cho 2 người.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Chưa bao gồm thuế và phí.",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "8 Lý Tự Trọng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "google_maps: 4.9/5 (1,002 đánh giá)",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "02835352840",
+        "supported": true,
+        "evidence_id": "64c63fbb43cb1a0052c340b4"
+      },
+      {
+        "quote": "The Concept Hotel HCMC – City Center nằm tại 160Bis Bùi Thị Xuân, gần phố Bùi Viện và công viên 23 Tháng 9.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "Du khách có thể sử dụng phòng tập miễn phí, khu giẺt đồ, thang máy và dỌh vụ giữ hành lý.",
+        "supported": false,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "1,576,967 VND/phòng/đêm — Standard Twin Room.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "1,576,967 VND/phòng/đêm — Standard Queen Room.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "1,663,659 VND/phòng/đêm — Queen Suite.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "1,750,609 VND/phòng/đêm — King Suite.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "1,967,855 VND/phòng/đêm — Suite with Hot Tub.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "2,097,893 VND/phòng/đêm — Deluxe King Suite.",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "160Bis Bùi Thị Xuân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "trip_com: 8.6/10 (120 đánh giá); google_maps: 4.8/5 (1,113 đánh giá)",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      },
+      {
+        "quote": "0392025070",
+        "supported": true,
+        "evidence_id": "66265a708e17327be6206535"
+      }
+    ],
+    "review_id": "1c9e6c83b88b2ff9b905d4f24971c46da47f2fdb044edbd23315c7c455f44cc8"
+  },
+  "score": {
+    "case_id": "single_023",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "hotel_star": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "64c63fbb43cb1a0052c340b4",
+          "name": "Sotetsu Grand Fresa Saigon",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "hotel_star": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "66265a708e17327be6206535",
+          "name": "The Concept Hotel HCMC - City Center",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "hotel_star": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": false,
+      "answer_correctness": 0,
+      "groundedness": 0.9583333333333334,
+      "claims": 24,
+      "unsupported_claims": 1
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

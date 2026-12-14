@@ -1,0 +1,3299 @@
+{
+  "case": {
+    "case_id": "single_080",
+    "agent": "planning",
+    "difficulty": "easy",
+    "query": "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 3 người lớn. Ghé ít nhất một ngôi chùa. Ngày 1 về muộn nhất lúc 20:00.",
+    "features": [
+      "count",
+      "day_window"
+    ],
+    "condition_count": 2
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "planning",
+        "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 3 người lớn. Ghé ít nhất một ngôi chùa. Ngày 1 về muộn nhất lúc 20:00.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "planning",
+      "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 3 người lớn. Ghé ít nhất một ngôi chùa. Ngày 1 về muộn nhất lúc 20:00.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "answer": "**Chuyến trong ngày, không xếp khách sạn.**\n\n### Ngày 1 — Thứ Năm\n- 09:00 rời điểm xuất phát\n- 09:07–15:37 **Đầm Sen – Công viên Văn hóa và Công viên Nước** — combo 2 khu 1.170.000đ (vào khu khô và khu nước); ăn trưa trong khu\n- 15:52–17:08 **Chùa Giác Lâm** (đi xe 8 phút) — miễn phí\n- 17:18–18:18 Ăn tối: **KFC - Ngô Gia Tự** (đi xe 10 phút) — gà rán, món khô, khoảng 177.000đ cho cả đoàn\n- 18:30–20:00 **Chợ hoa Hồ Thị Kỷ** (đi xe 5 phút) — miễn phí\n- 20:00 về kết thúc\n\n**Chi phí ước tính cho cả đoàn:** tổng 2.195.226đ (khách sạn 0đ, vé 1.170.000đ, ăn uống 910.500đ, xe 114.726đ).\n\n**Kiểm tra yêu cầu**\n- Đạt: “Ghé ít nhất một ngôi chùa.” — Chùa Giác Lâm\n- Đạt: “Ngày 1 về muộn nhất lúc 20:00.”\n\n**Phương án khác:** Đầm Sen – Công viên Văn hóa và Công viên Nước, Dinh Độc Lập, Chùa Phổ Quang - Huỳnh Lan Khanh — tổng 2.814.971đ (+619.745đ).\n\n_Giờ đi lại là ước tính; giá lấy từ dữ liệu tham khảo, chưa kiểm tra chỗ trống thực tế._",
+        "planning_status": "complete",
+        "plan": {
+          "status": "FEASIBLE",
+          "solver_seconds": 20.11,
+          "objective": 48663.0,
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "weekday": "thursday",
+              "leave": 540,
+              "return": 1200,
+              "return_travel_minutes": 0,
+              "return_fare_vnd": 0,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "aae40b2e3bbdc90b54f577e8",
+                  "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+                  "arrival": 540,
+                  "start": 547,
+                  "end": 937,
+                  "duration": 390,
+                  "travel_minutes": 0,
+                  "travel_km": 0.0,
+                  "fare_vnd": 0,
+                  "wait_minutes": 0,
+                  "ticket_variant": "combo_2_khu",
+                  "ticket_covers": [
+                    "khu_kho",
+                    "khu_nuoc"
+                  ],
+                  "cost_vnd": 1170000,
+                  "max_person_vnd": 390000,
+                  "estimate": false,
+                  "quality": 88.46,
+                  "onsite_meals": [
+                    "lunch"
+                  ],
+                  "onsite_cost_vnd": 733500
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "name": "Chùa Giác Lâm",
+                  "arrival": 945,
+                  "start": 952,
+                  "end": 1028,
+                  "duration": 76,
+                  "travel_minutes": 8,
+                  "travel_km": 2.43,
+                  "fare_vnd": 32695,
+                  "wait_minutes": 0,
+                  "ticket_variant": null,
+                  "ticket_covers": [],
+                  "cost_vnd": 0,
+                  "max_person_vnd": 0,
+                  "estimate": false,
+                  "quality": 83.07,
+                  "onsite_meals": [],
+                  "onsite_cost_vnd": 0
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1afa71d4c0993513ea19c0",
+                  "name": "KFC - Ngô Gia Tự",
+                  "arrival": 1038,
+                  "start": 1038,
+                  "end": 1098,
+                  "duration": 60,
+                  "travel_minutes": 10,
+                  "travel_km": 4.555,
+                  "fare_vnd": 53558,
+                  "wait_minutes": 0,
+                  "cost_vnd": 177000,
+                  "dish_tags": [
+                    "gà rán",
+                    "món khô"
+                  ],
+                  "quality": 87.12
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "251853307634d7d0bd48c74e",
+                  "name": "Chợ hoa Hồ Thị Kỷ",
+                  "arrival": 1103,
+                  "start": 1110,
+                  "end": 1200,
+                  "duration": 90,
+                  "travel_minutes": 5,
+                  "travel_km": 0.462,
+                  "fare_vnd": 28473,
+                  "wait_minutes": 0,
+                  "ticket_variant": null,
+                  "ticket_covers": [],
+                  "cost_vnd": 0,
+                  "max_person_vnd": 0,
+                  "estimate": false,
+                  "quality": 84.54,
+                  "onsite_meals": [],
+                  "onsite_cost_vnd": 0
+                }
+              ],
+              "missing_meals": []
+            }
+          ],
+          "costs": {
+            "hotel": 0,
+            "tickets": 1170000,
+            "food": 910500,
+            "transport": 114726,
+            "total": 2195226
+          },
+          "violated": []
+        },
+        "dependency_events": [
+          {
+            "kind": "sight",
+            "start": 547,
+            "end": 937,
+            "ticket_variant": "combo_2_khu",
+            "ticket_covers": [
+              "khu_kho",
+              "khu_nuoc"
+            ],
+            "cost_vnd": 1170000,
+            "day": 1,
+            "weekday": "thursday",
+            "poi": {
+              "_id": "aae40b2e3bbdc90b54f577e8",
+              "canonical_name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+              "category": "amusement_park",
+              "family": [
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Đầm Sen là điểm trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen tại khu vực đường Hòa Bình, TP.HCM. Phạm vi hồ sơ gồm cả hai công viên theo sản phẩm vé combo “1 Điểm Đến – 2 Công Viên”. Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung và các chương trình biểu diễn theo lịch; khu nước có hồ tạo sóng, hồ thiếu nhi, dòng sông lơ đãng và các đường trượt nước. Thời lượng 5–8 giờ dành cho trải nghiệm kết hợp, gồm vui chơi, đi lại giữa các khu, nghỉ ngơi, chụp ảnh và ăn nội khu khi trùng khung bữa.\n\nGiá mặc định sử dụng vé combo hai công viên cho khách cao trên 1,4 m; vé riêng khu nước và vé trẻ em được lưu thành các lựa chọn khác. Các trò chơi áp dụng điều kiện chiều cao, sức khỏe và an toàn; vé combo không mặc định bao gồm mọi dịch vụ phụ, xe điện hoặc trò chơi liên doanh. Giờ hoạt động và lịch biểu diễn của từng công viên cần được đối chiếu khi sử dụng. Lịch giờ phục vụ trong hồ sơ dùng khung của khu nước để bố trí chuyến kết hợp; khu nước nghỉ thứ Ba, ngừng trò chơi lúc 17:30 và ngừng bán vé lúc 16:30.",
+              "phone": "02838588418",
+              "links": [
+                {
+                  "url": "https://damsenwaterpark.com.vn/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/gio-hoat-dong-dam-sen-nuoc/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/gioi-thieu/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.7686947,
+              "longitude": 106.6361507,
+              "address": "3 Hòa Bình, Phường Bình Thới, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Bình Thới",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "water_slides",
+                "swimming",
+                "wave_pool",
+                "family_entertainment",
+                "amusement_rides",
+                "aquarium_visit",
+                "live_performances"
+              ],
+              "facilities": [
+                "water_slides",
+                "wave_pool",
+                "children_pool",
+                "lazy_river"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "08:30",
+                    "closes_at": "18:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Theo website chính thức: vé khu nước cho khách cao từ 0,8 đến 1,4 m.",
+                  "currency_code": "VND",
+                  "amount": 180000,
+                  "range": null,
+                  "unit": "person",
+                  "min_height_cm": 80,
+                  "max_height_cm": 140,
+                  "variant": "khu_nuoc",
+                  "covers": [
+                    "khu_nuoc"
+                  ],
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Theo website chính thức: trẻ dưới 0,8 m miễn vé, đi cùng người lớn có vé hợp lệ.",
+                  "currency_code": "VND",
+                  "amount": 0,
+                  "range": null,
+                  "unit": "person",
+                  "max_height_cm": 80,
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Theo website chính thức: combo hai công viên, khách cao từ 0,8 đến 1,4 m.",
+                  "currency_code": "VND",
+                  "amount": 320000,
+                  "range": null,
+                  "unit": "person",
+                  "min_height_cm": 80,
+                  "max_height_cm": 140,
+                  "variant": "combo_2_khu",
+                  "covers": [
+                    "khu_nuoc",
+                    "khu_kho"
+                  ],
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé khách lẻ Công viên nước Đầm Sen cho khách cao trên 1,4 m, trọn gói trò chơi nước cả ngày, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 220000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "khu_nuoc",
+                  "covers": [
+                    "khu_nuoc"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                  "retrieved_at": "2026-11-25"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 160000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "khu_kho",
+                  "covers": [
+                    "khu_kho"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenpark.vn/",
+                  "retrieved_at": "2026-11-25"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé 1 điểm đến 2 công viên (Nước + Văn hóa Đầm Sen), khách cao trên 1,4 m, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 390000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "combo_2_khu",
+                  "covers": [
+                    "khu_nuoc",
+                    "khu_kho"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                  "retrieved_at": "2026-11-25"
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.3,
+                  "scale": 5,
+                  "review_count": 36066,
+                  "source_url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                  "retrieved_at": "2026-10-26"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 300,
+                "max_minutes": 480,
+                "basis": "source_informed_project_total_estimate",
+                "scope": "Trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen theo vé combo hai công viên; 5–8 giờ là khoảng thời lượng ước lượng của dự án.; ngoại lệ: onsite_meals_when_window_overlaps",
+                "source_urls": [
+                  "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                  "https://damsenpark.vn/",
+                  "https://damsenwaterpark.com.vn/"
+                ],
+                "reviewed_at": "2026-11-13",
+                "reviewed_by": "llm_web_research",
+                "by_variant": {
+                  "khu_nuoc": {
+                    "min_minutes": 180,
+                    "max_minutes": 300
+                  },
+                  "khu_kho": {
+                    "min_minutes": 180,
+                    "max_minutes": 300
+                  }
+                }
+              },
+              "onsite_dining": {
+                "meal_periods": [
+                  "lunch"
+                ],
+                "cost_per_person_vnd": {
+                  "min_amount": 240000,
+                  "max_amount": 249000
+                },
+                "cost_source_url": "https://damsenpark.vn/",
+                "approved_by": "user",
+                "note": "Buffet nhà hàng Thủy Tạ (người lớn >1,4 m): 240.000đ mua tại nhà hàng, 249.000đ mua kèm vé cổng; ngoài ra có món ăn đường phố trong công viên chưa có giá.",
+                "dish_tags": []
+              },
+              "labels": [
+                {
+                  "tag": "cong_vien_nuoc",
+                  "relation": "D",
+                  "evidence": "các đường trượt nước",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "ngoai_troi",
+                  "relation": "D",
+                  "evidence": "khu nước có hồ tạo sóng, hồ thiếu nhi",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "khu_vui_choi",
+                  "relation": "S",
+                  "evidence": "Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "phu_hop_tre_em",
+                  "relation": "S",
+                  "evidence": "hồ thiếu nhi",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "dia_diem_bieu_tuong",
+                  "relation": "D",
+                  "evidence": "Điểm vui chơi quy mô thành phố, có hai công viên với trải nghiệm riêng và hơn 36.000 lượt đánh giá trong một nguồn lưu ở hồ sơ.",
+                  "source": "description_rule"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "lunch",
+            "day": 1,
+            "weekday": "thursday",
+            "poi": {
+              "_id": "aae40b2e3bbdc90b54f577e8",
+              "canonical_name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+              "category": "amusement_park",
+              "family": [
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Đầm Sen là điểm trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen tại khu vực đường Hòa Bình, TP.HCM. Phạm vi hồ sơ gồm cả hai công viên theo sản phẩm vé combo “1 Điểm Đến – 2 Công Viên”. Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung và các chương trình biểu diễn theo lịch; khu nước có hồ tạo sóng, hồ thiếu nhi, dòng sông lơ đãng và các đường trượt nước. Thời lượng 5–8 giờ dành cho trải nghiệm kết hợp, gồm vui chơi, đi lại giữa các khu, nghỉ ngơi, chụp ảnh và ăn nội khu khi trùng khung bữa.\n\nGiá mặc định sử dụng vé combo hai công viên cho khách cao trên 1,4 m; vé riêng khu nước và vé trẻ em được lưu thành các lựa chọn khác. Các trò chơi áp dụng điều kiện chiều cao, sức khỏe và an toàn; vé combo không mặc định bao gồm mọi dịch vụ phụ, xe điện hoặc trò chơi liên doanh. Giờ hoạt động và lịch biểu diễn của từng công viên cần được đối chiếu khi sử dụng. Lịch giờ phục vụ trong hồ sơ dùng khung của khu nước để bố trí chuyến kết hợp; khu nước nghỉ thứ Ba, ngừng trò chơi lúc 17:30 và ngừng bán vé lúc 16:30.",
+              "phone": "02838588418",
+              "links": [
+                {
+                  "url": "https://damsenwaterpark.com.vn/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/gio-hoat-dong-dam-sen-nuoc/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/gioi-thieu/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.7686947,
+              "longitude": 106.6361507,
+              "address": "3 Hòa Bình, Phường Bình Thới, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Bình Thới",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "water_slides",
+                "swimming",
+                "wave_pool",
+                "family_entertainment",
+                "amusement_rides",
+                "aquarium_visit",
+                "live_performances"
+              ],
+              "facilities": [
+                "water_slides",
+                "wave_pool",
+                "children_pool",
+                "lazy_river"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "09:00",
+                    "closes_at": "18:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "08:30",
+                    "closes_at": "18:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Theo website chính thức: vé khu nước cho khách cao từ 0,8 đến 1,4 m.",
+                  "currency_code": "VND",
+                  "amount": 180000,
+                  "range": null,
+                  "unit": "person",
+                  "min_height_cm": 80,
+                  "max_height_cm": 140,
+                  "variant": "khu_nuoc",
+                  "covers": [
+                    "khu_nuoc"
+                  ],
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Theo website chính thức: trẻ dưới 0,8 m miễn vé, đi cùng người lớn có vé hợp lệ.",
+                  "currency_code": "VND",
+                  "amount": 0,
+                  "range": null,
+                  "unit": "person",
+                  "max_height_cm": 80,
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Theo website chính thức: combo hai công viên, khách cao từ 0,8 đến 1,4 m.",
+                  "currency_code": "VND",
+                  "amount": 320000,
+                  "range": null,
+                  "unit": "person",
+                  "min_height_cm": 80,
+                  "max_height_cm": 140,
+                  "variant": "combo_2_khu",
+                  "covers": [
+                    "khu_nuoc",
+                    "khu_kho"
+                  ],
+                  "audience": "child"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé khách lẻ Công viên nước Đầm Sen cho khách cao trên 1,4 m, trọn gói trò chơi nước cả ngày, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 220000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "khu_nuoc",
+                  "covers": [
+                    "khu_nuoc"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                  "retrieved_at": "2026-11-25"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé tham quan Công viên Văn hóa Đầm Sen mua tại cổng, khách cao trên 1,4 m, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 160000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "khu_kho",
+                  "covers": [
+                    "khu_kho"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenpark.vn/",
+                  "retrieved_at": "2026-11-25"
+                },
+                {
+                  "type": "entrance",
+                  "description": "Vé 1 điểm đến 2 công viên (Nước + Văn hóa Đầm Sen), khách cao trên 1,4 m, mọi ngày.",
+                  "currency_code": "VND",
+                  "amount": 390000,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true,
+                  "variant": "combo_2_khu",
+                  "covers": [
+                    "khu_nuoc",
+                    "khu_kho"
+                  ],
+                  "min_height_cm": 140,
+                  "price_basis": "official_site",
+                  "source_url": "https://damsenwaterpark.com.vn/gia-ve-dam-sen-nuoc/",
+                  "retrieved_at": "2026-11-25"
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.3,
+                  "scale": 5,
+                  "review_count": 36066,
+                  "source_url": "https://www.google.com/maps?cid=15688581395936079051&hl=vi",
+                  "retrieved_at": "2026-10-26"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 300,
+                "max_minutes": 480,
+                "basis": "source_informed_project_total_estimate",
+                "scope": "Trải nghiệm kết hợp Công viên Văn hóa Đầm Sen và Công viên Nước Đầm Sen theo vé combo hai công viên; 5–8 giờ là khoảng thời lượng ước lượng của dự án.; ngoại lệ: onsite_meals_when_window_overlaps",
+                "source_urls": [
+                  "https://damsenwaterpark.com.vn/chinh-thuc-phat-hanh-ve-combo-1-diem-den-2-cong-vien-dam-sen-2026/",
+                  "https://damsenpark.vn/",
+                  "https://damsenwaterpark.com.vn/"
+                ],
+                "reviewed_at": "2026-11-13",
+                "reviewed_by": "llm_web_research",
+                "by_variant": {
+                  "khu_nuoc": {
+                    "min_minutes": 180,
+                    "max_minutes": 300
+                  },
+                  "khu_kho": {
+                    "min_minutes": 180,
+                    "max_minutes": 300
+                  }
+                }
+              },
+              "onsite_dining": {
+                "meal_periods": [
+                  "lunch"
+                ],
+                "cost_per_person_vnd": {
+                  "min_amount": 240000,
+                  "max_amount": 249000
+                },
+                "cost_source_url": "https://damsenpark.vn/",
+                "approved_by": "user",
+                "note": "Buffet nhà hàng Thủy Tạ (người lớn >1,4 m): 240.000đ mua tại nhà hàng, 249.000đ mua kèm vé cổng; ngoài ra có món ăn đường phố trong công viên chưa có giá.",
+                "dish_tags": []
+              },
+              "labels": [
+                {
+                  "tag": "cong_vien_nuoc",
+                  "relation": "D",
+                  "evidence": "các đường trượt nước",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "ngoai_troi",
+                  "relation": "D",
+                  "evidence": "khu nước có hồ tạo sóng, hồ thiếu nhi",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "khu_vui_choi",
+                  "relation": "S",
+                  "evidence": "Khu văn hóa có trò chơi trên cạn, cảnh quan, thủy cung",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "phu_hop_tre_em",
+                  "relation": "S",
+                  "evidence": "hồ thiếu nhi",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "dia_diem_bieu_tuong",
+                  "relation": "D",
+                  "evidence": "Điểm vui chơi quy mô thành phố, có hai công viên với trải nghiệm riêng và hơn 36.000 lượt đánh giá trong một nguồn lưu ở hồ sơ.",
+                  "source": "description_rule"
+                }
+              ]
+            },
+            "onsite": true
+          },
+          {
+            "kind": "sight",
+            "start": 952,
+            "end": 1028,
+            "ticket_variant": null,
+            "ticket_covers": [],
+            "cost_vnd": 0,
+            "day": 1,
+            "weekday": "thursday",
+            "poi": {
+              "_id": "4dfa0f8a8130130a73b69168",
+              "canonical_name": "Chùa Giác Lâm",
+              "category": "buddhist_temple",
+              "family": [
+                "culture_heritage",
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Chùa Giác Lâm được xây dựng năm 1744 và là một di tích Phật giáo lâu đời tại Thành phố Hồ Chí Minh. Quần thể có chính điện, giảng đường, nhà trai, khu tháp tổ và bảo tháp nhiều tầng. Kiến trúc chữ Tam, các tượng thờ và chi tiết chạm khắc gỗ là những điểm đáng tìm hiểu trong chuyến tham quan. Chùa được công nhận di tích lịch sử – văn hóa quốc gia năm 1988. Du khách có thể chiêm bái và ngắm kiến trúc, lưu ý lịch nghỉ trưa và xin phép trước khi chụp ảnh trong điện thờ.\n\nVới niên đại từ thế kỷ XVIII, Giác Lâm giúp giải thích sự hình thành các tổ đình Phật giáo ở vùng Gia Định. Hệ thống tượng, hoành phi, câu đối và kết cấu gỗ cung cấp tư liệu về mỹ thuật thờ tự, trong khi các khu tháp tổ ghi nhớ những thế hệ trụ trì. Cách bố trí các nếp nhà nối tiếp nhau khác với mô hình chùa cao tầng hiện đại, làm rõ đặc điểm kiến trúc chùa Nam Bộ. Giá trị của nơi này nằm ở cả dòng truyền thừa, hiện vật và không gian kiến trúc.",
+              "phone": null,
+              "links": [
+                {
+                  "url": "https://www.google.com/maps/place/Giac+Lam+Buddhist+Temple/@10.7731837,106.6454665,17z/data=!4m6!3m5!1s0x31752eb90706b8c1:0x2effe0e170ac0aff!8m2!3d10.7787071!4d106.6491914!16s%2Fm%2F0417cjk?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://www.vietnam-pagodas.com/vi/chua/chua-giac-lam",
+                  "kind": "booking"
+                },
+                {
+                  "url": "https://ghiensaigon.com/chua-giac-lam/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://rungphobien.io.vn/diem-den/chua-giac-lam/",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=25",
+                  "kind": "other"
+                },
+                {
+                  "url": "https://www.google.com/maps?cid=3386672703668488959&hl=vi",
+                  "kind": "map"
+                }
+              ],
+              "latitude": 10.7787071,
+              "longitude": 106.6491914,
+              "address": "565 Lạc Long Quân, Phường Bảy Hiền, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Bảy Hiền",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "buddhist_worship",
+                "heritage_visit",
+                "architecture_viewing",
+                "buddhist_art_viewing"
+              ],
+              "facilities": [
+                "wheelchair_accessible_entrance",
+                "wheelchair_accessible_parking",
+                "toilets",
+                "main_worship_hall",
+                "dhamma_hall"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "06:30",
+                    "closes_at": "12:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "13:30",
+                    "closes_at": "20:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Vé tham quan chùa: miễn phí theo Rừng Phố Biển.",
+                  "currency_code": "VND",
+                  "amount": 0,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.6,
+                  "scale": 5,
+                  "review_count": 2885,
+                  "source_url": "https://www.google.com/maps?cid=3386672703668488959&hl=vi",
+                  "retrieved_at": "2026-10-25"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 75,
+                "max_minutes": 150,
+                "basis": "source_informed_total_estimate",
+                "scope": null,
+                "source_urls": [
+                  "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/giac-lam-pagoda-13591852"
+                ],
+                "reviewed_at": "2026-11-02",
+                "reviewed_by": "human"
+              },
+              "labels": [
+                {
+                  "tag": "chua",
+                  "relation": "D",
+                  "evidence": "Chùa Giác Lâm được xây dựng năm 1744",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "kien_truc_co",
+                  "relation": "S",
+                  "evidence": "Kiến trúc chữ Tam, các tượng thờ và chi tiết chạm khắc gỗ",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "di_tich_lich_su",
+                  "relation": "S",
+                  "evidence": "là một di tích Phật giáo lâu đời",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "ngoai_troi",
+                  "relation": "D",
+                  "evidence": "Cách bố trí các nếp nhà nối tiếp nhau",
+                  "source": "llm_offline"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "dinner",
+            "start": 1038,
+            "end": 1098,
+            "dish_tags": [
+              "gà rán",
+              "món khô"
+            ],
+            "cost_vnd": 177000,
+            "day": 1,
+            "weekday": "thursday",
+            "poi": {
+              "_id": "4e1afa71d4c0993513ea19c0",
+              "canonical_name": "KFC - Ngô Gia Tự",
+              "category": "fast_food_restaurant",
+              "family": [
+                "food_drink"
+              ],
+              "planning_role": "food",
+              "description": "KFC Ngô Gia Tự phục vụ gà rán, các phần ăn kết hợp và món ăn kèm. Cửa hàng nằm tại số 1–3 Ngô Gia Tự, khu vực Quận 10, có Wi-Fi cho khách. Đây là lựa chọn cho bữa ăn nhanh trong lúc di chuyển hoặc mua sắm quanh khu vực. Khoảng giá ăn uống tham khảo trên Foody là 30.000–88.000 đồng.",
+              "phone": null,
+              "links": [
+                {
+                  "url": "https://kfcvietnam.com.vn/",
+                  "kind": "official"
+                },
+                {
+                  "url": "https://www.google.com/maps/place/KFC+Ng%C3%B4+Gia+T%E1%BB%B1/@10.7675201,106.6742545,17z/data=!4m6!3m5!1s0x31752f12c1785557:0xb1e28f74e8252588!8m2!3d10.7672778!4d106.674303!16s%2Fg%2F11h3tgnnmd?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://www.foody.vn/ho-chi-minh/kfc-ngo-gia-tu",
+                  "kind": "review"
+                },
+                {
+                  "url": "https://tuyendung.kfcvietnam.com.vn/kfc-ngo-gia-tu-28",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.7672778,
+              "longitude": 106.674303,
+              "address": "1–3 Ngô Gia Tự, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": null,
+              "district": "Quận 10",
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "fast_food_dining"
+              ],
+              "facilities": [
+                "free_wifi",
+                "takeaway",
+                "dine_in"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "09:00",
+                    "closes_at": "22:00"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "food_item",
+                  "description": "Khoảng giá ăn uống do Foody công bố",
+                  "currency_code": "VND",
+                  "amount": null,
+                  "range": {
+                    "min_amount": 30000,
+                    "max_amount": 88000
+                  }
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.5,
+                  "scale": 5,
+                  "review_count": 2363,
+                  "source_url": "https://www.google.com/maps/place/KFC+Ng%C3%B4+Gia+T%E1%BB%B1/@10.7672778,106.674303,17z/data=!3m1!4b1!4m6!3m5!1s0x31752f12c1785557:0xb1e28f74e8252588!8m2!3d10.7672778!4d106.674303!16s%2Fg%2F11h3tgnnmd?hl=vi&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+                  "retrieved_at": "2026-10-22"
+                }
+              ],
+              "dining": {
+                "serves_main_meal": true,
+                "dish_tags": [
+                  {
+                    "tag": "gà rán",
+                    "evidence": "phục vụ gà rán, các phần ăn kết hợp",
+                    "source": "description"
+                  },
+                  {
+                    "tag": "món khô",
+                    "evidence": "phục vụ gà rán, các phần ăn kết hợp",
+                    "source": "catalogue_review_20261214"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "sight",
+            "start": 1110,
+            "end": 1200,
+            "ticket_variant": null,
+            "ticket_covers": [],
+            "cost_vnd": 0,
+            "day": 1,
+            "weekday": "thursday",
+            "poi": {
+              "_id": "251853307634d7d0bd48c74e",
+              "canonical_name": "Chợ hoa Hồ Thị Kỷ",
+              "category": "flower_market",
+              "family": [
+                "shopping_local_life",
+                "attractions_entertainment"
+              ],
+              "planning_role": "sightseeing",
+              "description": "Chợ hoa Hồ Thị Kỷ nằm trong mạng hẻm quanh đường Hồ Thị Kỷ, gần Lê Hồng Phong, thuộc Quận 10 cũ. Đây là nơi tập trung hoạt động bán hoa với nhiều nhóm sản phẩm như hoa hồng, cẩm tú cầu, hoa trang trí và nguyên liệu cắm hoa. Những bó hoa được phân loại, đóng gói và chuyển đi tạo nên cảnh quan thương mại có màu sắc và nhịp hoạt động riêng.\n\nBên cạnh hoa, khu vực còn được biết đến qua các hàng ăn trong hẻm, với món Việt và một số món mang ảnh hưởng ẩm thực Campuchia, như bún num bò chóc hoặc bò nướng sả. Hai lớp trải nghiệm này cần được phân biệt: chợ hoa phục vụ hoạt động mua bán hoa, còn khu ăn uống là các hàng quán xung quanh. Khi thuyết minh có thể kể về sự kết hợp giữa thương mại chuyên ngành và đời sống ẩm thực trong không gian hẻm Sài Gòn. Hoạt động của hoa và hàng ăn không cùng một lịch; không suy từ chợ hoa giao thương về đêm rằng mọi quán ăn mở suốt ngày.",
+              "phone": null,
+              "links": [
+                {
+                  "url": "https://www.google.com/maps?cid=9847044473358350069&hl=vi",
+                  "kind": "map"
+                },
+                {
+                  "url": "https://www.vietnamairlines.com/th/vi/plan-book/travel/travel-guide/cho-ho-thi-ky",
+                  "kind": "other"
+                }
+              ],
+              "latitude": 10.7653897,
+              "longitude": 106.67700509999999,
+              "address": "Hẻm 52 Hồ Thị Kỷ, Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam",
+              "ward": "Phường Vườn Lài",
+              "district": null,
+              "city": "Ho Chi Minh City",
+              "activities": [
+                "flower_shopping",
+                "market_exploration",
+                "street_food_tasting",
+                "market_photography",
+                "local_culture_exploration"
+              ],
+              "facilities": [
+                "flower_stalls",
+                "street_food_stalls"
+              ],
+              "opening_hours": {
+                "weekly_periods": [
+                  {
+                    "day_of_week": "monday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "tuesday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "wednesday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "thursday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "friday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "saturday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  },
+                  {
+                    "day_of_week": "sunday",
+                    "opens_at": "00:00",
+                    "closes_at": "23:59"
+                  }
+                ],
+                "status": "source_listed",
+                "source_url": null,
+                "retrieved_at": null,
+                "notes": null
+              },
+              "costs": [
+                {
+                  "type": "entrance",
+                  "description": "Tham quan th?ng th??ng mi?n ph? theo quy ??c d? tr? c?a d? ?n do ng??i d?ng x?c nh?n; kh?ng bao g?m g?i xe, mua s?m, ?n u?ng, c?ng ??c hay d?ch v? ri?ng. ??y l? gi? ??nh c?a d? ?n, ch?a ph?i b?ng gi? ???c x?c minh t? ??n v? v?n h?nh.",
+                  "currency_code": "VND",
+                  "amount": 0,
+                  "range": null,
+                  "unit": "person",
+                  "is_default": true
+                }
+              ],
+              "rating": [
+                {
+                  "source": "google_maps",
+                  "via": null,
+                  "score": 4.4,
+                  "scale": 5,
+                  "review_count": 8457,
+                  "source_url": "https://www.google.com/maps?cid=9847044473358350069&hl=vi",
+                  "retrieved_at": "2026-10-25"
+                }
+              ],
+              "visit_duration": {
+                "min_minutes": 60,
+                "max_minutes": 120,
+                "basis": "source_informed_total_estimate",
+                "scope": null,
+                "source_urls": [
+                  "https://travelshelper.com/vietnam/ho-chi-minh-city/ho-thi-ky-flower-market/"
+                ],
+                "reviewed_at": "2026-11-02",
+                "reviewed_by": "human"
+              },
+              "labels": [
+                {
+                  "tag": "cho",
+                  "relation": "D",
+                  "evidence": "Chợ hoa Hồ Thị Kỷ nằm trong mạng hẻm quanh đường Hồ Thị Kỷ",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "ngoai_troi",
+                  "relation": "D",
+                  "evidence": "nằm trong mạng hẻm quanh đường Hồ Thị Kỷ",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "mua_sam_dia_phuong",
+                  "relation": "S",
+                  "evidence": "Đây là nơi tập trung hoạt động bán hoa",
+                  "source": "llm_offline"
+                },
+                {
+                  "tag": "am_thuc_duong_pho",
+                  "relation": "S",
+                  "evidence": "khu vực còn được biết đến qua các hàng ăn trong hẻm",
+                  "source": "llm_offline"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "spec.json": {
+        "spec": {
+          "core": {
+            "city": "TP.HCM",
+            "days": 1,
+            "start_weekday": "thursday",
+            "start_date": null,
+            "party": {
+              "adults": 3,
+              "children": [],
+              "seniors": 0,
+              "students": 0
+            },
+            "arrival_time": null,
+            "departure_time": null,
+            "day_start": null,
+            "day_end": null,
+            "pace": "normal"
+          },
+          "requirements": [
+            {
+              "id": "r1",
+              "kind": "hard",
+              "priority": 2,
+              "template": "count",
+              "params": {
+                "target": "sight",
+                "filter": {
+                  "tags": [
+                    "chua"
+                  ]
+                },
+                "scope": {},
+                "op": ">=",
+                "k": 1
+              },
+              "source_text": "Ghé ít nhất một ngôi chùa."
+            },
+            {
+              "id": "r2",
+              "kind": "hard",
+              "priority": 2,
+              "template": "day_window",
+              "params": {
+                "days": [
+                  1
+                ],
+                "leave_after": null,
+                "leave_before": null,
+                "return_before": "20:00"
+              },
+              "source_text": "Ngày 1 về muộn nhất lúc 20:00."
+            }
+          ],
+          "unsupported": [],
+          "ambiguities": [],
+          "ignored": [],
+          "missing": [],
+          "core_source_texts": [
+            "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 3 người lớn."
+          ],
+          "removed": []
+        },
+        "parsed": {
+          "core": {
+            "city": "TP.HCM",
+            "days": 1,
+            "start_weekday": "thursday",
+            "start_date": null,
+            "party": {
+              "adults": 3,
+              "children": [],
+              "seniors": 0,
+              "students": 0
+            },
+            "arrival_time": null,
+            "departure_time": null,
+            "day_start": null,
+            "day_end": null,
+            "pace": "normal"
+          },
+          "requirements": [
+            {
+              "id": "r1",
+              "kind": "hard",
+              "priority": 2,
+              "template": "count",
+              "params": {
+                "target": "sight",
+                "filter": {
+                  "tags": [
+                    "chua"
+                  ]
+                },
+                "scope": {},
+                "op": ">=",
+                "k": 1
+              },
+              "source_text": "Ghé ít nhất một ngôi chùa."
+            },
+            {
+              "id": "r2",
+              "kind": "hard",
+              "priority": 2,
+              "template": "day_window",
+              "params": {
+                "days": [
+                  1
+                ],
+                "leave_after": null,
+                "leave_before": null,
+                "return_before": "20:00"
+              },
+              "source_text": "Ngày 1 về muộn nhất lúc 20:00."
+            }
+          ],
+          "unsupported": [],
+          "ambiguities": [],
+          "ignored": [],
+          "missing": [],
+          "core_source_texts": [
+            "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 3 người lớn."
+          ],
+          "removed": []
+        },
+        "attempts": [
+          {
+            "raw": {
+              "core": {
+                "city": "TP.HCM",
+                "days": 1,
+                "start_weekday": "thursday",
+                "start_date": null,
+                "party": {
+                  "adults": 3,
+                  "children": [],
+                  "seniors": 0,
+                  "students": 0
+                },
+                "arrival_time": null,
+                "departure_time": null,
+                "day_start": null,
+                "day_end": null,
+                "pace": "normal"
+              },
+              "core_source_texts": [
+                "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 3 người lớn."
+              ],
+              "named_places": {},
+              "requirements": [
+                {
+                  "id": "r1",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "count",
+                  "params": {
+                    "target": "sight",
+                    "filter": {
+                      "tags": [
+                        "chua"
+                      ]
+                    },
+                    "scope": {},
+                    "op": ">=",
+                    "k": 1
+                  },
+                  "source_text": "Ghé ít nhất một ngôi chùa."
+                },
+                {
+                  "id": "r2",
+                  "kind": "hard",
+                  "priority": 2,
+                  "template": "day_window",
+                  "params": {
+                    "days": [
+                      1
+                    ],
+                    "leave_after": null,
+                    "leave_before": null,
+                    "return_before": "20:00"
+                  },
+                  "source_text": "Ngày 1 về muộn nhất lúc 20:00."
+                }
+              ],
+              "unsupported": [],
+              "ambiguities": [],
+              "removed": [],
+              "ignored": []
+            },
+            "errors": [],
+            "kind": "ok"
+          }
+        ]
+      },
+      "grounding.json": {
+        "days": [
+          {
+            "index": 1,
+            "weekday": "thursday",
+            "start": 540,
+            "end": 1200,
+            "meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_start": 540,
+            "base_end": 1260,
+            "env_meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_meals": [
+              "lunch",
+              "dinner"
+            ],
+            "base_env_meals": [
+              "lunch",
+              "dinner"
+            ]
+          }
+        ],
+        "travelers": 3,
+        "people": [
+          {
+            "kind": "adult"
+          },
+          {
+            "kind": "adult"
+          },
+          {
+            "kind": "adult"
+          }
+        ],
+        "resolved": {},
+        "unresolved": [],
+        "ambiguous": {},
+        "support": {
+          "r1": {
+            "template": "count",
+            "matching": 18,
+            "pool": 121
+          },
+          "r2": {
+            "template": "day_window"
+          }
+        },
+        "areas": {}
+      },
+      "candidates.json": {
+        "sights": [
+          "c4102ca2ccf2f265c2eeedf2",
+          "4e2114ec45dd950bb021fc70",
+          "4e86d208775b326975c83efe",
+          "658ef2da59df2b49ce177aa0",
+          "4dfa0f8a8130130a73b69168",
+          "4daaf6e28154abafc2b7d1b5",
+          "4c0f8100336220a1e7d0cd77",
+          "62a6f28df8f79c5a1f29c109",
+          "beaad0305b1e195180950d12",
+          "4f3001eee4b07ca317e1574d",
+          "504033a9e4b00690b9b4a20e",
+          "4dce3b56fa7664b7c6a2b79d",
+          "649bab8c5258a87e0607ddbe",
+          "4e0c5342aeb7af850d677a87",
+          "4c5247bf99ecc9b63c8ea55a",
+          "4b653c9af964a52015ea2ae3",
+          "5c4bb8657a0eff0032487a79",
+          "699afffb5923645a73146bda",
+          "2b16c808a5cc507c15db4751",
+          "5447fa544792d93be7a5f1d1",
+          "f773cfecd40f4e99c5146ea3",
+          "596a19277564f7435fcc10a6",
+          "8d027cb8c44e1933511db9aa",
+          "4e1d4de3b0fb93d2d0613a66",
+          "aae40b2e3bbdc90b54f577e8",
+          "4bb0afc2f964a520e6543ce3",
+          "39106c545339c434c95abaa3",
+          "4fb4ddffe282aad0e44b5313",
+          "7eca9635583347659215fa41",
+          "4c3c456e5418897cb2860803",
+          "4e95b612dab450040c6eb5ae",
+          "4e03f05ab61c7592ae6dfe15",
+          "4e842b5af790d5a6f97ee778",
+          "57c8e320498e17c45307cee1",
+          "4d5f661ad7206ea8449ce8f1",
+          "4bc13e4af8219c74c52eb310",
+          "0b1757f59a1b9a010628f093",
+          "752413b5d8cd43263ca52dbf",
+          "4cd9efab34bb8cfa3c7abbbf",
+          "4d46718d1911a093d37debd8",
+          "5690fd49498ee87ddde54d30",
+          "5c7d0c708194fc002ca7f1f6",
+          "251853307634d7d0bd48c74e",
+          "79a024f439317230416ec841",
+          "4d1ea29470ca60fc63c62b5e"
+        ],
+        "foods": [
+          "116dba49d9ec475461647a33",
+          "4c2ffa62a0ced13a7392116e",
+          "4c0e22efc700c9b6a755a3dd",
+          "4b9c9c1ff964a520a27236e3",
+          "4c0f7609336220a1fcc0cd77",
+          "4cbacc4890c9a143f4f590d6",
+          "4e159f37b61c42e7c54c7b01",
+          "4e1afa71d4c0993513ea19c0",
+          "4cbee541a0c4f04d2cb75131",
+          "4b5e7d71f964a520b49029e3",
+          "4e0ee9c562843e04afb020fe",
+          "6291bae8932ab55cf608fa16",
+          "4c0e47e2d64c0f4765e1275d",
+          "4d1c67418860a0932addba34",
+          "4e4fb955ae6051db8dcf6a9d",
+          "4cb870284c60a09339f138ca",
+          "4c282f1de19720a114a3f758",
+          "4d05aa8d26adb1f7820fd970",
+          "4e04a87852b1ec89863b6f4d",
+          "168027a50c2602852bc8fda6",
+          "4e05690ed1640223a48ff922",
+          "4e43d00252b18fcc79925a03",
+          "4c4596d3dcd61b8d5adc7c56",
+          "4ba5ec62f964a5207a2939e3",
+          "4bd43c5c77b29c74d8449282",
+          "4e1976ab88777e96477a5a2c",
+          "4e2bb4cd6284b96d7b86f0b5",
+          "badbda2baf96141298470db8",
+          "1971a82339e23b1515477f32",
+          "0b437c36304240aab2b7035a",
+          "4c02289c187ec928f0e3b37b",
+          "4be95cc39a54a593def40a11",
+          "4e0dfea81f6e9964ea1e450f",
+          "4e257e62d22df6f88879b52f",
+          "53dd74f84c5a523254753c69",
+          "1725727c0432a3ea0422e947",
+          "4cc41d853d7fa1cda2e0a95f",
+          "4c835b8e309aef3b296bc881",
+          "4e03099ad22d034599edb273",
+          "4ce47165637c6ea874755842",
+          "4cb71c8e64998cfac8a21aa2",
+          "4e3e92381495bf24a5e950fb",
+          "4b80c197f964a5205a8a30e3",
+          "4c471a8b0f5aa59397bb7c76",
+          "4c0112c19cf52d7fd19c14e7",
+          "4c515837d2a7c9b6649c0511",
+          "4c89bc3fe51e6dcb302563de",
+          "896de4f12b26ee4bf7a96498",
+          "5a0138b3898bdc1c0fa46c39",
+          "4e16e7d562e1ccb5024844d9",
+          "dd8b7e53c214eefca96acdf6",
+          "d4a0d5f2b246d09817a26a2b",
+          "4e2a542818a80bb0584ced1b",
+          "4e170a14ae60de5d28f7ea0f",
+          "13210df8a41345a8235857f4",
+          "4e1e733d1f6ee97064743510",
+          "4e192816d22d5122588adb64",
+          "e8b30e738672a009e99a1ee4",
+          "3f23d357f9c17c9664f73c69",
+          "39270493d2b40023c0b2298f",
+          "4e2fde8c7d8bf59d291aa8f5",
+          "60c4ce948b60b96ee489d485",
+          "84698964fd5b34305ec17638",
+          "4e00856d45dd1e4999dad5d0",
+          "4bf095c2f45ec928180a943c",
+          "4e426afd1838ada3db5c82b5",
+          "4cd6874294848cfadd8aedb1",
+          "4e106b911495c8d31bbd67f0",
+          "43fe068b8e0fa81e9b090257",
+          "4c8dc5fa5a329c74b5483312"
+        ],
+        "hotels": [],
+        "hotels_relaxed": false,
+        "food_violates": {},
+        "tickets": {
+          "0b1757f59a1b9a010628f093@1": [
+            {
+              "variant": null,
+              "total_vnd": 180000,
+              "covers": [],
+              "min_minutes": 120,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 60000,
+              "violates": []
+            }
+          ],
+          "10abfe62cb4232a4c2f4ba02@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "229323e5aafb02328b383df3@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "251853307634d7d0bd48c74e@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "2b16c808a5cc507c15db4751@1": [
+            {
+              "variant": null,
+              "total_vnd": 1200000,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 400000,
+              "violates": []
+            },
+            {
+              "variant": "combo",
+              "total_vnd": 900000,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 300000,
+              "violates": []
+            }
+          ],
+          "333c772611c14142fca15add@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 40,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "39106c545339c434c95abaa3@1": [
+            {
+              "variant": "toan_bo",
+              "total_vnd": 450000,
+              "covers": [],
+              "min_minutes": 300,
+              "max_minutes": 480,
+              "estimate": false,
+              "max_person_vnd": 150000,
+              "violates": []
+            }
+          ],
+          "39e93ae3027973eb76b6fc71@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "3aeb6b031f4f99c761b56193@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "3f4c29c18234d6211757dbf2@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4b653c9af964a52015ea2ae3@1": [
+            {
+              "variant": "gioi_han",
+              "total_vnd": 120000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 40000,
+              "violates": []
+            },
+            {
+              "variant": "toan_bo",
+              "total_vnd": 240000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 80000,
+              "violates": []
+            }
+          ],
+          "4bb0afc2f964a520e6543ce3@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4bc13e4af8219c74c52eb310@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 105000,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 180,
+              "max_minutes": 300,
+              "estimate": true,
+              "max_person_vnd": 35000,
+              "violates": []
+            }
+          ],
+          "4bf20c0b3506ef3bc878bd22@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4c0f8100336220a1e7d0cd77@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4c1ca0ce63750f471dd6b667@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4c3c456e5418897cb2860803@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4c5247bf99ecc9b63c8ea55a@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4c5e7c5085a1e21e316e5c11@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4c8af9d452a98cfa521932e9@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4ca28a411ee76dcbfcb0f1dd@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4cd9efab34bb8cfa3c7abbbf@1": [
+            {
+              "variant": null,
+              "total_vnd": 1464000,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": true,
+              "max_person_vnd": 488000,
+              "violates": []
+            }
+          ],
+          "4cef9f6c821254811d786aa1@1": [
+            {
+              "variant": null,
+              "total_vnd": 180000,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 180,
+              "estimate": true,
+              "max_person_vnd": 60000,
+              "violates": []
+            }
+          ],
+          "4d0cd85e7d28721e364ff520@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4d1ea29470ca60fc63c62b5e@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 40,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4d46718d1911a093d37debd8@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4d4a3f12183f224ba87ee6a8@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4d5f661ad7206ea8449ce8f1@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4da12364bf22a1433a9495f8@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 60,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4daaf6e28154abafc2b7d1b5@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4dce3b56fa7664b7c6a2b79d@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 35,
+              "max_minutes": 80,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4dd744c2d1647fcf3e475af7@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4de5a784d22d7fddb9c5da10@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4dfa0f8a8130130a73b69168@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e014e59b0fbdf39a4572202@1": [
+            {
+              "variant": null,
+              "total_vnd": 60000,
+              "covers": [],
+              "min_minutes": 120,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 20000,
+              "violates": []
+            }
+          ],
+          "4e03f05ab61c7592ae6dfe15@1": [
+            {
+              "variant": null,
+              "total_vnd": 105000,
+              "covers": [],
+              "min_minutes": 180,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 35000,
+              "violates": []
+            }
+          ],
+          "4e0c5342aeb7af850d677a87@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 55,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e1117bd1495c8d31bc43585@1": [
+            {
+              "variant": null,
+              "total_vnd": 60000,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 20000,
+              "violates": []
+            }
+          ],
+          "4e15136afa764fb14ae4950c@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e1d4de3b0fb93d2d0613a66@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 180000,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 240,
+              "max_minutes": 360,
+              "estimate": false,
+              "max_person_vnd": 60000,
+              "violates": []
+            }
+          ],
+          "4e2114ec45dd950bb021fc70@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e2be94445dd3272c817dfa0@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e351968d22d86185a68a8a3@1": [
+            {
+              "variant": null,
+              "total_vnd": 1464000,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": true,
+              "max_person_vnd": 488000,
+              "violates": []
+            }
+          ],
+          "4e842b5af790d5a6f97ee778@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 40,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e86d208775b326975c83efe@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 40,
+              "max_minutes": 80,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4e95b612dab450040c6eb5ae@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4eb26b70d3e370c914202b4a@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4f3001eee4b07ca317e1574d@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 90,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4f39fa614fc608dcafc4e4d5@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4f52cb97e4b07c31b3d529ae@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4f805385e4b06d09f90d6b55@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4fb4ddffe282aad0e44b5313@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "4fffd610e4b064f07dc51961@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "500f64bdeea6cbda207427f7@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "504033a9e4b00690b9b4a20e@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "50e839e9e4b0ae33c2f5324d@1": [
+            {
+              "variant": null,
+              "total_vnd": 1464000,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": true,
+              "max_person_vnd": 488000,
+              "violates": []
+            }
+          ],
+          "5121fbcbe4b03cb4cfbb41c7@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5447fa544792d93be7a5f1d1@1": [
+            {
+              "variant": "ngoai_canh",
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5690fd49498ee87ddde54d30@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "57907ee4498e9e09403d8805@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 20,
+              "max_minutes": 45,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "57c8e320498e17c45307cee1@1": [
+            {
+              "variant": null,
+              "total_vnd": 90000,
+              "covers": [],
+              "min_minutes": 120,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 30000,
+              "violates": []
+            }
+          ],
+          "58d6044051666a07434c552f@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "58d60f29469aef70909c7211@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "58e1fe9e4886996c4ed596c4@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "58e346e444587f6a51cc09a1@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5901a90c286fda74de193886@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 40,
+              "max_minutes": 80,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5901b30475cb8c3b601d46c0@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5909999add12f87f2b47a205@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 40,
+              "max_minutes": 80,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "590ae94e286fda4cc5940027@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 40,
+              "max_minutes": 80,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "591ea615364d975479be98c8@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "596a19277564f7435fcc10a6@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "598eb4e39fca56393406035d@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5ac04ec14c954c34ab4cf9d3@1": [
+            {
+              "variant": null,
+              "total_vnd": 75000,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 25000,
+              "violates": []
+            }
+          ],
+          "5be7b4b5c0af57002c512e4a@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5bfe59f6c36588003997c391@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5c2049f20802d4003932e1e5@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5c47ffa0ab42d9002c8ea067@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 180000,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 300,
+              "max_minutes": 360,
+              "estimate": false,
+              "max_person_vnd": 60000,
+              "violates": []
+            }
+          ],
+          "5c4bb8657a0eff0032487a79@1": [
+            {
+              "variant": null,
+              "total_vnd": 180000,
+              "covers": [],
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "estimate": false,
+              "max_person_vnd": 60000,
+              "violates": []
+            }
+          ],
+          "5c7d0c708194fc002ca7f1f6@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5cefd967d89e418b2bb23537@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "5f847b57b70817260ceabcc3@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "619238f07d5c697decef4a27@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "626d90d883e04b32f4b7b0ce@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 50,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "62a6f28df8f79c5a1f29c109@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 35,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "63f9d6bf19c5be091873057a@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "649bab8c5258a87e0607ddbe@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "649fc692969b3f67ff1de085@1": [
+            {
+              "variant": null,
+              "total_vnd": 600000,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 200000,
+              "violates": []
+            }
+          ],
+          "6578796f837fd47f57cb4c31@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "658e99bec7ab2b558e5d8efe@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "658ef2da59df2b49ce177aa0@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "65e86c17ea74fd7332859b24@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "6692213f7fd8204f58915d9d@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "67693f1141a91575f026e2a1@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "680297ad792b0b310d842062@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "6874c637517e214669435521@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "68c4365bb190fe32acfcf203@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "69192104469f4a48b5f24a5e@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "69804213e6a2e93e101807c8@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "699afffb5923645a73146bda@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "69baa45109b02a65c9e590c8@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "6eca3c26d80ad3aa9301d627@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "71282e766909814f6288f7e5@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 300,
+              "max_minutes": 360,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "752413b5d8cd43263ca52dbf@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 75,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "79a024f439317230416ec841@1": [
+            {
+              "variant": "combo_2_khu",
+              "total_vnd": 1050000,
+              "covers": [
+                "khu_kho",
+                "khu_nuoc"
+              ],
+              "min_minutes": 300,
+              "max_minutes": 480,
+              "estimate": false,
+              "max_person_vnd": 350000,
+              "violates": []
+            },
+            {
+              "variant": "khu_kho",
+              "total_vnd": 720000,
+              "covers": [
+                "khu_kho"
+              ],
+              "min_minutes": 300,
+              "max_minutes": 480,
+              "estimate": false,
+              "max_person_vnd": 240000,
+              "violates": []
+            }
+          ],
+          "7eca9635583347659215fa41@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "8c5a6f9ddb4c12d5ae014e16@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "8d027cb8c44e1933511db9aa@1": [
+            {
+              "variant": null,
+              "total_vnd": 720000,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 240000,
+              "violates": []
+            }
+          ],
+          "a1083ce51863fe22721141a4@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": true,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "aae40b2e3bbdc90b54f577e8@1": [
+            {
+              "variant": "khu_kho",
+              "total_vnd": 480000,
+              "covers": [
+                "khu_kho"
+              ],
+              "min_minutes": 180,
+              "max_minutes": 300,
+              "estimate": false,
+              "max_person_vnd": 160000,
+              "violates": []
+            },
+            {
+              "variant": "combo_2_khu",
+              "total_vnd": 1170000,
+              "covers": [
+                "khu_kho",
+                "khu_nuoc"
+              ],
+              "min_minutes": 300,
+              "max_minutes": 480,
+              "estimate": false,
+              "max_person_vnd": 390000,
+              "violates": []
+            },
+            {
+              "variant": "khu_nuoc",
+              "total_vnd": 660000,
+              "covers": [
+                "khu_nuoc"
+              ],
+              "min_minutes": 180,
+              "max_minutes": 300,
+              "estimate": false,
+              "max_person_vnd": 220000,
+              "violates": []
+            }
+          ],
+          "b93ba34bc6ee3b9df1f0ec47@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 30,
+              "max_minutes": 50,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "ba672532e1a149ab5366ef24@1": [
+            {
+              "variant": null,
+              "total_vnd": 90000,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 210,
+              "estimate": false,
+              "max_person_vnd": 30000,
+              "violates": []
+            }
+          ],
+          "beaad0305b1e195180950d12@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "c0fc3f28c9fe74a7c23e3392@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 45,
+              "max_minutes": 90,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "c4102ca2ccf2f265c2eeedf2@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 120,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "dfdc98327d18b2e899b091c0@1": [
+            {
+              "variant": "cong_vao",
+              "total_vnd": 0,
+              "covers": [
+                "cong_vao"
+              ],
+              "min_minutes": 30,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "e41a5ac7dcb59b1cfa4a9a1b@1": [
+            {
+              "variant": "combo_2_khu",
+              "total_vnd": 810000,
+              "covers": [
+                "khu_kho",
+                "khu_nuoc"
+              ],
+              "min_minutes": 300,
+              "max_minutes": 480,
+              "estimate": false,
+              "max_person_vnd": 270000,
+              "violates": []
+            },
+            {
+              "variant": "khu_nuoc",
+              "total_vnd": 600000,
+              "covers": [
+                "khu_nuoc"
+              ],
+              "min_minutes": 180,
+              "max_minutes": 300,
+              "estimate": false,
+              "max_person_vnd": 200000,
+              "violates": []
+            },
+            {
+              "variant": "khu_kho",
+              "total_vnd": 300000,
+              "covers": [
+                "khu_kho"
+              ],
+              "min_minutes": 180,
+              "max_minutes": 300,
+              "estimate": false,
+              "max_person_vnd": 100000,
+              "violates": []
+            }
+          ],
+          "e4426eea28b15a31ff5e1579@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "e66f8358872bf529f2892f88@1": [
+            {
+              "variant": null,
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 60,
+              "max_minutes": 150,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ],
+          "e71280da1e9f8e6d6cad1540@1": [
+            {
+              "variant": null,
+              "total_vnd": 150000,
+              "covers": [],
+              "min_minutes": 90,
+              "max_minutes": 180,
+              "estimate": false,
+              "max_person_vnd": 50000,
+              "violates": []
+            }
+          ],
+          "f773cfecd40f4e99c5146ea3@1": [
+            {
+              "variant": "ngoai_canh",
+              "total_vnd": 0,
+              "covers": [],
+              "min_minutes": 25,
+              "max_minutes": 60,
+              "estimate": false,
+              "max_person_vnd": 0,
+              "violates": []
+            }
+          ]
+        },
+        "excluded": {
+          "d650333723838606616fe348": "closed_or_no_ticket_for_party"
+        },
+        "notes": []
+      },
+      "check.json": {
+        "requirements": [
+          {
+            "id": "r1",
+            "kind": "hard",
+            "template": "count",
+            "source_text": "Ghé ít nhất một ngôi chùa.",
+            "status": "pass",
+            "evidence": "đếm được 1",
+            "matched": [
+              "Chùa Giác Lâm"
+            ]
+          },
+          {
+            "id": "r2",
+            "kind": "hard",
+            "template": "day_window",
+            "source_text": "Ngày 1 về muộn nhất lúc 20:00.",
+            "status": "pass",
+            "evidence": ""
+          }
+        ],
+        "environment_errors": [],
+        "hard_passed": 2,
+        "hard_total": 2,
+        "hard_unverified": 0,
+        "environment_ok": true,
+        "all_hard_ok": true
+      },
+      "feasibility.json": {
+        "conflicts": [],
+        "adjustments": [],
+        "warnings": []
+      }
+    }
+  },
+  "judgment": null,
+  "score": {
+    "case_id": "single_080",
+    "agent": "planning",
+    "difficulty": "easy",
+    "branch": {
+      "delivered": true,
+      "environment": {
+        "trip_shape": {
+          "status": "pass",
+          "errors": []
+        },
+        "poi_role": {
+          "status": "pass",
+          "errors": []
+        },
+        "opening_hours": {
+          "status": "pass",
+          "errors": []
+        },
+        "chronology": {
+          "status": "pass",
+          "errors": []
+        },
+        "routing": {
+          "status": "pass",
+          "errors": []
+        },
+        "meal_service": {
+          "status": "pass",
+          "errors": []
+        },
+        "visit_duration": {
+          "status": "pass",
+          "errors": []
+        },
+        "unique_pois": {
+          "status": "pass",
+          "errors": []
+        },
+        "lodging": {
+          "status": "pass",
+          "errors": []
+        },
+        "costs": {
+          "status": "pass",
+          "errors": []
+        },
+        "tickets": {
+          "status": "pass",
+          "errors": []
+        }
+      },
+      "logical": {
+        "g1": {
+          "id": "g1",
+          "kind": "hard",
+          "template": "count",
+          "source_text": "Ghé ít nhất một ngôi chùa",
+          "status": "pass",
+          "evidence": "đếm được 1",
+          "matched": [
+            "Chùa Giác Lâm"
+          ]
+        },
+        "g2": {
+          "id": "g2",
+          "kind": "hard",
+          "template": "day_window",
+          "source_text": "Ngày 1 về muộn nhất lúc 20:00",
+          "status": "pass",
+          "evidence": ""
+        }
+      },
+      "environment_ok": true,
+      "logical_ok": true,
+      "final_pass": true,
+      "passed": true
+    },
+    "final": {
+      "code_pass": true
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "code"
+}

@@ -1,0 +1,1772 @@
+{
+  "case": {
+    "case_id": "single_017",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "query": "Cho mình 2 khách sạn có phòng đủ cho 2 người lớn, có bồn tắm và giá một đêm không quá 2 triệu đồng.",
+    "features": [
+      "cost",
+      "hotel",
+      "room_capacity_min"
+    ],
+    "condition_count": 3
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Cho mình 2 khách sạn có phòng đủ cho 2 người lớn, có bồn tắm và giá một đêm không quá 2 triệu đồng.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Cho mình 2 khách sạn có phòng đủ cho 2 người lớn, có bồn tắm và giá một đêm không quá 2 triệu đồng.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "bon_tam"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": null,
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 2000000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": 2,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 16,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "bon_tam"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "668e310faa9dfe38ce0a5ac2",
+                "canonical_name": "A-IN Hotel Del Luna",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "A-IN Hotel Del Luna nằm tại 126 Đề Thám, Phường Cầu Ông Lãnh, gần phố đi bộ Bùi Viện và khu trung tâm Quận 1. Khách sạn có sáu hạng phòng Mini, Standard, Superior, Deluxe, VIP và Royal Suite, với lựa chọn nghỉ hai giờ, qua đêm hoặc ngày đêm. Phòng được trang bị máy lạnh, Wi-Fi, TV thông minh, tủ lạnh nhỏ và phòng tắm riêng; một số hạng phòng có bồn tắm, ghế sofa hoặc tầm nhìn hướng thành phố. Khách có thể sử dụng thang máy, chỗ đỗ xe máy miễn phí và lễ tân trực 24 giờ. Khách sạn phù hợp cho nhu cầu nghỉ ngắn hoặc lưu trú qua đêm.",
+                "phone": "0333912721",
+                "links": [
+                  {
+                    "url": "https://ainhotels.net/hotels/delluna/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.klook.com/vi/hotels/detail/1155855-a-in-hotel-del-luna/",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://ae.trip.com/hotels/ho-chi-minh-city-hotel-detail-102364524/a-in-hotel-del-luna/review.html",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/dir//A+IN+HOTEL+DEL+LUNA,+126+%C4%90%E1%BB%81+Th%C3%A1m,+C%E1%BA%A7u+%C3%94ng+L%C3%A3nh,+H%E1%BB%93+Ch%C3%AD+Minh+71011,+Vietnam/@10.7648821,106.6950318,17z/data=!4m19!1m10!3m9!1s0x31752fe1a165260d:0xbd268a3f6bc833d0!2sA+IN+HOTEL+DEL+LUNA!5m2!4m1!1i2!8m2!3d10.7648821!4d106.6950318!16s%2Fg%2F11s8td1wgz!4m7!1m0!1m5!1m1!1s0x31752fe1a165260d:0xbd268a3f6bc833d0!2m2!1d106.6950394!2d10.7648871?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7648821,
+                "longitude": 106.6950318,
+                "address": "126 Đề Thám, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "hotel_stay",
+                  "short_stay",
+                  "overnight_stay",
+                  "city_exploration"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "television",
+                  "mini_fridge",
+                  "elevator",
+                  "free_motorbike_parking",
+                  "24_hour_front_desk",
+                  "bathtub"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 560000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "city_view",
+                        "sofa",
+                        "hair_dryer",
+                        "television"
+                      ],
+                      "area_m2": 17.0,
+                      "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Deluxe – gói qua đêm. Diện tích 18 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 640000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "tantra_chair",
+                        "mini_fridge",
+                        "hair_dryer",
+                        "television"
+                      ],
+                      "area_m2": 18.0,
+                      "room_id": "6caaf79334b3544685a2a54ff74c1632",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "VIP – gói qua đêm. Diện tích 22 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 800000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "tantra_chair",
+                        "mini_fridge",
+                        "hair_dryer",
+                        "television"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "2453a478fda657779973038eaa312dfd",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Royal Suite – gói qua đêm. Diện tích 35 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa, smart TV và máy chiếu kèm loa. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1200000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "city_view",
+                        "sofa",
+                        "television",
+                        "projector",
+                        "speakers",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 35.0,
+                      "room_id": "30e8daaae5ed5a3e8b370889f3b06aff",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "klook",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 15,
+                    "source_url": "https://www.klook.com/vi/hotels/detail/1155855-a-in-hotel-del-luna/",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.8,
+                    "scale": 5,
+                    "review_count": 1206,
+                    "source_url": "https://www.google.com/maps?cid=13629733327279240144&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 2,
+                  "status": "text_mention",
+                  "source_url": "https://a-in-delluna.ho-chi-minh-city-hotels.com/en/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator sites describe A-In Hotel Delluna as 2-star."
+                },
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: bathtub; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "thang_may",
+                    "relation": "D",
+                    "evidence": "facilities: elevator",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 560000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "queen_bed",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "city_view",
+                      "sofa",
+                      "hair_dryer",
+                      "television"
+                    ],
+                    "area_m2": 17.0,
+                    "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      },
+                      {
+                        "tag": "view_thanh_pho",
+                        "relation": "D",
+                        "evidence": "room.facilities: city_view",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 560000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "city_view",
+                        "sofa",
+                        "hair_dryer",
+                        "television"
+                      ],
+                      "area_m2": 17.0,
+                      "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Deluxe – gói qua đêm. Diện tích 18 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 640000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "tantra_chair",
+                        "mini_fridge",
+                        "hair_dryer",
+                        "television"
+                      ],
+                      "area_m2": 18.0,
+                      "room_id": "6caaf79334b3544685a2a54ff74c1632",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "VIP – gói qua đêm. Diện tích 22 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 800000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "tantra_chair",
+                        "mini_fridge",
+                        "hair_dryer",
+                        "television"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "2453a478fda657779973038eaa312dfd",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Royal Suite – gói qua đêm. Diện tích 35 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa, smart TV và máy chiếu kèm loa. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1200000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "queen_bed",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "city_view",
+                        "sofa",
+                        "television",
+                        "projector",
+                        "speakers",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 35.0,
+                      "room_id": "30e8daaae5ed5a3e8b370889f3b06aff",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "52297d32498e848be0376868",
+                "canonical_name": "Liberty Central Saigon Riverside",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Liberty Central Saigon Riverside nằm trên đường Tôn Đức Thắng, nhìn ra sông Sài Gòn và gần phố đi bộ Nguyễn Huệ. Khách sạn có phòng điều hòa, Wi-Fi, nhà hàng, quầy bar và khu hội nghị. Hồ bơi ngoài trời trên cao, phòng tập và spa phục vụ nhu cầu thư giãn của khách lưu trú. Một số hạng phòng có quyền sử dụng Executive Lounge.",
+                "phone": "02838271717",
+                "links": [
+                  {
+                    "url": "https://www.odysseahotels.com/riverside-hotel",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Kh%C3%A1ch+s%E1%BA%A1n+Liberty+Central+Saigon+Riverside/@10.7740767,106.7065068,17z/data=!4m9!3m8!1s0x31752f442313aef7:0x12a210b723ba4e66!5m2!4m1!1i2!8m2!3d10.774102!4d106.706214!16s%2Fg%2F1jkxqm5dt?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.libertycorp.vn/en/branch.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://lcsr.libertycentral-dev.com/en/facilities/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.hotels.com/ho438576/liberty-central-saigon-riverside-ho-chi-minh-city-vietnam/",
+                    "kind": "booking"
+                  }
+                ],
+                "latitude": 10.774102,
+                "longitude": 106.706214,
+                "address": "17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "on_site_dining",
+                  "swimming",
+                  "fitness_training",
+                  "spa_treatment"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "restaurant",
+                  "bar",
+                  "meeting_rooms",
+                  "outdoor_pool",
+                  "gym",
+                  "spa",
+                  "laundry_service",
+                  "wheelchair_accessible",
+                  "24_hour_front_desk"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1876800,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "soundproof_rooms",
+                        "blackout_curtains",
+                        "minibar",
+                        "tea_coffee_facilities",
+                        "television"
+                      ],
+                      "area_m2": 24.0,
+                      "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "hướng thành phố",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 3924,
+                    "source_url": "https://www.google.com/maps?cid=1342654017674301030&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 4,
+                  "status": "platform_listed",
+                  "source_url": "https://www.agoda.com/liberty-central-saigon-riverside-hotel/hotel/ho-chi-minh-city-vn.html",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Agoda states the property is rated 4 stars."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: spa",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "xe_lan",
+                    "relation": "D",
+                    "evidence": "facilities: wheelchair_accessible",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 1876800.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "soundproof_rooms",
+                      "blackout_curtains",
+                      "minibar",
+                      "tea_coffee_facilities",
+                      "television"
+                    ],
+                    "area_m2": 24.0,
+                    "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      },
+                      {
+                        "tag": "view_thanh_pho",
+                        "relation": "D",
+                        "evidence": "hướng thành phố",
+                        "source": "description_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1876800.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "soundproof_rooms",
+                        "blackout_curtains",
+                        "minibar",
+                        "tea_coffee_facilities",
+                        "television"
+                      ],
+                      "area_m2": 24.0,
+                      "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "hướng thành phố",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_catalogue",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "output_count": 361
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "668e310faa9dfe38ce0a5ac2",
+            "canonical_name": "A-IN Hotel Del Luna",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "A-IN Hotel Del Luna nằm tại 126 Đề Thám, Phường Cầu Ông Lãnh, gần phố đi bộ Bùi Viện và khu trung tâm Quận 1. Khách sạn có sáu hạng phòng Mini, Standard, Superior, Deluxe, VIP và Royal Suite, với lựa chọn nghỉ hai giờ, qua đêm hoặc ngày đêm. Phòng được trang bị máy lạnh, Wi-Fi, TV thông minh, tủ lạnh nhỏ và phòng tắm riêng; một số hạng phòng có bồn tắm, ghế sofa hoặc tầm nhìn hướng thành phố. Khách có thể sử dụng thang máy, chỗ đỗ xe máy miễn phí và lễ tân trực 24 giờ. Khách sạn phù hợp cho nhu cầu nghỉ ngắn hoặc lưu trú qua đêm.",
+            "phone": "0333912721",
+            "links": [
+              {
+                "url": "https://ainhotels.net/hotels/delluna/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.klook.com/vi/hotels/detail/1155855-a-in-hotel-del-luna/",
+                "kind": "booking"
+              },
+              {
+                "url": "https://ae.trip.com/hotels/ho-chi-minh-city-hotel-detail-102364524/a-in-hotel-del-luna/review.html",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/maps/dir//A+IN+HOTEL+DEL+LUNA,+126+%C4%90%E1%BB%81+Th%C3%A1m,+C%E1%BA%A7u+%C3%94ng+L%C3%A3nh,+H%E1%BB%93+Ch%C3%AD+Minh+71011,+Vietnam/@10.7648821,106.6950318,17z/data=!4m19!1m10!3m9!1s0x31752fe1a165260d:0xbd268a3f6bc833d0!2sA+IN+HOTEL+DEL+LUNA!5m2!4m1!1i2!8m2!3d10.7648821!4d106.6950318!16s%2Fg%2F11s8td1wgz!4m7!1m0!1m5!1m1!1s0x31752fe1a165260d:0xbd268a3f6bc833d0!2m2!1d106.6950394!2d10.7648871?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7648821,
+            "longitude": 106.6950318,
+            "address": "126 Đề Thám, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Cầu Ông Lãnh",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "hotel_stay",
+              "short_stay",
+              "overnight_stay",
+              "city_exploration"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "private_bathroom",
+              "television",
+              "mini_fridge",
+              "elevator",
+              "free_motorbike_parking",
+              "24_hour_front_desk",
+              "bathtub"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 560000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "city_view",
+                    "sofa",
+                    "hair_dryer",
+                    "television"
+                  ],
+                  "area_m2": 17.0,
+                  "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Deluxe – gói qua đêm. Diện tích 18 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 640000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "tantra_chair",
+                    "mini_fridge",
+                    "hair_dryer",
+                    "television"
+                  ],
+                  "area_m2": 18.0,
+                  "room_id": "6caaf79334b3544685a2a54ff74c1632",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "VIP – gói qua đêm. Diện tích 22 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 800000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "tantra_chair",
+                    "mini_fridge",
+                    "hair_dryer",
+                    "television"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "2453a478fda657779973038eaa312dfd",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Royal Suite – gói qua đêm. Diện tích 35 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa, smart TV và máy chiếu kèm loa. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1200000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "city_view",
+                    "sofa",
+                    "television",
+                    "projector",
+                    "speakers",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 35.0,
+                  "room_id": "30e8daaae5ed5a3e8b370889f3b06aff",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "klook",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 15,
+                "source_url": "https://www.klook.com/vi/hotels/detail/1155855-a-in-hotel-del-luna/",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.8,
+                "scale": 5,
+                "review_count": 1206,
+                "source_url": "https://www.google.com/maps?cid=13629733327279240144&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 2,
+              "status": "text_mention",
+              "source_url": "https://a-in-delluna.ho-chi-minh-city-hotels.com/en/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator sites describe A-In Hotel Delluna as 2-star."
+            },
+            "labels": [
+              {
+                "tag": "bon_tam",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: bathtub; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "thang_may",
+                "relation": "D",
+                "evidence": "facilities: elevator",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 560000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "queen_bed",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "city_view",
+                  "sofa",
+                  "hair_dryer",
+                  "television"
+                ],
+                "area_m2": 17.0,
+                "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "view_thanh_pho",
+                    "relation": "D",
+                    "evidence": "room.facilities: city_view",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 560000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "city_view",
+                    "sofa",
+                    "hair_dryer",
+                    "television"
+                  ],
+                  "area_m2": 17.0,
+                  "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Deluxe – gói qua đêm. Diện tích 18 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 640000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "tantra_chair",
+                    "mini_fridge",
+                    "hair_dryer",
+                    "television"
+                  ],
+                  "area_m2": 18.0,
+                  "room_id": "6caaf79334b3544685a2a54ff74c1632",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "VIP – gói qua đêm. Diện tích 22 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 800000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "tantra_chair",
+                    "mini_fridge",
+                    "hair_dryer",
+                    "television"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "2453a478fda657779973038eaa312dfd",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Royal Suite – gói qua đêm. Diện tích 35 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa, smart TV và máy chiếu kèm loa. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1200000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "queen_bed",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "city_view",
+                    "sofa",
+                    "television",
+                    "projector",
+                    "speakers",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 35.0,
+                  "room_id": "30e8daaae5ed5a3e8b370889f3b06aff",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "52297d32498e848be0376868",
+            "canonical_name": "Liberty Central Saigon Riverside",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Liberty Central Saigon Riverside nằm trên đường Tôn Đức Thắng, nhìn ra sông Sài Gòn và gần phố đi bộ Nguyễn Huệ. Khách sạn có phòng điều hòa, Wi-Fi, nhà hàng, quầy bar và khu hội nghị. Hồ bơi ngoài trời trên cao, phòng tập và spa phục vụ nhu cầu thư giãn của khách lưu trú. Một số hạng phòng có quyền sử dụng Executive Lounge.",
+            "phone": "02838271717",
+            "links": [
+              {
+                "url": "https://www.odysseahotels.com/riverside-hotel",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Kh%C3%A1ch+s%E1%BA%A1n+Liberty+Central+Saigon+Riverside/@10.7740767,106.7065068,17z/data=!4m9!3m8!1s0x31752f442313aef7:0x12a210b723ba4e66!5m2!4m1!1i2!8m2!3d10.774102!4d106.706214!16s%2Fg%2F1jkxqm5dt?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.libertycorp.vn/en/branch.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://lcsr.libertycentral-dev.com/en/facilities/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.hotels.com/ho438576/liberty-central-saigon-riverside-ho-chi-minh-city-vietnam/",
+                "kind": "booking"
+              }
+            ],
+            "latitude": 10.774102,
+            "longitude": 106.706214,
+            "address": "17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "on_site_dining",
+              "swimming",
+              "fitness_training",
+              "spa_treatment"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "restaurant",
+              "bar",
+              "meeting_rooms",
+              "outdoor_pool",
+              "gym",
+              "spa",
+              "laundry_service",
+              "wheelchair_accessible",
+              "24_hour_front_desk"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1876800,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "soundproof_rooms",
+                    "blackout_curtains",
+                    "minibar",
+                    "tea_coffee_facilities",
+                    "television"
+                  ],
+                  "area_m2": 24.0,
+                  "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "hướng thành phố",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 3924,
+                "source_url": "https://www.google.com/maps?cid=1342654017674301030&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 4,
+              "status": "platform_listed",
+              "source_url": "https://www.agoda.com/liberty-central-saigon-riverside-hotel/hotel/ho-chi-minh-city-vn.html",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Agoda states the property is rated 4 stars."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: spa",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "xe_lan",
+                "relation": "D",
+                "evidence": "facilities: wheelchair_accessible",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 1876800.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "shower",
+                  "soundproof_rooms",
+                  "blackout_curtains",
+                  "minibar",
+                  "tea_coffee_facilities",
+                  "television"
+                ],
+                "area_m2": 24.0,
+                "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "view_thanh_pho",
+                    "relation": "D",
+                    "evidence": "hướng thành phố",
+                    "source": "description_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1876800.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "soundproof_rooms",
+                    "blackout_curtains",
+                    "minibar",
+                    "tea_coffee_facilities",
+                    "television"
+                  ],
+                  "area_m2": 24.0,
+                  "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "hướng thành phố",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. A-IN Hotel Del Luna\n\nA-IN Hotel Del Luna nằm gần phố đi bộ Bùi Viện và khu trung tâm Quận 1, cung cấp các phòng nghỉ trang bị đầy đủ tiện nghi với lựa chọn nghỉ ngắn hoặc lưu trú qua đêm.\n\n- **Giá tham khảo:** 560,000 VND/phòng/đêm — Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 640,000 VND/phòng/đêm — Deluxe – gói qua đêm. Diện tích 18 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 800,000 VND/phòng/đêm — VIP – gói qua đêm. Diện tích 22 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,200,000 VND/phòng/đêm — Royal Suite – gói qua đêm. Diện tích 35 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa, smart TV và máy chiếu kèm loa. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 126 Đề Thám, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** klook: 4.2/5 (15 đánh giá); google_maps: 4.8/5 (1,206 đánh giá)\n\n- **Điện thoại:** 0333912721\n\n### 2. Liberty Central Saigon Riverside\n\nLiberty Central Saigon Riverside tọa lạc trên đường Tôn Đức Thắng với tầm nhìn ra sông Sài Gòn, cung cấp các dịch vụ lưu trú cùng hồ bơi ngoài trời trên cao, phòng tập và spa.\n\n- **Giá tham khảo:** 1,876,800 VND/phòng/đêm — Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.3/5 (3,924 đánh giá)\n\n- **Điện thoại:** 02838271717"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "bon_tam"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": null,
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 2000000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": 2,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Final answer trả lời chính xác yêu cầu của người dùng, giới thiệu 2 khách sạn đáp ứng đủ tiêu chí (phòng đủ cho 2 người lớn, có bồn tắm, giá dưới 2 triệu đồng/đêm). Các thông tin chi tiết về giá, địa chỉ, giờ mở cửa, đánh giá, điện thoại và mô tả đều khớp hoàn toàn với dữ liệu gốc.",
+    "claims": [
+      {
+        "quote": "A-IN Hotel Del Luna nằm gần phố đi bộ Bùi Viện và khu trung tâm Quận 1, cung cấp các phòng nghỉ trang bị đầy đủ tiện nghi với lựa chọn nghỉ ngắn hoặc lưu trú qua đêm.",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "560,000 VND/phòng/đêm — Superior – gói qua đêm. Diện tích 17 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "640,000 VND/phòng/đêm — Deluxe – gói qua đêm. Diện tích 18 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "800,000 VND/phòng/đêm — VIP – gói qua đêm. Diện tích 22 m², một giường queen. Có điều hòa, phòng tắm riêng, bồn tắm, ghế tantra, tủ lạnh và smart TV. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "1,200,000 VND/phòng/đêm — Royal Suite – gói qua đêm. Diện tích 35 m², một giường queen, hướng thành phố. Có điều hòa, phòng tắm riêng, bồn tắm, sofa, smart TV và máy chiếu kèm loa. Sức chứa: 2 người. Giá từ cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "126 Đề Thám, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "klook: 4.2/5 (15 đánh giá); google_maps: 4.8/5 (1,206 đánh giá)",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "0333912721",
+        "supported": true,
+        "evidence_id": "668e310faa9dfe38ce0a5ac2"
+      },
+      {
+        "quote": "Liberty Central Saigon Riverside tọa lạc trên đường Tôn Đức Thắng với tầm nhìn ra sông Sài Gòn, cung cấp các dịch vụ lưu trú cùng hồ bơi ngoài trời trên cao, phòng tập và spa.",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "1,876,800 VND/phòng/đêm — Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "google_maps: 4.3/5 (3,924 đánh giá)",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "02838271717",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      }
+    ],
+    "review_id": "6ae20032a794625296d7df3d7effb34d0c062d4e5d9b7eb96ccfedd3287b72c2"
+  },
+  "score": {
+    "case_id": "single_017",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "cost": true,
+        "room_capacity": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "668e310faa9dfe38ce0a5ac2",
+          "name": "A-IN Hotel Del Luna",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "52297d32498e848be0376868",
+          "name": "Liberty Central Saigon Riverside",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 15,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

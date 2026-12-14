@@ -1,0 +1,985 @@
+{
+  "case": {
+    "case_id": "single_037",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Hai quán ăn nào có máy lạnh, bán tối thứ Bảy, cách Phố đi bộ Nguyễn Huệ tối đa 5 km và giá mỗi món không quá 250.000 đồng?",
+    "features": [
+      "anchor",
+      "cost",
+      "location",
+      "meal",
+      "new_tag",
+      "time"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Hai quán ăn nào có máy lạnh, bán tối thứ Bảy, cách Phố đi bộ Nguyễn Huệ tối đa 5 km và giá mỗi món không quá 250.000 đồng?",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Hai quán ăn nào có máy lạnh, bán tối thứ Bảy, cách Phố đi bộ Nguyễn Huệ tối đa 5 km và giá mỗi món không quá 250.000 đồng?",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "meal",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "trong_nha"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Phố đi bộ Nguyễn Huệ",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 5000,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": {
+                "mode": "day_period",
+                "day_of_week": "saturday",
+                "period": "evening",
+                "start_time": null,
+                "end_time": null
+              },
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 250000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 14,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "trong_nha"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "4bdfad600ee3a5933d2335b0",
+                "canonical_name": "Cục Gạch Quán",
+                "category": "vietnamese_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Cục Gạch Quán tại 10 Đặng Tất phục vụ món Việt trong không gian nhà cổ được phục hồi bằng nhiều vật liệu tái sử dụng. Thực đơn giới thiệu rau, đậu hũ tự làm, canh và món thịt theo cách nấu truyền thống. Michelin mô tả khu vườn, hồ cá cùng hai khu ăn đối diện nhau; địa điểm có máy lạnh và nhận thẻ tín dụng.",
+                "phone": "02838480144",
+                "links": [
+                  {
+                    "url": "https://cucgachquan.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://cucgachquan.com/en/a-vietnamese-family-moment/directions.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cucgachquan.com/en/a-vietnamese-family-moment/menu.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://guide.michelin.com/mo/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://pasgo.vn/nha-hang/cuc-gach-quan-1039",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com.sg/Restaurant_Review-g293925-d1717810-Reviews-Cuc_Gach_Quan-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5c+G%E1%BA%A1ch+Qu%C3%A1n+10+%C4%90%E1%BA%B7ng+T%E1%BA%A5t+Ho+Chi+Minh+City",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.792957067150258,
+                "longitude": 106.68902047646318,
+                "address": "10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Tân Định",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "vietnamese_dining",
+                  "group_dining"
+                ],
+                "facilities": [
+                  "air_conditioning",
+                  "card_payment",
+                  "garden",
+                  "wheelchair_accessible_restroom"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    },
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "09:00",
+                      "closes_at": "23:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá 180.000–210.000 đồng/người do PasGo công bố.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 180000,
+                      "max_amount": 210000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 4.4,
+                    "scale": 5,
+                    "review_count": 3035,
+                    "source_url": "https://www.tripadvisor.com.sg/Restaurant_Review-g293925-d1717810-Reviews-Cuc_Gach_Quan-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-13"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 4290,
+                    "source_url": "https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5c+G%E1%BA%A1ch+Qu%C3%A1n+10+%C4%90%E1%BA%B7ng+T%E1%BA%A5t+Ho+Chi+Minh+City",
+                    "retrieved_at": "2026-10-14"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "cơm",
+                      "evidence": "món Việt",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "món Việt",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 195000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e05690ed1640223a48ff922",
+                "canonical_name": "Ốc Như - Điện Biên Phủ",
+                "category": "snail_and_seafood_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Ốc Như nằm trong hẻm 650/4/29D Điện Biên Phủ, phục vụ ốc, sò, nghêu, cua, mực và bạch tuộc chế biến kiểu hấp, nướng hoặc xào. Quán mở 11:30–20:30, nghỉ mùng 1 và ngày 15 âm lịch mỗi tháng. Quán có chỗ ngồi máy lạnh và gửi xe tính phí; quán có Wi-Fi.",
+                "phone": "0908337360",
+                "links": [
+                  {
+                    "url": "https://ocnhu.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Qu%C3%A1n+%E1%BB%90c+Nh%C6%B0/@10.7708633,106.676375,17z/data=!4m6!3m5!1s0x31752edff51825a9:0x6b321e2d7f8f05de!8m2!3d10.7709184!4d106.6764854!16s%2Fg%2F11b67txngy?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/oc-nhu",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/oc-nhu/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/oc-nhu/binh-luan-1902535",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://ocnhu.com/wp-content/uploads/menu-oc-nhu-736x1024.png",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7709184,
+                "longitude": 106.6764854,
+                "address": "650/4/29D Điện Biên Phủ, Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Vườn Lài",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "snail_dining",
+                  "seafood_dining"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "takeaway",
+                  "motorbike_parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "11:30",
+                      "closes_at": "20:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống tham khảo của Ốc Như theo Foody.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 20000,
+                      "max_amount": 110000
+                    }
+                  },
+                  {
+                    "type": "parking",
+                    "description": "Gửi xe: 5.000 đồng/chiếc theo bình luận của khách An Nguyen trên Foody.",
+                    "currency_code": "VND",
+                    "amount": 5000,
+                    "range": null,
+                    "unit": "vehicle"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 4349,
+                    "source_url": "https://www.google.com/maps?cid=7724269491656263134&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "ốc",
+                      "evidence": "phục vụ ốc, sò, nghêu, cua, mực",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "hải sản",
+                      "evidence": "ốc, sò, nghêu, cua, mực và bạch tuộc",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "cua",
+                      "evidence": "ốc, sò, nghêu, cua",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "đặc sản sài gòn",
+                      "evidence": "phục vụ ốc, sò, nghêu, cua, mực",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": " nướng hoặc xào. Quán mở 11:30–20:30, n",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 65000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "landmark_resolution": {
+                "status": "resolved",
+                "poi_id": "68c4365bb190fe32acfcf203",
+                "name": "Phố đi bộ Nguyễn Huệ",
+                "latitude": 10.7738229,
+                "longitude": 106.7036792,
+                "reason": "Candidate p1_1 matches the requested place Phố đi bộ Nguyễn Huệ."
+              },
+              "anchor_poi_id": "68c4365bb190fe32acfcf203",
+              "radius_m": 5000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Phố đi bộ Nguyễn Huệ",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 5000,
+                "anchor_ref": null
+              },
+              "output_count": 17
+            },
+            "missing_price_or_hours": 1,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4bdfad600ee3a5933d2335b0",
+            "canonical_name": "Cục Gạch Quán",
+            "category": "vietnamese_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Cục Gạch Quán tại 10 Đặng Tất phục vụ món Việt trong không gian nhà cổ được phục hồi bằng nhiều vật liệu tái sử dụng. Thực đơn giới thiệu rau, đậu hũ tự làm, canh và món thịt theo cách nấu truyền thống. Michelin mô tả khu vườn, hồ cá cùng hai khu ăn đối diện nhau; địa điểm có máy lạnh và nhận thẻ tín dụng.",
+            "phone": "02838480144",
+            "links": [
+              {
+                "url": "https://cucgachquan.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://cucgachquan.com/en/a-vietnamese-family-moment/directions.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://cucgachquan.com/en/a-vietnamese-family-moment/menu.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://guide.michelin.com/mo/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan",
+                "kind": "other"
+              },
+              {
+                "url": "https://pasgo.vn/nha-hang/cuc-gach-quan-1039",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com.sg/Restaurant_Review-g293925-d1717810-Reviews-Cuc_Gach_Quan-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5c+G%E1%BA%A1ch+Qu%C3%A1n+10+%C4%90%E1%BA%B7ng+T%E1%BA%A5t+Ho+Chi+Minh+City",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.792957067150258,
+            "longitude": 106.68902047646318,
+            "address": "10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Tân Định",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "vietnamese_dining",
+              "group_dining"
+            ],
+            "facilities": [
+              "air_conditioning",
+              "card_payment",
+              "garden",
+              "wheelchair_accessible_restroom"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                },
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "09:00",
+                  "closes_at": "23:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá 180.000–210.000 đồng/người do PasGo công bố.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 180000,
+                  "max_amount": 210000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 4.4,
+                "scale": 5,
+                "review_count": 3035,
+                "source_url": "https://www.tripadvisor.com.sg/Restaurant_Review-g293925-d1717810-Reviews-Cuc_Gach_Quan-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-13"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 4290,
+                "source_url": "https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5c+G%E1%BA%A1ch+Qu%C3%A1n+10+%C4%90%E1%BA%B7ng+T%E1%BA%A5t+Ho+Chi+Minh+City",
+                "retrieved_at": "2026-10-14"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "cơm",
+                  "evidence": "món Việt",
+                  "source": "description"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "món Việt",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 195000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4e05690ed1640223a48ff922",
+            "canonical_name": "Ốc Như - Điện Biên Phủ",
+            "category": "snail_and_seafood_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Ốc Như nằm trong hẻm 650/4/29D Điện Biên Phủ, phục vụ ốc, sò, nghêu, cua, mực và bạch tuộc chế biến kiểu hấp, nướng hoặc xào. Quán mở 11:30–20:30, nghỉ mùng 1 và ngày 15 âm lịch mỗi tháng. Quán có chỗ ngồi máy lạnh và gửi xe tính phí; quán có Wi-Fi.",
+            "phone": "0908337360",
+            "links": [
+              {
+                "url": "https://ocnhu.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Qu%C3%A1n+%E1%BB%90c+Nh%C6%B0/@10.7708633,106.676375,17z/data=!4m6!3m5!1s0x31752edff51825a9:0x6b321e2d7f8f05de!8m2!3d10.7709184!4d106.6764854!16s%2Fg%2F11b67txngy?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/oc-nhu",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/oc-nhu/binh-luan",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/oc-nhu/binh-luan-1902535",
+                "kind": "review"
+              },
+              {
+                "url": "https://ocnhu.com/wp-content/uploads/menu-oc-nhu-736x1024.png",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7709184,
+            "longitude": 106.6764854,
+            "address": "650/4/29D Điện Biên Phủ, Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Vườn Lài",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "snail_dining",
+              "seafood_dining"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "takeaway",
+              "motorbike_parking"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "11:30",
+                  "closes_at": "20:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá ăn uống tham khảo của Ốc Như theo Foody.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 20000,
+                  "max_amount": 110000
+                }
+              },
+              {
+                "type": "parking",
+                "description": "Gửi xe: 5.000 đồng/chiếc theo bình luận của khách An Nguyen trên Foody.",
+                "currency_code": "VND",
+                "amount": 5000,
+                "range": null,
+                "unit": "vehicle"
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 4349,
+                "source_url": "https://www.google.com/maps?cid=7724269491656263134&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "ốc",
+                  "evidence": "phục vụ ốc, sò, nghêu, cua, mực",
+                  "source": "description"
+                },
+                {
+                  "tag": "hải sản",
+                  "evidence": "ốc, sò, nghêu, cua, mực và bạch tuộc",
+                  "source": "description"
+                },
+                {
+                  "tag": "cua",
+                  "evidence": "ốc, sò, nghêu, cua",
+                  "source": "description"
+                },
+                {
+                  "tag": "đặc sản sài gòn",
+                  "evidence": "phục vụ ốc, sò, nghêu, cua, mực",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": " nướng hoặc xào. Quán mở 11:30–20:30, n",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 65000.0,
+              "unit": "dish"
+            }
+          }
+        ],
+        "answer": "## Ăn uống\n\n### 1. Cục Gạch Quán\n\nCục Gạch Quán phục vụ các món Việt truyền thống như rau, đậu hũ tự làm, canh và món thịt trong không gian nhà cổ có máy lạnh, khu vườn và hồ cá. Quán mở cửa đón khách vào tối thứ Bảy hằng tuần.\n\n- **Giá tham khảo:** 195,000 VND/món đại diện\n\n- **Địa chỉ:** 10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 09:00–23:30\n\n- **Đánh giá:** tripadvisor: 4.4/5 (3,035 đánh giá); google_maps: 4.2/5 (4,290 đánh giá)\n\n- **Điện thoại:** 02838480144\n\n### 2. Ốc Như - Điện Biên Phủ\n\nỐc Như phục vụ đa dạng các món ốc, sò, nghêu, cua, mực và bạch tuộc được chế biến bằng cách hấp, nướng hoặc xào trong không gian có máy lạnh và Wi-Fi. Quán mở cửa phục vụ vào tối thứ Bảy.\n\n- **Giá tham khảo:** 65,000 VND/món đại diện\n\n- **Địa chỉ:** 650/4/29D Điện Biên Phủ, Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 11:30–20:30\n\n- **Đánh giá:** google_maps: 4.2/5 (4,349 đánh giá)\n\n- **Điện thoại:** 0908337360"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "trong_nha"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": {
+                "name": "Phố đi bộ Nguyễn Huệ",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              },
+              "radius_m": 5000,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": {
+              "mode": "day_period",
+              "day_of_week": "saturday",
+              "period": "evening",
+              "start_time": null,
+              "end_time": null
+            },
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 250000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      },
+      "place_lookup_input.json": {
+        "request_context": "Hai quán ăn nào có máy lạnh, bán tối thứ Bảy, cách Phố đi bộ Nguyễn Huệ tối đa 5 km và giá mỗi món không quá 250.000 đồng?",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Phố đi bộ Nguyễn Huệ",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Phố đi bộ Nguyễn Huệ",
+                "aliases": null,
+                "category": "pedestrian_street",
+                "address": "Đường Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Phố đi bộ Nguyễn Huệ là trục không gian công cộng trung tâm nối khu trụ sở chính quyền thành phố về hướng sông Sài Gòn. Tuyến phố được cải tạo và đưa vào hoạt động ngày 29/4/2015, trở thành nơi đi dạo, gặp gỡ và tổ chức các sinh hoạt cộng đồng. Không gian lát đá rộng, cây xanh, đ"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "68c4365bb190fe32acfcf203"
+        ],
+        "reason": "Candidate p1_1 matches the requested place Phố đi bộ Nguyễn Huệ.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Cả hai quán đều khớp hoàn toàn với các thông tin trong evidence và verified_checks.",
+    "claims": [
+      {
+        "quote": "Cục Gạch Quán phục vụ các món Việt truyền thống như rau, đậu hũ tự làm, canh và món thịt trong không gian nhà cổ có máy lạnh, khu vườn và hồ cá.",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "Quán mở cửa đón khách vào tối thứ Bảy hằng tuần.",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "195,000 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 09:00–23:30",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "tripadvisor: 4.4/5 (3,035 đánh giá); google_maps: 4.2/5 (4,290 đánh giá)",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "02838480144",
+        "supported": true,
+        "evidence_id": "4bdfad600ee3a5933d2335b0"
+      },
+      {
+        "quote": "Ốc Như phục vụ đa dạng các món ốc, sò, nghêu, cua, mực và bạch tuộc được chế biến bằng cách hấp, nướng hoặc xào trong không gian có máy lạnh và Wi-Fi.",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      },
+      {
+        "quote": "Quán mở cửa phục vụ vào tối thứ Bảy.",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      },
+      {
+        "quote": "65,000 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      },
+      {
+        "quote": "650/4/29D Điện Biên Phủ, Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 11:30–20:30",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      },
+      {
+        "quote": "google_maps: 4.2/5 (4,349 đánh giá)",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      },
+      {
+        "quote": "0908337360",
+        "supported": true,
+        "evidence_id": "4e05690ed1640223a48ff922"
+      }
+    ],
+    "review_id": "db6a53525d37586aa2c78b57b345a04ae735cafa6f8f9fcffd0532945ef48024"
+  },
+  "score": {
+    "case_id": "single_037",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "time": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "4bdfad600ee3a5933d2335b0",
+          "name": "Cục Gạch Quán",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4e05690ed1640223a48ff922",
+          "name": "Ốc Như - Điện Biên Phủ",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 14,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

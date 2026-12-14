@@ -1,0 +1,1079 @@
+{
+  "case": {
+    "case_id": "single_026",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Tìm 2 quán ở Quận 1 có giao hàng, mở trưa thứ Sáu và giá tối đa 150.000 đồng một món.",
+    "features": [
+      "cost",
+      "district",
+      "location",
+      "meal",
+      "new_tag",
+      "time"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Tìm 2 quán ở Quận 1 có giao hàng, mở trưa thứ Sáu và giá tối đa 150.000 đồng một món.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Tìm 2 quán ở Quận 1 có giao hàng, mở trưa thứ Sáu và giá tối đa 150.000 đồng một món.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "meal",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "mang_di"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": {
+                "mode": "day_period",
+                "day_of_week": "friday",
+                "period": "noon",
+                "start_time": null,
+                "end_time": null
+              },
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 150000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 17,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "mang_di"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "116dba49d9ec475461647a33",
+                "canonical_name": "Texas Chicken - Nguyễn Thái Học",
+                "category": "fried_chicken_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Texas Chicken - Nguyễn Thái Học là nhà hàng gà rán thuộc chuỗi Texas Chicken, tọa lạc tại số 113–115 Nguyễn Thái Học, phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh. Nhà hàng phục vụ các món gà rán truyền thống, gà sốt bơ tỏi và thảo mộc, gà sốt Tom Yum, burger, bánh cuộn cùng các món ăn kèm như khoai tây chiên và khoai tây nghiền. Khách có thể ăn tại chỗ, mua mang về hoặc đặt giao hàng qua các ứng dụng. Chi nhánh có chỗ ngồi phục vụ khách dùng bữa, nhà vệ sinh và khu vực gửi xe.",
+                "phone": "02862728699",
+                "links": [
+                  {
+                    "url": "https://texaschicken.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://food.be.com.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc-7419?dish=220759",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.momo.vn/page/9872670",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.momo.vn/page/9812580",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.viet-biz.com/en/texas-chicken_38r-028-6272-8699",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://hcm360.net/post/cua-hang-texas-chicken",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.767637,
+                "longitude": 106.69587,
+                "address": "113-115 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "fried_chicken_dining",
+                  "fast_food_dining",
+                  "lunch",
+                  "dinner",
+                  "takeaway",
+                  "food_delivery"
+                ],
+                "facilities": [
+                  "indoor_seating",
+                  "takeaway",
+                  "delivery",
+                  "toilets",
+                  "free_motorbike_parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "10:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Một miếng gà rán truyền thống không cay, kèm một phần tương ớt; giá hiển thị tại chi nhánh trên beFood.",
+                    "currency_code": "VND",
+                    "amount": 39000,
+                    "range": null,
+                    "unit": "dish"
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Khoai tây chiên cỡ vừa kèm một phần tương ớt, giá trên beFood.",
+                    "currency_code": "VND",
+                    "amount": 29000,
+                    "range": null,
+                    "unit": "dish"
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Một miếng gà sốt bơ tỏi và thảo mộc kèm tương ớt, giá trên beFood.",
+                    "currency_code": "VND",
+                    "amount": 49000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Một miếng gà sốt Tom Yum kèm tương cà, giá trên beFood.",
+                    "currency_code": "VND",
+                    "amount": 49000,
+                    "range": null
+                  },
+                  {
+                    "type": "meal_set",
+                    "description": "Combo hai miếng gà sốt bơ tỏi và thảo mộc, một bánh quy bơ mật ong, một món ăn kèm tiêu chuẩn tự chọn và một chai Coca-Cola Zero Sugar 390 ml. Giá ưu đãi hiển thị trên beFood khi tra cứu, không mặc định là giá niêm yết lâu dài.",
+                    "currency_code": "VND",
+                    "amount": 129000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "befood",
+                    "via": null,
+                    "score": 4.9,
+                    "scale": 5,
+                    "review_count": 4120,
+                    "source_url": "https://food.be.com.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc-7419?dish=220759",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "momo",
+                    "via": null,
+                    "score": 4,
+                    "scale": 5,
+                    "review_count": 213,
+                    "source_url": "https://www.momo.vn/page/9872670",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 1915,
+                    "source_url": "https://www.google.com/maps?cid=6399505655330186430&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "gà rán",
+                      "evidence": "gà rán truyền thống",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "burger",
+                      "evidence": "burger",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "gà rán truyền thống",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 44000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4cbacc4890c9a143f4f590d6",
+                "canonical_name": "Bánh mì Huỳnh Hoa",
+                "category": "banh_mi_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Bánh mì Huỳnh Hoa trên đường Lê Thị Riêng là địa chỉ được nhiều hướng dẫn ẩm thực nhắc đến với ổ bánh có lượng nhân dày. Phần nhân kết hợp các loại thịt nguội, thịt heo, pa-tê, bơ cùng rau và đồ chua, tạo nhiều lớp vị béo, mặn, chua và cay trong một ổ bánh vỏ giòn. Đây là nét nhận diện rõ hơn việc chỉ gọi chung là quán bánh mì nổi tiếng.\n\nĐịa điểm có thể được dùng để giới thiệu cách bánh mì Việt Nam phát triển từ bánh baguette thành món ăn riêng, khi kết hợp kỹ thuật làm bánh với nguyên liệu và thói quen ăn của địa phương. Việc xếp nhiều lớp nhân cũng cho thấy sự phong phú của kiểu bánh mì thịt tại Sài Gòn. Trải nghiệm chính là mua bánh và thưởng thức món ăn, không phải tham quan một không gian trưng bày. Khi tư vấn cần chú ý thành phần thịt, pa-tê và khẩu vị của khách; mức độ đầy đặn không đồng nghĩa món phù hợp với mọi chế độ ăn.",
+                "phone": "1900 8021",
+                "links": [
+                  {
+                    "url": "https://banhmihuynhhoa.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://banhmihuynhhoa.vn/lien-he/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://banhmihuynhhoa.vn/wp-content/uploads/2026/01/BO-CHINH-SACH-QUY-DINH-BMHH-.pdf",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://heritagevietnamairlines.cdn.vccloud.vn/wp-content/uploads/2023/12/HCMGUIDE_printingfile_15Dec23_ENG_Smallest.pdf",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://food.be.com.vn/ho-chi-minh/banh-mi-huynh-hoa-26-le-thi-rieng-13314?dish=454510",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.de/Restaurant_Review-g293925-d5484355-Reviews-Banh_Mi_Huynh_Hoa-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://vn.trip.com/restaurant/vietnam/ho-chi-minh-city/detail/bnh-m-huynh-hoa-15012972/",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://image.vietnam.travel/things-to-do/eating-local-hcmc",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.771417653263347,
+                "longitude": 106.6923903774189,
+                "address": "26–32 Lê Thị Riêng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": "Quận 1 (địa giới cũ)",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "banh_mi_dining",
+                  "takeaway",
+                  "food_delivery_ordering"
+                ],
+                "facilities": [
+                  "takeaway",
+                  "delivery"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Bánh mì truyền thống cỡ M, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                    "currency_code": "VND",
+                    "amount": 65000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Bánh mì truyền thống cỡ L (đặc biệt), giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                    "currency_code": "VND",
+                    "amount": 82000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Bánh bao Huỳnh Hoa, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                    "currency_code": "VND",
+                    "amount": 38000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Bánh mì không nhân cỡ L, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                    "currency_code": "VND",
+                    "amount": 8000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 1189,
+                    "source_url": "https://www.tripadvisor.de/Restaurant_Review-g293925-d5484355-Reviews-Banh_Mi_Huynh_Hoa-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "trip_com",
+                    "via": null,
+                    "score": 4.4,
+                    "scale": 5,
+                    "review_count": 45,
+                    "source_url": "https://vn.trip.com/restaurant/vietnam/ho-chi-minh-city/detail/bnh-m-huynh-hoa-15012972/",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 7791,
+                    "source_url": "https://www.google.com/maps?cid=7665333571196675420&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh mì",
+                      "evidence": "Bánh mì Huỳnh Hoa",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "Bánh mì Huỳnh Hoa",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "đặc sản sài gòn",
+                      "evidence": "Bánh mì Huỳnh Hoa Bánh mì Huỳnh",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 51500.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "administrative_polygon",
+              "areas": [
+                {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22",
+                  "bbox": [
+                    106.68170128200006,
+                    10.753550838000024,
+                    106.71556011600006,
+                    10.796833408000055
+                  ],
+                  "inside_point": {
+                    "latitude": 10.77463753500004,
+                    "longitude": 106.69957876382708
+                  },
+                  "source": "districts_2020"
+                }
+              ],
+              "distances_m": {},
+              "limitations": [],
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "output_count": 25
+            },
+            "missing_price_or_hours": 2,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "116dba49d9ec475461647a33",
+            "canonical_name": "Texas Chicken - Nguyễn Thái Học",
+            "category": "fried_chicken_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Texas Chicken - Nguyễn Thái Học là nhà hàng gà rán thuộc chuỗi Texas Chicken, tọa lạc tại số 113–115 Nguyễn Thái Học, phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh. Nhà hàng phục vụ các món gà rán truyền thống, gà sốt bơ tỏi và thảo mộc, gà sốt Tom Yum, burger, bánh cuộn cùng các món ăn kèm như khoai tây chiên và khoai tây nghiền. Khách có thể ăn tại chỗ, mua mang về hoặc đặt giao hàng qua các ứng dụng. Chi nhánh có chỗ ngồi phục vụ khách dùng bữa, nhà vệ sinh và khu vực gửi xe.",
+            "phone": "02862728699",
+            "links": [
+              {
+                "url": "https://texaschicken.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://food.be.com.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc-7419?dish=220759",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.momo.vn/page/9872670",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.momo.vn/page/9812580",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.viet-biz.com/en/texas-chicken_38r-028-6272-8699",
+                "kind": "other"
+              },
+              {
+                "url": "https://hcm360.net/post/cua-hang-texas-chicken",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.767637,
+            "longitude": 106.69587,
+            "address": "113-115 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Cầu Ông Lãnh",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "fried_chicken_dining",
+              "fast_food_dining",
+              "lunch",
+              "dinner",
+              "takeaway",
+              "food_delivery"
+            ],
+            "facilities": [
+              "indoor_seating",
+              "takeaway",
+              "delivery",
+              "toilets",
+              "free_motorbike_parking"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "10:00",
+                  "closes_at": "22:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Một miếng gà rán truyền thống không cay, kèm một phần tương ớt; giá hiển thị tại chi nhánh trên beFood.",
+                "currency_code": "VND",
+                "amount": 39000,
+                "range": null,
+                "unit": "dish"
+              },
+              {
+                "type": "food_item",
+                "description": "Khoai tây chiên cỡ vừa kèm một phần tương ớt, giá trên beFood.",
+                "currency_code": "VND",
+                "amount": 29000,
+                "range": null,
+                "unit": "dish"
+              },
+              {
+                "type": "food_item",
+                "description": "Một miếng gà sốt bơ tỏi và thảo mộc kèm tương ớt, giá trên beFood.",
+                "currency_code": "VND",
+                "amount": 49000,
+                "range": null
+              },
+              {
+                "type": "food_item",
+                "description": "Một miếng gà sốt Tom Yum kèm tương cà, giá trên beFood.",
+                "currency_code": "VND",
+                "amount": 49000,
+                "range": null
+              },
+              {
+                "type": "meal_set",
+                "description": "Combo hai miếng gà sốt bơ tỏi và thảo mộc, một bánh quy bơ mật ong, một món ăn kèm tiêu chuẩn tự chọn và một chai Coca-Cola Zero Sugar 390 ml. Giá ưu đãi hiển thị trên beFood khi tra cứu, không mặc định là giá niêm yết lâu dài.",
+                "currency_code": "VND",
+                "amount": 129000,
+                "range": null
+              }
+            ],
+            "rating": [
+              {
+                "source": "befood",
+                "via": null,
+                "score": 4.9,
+                "scale": 5,
+                "review_count": 4120,
+                "source_url": "https://food.be.com.vn/ho-chi-minh/ga-ran-texas-chicken-nguyen-thai-hoc-7419?dish=220759",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "momo",
+                "via": null,
+                "score": 4,
+                "scale": 5,
+                "review_count": 213,
+                "source_url": "https://www.momo.vn/page/9872670",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.1,
+                "scale": 5,
+                "review_count": 1915,
+                "source_url": "https://www.google.com/maps?cid=6399505655330186430&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "gà rán",
+                  "evidence": "gà rán truyền thống",
+                  "source": "description"
+                },
+                {
+                  "tag": "burger",
+                  "evidence": "burger",
+                  "source": "description"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "gà rán truyền thống",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 44000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4cbacc4890c9a143f4f590d6",
+            "canonical_name": "Bánh mì Huỳnh Hoa",
+            "category": "banh_mi_shop",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Bánh mì Huỳnh Hoa trên đường Lê Thị Riêng là địa chỉ được nhiều hướng dẫn ẩm thực nhắc đến với ổ bánh có lượng nhân dày. Phần nhân kết hợp các loại thịt nguội, thịt heo, pa-tê, bơ cùng rau và đồ chua, tạo nhiều lớp vị béo, mặn, chua và cay trong một ổ bánh vỏ giòn. Đây là nét nhận diện rõ hơn việc chỉ gọi chung là quán bánh mì nổi tiếng.\n\nĐịa điểm có thể được dùng để giới thiệu cách bánh mì Việt Nam phát triển từ bánh baguette thành món ăn riêng, khi kết hợp kỹ thuật làm bánh với nguyên liệu và thói quen ăn của địa phương. Việc xếp nhiều lớp nhân cũng cho thấy sự phong phú của kiểu bánh mì thịt tại Sài Gòn. Trải nghiệm chính là mua bánh và thưởng thức món ăn, không phải tham quan một không gian trưng bày. Khi tư vấn cần chú ý thành phần thịt, pa-tê và khẩu vị của khách; mức độ đầy đặn không đồng nghĩa món phù hợp với mọi chế độ ăn.",
+            "phone": "1900 8021",
+            "links": [
+              {
+                "url": "https://banhmihuynhhoa.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://banhmihuynhhoa.vn/lien-he/",
+                "kind": "other"
+              },
+              {
+                "url": "https://banhmihuynhhoa.vn/wp-content/uploads/2026/01/BO-CHINH-SACH-QUY-DINH-BMHH-.pdf",
+                "kind": "other"
+              },
+              {
+                "url": "https://heritagevietnamairlines.cdn.vccloud.vn/wp-content/uploads/2023/12/HCMGUIDE_printingfile_15Dec23_ENG_Smallest.pdf",
+                "kind": "other"
+              },
+              {
+                "url": "https://food.be.com.vn/ho-chi-minh/banh-mi-huynh-hoa-26-le-thi-rieng-13314?dish=454510",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.de/Restaurant_Review-g293925-d5484355-Reviews-Banh_Mi_Huynh_Hoa-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://vn.trip.com/restaurant/vietnam/ho-chi-minh-city/detail/bnh-m-huynh-hoa-15012972/",
+                "kind": "booking"
+              },
+              {
+                "url": "https://image.vietnam.travel/things-to-do/eating-local-hcmc",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.771417653263347,
+            "longitude": 106.6923903774189,
+            "address": "26–32 Lê Thị Riêng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": "Quận 1 (địa giới cũ)",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "banh_mi_dining",
+              "takeaway",
+              "food_delivery_ordering"
+            ],
+            "facilities": [
+              "takeaway",
+              "delivery"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Bánh mì truyền thống cỡ M, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                "currency_code": "VND",
+                "amount": 65000,
+                "range": null
+              },
+              {
+                "type": "food_item",
+                "description": "Bánh mì truyền thống cỡ L (đặc biệt), giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                "currency_code": "VND",
+                "amount": 82000,
+                "range": null
+              },
+              {
+                "type": "food_item",
+                "description": "Bánh bao Huỳnh Hoa, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                "currency_code": "VND",
+                "amount": 38000,
+                "range": null
+              },
+              {
+                "type": "food_item",
+                "description": "Bánh mì không nhân cỡ L, giá được nền tảng beFood công bố riêng cho quầy Bánh Mì Huỳnh Hoa 26 Lê Thị Riêng.",
+                "currency_code": "VND",
+                "amount": 8000,
+                "range": null
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 1189,
+                "source_url": "https://www.tripadvisor.de/Restaurant_Review-g293925-d5484355-Reviews-Banh_Mi_Huynh_Hoa-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "trip_com",
+                "via": null,
+                "score": 4.4,
+                "scale": 5,
+                "review_count": 45,
+                "source_url": "https://vn.trip.com/restaurant/vietnam/ho-chi-minh-city/detail/bnh-m-huynh-hoa-15012972/",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.1,
+                "scale": 5,
+                "review_count": 7791,
+                "source_url": "https://www.google.com/maps?cid=7665333571196675420&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "bánh mì",
+                  "evidence": "Bánh mì Huỳnh Hoa",
+                  "source": "description"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "Bánh mì Huỳnh Hoa",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "đặc sản sài gòn",
+                  "evidence": "Bánh mì Huỳnh Hoa Bánh mì Huỳnh",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 51500.0,
+              "unit": "dish"
+            }
+          }
+        ],
+        "answer": "## Ăn uống\n\n### 1. Texas Chicken - Nguyễn Thái Học\n\nTexas Chicken - Nguyễn Thái Học là nhà hàng gà rán thuộc chuỗi Texas Chicken, tọa lạc tại số 113–115 Nguyễn Thái Học, phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh. Nhà hàng phục vụ các món gà rán truyền thống, gà sốt bơ tỏi và thảo mộc, gà sốt Tom Yum, burger, bánh cuộn cùng các món ăn kèm như khoai tây chiên và khoai tây nghiền.\n\n- **Giá tham khảo:** 44,000 VND/món đại diện\n\n- **Địa chỉ:** 113-115 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 10:00–22:00\n\n- **Đánh giá:** befood: 4.9/5 (4,120 đánh giá); momo: 4/5 (213 đánh giá); google_maps: 4.1/5 (1,915 đánh giá)\n\n- **Điện thoại:** 02862728699\n\n### 2. Bánh mì Huỳnh Hoa\n\nBánh mì Huỳnh Hoa trên đường Lê Thị Riêng là địa chỉ được nhiều hướng dẫn ẩm thực nhắc đến với ổ bánh có lượng nhân dày. Phần nhân kết hợp các loại thịt nguội, thịt heo, pa-tê, bơ cùng rau và đồ chua, tạo nhiều lớp vị béo, mặn, chua và cay trong một ổ bánh vỏ giòn.\n\n- **Giá tham khảo:** 51,500 VND/món đại diện\n\n- **Địa chỉ:** 26–32 Lê Thị Riêng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 06:00–22:00\n\n- **Đánh giá:** tripadvisor: 4.3/5 (1,189 đánh giá); trip_com: 4.4/5 (45 đánh giá); google_maps: 4.1/5 (7,791 đánh giá)\n\n- **Điện thoại:** 1900 8021"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "mang_di"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "named_area",
+              "ward": null,
+              "district": "Quận 1",
+              "city": null,
+              "landmark": null,
+              "radius_m": null,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": {
+              "mode": "day_period",
+              "day_of_week": "friday",
+              "period": "noon",
+              "start_time": null,
+              "end_time": null
+            },
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 150000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời đã cung cấp chính xác 2 quán ở Quận 1 đáp ứng đầy đủ các tiêu chí về giao hàng, mở cửa trưa thứ Sáu và giá tối đa 150.000 đồng/món, với thông tin mô tả, giá, địa chỉ, giờ mở cửa, đánh giá và số điện thoại hoàn toàn khớp với dữ liệu nguồn.",
+    "claims": [
+      {
+        "quote": "Texas Chicken - Nguyễn Thái Học là nhà hàng gà rán thuộc chuỗi Texas Chicken, tọa lạc tại số 113–115 Nguyễn Thái Học, phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh. Nhà hàng phục vụ các món gà rán truyền thống, gà sốt bơ tỏi và thảo mộc, gà sốt Tom Yum, burger, bánh cuộn cùng các món ăn kèm như khoai tây chiên và khoai tây nghiền.",
+        "supported": true,
+        "evidence_id": "116dba49d9ec475461647a33"
+      },
+      {
+        "quote": "44,000 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "116dba49d9ec475461647a33"
+      },
+      {
+        "quote": "113-115 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "116dba49d9ec475461647a33"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 10:00–22:00",
+        "supported": true,
+        "evidence_id": "116dba49d9ec475461647a33"
+      },
+      {
+        "quote": "befood: 4.9/5 (4,120 đánh giá); momo: 4/5 (213 đánh giá); google_maps: 4.1/5 (1,915 đánh giá)",
+        "supported": true,
+        "evidence_id": "116dba49d9ec475461647a33"
+      },
+      {
+        "quote": "02862728699",
+        "supported": true,
+        "evidence_id": "116dba49d9ec475461647a33"
+      },
+      {
+        "quote": "Bánh mì Huỳnh Hoa trên đường Lê Thị Riêng là địa chỉ được nhiều hướng dẫn ẩm thực nhắc đến với ổ bánh có lượng nhân dày. Phần nhân kết hợp các loại thịt nguội, thịt heo, pa-tê, bơ cùng rau và đồ chua, tạo nhiều lớp vị béo, mặn, chua và cay trong một ổ bánh vỏ giòn.",
+        "supported": true,
+        "evidence_id": "4cbacc4890c9a143f4f590d6"
+      },
+      {
+        "quote": "51,500 VND/món đại diện",
+        "supported": true,
+        "evidence_id": "4cbacc4890c9a143f4f590d6"
+      },
+      {
+        "quote": "26–32 Lê Thị Riêng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4cbacc4890c9a143f4f590d6"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 06:00–22:00",
+        "supported": true,
+        "evidence_id": "4cbacc4890c9a143f4f590d6"
+      },
+      {
+        "quote": "tripadvisor: 4.3/5 (1,189 đánh giá); trip_com: 4.4/5 (45 đánh giá); google_maps: 4.1/5 (7,791 đánh giá)",
+        "supported": true,
+        "evidence_id": "4cbacc4890c9a143f4f590d6"
+      },
+      {
+        "quote": "1900 8021",
+        "supported": true,
+        "evidence_id": "4cbacc4890c9a143f4f590d6"
+      }
+    ],
+    "review_id": "e92ba2639a8c3e6ea8cb370486517c5bd35d8850483e45cfd71c1c9fbc9e90d3"
+  },
+  "score": {
+    "case_id": "single_026",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "time": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "116dba49d9ec475461647a33",
+          "name": "Texas Chicken - Nguyễn Thái Học",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4cbacc4890c9a143f4f590d6",
+          "name": "Bánh mì Huỳnh Hoa",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 12,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

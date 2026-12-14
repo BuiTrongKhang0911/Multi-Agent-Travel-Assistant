@@ -22,7 +22,7 @@ function isPoint<T extends Place>(p:T):p is T & {latitude:number;longitude:numbe
  return typeof p.latitude==='number' && Number.isFinite(p.latitude) && typeof p.longitude==='number' && Number.isFinite(p.longitude);
 }
 
-function TaskResult({task,draftKey,openRoute,pick,disabled}:{task:Task;draftKey:string;openRoute:Props['openRoute'];pick:(p:Place)=>void;disabled:boolean}){
+function TaskResult({task,draftKey,openRoute,pick,disabled}:{task:Task;draftKey:string;openRoute:Props['openRoute'];pick?:(p:Place)=>void;disabled:boolean}){
  const c=usePalette();const [expanded,setExpanded]=useState(false),[selected,setSelected]=useState('');
  const answer=plain(task.answer||''), plan=task.plan;
  const places=task.places||[];
@@ -37,7 +37,7 @@ function TaskResult({task,draftKey,openRoute,pick,disabled}:{task:Task;draftKey:
   {['queued','running'].includes(task.status)&&<Text style={{color:c.muted}}>{task.status==='running'?'Đang xử lý…':'Đang chờ…'}</Text>}
   {!!answer&&<><Text selectable style={{color:c.ink,fontSize:15,lineHeight:23}} numberOfLines={expanded?undefined:7}>{answer}</Text>
    {answer.length>230&&<Button secondary label={expanded?'Thu gọn':'Đọc đầy đủ'} onPress={()=>setExpanded(x=>!x)}/>}</>}
-  {task.choices?.map(p=><Button secondary disabled={disabled} key={(p.clarification_id||'')+p._id} label={[p.name,p.address].filter(Boolean).join(' · ')} onPress={()=>pick(p)}/>)}
+  {task.choices?.map(p=><Button secondary disabled={disabled} key={(p.clarification_id||'')+p._id} label={[p.name,p.address].filter(Boolean).join(' · ')} onPress={()=>pick?.(p)}/>)}
   {points.length>0&&<PlaceMap places={points} selectedId={selected} onSelect={togglePlace} plannerLine={line}/>}
   {dayPoints.length>0&&<Text style={{color:c.muted}}>Ngày 1 · Thứ tự ghé điểm</Text>}
   {places.map(p=><Pressable key={p._id} accessibilityRole="button" accessibilityState={{expanded:p._id===selected}} onPress={()=>togglePlace(p._id)} style={{minHeight:48,justifyContent:'center',borderBottomWidth:1,borderColor:c.line}}>
@@ -59,8 +59,9 @@ function TaskResult({task,draftKey,openRoute,pick,disabled}:{task:Task;draftKey:
 function PreviousTurn({item,openRoute}:{item:Job;openRoute:Props['openRoute']}){
  const c=usePalette();
  const [expanded,setExpanded]=useState(false);
- const answer=plain(item.answer||item.tasks.map(task=>task.answer).filter(Boolean).join('\n\n')||item.error||'');
- const plans=item.tasks.filter(task=>task.plan);
+ const tasks=item.tasks??[];
+ const answer=plain(tasks.map(task=>task.answer).filter(Boolean).join('\n\n')||item.answer||item.error||'');
+
  return <View style={{borderLeftWidth:2,borderColor:c.line,paddingLeft:12,gap:6}}>
   <Pressable accessibilityRole="button" accessibilityLabel={'Đọc lại: '+item.query} accessibilityState={{expanded}}
     onPress={()=>setExpanded(value=>!value)} style={{minHeight:48,justifyContent:'center',gap:4}}>
@@ -68,9 +69,9 @@ function PreviousTurn({item,openRoute}:{item:Job;openRoute:Props['openRoute']}){
    {!expanded&&!!answer&&<Text style={{color:c.muted}} numberOfLines={2}>{answer}</Text>}
    <Text style={{color:c.accent,fontWeight:'600'}}>{expanded?'Thu gọn':'Đọc lại'}</Text>
   </Pressable>
-  {expanded&&!!answer&&<Text selectable style={{color:c.ink,lineHeight:22}}>{answer}</Text>}
-  {expanded&&plans.map(task=><Button key={task.id} secondary label="Xem lịch trên bản đồ"
-    onPress={()=>openRoute({draftKey:item.id+task.id,title:'Lịch trình TP.HCM',plan:{plan:task.plan!,planning_status:task.planning_status}})}/>)}
+  {expanded&&tasks.map(task=><TaskResult key={task.id} task={task} draftKey={item.id+task.id}
+    openRoute={openRoute} disabled/>)}
+  {expanded&&!tasks.length&&!!answer&&<Text selectable style={{color:c.ink,lineHeight:22}}>{answer}</Text>}
  </View>;
 }
 

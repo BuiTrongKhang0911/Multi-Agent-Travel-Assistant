@@ -1,0 +1,134 @@
+{
+  "case": {
+    "case_id": "multi_109",
+    "difficulty": "hard",
+    "pattern": "fanout_G",
+    "query": "Mình định tới Highlands Coffee ở Quận 1. Bạn giới thiệu không gian ở đó giúp mình nhé.\nChọn cho mình 2 khách sạn có hồ bơi trong vòng 7 km tính từ chỗ bạn vừa tìm thông tin, phòng ở được hai người lớn, mỗi phòng một đêm không quá 4.000.000 đồng.\nSắp lịch tham quan TP.HCM 3 ngày cho 2 người lớn, bắt đầu thứ Sáu. Đừng bỏ qua chỗ bạn vừa tìm thông tin. Ngày 3 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng. Thời gian đi xe giữa hai điểm không quá 70 phút. Ngân sách phòng nghỉ tối đa 2.700.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn. Ăn trưa ít nhất một lần ở Quận 1. Muốn có ít nhất một chùa trong chuyến đi."
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Bạn giới thiệu không gian ở đó giúp mình nhé.",
+        "id": "task_1",
+        "depends_on": []
+      },
+      {
+        "agent": "recommendation",
+        "request": "Chọn cho mình 2 khách sạn có hồ bơi trong vòng 7 km tính từ chỗ bạn vừa tìm thông tin, phòng ở được hai người lớn, mỗi phòng một đêm không quá 4.000.000 đồng.",
+        "id": "task_2",
+        "depends_on": [
+          "task_1"
+        ]
+      },
+      {
+        "agent": "planning",
+        "request": "Sắp lịch tham quan TP.HCM 3 ngày cho 2 người lớn, bắt đầu thứ Sáu. Đừng bỏ qua chỗ bạn vừa tìm thông tin. Ngày 3 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng. Thời gian đi xe giữa hai điểm không quá 70 phút. Ngân sách phòng nghỉ tối đa 2.700.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn. Ăn trưa ít nhất một lần ở Quận 1. Muốn có ít nhất một chùa trong chuyến đi.",
+        "id": "task_3",
+        "depends_on": [
+          "task_1"
+        ]
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Bạn giới thiệu không gian ở đó giúp mình nhé.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [],
+        "pois": [],
+        "answer": "Bạn muốn tìm hiểu địa điểm nào?",
+        "targets": []
+      }
+    },
+    {
+      "agent": "recommendation",
+      "request": "Chọn cho mình 2 khách sạn có hồ bơi trong vòng 7 km tính từ chỗ bạn vừa tìm thông tin, phòng ở được hai người lớn, mỗi phòng một đêm không quá 4.000.000 đồng.",
+      "id": "task_2",
+      "depends_on": [
+        "task_1"
+      ],
+      "status": "skipped_dependency",
+      "result": {
+        "answer": "Mình cần địa điểm đã xác định ở phần thuyết minh để xử lý tiếp.",
+        "dependency_status": "needs_clarification",
+        "dependency_reason": "not_found",
+        "pois": []
+      }
+    },
+    {
+      "agent": "planning",
+      "request": "Sắp lịch tham quan TP.HCM 3 ngày cho 2 người lớn, bắt đầu thứ Sáu. Đừng bỏ qua chỗ bạn vừa tìm thông tin. Ngày 3 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng. Thời gian đi xe giữa hai điểm không quá 70 phút. Ngân sách phòng nghỉ tối đa 2.700.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn. Ăn trưa ít nhất một lần ở Quận 1. Muốn có ít nhất một chùa trong chuyến đi.",
+      "id": "task_3",
+      "depends_on": [
+        "task_1"
+      ],
+      "status": "skipped_dependency",
+      "result": {
+        "answer": "Mình cần địa điểm đã xác định ở phần thuyết minh để xử lý tiếp.",
+        "dependency_status": "needs_clarification",
+        "dependency_reason": "not_found",
+        "pois": []
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {},
+    "task_2": {},
+    "task_3": {}
+  },
+  "judgment": {
+    "tour_guide": {
+      "answer_correct": true,
+      "reason": "Trạng thái lookup yêu cầu làm rõ (clarify) do có nhiều địa điểm, câu trả lời final_answer đã hỏi lại người dùng muốn tìm hiểu địa điểm nào là hoàn toàn chính xác.",
+      "claims": [],
+      "review_id": "57a5ea659f42acc4d583d1c862d62348cff9ec381df8a30748d33f84410dfbcc"
+    }
+  },
+  "score": {
+    "case_id": "multi_109",
+    "difficulty": "hard",
+    "pattern": "fanout_G",
+    "task_set_ok": true,
+    "status": "failed",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "status": "completed",
+        "code_pass": false,
+        "branch": {
+          "exact_match": 0,
+          "passed": false,
+          "statuses": []
+        },
+        "final": {
+          "code_pass": false,
+          "judge_pass": true,
+          "answer_correctness": 0,
+          "groundedness": 0.0,
+          "claims": 0,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      },
+      {
+        "agent": "recommendation",
+        "status": "skipped_dependency",
+        "code_pass": true,
+        "expected_skip": true
+      },
+      {
+        "agent": "planning",
+        "status": "skipped_dependency",
+        "code_pass": true,
+        "expected_skip": true
+      }
+    ]
+  }
+}

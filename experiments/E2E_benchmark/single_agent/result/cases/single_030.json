@@ -1,0 +1,1853 @@
+{
+  "case": {
+    "case_id": "single_030",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Ở Phường Bến Thành, giúp mình tìm 3 khách sạn có phòng cho hai người lớn, kèm bữa sáng và giá không quá 2 triệu mỗi đêm.",
+    "features": [
+      "cost",
+      "hotel",
+      "location",
+      "room_capacity_min",
+      "ward"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Ở Phường Bến Thành, giúp mình tìm 3 khách sạn có phòng cho hai người lớn, kèm bữa sáng và giá không quá 2 triệu mỗi đêm.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Ở Phường Bến Thành, giúp mình tìm 3 khách sạn có phòng cho hai người lớn, kèm bữa sáng và giá không quá 2 triệu mỗi đêm.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 3,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "bua_sang"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "named_area",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 2000000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": 2,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 3,
+            "count_explicit": true,
+            "candidate_count": 21,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "bua_sang"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "659040889e34553825c1ba07",
+                "canonical_name": "Saigon Chill Hostel",
+                "category": "hostel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Saigon Chill Hostel là hostel dành cho khách du lịch tại 28/10 Bùi Viện, Quận 1, nằm gần khu phố đi bộ Bùi Viện và các địa điểm ăn uống, giải trí về đêm. Cơ sở cung cấp giường tầng trong phòng ngủ tập thể có máy lạnh, quạt, đèn đọc sách, ổ điện và tủ khóa đựng hành lý. Du khách được sử dụng Wi-Fi, bữa sáng, nước uống bổ sung miễn phí và khu vực sinh hoạt có quầy bar. Hostel có lễ tân 24 giờ, dịch vụ giữ hành lý, quầy hỗ trợ đặt tour và đổi ngoại tệ.",
+                "phone": null,
+                "links": [
+                  {
+                    "url": "https://www.hostelworld.com/hostels/p/315608/saigon-chill-hostel/",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/dir//Saigon+Chill+Hostel,+28%2F10+B%C3%B9i+Vi%E1%BB%87n,+B%E1%BA%BFn+Th%C3%A0nh,+H%E1%BB%93+Ch%C3%AD+Minh+700000,+Vietnam/@10.7682122,106.6945947,17z/data=!4m19!1m10!3m9!1s0x31752f3e04e05a93:0x52c972da86487a6e!2sSaigon+Chill+Hostel!5m2!4m1!1i2!8m2!3d10.7682122!4d106.6945947!16s%2Fg%2F11s651_ghg!4m7!1m0!1m5!1m1!1s0x31752f3e04e05a93:0x52c972da86487a6e!2m2!1d106.6945859!2d10.7682072?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7682122,
+                "longitude": 106.6945947,
+                "address": "28/10 Bùi Viện, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "hostel_stay",
+                  "dormitory_stay",
+                  "socializing",
+                  "bar_drinks",
+                  "city_exploration",
+                  "tour_booking"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "breakfast_included",
+                  "air_conditioning",
+                  "dormitory_beds",
+                  "lockers",
+                  "reading_lights",
+                  "power_outlets",
+                  "bar",
+                  "free_drinking_water",
+                  "luggage_storage",
+                  "tour_desk",
+                  "currency_exchange",
+                  "24_hour_front_desk"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1100000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning"
+                      ],
+                      "area_m2": 18.0,
+                      "room_id": "8984d57cbc005c349e20c4eaf3ef8268",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "hostelworld",
+                    "via": null,
+                    "score": 9.7,
+                    "scale": 10,
+                    "review_count": 1504,
+                    "source_url": "https://www.hostelworld.com/hostels/p/315608/saigon-chill-hostel/",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.7,
+                    "scale": 5,
+                    "review_count": 592,
+                    "source_url": "https://www.google.com/maps?cid=5965425464310266478&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": null,
+                  "status": "unrated",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "evidence": null
+                },
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 1100000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "private_bathroom",
+                      "air_conditioning"
+                    ],
+                    "area_m2": 18.0,
+                    "room_id": "8984d57cbc005c349e20c4eaf3ef8268",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "bao gồm bữa sáng",
+                        "source": "description_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1100000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning"
+                      ],
+                      "area_m2": 18.0,
+                      "room_id": "8984d57cbc005c349e20c4eaf3ef8268",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "4cd68842a42b236a5243f608",
+                "canonical_name": "Khách sạn Viễn Đông",
+                "aliases": [
+                  "Khách sạn Viễn Đông – 275A Phạm Ngũ Lão"
+                ],
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+                "phone": "028 3836 8941",
+                "links": [
+                  {
+                    "url": "https://viendonghotel.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.tiimhotel.vn/hotel/vien-dong-hotel",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://benthanhtourist.com/storage/file/benthanh-tourist-profile-final-2026-web-v2.pdf",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/travel/hotels/entity/ChcIn6rg1MrM2OZJGgsvZy8xdjc2eDQ0NBAB",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.traveloka.com/en-vn/hotel/vietnam/vien-dong-hotel-1000000324152",
+                    "kind": "booking"
+                  }
+                ],
+                "latitude": 10.767986415323097,
+                "longitude": 106.69203662049748,
+                "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "city_center_overnight_stay",
+                  "on_site_restaurant_and_hotel_facility_use"
+                ],
+                "facilities": [
+                  "restaurant",
+                  "cafe_or_bar_counter",
+                  "gym",
+                  "massage_service"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 1150329,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "private_bathroom",
+                        "television",
+                        "minibar",
+                        "free_wifi",
+                        "breakfast_included",
+                        "window",
+                        "view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 3.9,
+                    "scale": 5,
+                    "review_count": 609,
+                    "source_url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 3197,
+                    "source_url": "https://www.google.com/maps?cid=5318014919492769055&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "star_rating": {
+                  "value": 3,
+                  "status": "text_mention",
+                  "source_url": "https://vien-dong-ho-chi-minh-city.ohotel.com.sg/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator describes Vien Dong Hotel as 3-star with 147 rooms."
+                },
+                "labels": [
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: massage_service",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                  "currency_code": "VND",
+                  "amount": 1150329.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "air_conditioning",
+                      "private_bathroom",
+                      "television",
+                      "minibar",
+                      "free_wifi",
+                      "breakfast_included",
+                      "window",
+                      "view"
+                    ],
+                    "area_m2": 26.0,
+                    "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "room.facilities: breakfast_included",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 1150329.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "private_bathroom",
+                        "television",
+                        "minibar",
+                        "free_wifi",
+                        "breakfast_included",
+                        "window",
+                        "view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "5adf3215a6fe4d3a7a34f385",
+                "canonical_name": "Mobylette Saigon Hostel",
+                "category": "hostel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Mobylette Saigon Hostel có giường tập thể nam nữ, phòng tập thể nữ và phòng riêng. Khách có thể dùng Wi-Fi, điều hòa, tủ giữ đồ, bữa sáng và quầy bar trên sân thượng; cơ sở hỗ trợ đặt tour và tổ chức hoạt động giao lưu cho khách.",
+                "phone": "0354932851",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Mobylette+Saigon+Hostel/@10.766198,106.68953,17z/data=!4m9!3m8!1s0x31752f17963dccb9:0x844eb547100ccff4!5m2!4m1!1i2!8m2!3d10.7663!4d106.6896919!16s%2Fg%2F11xd7sw_s?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.hostelworld.com/hostels/p/288768/mobylette-saigon-hotel/",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.booking.com/hotel/vn/saigon-190-homestay.en-gb.html",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.trip.com/hotels/ho-chi-minh-city-hotel-detail-105409618/mobylette-sai-gon/",
+                    "kind": "booking"
+                  }
+                ],
+                "latitude": 10.7663,
+                "longitude": 106.6896919,
+                "address": "188 Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "socializing",
+                  "bar_drinking",
+                  "on_site_dining"
+                ],
+                "facilities": [
+                  "air_conditioning",
+                  "shared_dormitory",
+                  "female_dormitory",
+                  "lockers",
+                  "rooftop_bar",
+                  "luggage_storage",
+                  "tour_desk",
+                  "24_hour_front_desk",
+                  "free_wifi",
+                  "breakfast_included",
+                  "parking",
+                  "restaurant",
+                  "laundry_service",
+                  "family_friendly"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 1250000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "breakfast_included"
+                      ],
+                      "area_m2": 25.0,
+                      "room_id": "cad53eb33e225cbcabea74dd4dbec5ed",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Phòng tập thể 4 người. Diện tích 15 m². Có điều hòa. Bao gồm bữa sáng, thuế và phí. Giá quy đổi 340.000 VND/giường × 4 giường mỗi đêm; không phải báo giá thuê riêng nguyên phòng.",
+                    "currency_code": "VND",
+                    "amount": 1360000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "breakfast_included"
+                      ],
+                      "area_m2": 15.0,
+                      "room_id": "c50db74ef6025452ae414578a3dcd69d",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.7,
+                    "scale": 5,
+                    "review_count": 850,
+                    "source_url": "https://www.google.com/maps?cid=9533756778006499316&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": null,
+                  "status": "unrated",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "evidence": null
+                },
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: rooftop_bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "than_thien_tre_em",
+                    "relation": "D",
+                    "evidence": "facilities: family_friendly",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                  "currency_code": "VND",
+                  "amount": 1250000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 4,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "air_conditioning",
+                      "breakfast_included"
+                    ],
+                    "area_m2": 25.0,
+                    "room_id": "cad53eb33e225cbcabea74dd4dbec5ed",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "room.facilities: breakfast_included",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 1250000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "breakfast_included"
+                      ],
+                      "area_m2": 25.0,
+                      "room_id": "cad53eb33e225cbcabea74dd4dbec5ed",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Phòng tập thể 4 người. Diện tích 15 m². Có điều hòa. Bao gồm bữa sáng, thuế và phí. Giá quy đổi 340.000 VND/giường × 4 giường mỗi đêm; không phải báo giá thuê riêng nguyên phòng.",
+                    "currency_code": "VND",
+                    "amount": 1360000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "breakfast_included"
+                      ],
+                      "area_m2": 15.0,
+                      "room_id": "c50db74ef6025452ae414578a3dcd69d",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "administrative_polygon",
+              "areas": [
+                {
+                  "area_id": "ward_2025_29_41",
+                  "name": "Phường Bến Thành",
+                  "level": "ward",
+                  "era": "current_2025",
+                  "bbox": [
+                    106.684494,
+                    10.764176,
+                    106.701348,
+                    10.779586
+                  ],
+                  "inside_point": {
+                    "latitude": 10.7722155,
+                    "longitude": 106.69435020173934
+                  },
+                  "source": "wards_2026"
+                }
+              ],
+              "distances_m": {},
+              "limitations": [],
+              "location": {
+                "mode": "named_area",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "output_count": 97
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "659040889e34553825c1ba07",
+            "canonical_name": "Saigon Chill Hostel",
+            "category": "hostel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Saigon Chill Hostel là hostel dành cho khách du lịch tại 28/10 Bùi Viện, Quận 1, nằm gần khu phố đi bộ Bùi Viện và các địa điểm ăn uống, giải trí về đêm. Cơ sở cung cấp giường tầng trong phòng ngủ tập thể có máy lạnh, quạt, đèn đọc sách, ổ điện và tủ khóa đựng hành lý. Du khách được sử dụng Wi-Fi, bữa sáng, nước uống bổ sung miễn phí và khu vực sinh hoạt có quầy bar. Hostel có lễ tân 24 giờ, dịch vụ giữ hành lý, quầy hỗ trợ đặt tour và đổi ngoại tệ.",
+            "phone": null,
+            "links": [
+              {
+                "url": "https://www.hostelworld.com/hostels/p/315608/saigon-chill-hostel/",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/maps/dir//Saigon+Chill+Hostel,+28%2F10+B%C3%B9i+Vi%E1%BB%87n,+B%E1%BA%BFn+Th%C3%A0nh,+H%E1%BB%93+Ch%C3%AD+Minh+700000,+Vietnam/@10.7682122,106.6945947,17z/data=!4m19!1m10!3m9!1s0x31752f3e04e05a93:0x52c972da86487a6e!2sSaigon+Chill+Hostel!5m2!4m1!1i2!8m2!3d10.7682122!4d106.6945947!16s%2Fg%2F11s651_ghg!4m7!1m0!1m5!1m1!1s0x31752f3e04e05a93:0x52c972da86487a6e!2m2!1d106.6945859!2d10.7682072?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7682122,
+            "longitude": 106.6945947,
+            "address": "28/10 Bùi Viện, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "hostel_stay",
+              "dormitory_stay",
+              "socializing",
+              "bar_drinks",
+              "city_exploration",
+              "tour_booking"
+            ],
+            "facilities": [
+              "free_wifi",
+              "breakfast_included",
+              "air_conditioning",
+              "dormitory_beds",
+              "lockers",
+              "reading_lights",
+              "power_outlets",
+              "bar",
+              "free_drinking_water",
+              "luggage_storage",
+              "tour_desk",
+              "currency_exchange",
+              "24_hour_front_desk"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1100000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning"
+                  ],
+                  "area_m2": 18.0,
+                  "room_id": "8984d57cbc005c349e20c4eaf3ef8268",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "hostelworld",
+                "via": null,
+                "score": 9.7,
+                "scale": 10,
+                "review_count": 1504,
+                "source_url": "https://www.hostelworld.com/hostels/p/315608/saigon-chill-hostel/",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.7,
+                "scale": 5,
+                "review_count": 592,
+                "source_url": "https://www.google.com/maps?cid=5965425464310266478&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": null,
+              "status": "unrated",
+              "source_url": null,
+              "retrieved_at": null,
+              "evidence": null
+            },
+            "labels": [
+              {
+                "tag": "bua_sang",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 1100000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "private_bathroom",
+                  "air_conditioning"
+                ],
+                "area_m2": 18.0,
+                "room_id": "8984d57cbc005c349e20c4eaf3ef8268",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "bao gồm bữa sáng",
+                    "source": "description_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1100000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning"
+                  ],
+                  "area_m2": 18.0,
+                  "room_id": "8984d57cbc005c349e20c4eaf3ef8268",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "4cd68842a42b236a5243f608",
+            "canonical_name": "Khách sạn Viễn Đông",
+            "aliases": [
+              "Khách sạn Viễn Đông – 275A Phạm Ngũ Lão"
+            ],
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+            "phone": "028 3836 8941",
+            "links": [
+              {
+                "url": "https://viendonghotel.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.tiimhotel.vn/hotel/vien-dong-hotel",
+                "kind": "other"
+              },
+              {
+                "url": "https://benthanhtourist.com/storage/file/benthanh-tourist-profile-final-2026-web-v2.pdf",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/travel/hotels/entity/ChcIn6rg1MrM2OZJGgsvZy8xdjc2eDQ0NBAB",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.traveloka.com/en-vn/hotel/vietnam/vien-dong-hotel-1000000324152",
+                "kind": "booking"
+              }
+            ],
+            "latitude": 10.767986415323097,
+            "longitude": 106.69203662049748,
+            "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": "Quận 1",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "city_center_overnight_stay",
+              "on_site_restaurant_and_hotel_facility_use"
+            ],
+            "facilities": [
+              "restaurant",
+              "cafe_or_bar_counter",
+              "gym",
+              "massage_service"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                "currency_code": "VND",
+                "amount": 1150329,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "private_bathroom",
+                    "television",
+                    "minibar",
+                    "free_wifi",
+                    "breakfast_included",
+                    "window",
+                    "view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 3.9,
+                "scale": 5,
+                "review_count": 609,
+                "source_url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 3197,
+                "source_url": "https://www.google.com/maps?cid=5318014919492769055&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "star_rating": {
+              "value": 3,
+              "status": "text_mention",
+              "source_url": "https://vien-dong-ho-chi-minh-city.ohotel.com.sg/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator describes Vien Dong Hotel as 3-star with 147 rooms."
+            },
+            "labels": [
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: massage_service",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+              "currency_code": "VND",
+              "amount": 1150329.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "air_conditioning",
+                  "private_bathroom",
+                  "television",
+                  "minibar",
+                  "free_wifi",
+                  "breakfast_included",
+                  "window",
+                  "view"
+                ],
+                "area_m2": 26.0,
+                "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "room.facilities: breakfast_included",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                "currency_code": "VND",
+                "amount": 1150329.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "private_bathroom",
+                    "television",
+                    "minibar",
+                    "free_wifi",
+                    "breakfast_included",
+                    "window",
+                    "view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "5adf3215a6fe4d3a7a34f385",
+            "canonical_name": "Mobylette Saigon Hostel",
+            "category": "hostel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Mobylette Saigon Hostel có giường tập thể nam nữ, phòng tập thể nữ và phòng riêng. Khách có thể dùng Wi-Fi, điều hòa, tủ giữ đồ, bữa sáng và quầy bar trên sân thượng; cơ sở hỗ trợ đặt tour và tổ chức hoạt động giao lưu cho khách.",
+            "phone": "0354932851",
+            "links": [
+              {
+                "url": "https://www.google.com/maps/place/Mobylette+Saigon+Hostel/@10.766198,106.68953,17z/data=!4m9!3m8!1s0x31752f17963dccb9:0x844eb547100ccff4!5m2!4m1!1i2!8m2!3d10.7663!4d106.6896919!16s%2Fg%2F11xd7sw_s?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.hostelworld.com/hostels/p/288768/mobylette-saigon-hotel/",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.booking.com/hotel/vn/saigon-190-homestay.en-gb.html",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.trip.com/hotels/ho-chi-minh-city-hotel-detail-105409618/mobylette-sai-gon/",
+                "kind": "booking"
+              }
+            ],
+            "latitude": 10.7663,
+            "longitude": 106.6896919,
+            "address": "188 Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "socializing",
+              "bar_drinking",
+              "on_site_dining"
+            ],
+            "facilities": [
+              "air_conditioning",
+              "shared_dormitory",
+              "female_dormitory",
+              "lockers",
+              "rooftop_bar",
+              "luggage_storage",
+              "tour_desk",
+              "24_hour_front_desk",
+              "free_wifi",
+              "breakfast_included",
+              "parking",
+              "restaurant",
+              "laundry_service",
+              "family_friendly"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                "currency_code": "VND",
+                "amount": 1250000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "breakfast_included"
+                  ],
+                  "area_m2": 25.0,
+                  "room_id": "cad53eb33e225cbcabea74dd4dbec5ed",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Phòng tập thể 4 người. Diện tích 15 m². Có điều hòa. Bao gồm bữa sáng, thuế và phí. Giá quy đổi 340.000 VND/giường × 4 giường mỗi đêm; không phải báo giá thuê riêng nguyên phòng.",
+                "currency_code": "VND",
+                "amount": 1360000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "breakfast_included"
+                  ],
+                  "area_m2": 15.0,
+                  "room_id": "c50db74ef6025452ae414578a3dcd69d",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.7,
+                "scale": 5,
+                "review_count": 850,
+                "source_url": "https://www.google.com/maps?cid=9533756778006499316&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": null,
+              "status": "unrated",
+              "source_url": null,
+              "retrieved_at": null,
+              "evidence": null
+            },
+            "labels": [
+              {
+                "tag": "bua_sang",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: rooftop_bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "than_thien_tre_em",
+                "relation": "D",
+                "evidence": "facilities: family_friendly",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+              "currency_code": "VND",
+              "amount": 1250000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 4,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "air_conditioning",
+                  "breakfast_included"
+                ],
+                "area_m2": 25.0,
+                "room_id": "cad53eb33e225cbcabea74dd4dbec5ed",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "room.facilities: breakfast_included",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                "currency_code": "VND",
+                "amount": 1250000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "breakfast_included"
+                  ],
+                  "area_m2": 25.0,
+                  "room_id": "cad53eb33e225cbcabea74dd4dbec5ed",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Phòng tập thể 4 người. Diện tích 15 m². Có điều hòa. Bao gồm bữa sáng, thuế và phí. Giá quy đổi 340.000 VND/giường × 4 giường mỗi đêm; không phải báo giá thuê riêng nguyên phòng.",
+                "currency_code": "VND",
+                "amount": 1360000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "breakfast_included"
+                  ],
+                  "area_m2": 15.0,
+                  "room_id": "c50db74ef6025452ae414578a3dcd69d",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Saigon Chill Hostel\n\nSaigon Chill Hostel là hostel dành cho khách du lịch tại 28/10 Bùi Viện, Phường Bến Thành, nằm gần khu phố đi bộ Bùi Viện và các địa điểm ăn uống, giải trí về đêm. Cơ sở cung cấp giường tầng trong phòng ngủ tập thể có máy lạnh, quạt, đèn đọc sách, ổ điện và tủ khóa đựng hành lý.\n\n- **Giá tham khảo:** 1,100,000 VND/phòng/đêm — Superior Double Room. Diện tích 18 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 28/10 Bùi Viện, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** hostelworld: 9.7/10 (1,504 đánh giá); google_maps: 4.7/5 (592 đánh giá)\n\n### 2. Khách sạn Viễn Đông\n\nKhách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, Phường Bến Thành, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage.\n\n- **Giá tham khảo:** 1,150,329 VND/phòng/đêm — Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.\n\n- **Địa chỉ:** 275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** tripadvisor: 3.9/5 (609 đánh giá); google_maps: 4.2/5 (3,197 đánh giá)\n\n- **Điện thoại:** 028 3836 8941\n\n### 3. Mobylette Saigon Hostel\n\nMobylette Saigon Hostel có giường tập thể nam nữ, phòng tập thể nữ và phòng riêng tại Phường Bến Thành. Khách có thể dùng Wi-Fi, điều hòa, tủ giữ đồ, bữa sáng và quầy bar trên sân thượng.\n\n- **Giá tham khảo:** 1,250,000 VND/phòng/đêm — Phòng Deluxe gia đình, diện tích 25 m², gồm 2 giường đôi lớn, dành cho 4 người. Có điều hòa. Giá cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.\n\n- **Giá tham khảo:** 1,360,000 VND/phòng/đêm — Phòng tập thể 4 người. Diện tích 15 m². Có điều hòa. Bao gồm bữa sáng, thuế và phí. Giá quy đổi 340.000 VND/giường × 4 giường mỗi đêm; không phải báo giá thuê riêng nguyên phòng.\n\n- **Địa chỉ:** 188 Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.7/5 (850 đánh giá)\n\n- **Điện thoại:** 0354932851"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 3,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "bua_sang"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "named_area",
+              "ward": "Phường Bến Thành",
+              "district": null,
+              "city": null,
+              "landmark": null,
+              "radius_m": null,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 2000000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": 2,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Trợ lý đã cung cấp chính xác 3 khách sạn/hostel ở Phường Bến Thành đáp ứng mọi tiêu chí: có phòng cho 2 người lớn trở lên, kèm bữa sáng và giá không quá 2 triệu mỗi đêm.",
+    "claims": [
+      {
+        "quote": "Saigon Chill Hostel",
+        "supported": true,
+        "evidence_id": "659040889e34553825c1ba07"
+      },
+      {
+        "quote": "28/10 Bùi Viện, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "659040889e34553825c1ba07"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "659040889e34553825c1ba07"
+      },
+      {
+        "quote": "hostelworld: 9.7/10 (1,504 đánh giá); google_maps: 4.7/5 (592 đánh giá)",
+        "supported": true,
+        "evidence_id": "659040889e34553825c1ba07"
+      },
+      {
+        "quote": "1,100,000 VND/phòng/đêm — Superior Double Room.",
+        "supported": true,
+        "evidence_id": "659040889e34553825c1ba07"
+      },
+      {
+        "quote": "Khách sạn Viễn Đông",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "tripadvisor: 3.9/5 (609 đánh giá); google_maps: 4.2/5 (3,197 đánh giá)",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "028 3836 8941",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "1,150,329 VND/phòng/đêm — Superior Twin with window internal view",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "Mobylette Saigon Hostel",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      },
+      {
+        "quote": "188 Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      },
+      {
+        "quote": "google_maps: 4.7/5 (850 đánh giá)",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      },
+      {
+        "quote": "0354932851",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      },
+      {
+        "quote": "1,250,000 VND/phòng/đêm — Phòng Deluxe gia đình",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      },
+      {
+        "quote": "1,360,000 VND/phòng/đêm — Phòng tập thể 4 người.",
+        "supported": true,
+        "evidence_id": "5adf3215a6fe4d3a7a34f385"
+      }
+    ],
+    "review_id": "c1860b4e730df14af3ea7635286f621668cc7b5dd2e0ea7c7b653b2932568dfe"
+  },
+  "score": {
+    "case_id": "single_030",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "cost": true,
+        "room_capacity": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "659040889e34553825c1ba07",
+          "name": "Saigon Chill Hostel",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "5adf3215a6fe4d3a7a34f385",
+          "name": "Mobylette Saigon Hostel",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 18,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8_price_options"
+}

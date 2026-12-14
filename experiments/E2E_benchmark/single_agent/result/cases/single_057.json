@@ -1,0 +1,95 @@
+{
+  "case": {
+    "case_id": "single_057",
+    "agent": "tour_guide",
+    "difficulty": "medium",
+    "query": "Bạn có địa chỉ Cầu Rồng ở Đà Nẵng không?",
+    "features": [
+      "not_found",
+      "other_province",
+      "unavailable"
+    ],
+    "lookup_difficulty": "medium",
+    "answer_difficulty": null
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Bạn có địa chỉ Cầu Rồng ở Đà Nẵng không?",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Bạn có địa chỉ Cầu Rồng ở Đà Nẵng không?",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Cầu Rồng",
+            "status": "not_found",
+            "reason": "No name candidates",
+            "matches": []
+          }
+        ],
+        "pois": [],
+        "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Cầu Rồng, Đà Nẵng”.",
+        "targets": [
+          {
+            "name": "Cầu Rồng",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": "Đà Nẵng"
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {}
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Trạng thái lookup là not_found và yêu cầu là unavailable, câu trả lời đã thông báo chính xác rằng chưa có thông tin về địa điểm này.",
+    "claims": [
+      {
+        "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Cầu Rồng, Đà Nẵng”.",
+        "supported": true,
+        "evidence_id": "lookup"
+      }
+    ],
+    "review_id": "e8c37f6f04af7265d430c5a3bd9ac61098c40e3e0f14d1640dbdfe980e8a41cb"
+  },
+  "score": {
+    "case_id": "single_057",
+    "agent": "tour_guide",
+    "difficulty": "medium",
+    "branch": {
+      "exact_match": 1,
+      "passed": true,
+      "statuses": [
+        "not_found"
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 1,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

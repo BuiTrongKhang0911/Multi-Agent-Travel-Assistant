@@ -1,7 +1,7 @@
 # Recommendation theo nhãn POI
 
 Luồng Recommendation gồm Planner, bộ truy xuất lọc và xếp POI theo rating,
-rồi Composer viết phần giới thiệu. Với `--direct-recommendation`, câu hỏi vào
+rồi Recommendation viết phần giới thiệu. Với `--direct-recommendation`, câu hỏi vào
 thẳng Planner. Planner tạo một mục `searches` cho mỗi danh sách người dùng yêu cầu.
 
 ## Đầu ra của Planner
@@ -68,7 +68,7 @@ trong `labels` và kết quả trong `tags`. Bộ lọc chỉ chấp nhận quan
 Code giữ các mức vé người lớn và hạng phòng đạt trong `eligible_ticket_options`
 và `eligible_rooms`.
 Bộ truy xuất chuyển thẳng tối đa `requested_count` POI có điểm rating cao nhất
-của mỗi danh sách cho Composer, mặc định là 5. Code hiển thị đủ các phương án
+của mỗi danh sách để viết mô tả, mặc định là 5. Code hiển thị đủ các phương án
 đạt và chỉ báo số lượng thiếu khi `count_explicit` là `true`. `search_results`
 lưu từng danh sách cùng số POI qua bộ lọc trước khi lấy top. `matched_price`
 là giá tham chiếu của phương án đạt có giá thấp nhất.

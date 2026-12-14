@@ -1,0 +1,1090 @@
+{
+  "case": {
+    "case_id": "single_012",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "query": "Cho mình 2 bảo tàng ở Quận 1 với vé không quá 100.000 đồng mỗi người.",
+    "features": [
+      "cost",
+      "district",
+      "location",
+      "sight"
+    ],
+    "condition_count": 3
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Cho mình 2 bảo tàng ở Quận 1 với vé không quá 100.000 đồng mỗi người.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Cho mình 2 bảo tàng ở Quận 1 với vé không quá 100.000 đồng mỗi người.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "sight",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "bao_tang"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 100000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "sight",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 4,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "bao_tang"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "0b1757f59a1b9a010628f093",
+                "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "category": "history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+                "phone": "02838258783",
+                "links": [
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.788075,
+                "longitude": 106.7047291,
+                "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "history_learning",
+                  "exhibition_viewing"
+                ],
+                "facilities": [],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                    "currency_code": "VND",
+                    "amount": 60000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 4241,
+                    "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "retrieved_at": "2026-10-29"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 120,
+                  "max_minutes": 180,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://www.baotanglichsutphcm.com.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Khách có thể xem các phòng trưng bày",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "nghe_thuat_trien_lam",
+                    "relation": "S",
+                    "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "các thời kỳ lịch sử Việt Nam",
+                    "source": "llm_offline"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                  "currency_code": "VND",
+                  "amount": 60000.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": null,
+                  "covers": [],
+                  "date": "2026-11-25",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                    "currency_code": "VND",
+                    "amount": 60000.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": null,
+                    "covers": [],
+                    "date": "2026-11-25",
+                    "assumed_residency": false
+                  }
+                ]
+              },
+              {
+                "_id": "4eb26b70d3e370c914202b4a",
+                "canonical_name": "Bảo tàng Tôn Đức Thắng",
+                "category": "history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bảo tàng Tôn Đức Thắng nằm bên đường Tôn Đức Thắng, giới thiệu cuộc đời và sự nghiệp của Chủ tịch Tôn Đức Thắng qua hiện vật, hình ảnh và tư liệu lịch sử. Không gian trưng bày giúp khách tìm hiểu phong trào công nhân và những giai đoạn hoạt động của ông. Ngoài tham quan, bảo tàng phục vụ hoạt động thăm viếng, dâng hoa và dâng hương. Đây là điểm dừng văn hóa trong khu trung tâm, phù hợp với khách quan tâm lịch sử Việt Nam.\n\nCâu chuyện trưng bày nối các giai đoạn hoạt động của Tôn Đức Thắng với lịch sử phong trào công nhân và nhà nước Việt Nam hiện đại. Các đồ dùng, ảnh và tài liệu có giá trị khi được đặt trong bối cảnh nhân vật, sự kiện và thời gian, thay vì chỉ xem như vật kỷ niệm. Bảo tàng đồng thời là nơi giáo dục lịch sử và tưởng niệm; những đợt trưng bày chuyên đề bổ sung góc nhìn theo từng chương trình. Hoạt động dâng hương và việc vào các phòng trưng bày có phạm vi riêng.",
+                "phone": "02838297542",
+                "links": [
+                  {
+                    "url": "https://baotangtonducthang.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Ton+Duc+Thang+Museum/@10.7774039,106.7064285,17z/data=!4m6!3m5!1s0x31752f45edd4a1f5:0x52cd517b3987f6c2!8m2!3d10.7773163!4d106.7065242!16s%2Fg%2F12qbhnjs_?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxNC4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://baotangtonducthang.vn/gioi-thieu-bao-tang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=5966514671023814338&hl=vi",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7773163,
+                "longitude": 106.7065242,
+                "address": "5 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "history_learning",
+                  "exhibition_viewing"
+                ],
+                "facilities": [
+                  "wheelchair_accessible_entrance",
+                  "wheelchair_accessible_parking",
+                  "wheelchair_accessible_restroom"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+                    "currency_code": "VND",
+                    "amount": 0,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.6,
+                    "scale": 5,
+                    "review_count": 1585,
+                    "source_url": "https://www.google.com/maps?cid=5966514671023814338&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 75,
+                  "max_minutes": 150,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://www.trip.com/travel-guide/attraction/dalat/ton-duc-thang-museum-13591844",
+                    "https://baotangtonducthang.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "Bảo tàng Tôn Đức Thắng nằm bên đường Tôn Đức Thắng",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Không gian trưng bày giúp khách tìm hiểu phong trào công nhân",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "tư liệu lịch sử",
+                    "source": "llm_offline"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+                  "currency_code": "VND",
+                  "amount": 0.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": null,
+                  "covers": [],
+                  "date": "2026-11-25",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+                    "currency_code": "VND",
+                    "amount": 0.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": null,
+                    "covers": [],
+                    "date": "2026-11-25",
+                    "assumed_residency": false
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "administrative_polygon",
+              "areas": [
+                {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22",
+                  "bbox": [
+                    106.68170128200006,
+                    10.753550838000024,
+                    106.71556011600006,
+                    10.796833408000055
+                  ],
+                  "inside_point": {
+                    "latitude": 10.77463753500004,
+                    "longitude": 106.69957876382708
+                  },
+                  "source": "districts_2020"
+                }
+              ],
+              "distances_m": {},
+              "limitations": [],
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "output_count": 30
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "0b1757f59a1b9a010628f093",
+            "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "category": "history_museum",
+            "family": [
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+            "phone": "02838258783",
+            "links": [
+              {
+                "url": "https://www.baotanglichsutphcm.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                "kind": "other"
+              },
+              {
+                "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.788075,
+            "longitude": 106.7047291,
+            "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "museum_visit",
+              "history_learning",
+              "exhibition_viewing"
+            ],
+            "facilities": [],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                "currency_code": "VND",
+                "amount": 60000,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 4241,
+                "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                "retrieved_at": "2026-10-29"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 120,
+              "max_minutes": 180,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://www.baotanglichsutphcm.com.vn/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "bao_tang",
+                "relation": "D",
+                "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "Khách có thể xem các phòng trưng bày",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "nghe_thuat_trien_lam",
+                "relation": "S",
+                "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "di_tich_lich_su",
+                "relation": "S",
+                "evidence": "các thời kỳ lịch sử Việt Nam",
+                "source": "llm_offline"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+              "currency_code": "VND",
+              "amount": 60000.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": null,
+              "covers": [],
+              "date": "2026-11-25",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                "currency_code": "VND",
+                "amount": 60000.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": null,
+                "covers": [],
+                "date": "2026-11-25",
+                "assumed_residency": false
+              }
+            ]
+          },
+          {
+            "_id": "4eb26b70d3e370c914202b4a",
+            "canonical_name": "Bảo tàng Tôn Đức Thắng",
+            "category": "history_museum",
+            "family": [
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Bảo tàng Tôn Đức Thắng nằm bên đường Tôn Đức Thắng, giới thiệu cuộc đời và sự nghiệp của Chủ tịch Tôn Đức Thắng qua hiện vật, hình ảnh và tư liệu lịch sử. Không gian trưng bày giúp khách tìm hiểu phong trào công nhân và những giai đoạn hoạt động của ông. Ngoài tham quan, bảo tàng phục vụ hoạt động thăm viếng, dâng hoa và dâng hương. Đây là điểm dừng văn hóa trong khu trung tâm, phù hợp với khách quan tâm lịch sử Việt Nam.\n\nCâu chuyện trưng bày nối các giai đoạn hoạt động của Tôn Đức Thắng với lịch sử phong trào công nhân và nhà nước Việt Nam hiện đại. Các đồ dùng, ảnh và tài liệu có giá trị khi được đặt trong bối cảnh nhân vật, sự kiện và thời gian, thay vì chỉ xem như vật kỷ niệm. Bảo tàng đồng thời là nơi giáo dục lịch sử và tưởng niệm; những đợt trưng bày chuyên đề bổ sung góc nhìn theo từng chương trình. Hoạt động dâng hương và việc vào các phòng trưng bày có phạm vi riêng.",
+            "phone": "02838297542",
+            "links": [
+              {
+                "url": "https://baotangtonducthang.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Ton+Duc+Thang+Museum/@10.7774039,106.7064285,17z/data=!4m6!3m5!1s0x31752f45edd4a1f5:0x52cd517b3987f6c2!8m2!3d10.7773163!4d106.7065242!16s%2Fg%2F12qbhnjs_?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxNC4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://baotangtonducthang.vn/gioi-thieu-bao-tang",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=5966514671023814338&hl=vi",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7773163,
+            "longitude": 106.7065242,
+            "address": "5 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "museum_visit",
+              "history_learning",
+              "exhibition_viewing"
+            ],
+            "facilities": [
+              "wheelchair_accessible_entrance",
+              "wheelchair_accessible_parking",
+              "wheelchair_accessible_restroom"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+                "currency_code": "VND",
+                "amount": 0,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.6,
+                "scale": 5,
+                "review_count": 1585,
+                "source_url": "https://www.google.com/maps?cid=5966514671023814338&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 75,
+              "max_minutes": 150,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://www.trip.com/travel-guide/attraction/dalat/ton-duc-thang-museum-13591844",
+                "https://baotangtonducthang.vn/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "bao_tang",
+                "relation": "D",
+                "evidence": "Bảo tàng Tôn Đức Thắng nằm bên đường Tôn Đức Thắng",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "Không gian trưng bày giúp khách tìm hiểu phong trào công nhân",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "di_tich_lich_su",
+                "relation": "S",
+                "evidence": "tư liệu lịch sử",
+                "source": "llm_offline"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+              "currency_code": "VND",
+              "amount": 0.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": null,
+              "covers": [],
+              "date": "2026-11-25",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+                "currency_code": "VND",
+                "amount": 0.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": null,
+                "covers": [],
+                "date": "2026-11-25",
+                "assumed_residency": false
+              }
+            ]
+          }
+        ],
+        "answer": "## Tham quan\n\n### 1. Bảo tàng Lịch sử Thành phố Hồ Chí Minh\n\nBảo tàng Lịch sử Thành phố Hồ Chí Minh giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa.\n\n- **Giá tham khảo:** 60,000 VND/vé người lớn — Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng. (2026-11-25)\n\n- **Địa chỉ:** 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–11:30, 13:00–17:00\n\n- **Đánh giá:** google_maps: 4.5/5 (4,241 đánh giá)\n\n- **Điện thoại:** 02838258783\n\n### 2. Bảo tàng Tôn Đức Thắng\n\nBảo tàng Tôn Đức Thắng giới thiệu cuộc đời và sự nghiệp của Chủ tịch Tôn Đức Thắng qua hiện vật, hình ảnh và tư liệu lịch sử. Không gian trưng bày giúp khách tìm hiểu phong trào công nhân và những giai đoạn hoạt động của ông.\n\n- **Giá tham khảo:** 0 VND/vé người lớn — Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng. (2026-11-25)\n\n- **Địa chỉ:** 5 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:30–11:30, 13:00–17:00\n\n- **Đánh giá:** google_maps: 4.6/5 (1,585 đánh giá)\n\n- **Điện thoại:** 02838297542"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "sight",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "bao_tang"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "named_area",
+              "ward": null,
+              "district": "Quận 1",
+              "city": null,
+              "landmark": null,
+              "radius_m": null,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 100000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời hoàn toàn chính xác, cung cấp đủ 2 bảo tàng ở Quận 1 có giá vé không quá 100.000 đồng mỗi người đúng theo yêu cầu của người dùng, các thông tin về giá, địa chỉ, giờ mở cửa, đánh giá và điện thoại đều khớp hoàn toàn với dữ liệu gốc.",
+    "claims": [
+      {
+        "quote": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa.",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "60,000 VND/vé người lớn — Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–11:30, 13:00–17:00",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "google_maps: 4.5/5 (4,241 đánh giá)",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "02838258783",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "Bảo tàng Tôn Đức Thắng giới thiệu cuộc đời và sự nghiệp của Chủ tịch Tôn Đức Thắng qua hiện vật, hình ảnh và tư liệu lịch sử. Không gian trưng bày giúp khách tìm hiểu phong trào công nhân và những giai đoạn hoạt động của ông.",
+        "supported": true,
+        "evidence_id": "4eb26b70d3e370c914202b4a"
+      },
+      {
+        "quote": "0 VND/vé người lớn — Vé tham quan miễn phí theo Bảo tàng Tôn Đức Thắng.",
+        "supported": true,
+        "evidence_id": "4eb26b70d3e370c914202b4a"
+      },
+      {
+        "quote": "5 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4eb26b70d3e370c914202b4a"
+      },
+      {
+        "quote": "Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:30–11:30, 13:00–17:00",
+        "supported": true,
+        "evidence_id": "4eb26b70d3e370c914202b4a"
+      },
+      {
+        "quote": "google_maps: 4.6/5 (1,585 đánh giá)",
+        "supported": true,
+        "evidence_id": "4eb26b70d3e370c914202b4a"
+      },
+      {
+        "quote": "02838297542",
+        "supported": true,
+        "evidence_id": "4eb26b70d3e370c914202b4a"
+      }
+    ],
+    "review_id": "f146e87c856423b0623a580ca28190dee8a75ef7dbb1a182ef71281f4036868e"
+  },
+  "score": {
+    "case_id": "single_012",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "0b1757f59a1b9a010628f093",
+          "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4eb26b70d3e370c914202b4a",
+          "name": "Bảo tàng Tôn Đức Thắng",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 12,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

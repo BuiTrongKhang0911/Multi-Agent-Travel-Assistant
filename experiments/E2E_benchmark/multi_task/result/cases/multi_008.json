@@ -1,0 +1,1271 @@
+{
+  "case": {
+    "case_id": "multi_008",
+    "difficulty": "easy",
+    "pattern": "independent_pair",
+    "query": "Mình có thể gọi Dinh Độc Lập theo số nào?\nMình thích ăn vặt, chỉ giúp hai quán nhé."
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Mình thích ăn vặt, chỉ giúp hai quán nhé.",
+        "id": "task_1",
+        "depends_on": []
+      },
+      {
+        "agent": "tour_guide",
+        "request": "Mình có thể gọi Dinh Độc Lập theo số nào?",
+        "id": "task_2",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Mình thích ăn vặt, chỉ giúp hai quán nhé.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "meal",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "ăn vặt"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": null,
+              "text_query": null,
+              "time": null,
+              "cost": null,
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 14,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "ăn vặt"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "d9eadced4872ed428e5f3db0",
+                "canonical_name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+                "category": "restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn là cơ sở ăn uống tại 111 - 113  Âu Cơ, P. 14 , Quận 11 , TP. HCM. Phong cách ẩm thực được giới thiệu gồm Món Việt. Các món phục vụ gồm Thịt Gà , Cơm Tấm , Thịt Heo , Thịt Bò , Bún , Hủ tiếu , Chè , Hải sản , Bánh bao , Mì , Súp , Nghêu - Sò - Ốc , Mực , Món chay , Ăn vặt - Ăn nhẹ , Cơm , Thức uống , Bia , Nước ngọt. Quán có Wi-Fi, giao hàng, mua mang về, chỗ đậu ô tô, nhận đặt bàn, phòng ăn riêng, giữ xe máy miễn phí.",
+                "phone": "+84 28 3860 1204",
+                "links": [
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/hanh-dung-am-thuc-chay-man",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/search/?api=1&query=H%E1%BA%A1nh%20Dung%20-%20C%C6%A1m%2C%20C%C3%A1c%20M%C3%B3n%20%C4%82n%20Chay%20%26%20M%E1%BA%B7n%20111%20-%20113%20%20%C3%82u%20C%C6%A1%2C%20P.%2014%20%2C%20Qu%E1%BA%ADn%2011%20%2C%20TP.%20HCM",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.771201,
+                "longitude": 106.650006,
+                "address": "113 Âu Cơ, Hòa Bình, Hồ Chí Minh, Việt Nam",
+                "ward": "Phường 14",
+                "district": "Quận 11",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "dining"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "delivery",
+                  "takeaway",
+                  "car_parking",
+                  "reservations",
+                  "private_dining_room",
+                  "free_motorbike_parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": "direct_google_maps_weekly_schedule"
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá tham khảo của cơ sở trên nguồn; không phải giá một thực đơn cố định cho đoàn. Chưa xác minh từng món và thuế/phí.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 25000,
+                      "max_amount": 55000
+                    },
+                    "price_basis": "directory_range",
+                    "source_url": "https://www.foody.vn/ho-chi-minh/hanh-dung-am-thuc-chay-man"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "foody",
+                    "via": null,
+                    "score": 7.4,
+                    "scale": 10,
+                    "review_count": 79,
+                    "source_url": "https://www.foody.vn/ho-chi-minh/hanh-dung-am-thuc-chay-man",
+                    "retrieved_at": "2026-11-04"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.4,
+                    "scale": 5,
+                    "review_count": 1341,
+                    "source_url": "https://www.google.com/maps/search/?api=1&query=H%E1%BA%A1nh%20Dung%20-%20C%C6%A1m%2C%20C%C3%A1c%20M%C3%B3n%20%C4%82n%20Chay%20%26%20M%E1%BA%B7n%20111%20-%20113%20%20%C3%82u%20C%C6%A1%2C%20P.%2014%20%2C%20Qu%E1%BA%ADn%2011%20%2C%20TP.%20HCM",
+                    "retrieved_at": "2026-11-04"
+                  }
+                ],
+                "provenance": {
+                  "reviewed_at": "2026-11-04",
+                  "verification": "direct_google_maps_identity_rating_hours_with_field_specific_secondary_sources",
+                  "identity_source": "project_local_id",
+                  "notes": [
+                    "Khoảng giá niêm yết của quán không bảo đảm là tổng chi một người hoặc một set ăn."
+                  ]
+                },
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "cơm",
+                      "evidence": "Cơm, Các Món Ăn Chay & Mặn",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món chay",
+                      "evidence": "Các Món Ăn Chay & Mặn",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "cơm tấm",
+                      "evidence": "Thịt Gà , Cơm Tấm",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "Thịt Gà , Cơm Tấm",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "đặc sản sài gòn",
+                      "evidence": "Thịt Gà , Cơm Tấm",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "ăn vặt",
+                      "evidence": " Món chay , Ăn vặt - Ăn nhẹ , Cơm , Thức u",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "hải sản",
+                      "evidence": "iếu , Chè , Hải sản , Bánh bao , Mì , Súp ,",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": ", Hủ tiếu , Chè , Hải sản , Bánh bao , ",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": " bao , Mì , Súp , Nghêu - Sò - Ốc , Mực",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 40000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e073475c65b5bf2778e4be3",
+                "canonical_name": "Chè Thái Ý Phương - Nguyễn Tri Phương",
+                "category": "dessert_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Chè Thái Ý Phương tại 382 Nguyễn Tri Phương phục vụ chè và đồ ngọt, với chè Thái kết hợp trái cây, sầu riêng và nước cốt béo. Thực đơn còn có kem Ý, xôi mít sầu riêng và một số món ăn vặt. Quán có chỗ ngồi và mua mang về.",
+                "phone": "0903925448",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Y+Phuong+Sweet+Soup/data=!4m7!3m6!1s0x31752ee685950393:0xfd5f55759b6eaa06!8m2!3d10.7643554!4d106.6680664!16s%2Fg%2F11bw46dffm!19sChIJkwOVheYudTERBqpum3VVX_0?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMi4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://pasgo.vn/blog/che-thai-y-phuong-bao-ngon-bao-re-noi-tieng-sai-ngon-4141",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d7746008-Reviews-Che_Thai_Y_Phuong-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.waze.com/live-map/directions?to=place.ChIJkwOVheYudTERBqpum3VVX_0",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7643554,
+                "longitude": 106.6680664,
+                "address": "382 Nguyễn Tri Phương, Vườn Lài, Hồ Chí Minh, Việt Nam",
+                "ward": "Vườn Lài",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "dessert_tasting",
+                  "snack_dining"
+                ],
+                "facilities": [
+                  "seating",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "10:30",
+                      "closes_at": "01:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống tham khảo 18.000–45.000 đồng/người theo PasGo, bài ngày 10/01/2024.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 18000,
+                      "max_amount": 45000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 3.7,
+                    "scale": 5,
+                    "review_count": 4228,
+                    "source_url": "https://www.google.com/maps?cid=18257405377990535686&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "chè",
+                      "evidence": "chè Thái kết hợp trái cây, sầu riêng",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "kem",
+                      "evidence": "kem Ý",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "xôi",
+                      "evidence": "xôi mít sầu riêng",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "chè Thái kết hợp trái cây, sầu riêng",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "ăn vặt",
+                      "evidence": " một số món ăn vặt. Quán có chỗ ngồi và mu",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 31500.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_catalogue",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "output_count": 304
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "d9eadced4872ed428e5f3db0",
+            "canonical_name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+            "category": "restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn là cơ sở ăn uống tại 111 - 113  Âu Cơ, P. 14 , Quận 11 , TP. HCM. Phong cách ẩm thực được giới thiệu gồm Món Việt. Các món phục vụ gồm Thịt Gà , Cơm Tấm , Thịt Heo , Thịt Bò , Bún , Hủ tiếu , Chè , Hải sản , Bánh bao , Mì , Súp , Nghêu - Sò - Ốc , Mực , Món chay , Ăn vặt - Ăn nhẹ , Cơm , Thức uống , Bia , Nước ngọt. Quán có Wi-Fi, giao hàng, mua mang về, chỗ đậu ô tô, nhận đặt bàn, phòng ăn riêng, giữ xe máy miễn phí.",
+            "phone": "+84 28 3860 1204",
+            "links": [
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/hanh-dung-am-thuc-chay-man",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.google.com/maps/search/?api=1&query=H%E1%BA%A1nh%20Dung%20-%20C%C6%A1m%2C%20C%C3%A1c%20M%C3%B3n%20%C4%82n%20Chay%20%26%20M%E1%BA%B7n%20111%20-%20113%20%20%C3%82u%20C%C6%A1%2C%20P.%2014%20%2C%20Qu%E1%BA%ADn%2011%20%2C%20TP.%20HCM",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.771201,
+            "longitude": 106.650006,
+            "address": "113 Âu Cơ, Hòa Bình, Hồ Chí Minh, Việt Nam",
+            "ward": "Phường 14",
+            "district": "Quận 11",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "dining"
+            ],
+            "facilities": [
+              "free_wifi",
+              "delivery",
+              "takeaway",
+              "car_parking",
+              "reservations",
+              "private_dining_room",
+              "free_motorbike_parking"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:00",
+                  "closes_at": "21:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": "direct_google_maps_weekly_schedule"
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá tham khảo của cơ sở trên nguồn; không phải giá một thực đơn cố định cho đoàn. Chưa xác minh từng món và thuế/phí.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 25000,
+                  "max_amount": 55000
+                },
+                "price_basis": "directory_range",
+                "source_url": "https://www.foody.vn/ho-chi-minh/hanh-dung-am-thuc-chay-man"
+              }
+            ],
+            "rating": [
+              {
+                "source": "foody",
+                "via": null,
+                "score": 7.4,
+                "scale": 10,
+                "review_count": 79,
+                "source_url": "https://www.foody.vn/ho-chi-minh/hanh-dung-am-thuc-chay-man",
+                "retrieved_at": "2026-11-04"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.4,
+                "scale": 5,
+                "review_count": 1341,
+                "source_url": "https://www.google.com/maps/search/?api=1&query=H%E1%BA%A1nh%20Dung%20-%20C%C6%A1m%2C%20C%C3%A1c%20M%C3%B3n%20%C4%82n%20Chay%20%26%20M%E1%BA%B7n%20111%20-%20113%20%20%C3%82u%20C%C6%A1%2C%20P.%2014%20%2C%20Qu%E1%BA%ADn%2011%20%2C%20TP.%20HCM",
+                "retrieved_at": "2026-11-04"
+              }
+            ],
+            "provenance": {
+              "reviewed_at": "2026-11-04",
+              "verification": "direct_google_maps_identity_rating_hours_with_field_specific_secondary_sources",
+              "identity_source": "project_local_id",
+              "notes": [
+                "Khoảng giá niêm yết của quán không bảo đảm là tổng chi một người hoặc một set ăn."
+              ]
+            },
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "cơm",
+                  "evidence": "Cơm, Các Món Ăn Chay & Mặn",
+                  "source": "description"
+                },
+                {
+                  "tag": "món chay",
+                  "evidence": "Các Món Ăn Chay & Mặn",
+                  "source": "description"
+                },
+                {
+                  "tag": "cơm tấm",
+                  "evidence": "Thịt Gà , Cơm Tấm",
+                  "source": "description"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "Thịt Gà , Cơm Tấm",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "đặc sản sài gòn",
+                  "evidence": "Thịt Gà , Cơm Tấm",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "ăn vặt",
+                  "evidence": " Món chay , Ăn vặt - Ăn nhẹ , Cơm , Thức u",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "hải sản",
+                  "evidence": "iếu , Chè , Hải sản , Bánh bao , Mì , Súp ,",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": ", Hủ tiếu , Chè , Hải sản , Bánh bao , ",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "món nước",
+                  "evidence": " bao , Mì , Súp , Nghêu - Sò - Ốc , Mực",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 40000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4e073475c65b5bf2778e4be3",
+            "canonical_name": "Chè Thái Ý Phương - Nguyễn Tri Phương",
+            "category": "dessert_shop",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Chè Thái Ý Phương tại 382 Nguyễn Tri Phương phục vụ chè và đồ ngọt, với chè Thái kết hợp trái cây, sầu riêng và nước cốt béo. Thực đơn còn có kem Ý, xôi mít sầu riêng và một số món ăn vặt. Quán có chỗ ngồi và mua mang về.",
+            "phone": "0903925448",
+            "links": [
+              {
+                "url": "https://www.google.com/maps/place/Y+Phuong+Sweet+Soup/data=!4m7!3m6!1s0x31752ee685950393:0xfd5f55759b6eaa06!8m2!3d10.7643554!4d106.6680664!16s%2Fg%2F11bw46dffm!19sChIJkwOVheYudTERBqpum3VVX_0?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMi4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              },
+              {
+                "url": "https://pasgo.vn/blog/che-thai-y-phuong-bao-ngon-bao-re-noi-tieng-sai-ngon-4141",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d7746008-Reviews-Che_Thai_Y_Phuong-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.waze.com/live-map/directions?to=place.ChIJkwOVheYudTERBqpum3VVX_0",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7643554,
+            "longitude": 106.6680664,
+            "address": "382 Nguyễn Tri Phương, Vườn Lài, Hồ Chí Minh, Việt Nam",
+            "ward": "Vườn Lài",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "dessert_tasting",
+              "snack_dining"
+            ],
+            "facilities": [
+              "seating",
+              "takeaway"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "10:30",
+                  "closes_at": "01:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá ăn uống tham khảo 18.000–45.000 đồng/người theo PasGo, bài ngày 10/01/2024.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 18000,
+                  "max_amount": 45000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 3.7,
+                "scale": 5,
+                "review_count": 4228,
+                "source_url": "https://www.google.com/maps?cid=18257405377990535686&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": false,
+              "dish_tags": [
+                {
+                  "tag": "chè",
+                  "evidence": "chè Thái kết hợp trái cây, sầu riêng",
+                  "source": "description"
+                },
+                {
+                  "tag": "kem",
+                  "evidence": "kem Ý",
+                  "source": "description"
+                },
+                {
+                  "tag": "xôi",
+                  "evidence": "xôi mít sầu riêng",
+                  "source": "description"
+                },
+                {
+                  "tag": "tráng miệng",
+                  "evidence": "chè Thái kết hợp trái cây, sầu riêng",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "ăn vặt",
+                  "evidence": " một số món ăn vặt. Quán có chỗ ngồi và mu",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 31500.0,
+              "unit": "dish"
+            }
+          }
+        ],
+        "answer": "## Ăn uống\n\n### 1. Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn\n\nHạnh Dung - Cơm, Các Món Ăn Chay & Mặn phục vụ đa dạng các món ăn Việt, món chay, cơm tấm cùng các món ăn vặt và ăn nhẹ. Quán có các tiện ích như Wi-Fi, dịch vụ giao hàng, mua mang về, chỗ đậu ô tô, nhận đặt bàn, phòng ăn riêng và giữ xe máy miễn phí.\n\n- **Giá tham khảo:** 40,000 VND/món đại diện\n\n- **Địa chỉ:** 113 Âu Cơ, Hòa Bình, Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–21:30\n\n- **Đánh giá:** foody: 7.4/10 (79 đánh giá); google_maps: 4.4/5 (1,341 đánh giá)\n\n- **Điện thoại:** +84 28 3860 1204\n\n### 2. Chè Thái Ý Phương - Nguyễn Tri Phương\n\nChè Thái Ý Phương - Nguyễn Tri Phương chuyên phục vụ chè và đồ ngọt với chè Thái kết hợp trái cây, sầu riêng, kem Ý, xôi mít sầu riêng cùng một số món ăn vặt hấp dẫn. Quán cung cấp chỗ ngồi lại và dịch vụ mua mang về phục vụ khách hàng.\n\n- **Giá tham khảo:** 31,500 VND/món đại diện\n\n- **Địa chỉ:** 382 Nguyễn Tri Phương, Vườn Lài, Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 10:30–01:00 (ngày kế tiếp)\n\n- **Đánh giá:** google_maps: 3.7/5 (4,228 đánh giá)\n\n- **Điện thoại:** 0903925448"
+      }
+    },
+    {
+      "agent": "tour_guide",
+      "request": "Mình có thể gọi Dinh Độc Lập theo số nào?",
+      "id": "task_2",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Dinh Độc Lập",
+            "status": "matched",
+            "reason": "Candidat p1_1 khớp hoàn toàn với tên gọi Dinh Độc Lập tại Thành phố Hồ Chí Minh.",
+            "matches": [
+              {
+                "poi_id": "4b653c9af964a52015ea2ae3",
+                "name": "Dinh Độc Lập",
+                "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam"
+              }
+            ],
+            "narration": "Bạn có thể liên hệ với Dinh Độc Lập qua số điện thoại 02838223652."
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4b653c9af964a52015ea2ae3",
+            "canonical_name": "Dinh Độc Lập",
+            "category": "historic_palace",
+            "family": [
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+            "phone": "02838223652",
+            "links": [
+              {
+                "url": "https://dinhdoclap.gov.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+                "kind": "other"
+              },
+              {
+                "url": "https://dinhdoclap.gov.vn/lien-he/",
+                "kind": "other"
+              },
+              {
+                "url": "https://mapcarta.com/24884854",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              },
+              {
+                "url": "https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/",
+                "kind": "other"
+              },
+              {
+                "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                "kind": "other"
+              },
+              {
+                "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                "kind": "other"
+              },
+              {
+                "url": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+                "kind": "other"
+              },
+              {
+                "url": "https://dinhdoclap.gov.vn/trung-bay/trien-lam-tu-dinh-norodom-den-dinh-doc-lap/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.776975,
+            "longitude": 106.695377,
+            "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": "Quận 1",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "historical_site_visiting",
+              "exhibition_visiting"
+            ],
+            "facilities": [
+              "audio_guide",
+              "tour_guide_service",
+              "paid_parking",
+              "wheelchair_accessible_entrance",
+              "wheelchair_accessible_parking",
+              "wheelchair_accessible_restroom",
+              "wheelchair_accessible_seating"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:00",
+                  "closes_at": "18:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vé toàn bộ Dinh và Nhà Trưng bày, 18–59 tuổi; áp dụng từ 01/01/2026.",
+                "currency_code": "VND",
+                "amount": 80000,
+                "range": null,
+                "unit": "person",
+                "is_default": true,
+                "variant": "toan_bo",
+                "min_age": 18,
+                "max_age": 59
+              },
+              {
+                "type": "entrance",
+                "description": "Vé toàn bộ, từ 60 tuổi; áp dụng từ 01/01/2026.",
+                "currency_code": "VND",
+                "amount": 40000,
+                "range": null,
+                "unit": "person",
+                "variant": "toan_bo",
+                "min_age": 60,
+                "audience": "senior"
+              },
+              {
+                "type": "entrance",
+                "description": "Vé toàn bộ, sinh viên Việt Nam; áp dụng từ 01/01/2026.",
+                "currency_code": "VND",
+                "amount": 40000,
+                "range": null,
+                "unit": "person",
+                "variant": "toan_bo",
+                "audience": "student",
+                "residency": "vn"
+              },
+              {
+                "type": "entrance",
+                "description": "Vé toàn bộ, 6–17 tuổi; áp dụng từ 01/01/2026.",
+                "currency_code": "VND",
+                "amount": 20000,
+                "range": null,
+                "unit": "person",
+                "variant": "toan_bo",
+                "min_age": 6,
+                "max_age": 17,
+                "audience": "child"
+              },
+              {
+                "type": "entrance",
+                "description": "Vé giới hạn chỉ Dinh hoặc Nhà Trưng bày, 18–59 tuổi.",
+                "currency_code": "VND",
+                "amount": 40000,
+                "range": null,
+                "unit": "person",
+                "variant": "gioi_han",
+                "min_age": 18,
+                "max_age": 59
+              },
+              {
+                "type": "entrance",
+                "description": "Vé giới hạn, từ 60 tuổi.",
+                "currency_code": "VND",
+                "amount": 20000,
+                "range": null,
+                "unit": "person",
+                "variant": "gioi_han",
+                "min_age": 60,
+                "audience": "senior"
+              },
+              {
+                "type": "entrance",
+                "description": "Vé giới hạn, sinh viên Việt Nam.",
+                "currency_code": "VND",
+                "amount": 20000,
+                "range": null,
+                "unit": "person",
+                "variant": "gioi_han",
+                "audience": "student",
+                "residency": "vn"
+              },
+              {
+                "type": "entrance",
+                "description": "Vé giới hạn, 6–17 tuổi.",
+                "currency_code": "VND",
+                "amount": 10000,
+                "range": null,
+                "unit": "person",
+                "variant": "gioi_han",
+                "min_age": 6,
+                "max_age": 17,
+                "audience": "child"
+              },
+              {
+                "type": "service",
+                "description": "Vé xe điện một lượt/người, áp dụng từ 01/01/2026.",
+                "currency_code": "VND",
+                "amount": 25000,
+                "range": null
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 48853,
+                "source_url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                "retrieved_at": "2026-10-13"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://sg.trip.com/travel-guide/attraction/ho-chi-minh-city/independence-palace-78927",
+                "https://dinhdoclap.gov.vn/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "di_tich_lich_su",
+                "relation": "D",
+                "evidence": "Dinh Độc Lập là di tích lịch sử tại trung tâm",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "bao_tang",
+                "relation": "S",
+                "evidence": "giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "dia_diem_bieu_tuong",
+                "relation": "D",
+                "evidence": "Di tích ở trung tâm thành phố, gắn trực tiếp với sự kiện 30/4/1975.",
+                "source": "description_rule"
+              }
+            ]
+          }
+        ],
+        "answer": "## Dinh Độc Lập\n\n**Địa chỉ** 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\nBạn có thể liên hệ với Dinh Độc Lập qua số điện thoại 02838223652.",
+        "targets": [
+          {
+            "name": "Dinh Độc Lập",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": null
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "meal",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "ăn vặt"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": null,
+            "text_query": null,
+            "time": null,
+            "cost": null,
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    },
+    "task_2": {
+      "place_lookup_input.json": {
+        "request_context": "Mình có thể gọi Dinh Độc Lập theo số nào?",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Dinh Độc Lập",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Dinh Độc Lập",
+                "aliases": null,
+                "category": "historic_palace",
+                "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiế"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4b653c9af964a52015ea2ae3"
+        ],
+        "reason": "Candidat p1_1 khớp hoàn toàn với tên gọi Dinh Độc Lập tại Thành phố Hồ Chí Minh.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "recommendation": {
+      "answer_correct": true,
+      "reason": "Nội dung trả lời hoàn toàn chính xác, đầy đủ và khớp với thông tin trong evidence cho cả hai quán được đề xuất.",
+      "claims": [
+        {
+          "quote": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn phục vụ đa dạng các món ăn Việt, món chay, cơm tấm cùng các món ăn vặt và ăn nhẹ. Quán có các tiện ích như Wi-Fi, dịch vụ giao hàng, mua mang về, chỗ đậu ô tô, nhận đặt bàn, phòng ăn riêng và giữ xe máy miễn phí.",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "40,000 VND/món đại diện",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "113 Âu Cơ, Hòa Bình, Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–21:30",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "foody: 7.4/10 (79 đánh giá); google_maps: 4.4/5 (1,341 đánh giá)",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "+84 28 3860 1204",
+          "supported": true,
+          "evidence_id": "d9eadced4872ed428e5f3db0"
+        },
+        {
+          "quote": "Chè Thái Ý Phương - Nguyễn Tri Phương",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        },
+        {
+          "quote": "Chè Thái Ý Phương - Nguyễn Tri Phương chuyên phục vụ chè và đồ ngọt với chè Thái kết hợp trái cây, sầu riêng, kem Ý, xôi mít sầu riêng cùng một số món ăn vặt hấp dẫn. Quán cung cấp chỗ ngồi lại và dịch vụ mua mang về phục vụ khách hàng.",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        },
+        {
+          "quote": "31,500 VND/món đại diện",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        },
+        {
+          "quote": "382 Nguyễn Tri Phương, Vườn Lài, Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        },
+        {
+          "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 10:30–01:00 (ngày kế tiếp)",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        },
+        {
+          "quote": "google_maps: 3.7/5 (4,228 đánh giá)",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        },
+        {
+          "quote": "0903925448",
+          "supported": true,
+          "evidence_id": "4e073475c65b5bf2778e4be3"
+        }
+      ],
+      "review_id": "6b9a70c3fb33a494f4835677504deb1ed4fb579a8a4bb3054762fd9041ca21c6"
+    },
+    "tour_guide": {
+      "answer_correct": true,
+      "reason": "Câu trả lời đã cung cấp chính xác số điện thoại của Dinh Độc Lập khớp với dữ liệu trong evidence.",
+      "claims": [
+        {
+          "quote": "## Dinh Độc Lập",
+          "supported": true,
+          "evidence_id": "4b653c9af964a52015ea2ae3"
+        },
+        {
+          "quote": "**Địa chỉ** 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4b653c9af964a52015ea2ae3"
+        },
+        {
+          "quote": "Bạn có thể liên hệ với Dinh Độc Lập qua số điện thoại 02838223652.",
+          "supported": true,
+          "evidence_id": "4b653c9af964a52015ea2ae3"
+        }
+      ],
+      "review_id": "e64d6f3e3ff31d91e5ca19f23592dddbfc66454b3fe9b24d9a0a782235a49c75"
+    }
+  },
+  "score": {
+    "case_id": "multi_008",
+    "difficulty": "easy",
+    "pattern": "independent_pair",
+    "task_set_ok": true,
+    "status": "passed",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "exact_match": 1,
+          "passed": true,
+          "statuses": [
+            "matched"
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 3,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      },
+      {
+        "agent": "recommendation",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "precision": 1.0,
+          "requirement_coverage": 1.0,
+          "fields": {
+            "target": true,
+            "labels": true,
+            "requested_count": true
+          },
+          "passed": true,
+          "candidates": [
+            {
+              "poi_id": "d9eadced4872ed428e5f3db0",
+              "name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+              "checks": {
+                "target": true,
+                "labels": true
+              }
+            },
+            {
+              "poi_id": "4e073475c65b5bf2778e4be3",
+              "name": "Chè Thái Ý Phương - Nguyễn Tri Phương",
+              "checks": {
+                "target": true,
+                "labels": true
+              }
+            }
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 14,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      }
+    ]
+  }
+}

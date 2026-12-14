@@ -1,0 +1,79 @@
+{
+  "case": {
+    "case_id": "single_018",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "query": "Sáng thứ Bảy mình muốn đi chợ ở Quận 1, giới thiệu 2 chợ đang mở vào buổi đó nhé.",
+    "features": [
+      "district",
+      "location",
+      "sight",
+      "time"
+    ],
+    "condition_count": 3
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Sáng thứ Bảy mình muốn đi chợ ở Quận 1, giới thiệu 2 chợ đang mở vào buổi đó nhé.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Sáng thứ Bảy mình muốn đi chợ ở Quận 1, giới thiệu 2 chợ đang mở vào buổi đó nhé.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [],
+        "pois": [],
+        "answer": "Bạn muốn tìm hiểu địa điểm nào?",
+        "targets": []
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {}
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Hệ thống đưa ra câu hỏi làm rõ 'Bạn muốn tìm hiểu địa điểm nào?' là hợp lý khi chưa có thông tin cụ thể về ứng viên chợ trong cơ sở dữ liệu hoặc cần làm rõ yêu cầu.",
+    "claims": [],
+    "review_id": "33f51970696e45da6db81a10e99c47539e92fe33a7143734715d6460ba53fece"
+  },
+  "score": {
+    "case_id": "single_018",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "branch": {
+      "precision": 0.0,
+      "requirement_coverage": 0.0,
+      "fields": {
+        "target": false,
+        "labels": false,
+        "location": false,
+        "time": false,
+        "requested_count": false
+      },
+      "passed": false,
+      "candidates": []
+    },
+    "final": {
+      "code_pass": false,
+      "judge_pass": null,
+      "answer_correctness": 0,
+      "groundedness": 0.0,
+      "claims": 0
+    },
+    "status": "failed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

@@ -1,0 +1,3039 @@
+{
+  "case": {
+    "case_id": "multi_073",
+    "difficulty": "medium",
+    "pattern": "GR",
+    "query": "Cho mình xem giờ hoạt động Chủ nhật của Chợ Thái Bình.\nTìm hộ mình 3 khách sạn trong vòng 9 km tính từ chỗ bạn vừa tìm thông tin, phòng ở được hai người lớn."
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Cho mình xem giờ hoạt động Chủ nhật của Chợ Thái Bình.",
+        "id": "task_1",
+        "depends_on": []
+      },
+      {
+        "agent": "recommendation",
+        "request": "Tìm hộ mình 3 khách sạn trong vòng 9 km tính từ chỗ bạn vừa tìm thông tin, phòng ở được hai người lớn.",
+        "id": "task_2",
+        "depends_on": [
+          "task_1"
+        ]
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Cho mình xem giờ hoạt động Chủ nhật của Chợ Thái Bình.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Chợ Thái Bình",
+            "status": "matched",
+            "reason": "Ứng viên p1_1 khớp hoàn toàn tên 'Chợ Thái Bình' và địa chỉ tại Thành phố Hồ Chí Minh theo yêu cầu.",
+            "matches": [
+              {
+                "poi_id": "4de5a784d22d7fddb9c5da10",
+                "name": "Chợ Thái Bình",
+                "address": "Đường Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam"
+              }
+            ],
+            "narration": "Chợ Thái Bình hoạt động vào Chủ nhật từ 05:00 đến 18:00. Những quầy ăn và cửa hàng trong chợ có lịch hoạt động riêng; thời gian đông khách không đồng nghĩa mọi dịch vụ đều mở cùng lúc."
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4de5a784d22d7fddb9c5da10",
+            "canonical_name": "Chợ Thái Bình",
+            "category": "traditional_market",
+            "family": [
+              "shopping_local_life",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Chợ Thái Bình nằm trên trục Cống Quỳnh, gần khu Phạm Ngũ Lão, là chợ dân sinh lâu đời trong không gian đô thị trung tâm. Thay vì kiến trúc đồ sộ hay khu trưng bày chuyên đề, nét riêng của chợ nằm ở những quầy hàng phục vụ sinh hoạt: rau củ, trái cây, thực phẩm, hàng khô và các món ăn được chế biến tại quầy.\n\nHoạt động trao đổi giữa người bán và khách mua cho thấy một phần nhịp sống Sài Gòn ngoài các tuyến phố du lịch. Vị trí gần khu lưu trú của du khách tạo cơ hội quan sát cách chợ địa phương tồn tại bên cạnh nhà hàng, cửa hàng và dịch vụ phục vụ khách quốc tế. Khi thuyết minh có thể giới thiệu cách tổ chức quầy, các nhóm thực phẩm và văn hóa mua bán trực tiếp, thay vì khẳng định một năm thành lập chưa được đối chiếu thống nhất. Những quầy ăn và cửa hàng trong chợ có lịch hoạt động riêng; thời gian đông khách không đồng nghĩa mọi dịch vụ đều mở cùng lúc.",
+            "phone": null,
+            "links": [
+              {
+                "url": "https://www.google.com/maps/place/Th%C3%A1i+B%C3%ACnh+Market/data=!4m7!3m6!1s0x31752f17f2a8f577:0x48953fa7ed5f5e5d!8m2!3d10.7667159!4d106.6888969!16s%2Fg%2F1tfqnfzv!19sChIJd_Wo8hcvdTERXV5f7ac_lUg?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              },
+              {
+                "url": "https://tanitour.vn/cho-thai-binh-phuong-pham-ngu-lao/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=5230156532735237725&hl=vi",
+                "kind": "map"
+              },
+              {
+                "url": "https://nguoidothi.net.vn/cong-quynh-con-duong-cua-chang-trai-nuoc-viet-48041.html",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7667159,
+            "longitude": 106.6888969,
+            "address": "Đường Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "local_market_exploration",
+              "fresh_food_shopping",
+              "street_food_tasting"
+            ],
+            "facilities": [
+              "covered_market",
+              "toilets"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "05:00",
+                  "closes_at": "18:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Tham quan th?ng th??ng mi?n ph? theo quy ??c d? tr? c?a d? ?n do ng??i d?ng x?c nh?n; kh?ng bao g?m g?i xe, mua s?m, ?n u?ng, c?ng ??c hay d?ch v? ri?ng. ??y l? gi? ??nh c?a d? ?n, ch?a ph?i b?ng gi? ???c x?c minh t? ??n v? v?n h?nh.",
+                "currency_code": "VND",
+                "amount": 0,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 5938,
+                "source_url": "https://www.google.com/maps?cid=5230156532735237725&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 45,
+              "max_minutes": 120,
+              "basis": "project_scope_total_estimate",
+              "scope": null,
+              "source_urls": [],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "cho",
+                "relation": "D",
+                "evidence": "Chợ Thái Bình nằm trên trục Cống Quỳnh",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "những quầy hàng phục vụ sinh hoạt",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "am_thuc_duong_pho",
+                "relation": "S",
+                "evidence": "các món ăn được chế biến tại quầy",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "van_hoa_dia_phuong",
+                "relation": "S",
+                "evidence": "văn hóa mua bán trực tiếp",
+                "source": "llm_offline"
+              }
+            ]
+          }
+        ],
+        "answer": "## Chợ Thái Bình\n\n**Địa chỉ** Đường Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\nChợ Thái Bình hoạt động vào Chủ nhật từ 05:00 đến 18:00. Những quầy ăn và cửa hàng trong chợ có lịch hoạt động riêng; thời gian đông khách không đồng nghĩa mọi dịch vụ đều mở cùng lúc.",
+        "targets": [
+          {
+            "name": "Chợ Thái Bình",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": null
+          }
+        ]
+      }
+    },
+    {
+      "agent": "recommendation",
+      "request": "Tìm hộ mình 3 khách sạn trong vòng 9 km tính từ chỗ bạn vừa tìm thông tin, phòng ở được hai người lớn.",
+      "id": "task_2",
+      "depends_on": [
+        "task_1"
+      ],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 3,
+              "count_explicit": true,
+              "filter": {
+                "tags": [],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": null,
+                "radius_m": 9000,
+                "anchor_ref": "ref_1"
+              },
+              "text_query": null,
+              "time": null,
+              "cost": null,
+              "hotel_star": null,
+              "room_capacity_min": 2,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 3,
+            "count_explicit": true,
+            "candidate_count": 351,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "4e8acbec9a524097dc39a5cc",
+                "canonical_name": "Hotel Nikko Saigon",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Hotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản tại Thành phố Hồ Chí Minh. Tòa nhà cao 23 tầng, được giới thiệu với 334 phòng và suite cùng 53 căn hộ dịch vụ. Thiết kế thiên về đường nét gọn, màu sắc tiết chế và không gian phòng rộng; tinh thần Omotenashi, tức sự chu đáo trong đón tiếp, là một phần bản sắc mà khách sạn sử dụng để giới thiệu dịch vụ.\n\nNgoài lưu trú, nơi đây có nhà hàng La Brasserie, nhà hàng Hoa Ming Court và không gian lounge. Các khu vực hội nghị, phòng tiệc và sân vườn phục vụ sự kiện, trong khi hồ bơi, phòng tập và spa bổ sung hoạt động nghỉ ngơi cho khách. Giá trị giới thiệu nằm ở sự kết hợp giữa phong cách phục vụ Nhật Bản với một khách sạn quốc tế trong đô thị Việt Nam. Các nhà hàng, khu lưu trú và tiện ích có điều kiện tiếp cận riêng; không phải toàn bộ tòa nhà là không gian tham quan công cộng.",
+                "phone": null,
+                "links": [
+                  {
+                    "url": "https://hotelnikkosaigon.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Hotel+Nikko+Saigon/@10.7637487,106.6829428,17z/data=!4m9!3m8!1s0x31752f1bc01bd717:0x358e347ff4f609c5!5m2!4m1!1i2!8m2!3d10.764387!4d106.682954!16s%2Fg%2F1v16mt3y?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://hotelnikkosaigon.com.vn/accommodations/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://hotelnikkosaigon.com.vn/contact/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://ohdidi.vn/hotel/hotel-nikko-saigon",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.764387,
+                "longitude": 106.682954,
+                "address": "235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "swimming"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "outdoor_pool",
+                  "air_conditioning",
+                  "free_parking",
+                  "wheelchair_accessible",
+                  "24_hour_front_desk"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2667600,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk",
+                        "bathrobes"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 4064100,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "2c607e0a64e95cd4aae198f57fbc80a8",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 4064100,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "d6d8b2be2ee85d7a9936a4f9f9474069",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 5323800,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 60.0,
+                      "room_id": "e99b122f65485dbb948e4d6a3050e9d7",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 5916600,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 69.0,
+                      "room_id": "f8a5ea803cba5fd7bfbae1962c8c9e6b",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.7,
+                    "scale": 5,
+                    "review_count": 9878,
+                    "source_url": "https://www.google.com/maps?cid=3859079654878349765&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 5,
+                  "status": "platform_listed",
+                  "source_url": "https://www.booking.com/hotel/vn/nikko-saigon.html",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Booking.com describes the Nguyen Van Cu property as a 5-star hotel."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: free_parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "xe_lan",
+                    "relation": "D",
+                    "evidence": "facilities: wheelchair_accessible",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 2667600.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 3,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "television",
+                      "in_room_safe",
+                      "hair_dryer",
+                      "desk",
+                      "bathrobes"
+                    ],
+                    "area_m2": 40.0,
+                    "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2667600.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk",
+                        "bathrobes"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 4064100.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "2c607e0a64e95cd4aae198f57fbc80a8",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 4064100.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 40.0,
+                      "room_id": "d6d8b2be2ee85d7a9936a4f9f9474069",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 5323800.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 60.0,
+                      "room_id": "e99b122f65485dbb948e4d6a3050e9d7",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 5916600.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 3,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe",
+                        "hair_dryer",
+                        "desk"
+                      ],
+                      "area_m2": 69.0,
+                      "room_id": "f8a5ea803cba5fd7bfbae1962c8c9e6b",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "4b5d410df964a520d55729e3",
+                "canonical_name": "Sheraton Saigon Grand Opera Hotel",
+                "category": "five_star_hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Sheraton Saigon Grand Opera Hotel nằm trên đường Đồng Khởi, trong khu phố tập trung nhà hát, khách sạn và hoạt động thương mại của trung tâm thành phố. Khách sạn có 500 phòng và suite; khu Grand Opera Tower được giới thiệu với thiết kế lấy cảm hứng từ nghệ thuật opera và di sản Việt Nam. Tên gọi Grand Opera nhấn mạnh mối liên hệ về vị trí và ngôn ngữ thiết kế với không gian văn hóa quanh Nhà hát Thành phố.\n\nCác nhà hàng và lounge, trong đó có Saigon Café và Li Bai, phục vụ những phong cách ẩm thực khác nhau. Khách sạn còn có không gian hội họp, tiệc, hồ bơi, phòng tập và dịch vụ spa. Nơi đây có thể được giới thiệu như một khách sạn quốc tế trong cấu trúc phố thương mại lâu đời, nơi du khách kết hợp lưu trú với đi bộ khám phá trung tâm. Tầm nhìn và quyền sử dụng lounge tùy loại phòng; các khu nghỉ, tiện ích và nhà hàng không đồng nghĩa với một tuyến tham quan tự do toàn bộ công trình.",
+                "phone": "02838272828",
+                "links": [
+                  {
+                    "url": "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/rooms/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com/Hotel_Review-g293925-d304523-Reviews-Sheraton_Saigon_Grand_Opera_Hotel-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  }
+                ],
+                "latitude": 10.77544606087542,
+                "longitude": 106.70387790536552,
+                "address": "88 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "luxury_hotel_stay",
+                  "hotel_dining",
+                  "swimming",
+                  "fitness_training",
+                  "spa_relaxation",
+                  "rooftop_bar_visit",
+                  "business_meetings",
+                  "event_attendance"
+                ],
+                "facilities": [
+                  "24_hour_front_desk",
+                  "free_wifi",
+                  "outdoor_pool",
+                  "heated_saltwater_pool",
+                  "gym",
+                  "spa",
+                  "restaurant",
+                  "rooftop_bar",
+                  "club_lounge",
+                  "room_service",
+                  "meeting_rooms",
+                  "conference_facilities",
+                  "business_center",
+                  "concierge",
+                  "daily_housekeeping",
+                  "laundry_service",
+                  "dry_cleaning",
+                  "airport_shuttle_paid",
+                  "parking",
+                  "elevator",
+                  "accessible_facilities"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 71000000,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "bathtub",
+                        "air_conditioning",
+                        "non_smoking",
+                        "city_view",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 210.0,
+                      "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 3765,
+                    "source_url": "https://www.tripadvisor.com/Hotel_Review-g293925-d304523-Reviews-Sheraton_Saigon_Grand_Opera_Hotel-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.6,
+                    "scale": 5,
+                    "review_count": 9633,
+                    "source_url": "https://www.google.com/maps?cid=10775698590260712748&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "star_rating": {
+                  "value": 5,
+                  "status": "text_mention",
+                  "source_url": "https://www.marriott.com/content/dam/marriott-digital/si/apec/hws/s/sgnsi/en_us/document/assets/si-sgnsi-sustainability-plan-30369.pdf",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Marriott document says the hotel offers five-star accommodations."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: heated_saltwater_pool, outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: spa",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle_paid",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: rooftop_bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "thang_may",
+                    "relation": "D",
+                    "evidence": "facilities: elevator",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                  "currency_code": "VND",
+                  "amount": 71000000.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "private_bathroom",
+                      "bathtub",
+                      "air_conditioning",
+                      "non_smoking",
+                      "city_view",
+                      "hair_dryer"
+                    ],
+                    "area_m2": 210.0,
+                    "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      },
+                      {
+                        "tag": "view_thanh_pho",
+                        "relation": "D",
+                        "evidence": "room.facilities: city_view",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 71000000.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "bathtub",
+                        "air_conditioning",
+                        "non_smoking",
+                        "city_view",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 210.0,
+                      "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "4b52c8e5f964a520018827e3",
+                "canonical_name": "Rex Hotel Saigon",
+                "category": "five_star_hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Rex Hotel Saigon nằm trên đại lộ Nguyễn Huệ, là khách sạn gắn với nhiều lớp lịch sử của trung tâm Sài Gòn. Khu đất từng có gara ô tô thời Pháp; đến năm 1959, công trình được phát triển thành tổ hợp thương mại nhiều tầng. Trong thập niên 1960, nơi đây có hoạt động của Trung tâm Văn hóa Hoa Kỳ và thư viện Abraham Lincoln. Rex còn được biết đến qua các cuộc họp báo thời chiến thường được báo chí gọi là Five O’Clock Follies.\n\nSau năm 1975, khách sạn thuộc hệ thống Saigontourist, từng mang tên Bến Thành và tiếp tục sử dụng thương hiệu Rex Hotel Saigon. Ngày nay, nơi đây kết hợp phòng nghỉ, nhà hàng, không gian hội nghị và các dịch vụ khách sạn. Rooftop Garden Bar là một điểm nhận diện của Rex, gắn với góc nhìn xuống khu trung tâm. Khi thuyết minh có thể kể hành trình từ một cơ sở thương mại đầu thế kỷ XX đến khách sạn mang ký ức báo chí và đời sống đô thị; các không gian dịch vụ vẫn hoạt động theo điều kiện sử dụng riêng.",
+                "phone": "02838292185",
+                "links": [
+                  {
+                    "url": "https://www.rexhotelsaigon.com/vi/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.rexhotelsaigon.com/vi/where-are-we/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tgroup.vn/hotel/rex-hotel-ho-chi-minh",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d302836-Reviews-Rex_Hotel_Saigon-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.rexhotelsaigon.com/vi/lich-su-rex/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.77590362005839,
+                "longitude": 106.70131921277954,
+                "address": "141 Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "hotel_dining",
+                  "rooftop_bar_visit",
+                  "swimming",
+                  "fitness_training",
+                  "spa_relaxation",
+                  "business_meetings"
+                ],
+                "facilities": [
+                  "24_hour_front_desk",
+                  "free_wifi",
+                  "rooftop_bar",
+                  "restaurant",
+                  "swimming_pool",
+                  "gym",
+                  "spa",
+                  "meeting_rooms",
+                  "conference_facilities",
+                  "room_service",
+                  "laundry_service",
+                  "airport_shuttle",
+                  "parking",
+                  "family_rooms",
+                  "currency_exchange"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 4005889,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar"
+                      ],
+                      "area_m2": 30.0,
+                      "room_id": "8ed8e8561cd955a3a27bb29d90a8027e",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Premium Twin Room. Diện tích 38 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                    "currency_code": "VND",
+                    "amount": 5000782,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 38.0,
+                      "room_id": "949ea8825d0d502da9c50f088c31ecaf",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Rex Suite Twin. Diện tích 45 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                    "currency_code": "VND",
+                    "amount": 5332327,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar",
+                        "city_view",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 45.0,
+                      "room_id": "a30df795e2015e93a8d9f56a85fdb68c",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 4.0,
+                    "scale": 5,
+                    "review_count": 3219,
+                    "source_url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d302836-Reviews-Rex_Hotel_Saigon-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 8629,
+                    "source_url": "https://www.google.com/maps?cid=14619009664241218888&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "star_rating": {
+                  "value": 5,
+                  "status": "platform_listed",
+                  "source_url": "https://www.tripadvisor.com.ph/Hotel_Review-g293925-d302836-Reviews-Rex_Hotel-Ho_Chi_Minh_City.html",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Tripadvisor listing describes Rex Hotel as a luxury 5-star heritage hotel."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: swimming_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: spa",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: rooftop_bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "than_thien_tre_em",
+                    "relation": "D",
+                    "evidence": "facilities: family_rooms",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 4005889.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "private_bathroom",
+                      "air_conditioning",
+                      "free_wifi",
+                      "television",
+                      "minibar"
+                    ],
+                    "area_m2": 30.0,
+                    "room_id": "8ed8e8561cd955a3a27bb29d90a8027e",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "bao gồm bữa sáng",
+                        "source": "description_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 4005889.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar"
+                      ],
+                      "area_m2": 30.0,
+                      "room_id": "8ed8e8561cd955a3a27bb29d90a8027e",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Premium Twin Room. Diện tích 38 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                    "currency_code": "VND",
+                    "amount": 5000782.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 38.0,
+                      "room_id": "949ea8825d0d502da9c50f088c31ecaf",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Rex Suite Twin. Diện tích 45 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                    "currency_code": "VND",
+                    "amount": 5332327.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 4,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar",
+                        "city_view",
+                        "hair_dryer"
+                      ],
+                      "area_m2": 45.0,
+                      "room_id": "a30df795e2015e93a8d9f56a85fdb68c",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "room.facilities: city_view",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "anchor_ref": "ref_1",
+              "anchor_poi_id": "4de5a784d22d7fddb9c5da10",
+              "anchor_name": "Chợ Thái Bình",
+              "radius_m": 9000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": null,
+                "radius_m": 9000,
+                "anchor_ref": "ref_1"
+              },
+              "output_count": 352
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4e8acbec9a524097dc39a5cc",
+            "canonical_name": "Hotel Nikko Saigon",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Hotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản tại Thành phố Hồ Chí Minh. Tòa nhà cao 23 tầng, được giới thiệu với 334 phòng và suite cùng 53 căn hộ dịch vụ. Thiết kế thiên về đường nét gọn, màu sắc tiết chế và không gian phòng rộng; tinh thần Omotenashi, tức sự chu đáo trong đón tiếp, là một phần bản sắc mà khách sạn sử dụng để giới thiệu dịch vụ.\n\nNgoài lưu trú, nơi đây có nhà hàng La Brasserie, nhà hàng Hoa Ming Court và không gian lounge. Các khu vực hội nghị, phòng tiệc và sân vườn phục vụ sự kiện, trong khi hồ bơi, phòng tập và spa bổ sung hoạt động nghỉ ngơi cho khách. Giá trị giới thiệu nằm ở sự kết hợp giữa phong cách phục vụ Nhật Bản với một khách sạn quốc tế trong đô thị Việt Nam. Các nhà hàng, khu lưu trú và tiện ích có điều kiện tiếp cận riêng; không phải toàn bộ tòa nhà là không gian tham quan công cộng.",
+            "phone": null,
+            "links": [
+              {
+                "url": "https://hotelnikkosaigon.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Hotel+Nikko+Saigon/@10.7637487,106.6829428,17z/data=!4m9!3m8!1s0x31752f1bc01bd717:0x358e347ff4f609c5!5m2!4m1!1i2!8m2!3d10.764387!4d106.682954!16s%2Fg%2F1v16mt3y?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://hotelnikkosaigon.com.vn/accommodations/",
+                "kind": "other"
+              },
+              {
+                "url": "https://hotelnikkosaigon.com.vn/contact/",
+                "kind": "other"
+              },
+              {
+                "url": "https://ohdidi.vn/hotel/hotel-nikko-saigon",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.764387,
+            "longitude": 106.682954,
+            "address": "235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Cầu Ông Lãnh",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "swimming"
+            ],
+            "facilities": [
+              "free_wifi",
+              "outdoor_pool",
+              "air_conditioning",
+              "free_parking",
+              "wheelchair_accessible",
+              "24_hour_front_desk"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2667600,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk",
+                    "bathrobes"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 4064100,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "2c607e0a64e95cd4aae198f57fbc80a8",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 4064100,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "d6d8b2be2ee85d7a9936a4f9f9474069",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 5323800,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 60.0,
+                  "room_id": "e99b122f65485dbb948e4d6a3050e9d7",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 5916600,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 69.0,
+                  "room_id": "f8a5ea803cba5fd7bfbae1962c8c9e6b",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.7,
+                "scale": 5,
+                "review_count": 9878,
+                "source_url": "https://www.google.com/maps?cid=3859079654878349765&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 5,
+              "status": "platform_listed",
+              "source_url": "https://www.booking.com/hotel/vn/nikko-saigon.html",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Booking.com describes the Nguyen Van Cu property as a 5-star hotel."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: free_parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "xe_lan",
+                "relation": "D",
+                "evidence": "facilities: wheelchair_accessible",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 2667600.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 3,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "shower",
+                  "television",
+                  "in_room_safe",
+                  "hair_dryer",
+                  "desk",
+                  "bathrobes"
+                ],
+                "area_m2": 40.0,
+                "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2667600.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk",
+                    "bathrobes"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 4064100.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "2c607e0a64e95cd4aae198f57fbc80a8",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 4064100.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 40.0,
+                  "room_id": "d6d8b2be2ee85d7a9936a4f9f9474069",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 5323800.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 60.0,
+                  "room_id": "e99b122f65485dbb948e4d6a3050e9d7",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 5916600.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 3,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe",
+                    "hair_dryer",
+                    "desk"
+                  ],
+                  "area_m2": 69.0,
+                  "room_id": "f8a5ea803cba5fd7bfbae1962c8c9e6b",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "4b5d410df964a520d55729e3",
+            "canonical_name": "Sheraton Saigon Grand Opera Hotel",
+            "category": "five_star_hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Sheraton Saigon Grand Opera Hotel nằm trên đường Đồng Khởi, trong khu phố tập trung nhà hát, khách sạn và hoạt động thương mại của trung tâm thành phố. Khách sạn có 500 phòng và suite; khu Grand Opera Tower được giới thiệu với thiết kế lấy cảm hứng từ nghệ thuật opera và di sản Việt Nam. Tên gọi Grand Opera nhấn mạnh mối liên hệ về vị trí và ngôn ngữ thiết kế với không gian văn hóa quanh Nhà hát Thành phố.\n\nCác nhà hàng và lounge, trong đó có Saigon Café và Li Bai, phục vụ những phong cách ẩm thực khác nhau. Khách sạn còn có không gian hội họp, tiệc, hồ bơi, phòng tập và dịch vụ spa. Nơi đây có thể được giới thiệu như một khách sạn quốc tế trong cấu trúc phố thương mại lâu đời, nơi du khách kết hợp lưu trú với đi bộ khám phá trung tâm. Tầm nhìn và quyền sử dụng lounge tùy loại phòng; các khu nghỉ, tiện ích và nhà hàng không đồng nghĩa với một tuyến tham quan tự do toàn bộ công trình.",
+            "phone": "02838272828",
+            "links": [
+              {
+                "url": "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/rooms/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com/Hotel_Review-g293925-d304523-Reviews-Sheraton_Saigon_Grand_Opera_Hotel-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              }
+            ],
+            "latitude": 10.77544606087542,
+            "longitude": 106.70387790536552,
+            "address": "88 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "luxury_hotel_stay",
+              "hotel_dining",
+              "swimming",
+              "fitness_training",
+              "spa_relaxation",
+              "rooftop_bar_visit",
+              "business_meetings",
+              "event_attendance"
+            ],
+            "facilities": [
+              "24_hour_front_desk",
+              "free_wifi",
+              "outdoor_pool",
+              "heated_saltwater_pool",
+              "gym",
+              "spa",
+              "restaurant",
+              "rooftop_bar",
+              "club_lounge",
+              "room_service",
+              "meeting_rooms",
+              "conference_facilities",
+              "business_center",
+              "concierge",
+              "daily_housekeeping",
+              "laundry_service",
+              "dry_cleaning",
+              "airport_shuttle_paid",
+              "parking",
+              "elevator",
+              "accessible_facilities"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                "currency_code": "VND",
+                "amount": 71000000,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "bathtub",
+                    "air_conditioning",
+                    "non_smoking",
+                    "city_view",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 210.0,
+                  "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 3765,
+                "source_url": "https://www.tripadvisor.com/Hotel_Review-g293925-d304523-Reviews-Sheraton_Saigon_Grand_Opera_Hotel-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.6,
+                "scale": 5,
+                "review_count": 9633,
+                "source_url": "https://www.google.com/maps?cid=10775698590260712748&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "star_rating": {
+              "value": 5,
+              "status": "text_mention",
+              "source_url": "https://www.marriott.com/content/dam/marriott-digital/si/apec/hws/s/sgnsi/en_us/document/assets/si-sgnsi-sustainability-plan-30369.pdf",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Marriott document says the hotel offers five-star accommodations."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: heated_saltwater_pool, outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: spa",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle_paid",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: rooftop_bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "thang_may",
+                "relation": "D",
+                "evidence": "facilities: elevator",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+              "currency_code": "VND",
+              "amount": 71000000.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "private_bathroom",
+                  "bathtub",
+                  "air_conditioning",
+                  "non_smoking",
+                  "city_view",
+                  "hair_dryer"
+                ],
+                "area_m2": 210.0,
+                "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "view_thanh_pho",
+                    "relation": "D",
+                    "evidence": "room.facilities: city_view",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+                "currency_code": "VND",
+                "amount": 71000000.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "bathtub",
+                    "air_conditioning",
+                    "non_smoking",
+                    "city_view",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 210.0,
+                  "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "4b52c8e5f964a520018827e3",
+            "canonical_name": "Rex Hotel Saigon",
+            "category": "five_star_hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Rex Hotel Saigon nằm trên đại lộ Nguyễn Huệ, là khách sạn gắn với nhiều lớp lịch sử của trung tâm Sài Gòn. Khu đất từng có gara ô tô thời Pháp; đến năm 1959, công trình được phát triển thành tổ hợp thương mại nhiều tầng. Trong thập niên 1960, nơi đây có hoạt động của Trung tâm Văn hóa Hoa Kỳ và thư viện Abraham Lincoln. Rex còn được biết đến qua các cuộc họp báo thời chiến thường được báo chí gọi là Five O’Clock Follies.\n\nSau năm 1975, khách sạn thuộc hệ thống Saigontourist, từng mang tên Bến Thành và tiếp tục sử dụng thương hiệu Rex Hotel Saigon. Ngày nay, nơi đây kết hợp phòng nghỉ, nhà hàng, không gian hội nghị và các dịch vụ khách sạn. Rooftop Garden Bar là một điểm nhận diện của Rex, gắn với góc nhìn xuống khu trung tâm. Khi thuyết minh có thể kể hành trình từ một cơ sở thương mại đầu thế kỷ XX đến khách sạn mang ký ức báo chí và đời sống đô thị; các không gian dịch vụ vẫn hoạt động theo điều kiện sử dụng riêng.",
+            "phone": "02838292185",
+            "links": [
+              {
+                "url": "https://www.rexhotelsaigon.com/vi/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.rexhotelsaigon.com/vi/where-are-we/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tgroup.vn/hotel/rex-hotel-ho-chi-minh",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d302836-Reviews-Rex_Hotel_Saigon-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.rexhotelsaigon.com/vi/lich-su-rex/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.77590362005839,
+            "longitude": 106.70131921277954,
+            "address": "141 Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "hotel_dining",
+              "rooftop_bar_visit",
+              "swimming",
+              "fitness_training",
+              "spa_relaxation",
+              "business_meetings"
+            ],
+            "facilities": [
+              "24_hour_front_desk",
+              "free_wifi",
+              "rooftop_bar",
+              "restaurant",
+              "swimming_pool",
+              "gym",
+              "spa",
+              "meeting_rooms",
+              "conference_facilities",
+              "room_service",
+              "laundry_service",
+              "airport_shuttle",
+              "parking",
+              "family_rooms",
+              "currency_exchange"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 4005889,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar"
+                  ],
+                  "area_m2": 30.0,
+                  "room_id": "8ed8e8561cd955a3a27bb29d90a8027e",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Premium Twin Room. Diện tích 38 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                "currency_code": "VND",
+                "amount": 5000782,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 38.0,
+                  "room_id": "949ea8825d0d502da9c50f088c31ecaf",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Rex Suite Twin. Diện tích 45 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                "currency_code": "VND",
+                "amount": 5332327,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar",
+                    "city_view",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 45.0,
+                  "room_id": "a30df795e2015e93a8d9f56a85fdb68c",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 4.0,
+                "scale": 5,
+                "review_count": 3219,
+                "source_url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d302836-Reviews-Rex_Hotel_Saigon-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 8629,
+                "source_url": "https://www.google.com/maps?cid=14619009664241218888&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "star_rating": {
+              "value": 5,
+              "status": "platform_listed",
+              "source_url": "https://www.tripadvisor.com.ph/Hotel_Review-g293925-d302836-Reviews-Rex_Hotel-Ho_Chi_Minh_City.html",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Tripadvisor listing describes Rex Hotel as a luxury 5-star heritage hotel."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: swimming_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: spa",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: rooftop_bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "than_thien_tre_em",
+                "relation": "D",
+                "evidence": "facilities: family_rooms",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 4005889.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "private_bathroom",
+                  "air_conditioning",
+                  "free_wifi",
+                  "television",
+                  "minibar"
+                ],
+                "area_m2": 30.0,
+                "room_id": "8ed8e8561cd955a3a27bb29d90a8027e",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "bao gồm bữa sáng",
+                    "source": "description_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 4005889.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar"
+                  ],
+                  "area_m2": 30.0,
+                  "room_id": "8ed8e8561cd955a3a27bb29d90a8027e",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Premium Twin Room. Diện tích 38 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                "currency_code": "VND",
+                "amount": 5000782.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 38.0,
+                  "room_id": "949ea8825d0d502da9c50f088c31ecaf",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Rex Suite Twin. Diện tích 45 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+                "currency_code": "VND",
+                "amount": 5332327.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 4,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar",
+                    "city_view",
+                    "hair_dryer"
+                  ],
+                  "area_m2": 45.0,
+                  "room_id": "a30df795e2015e93a8d9f56a85fdb68c",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "room.facilities: city_view",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Hotel Nikko Saigon\n\nHotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản với tinh thần Omotenashi tại Thành phố Hồ Chí Minh. Nơi đây cung cấp các phòng lưu trú cùng nhà hàng, hồ bơi, phòng tập và spa phục vụ nhu cầu nghỉ ngơi của du khách.\n\n- **Giá tham khảo:** 2,667,600 VND/phòng/đêm — DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 4,064,100 VND/phòng/đêm — NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 4,064,100 VND/phòng/đêm — NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 5,323,800 VND/phòng/đêm — NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 5,916,600 VND/phòng/đêm — NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.7/5 (9,878 đánh giá)\n\n### 2. Sheraton Saigon Grand Opera Hotel\n\nSheraton Saigon Grand Opera Hotel tọa lạc trên đường Đồng Khởi trong khu trung tâm thương mại và nhà hát của thành phố. Khách sạn cung cấp các phòng và suite cùng hệ thống nhà hàng, hồ bơi, phòng tập, spa và lounge.\n\n- **Giá tham khảo:** 71,000,000 VND/phòng/đêm — Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.\n\n- **Địa chỉ:** 88 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** tripadvisor: 4.5/5 (3,765 đánh giá); google_maps: 4.6/5 (9,633 đánh giá)\n\n- **Điện thoại:** 02838272828\n\n### 3. Rex Hotel Saigon\n\nRex Hotel Saigon nằm trên đại lộ Nguyễn Huệ là một khách sạn mang giá trị di sản và ký ức đô thị lâu đời tại trung tâm Sài Gòn. Khách sạn kết hợp không gian phòng nghỉ, nhà hàng, Rooftop Garden Bar, hồ bơi, phòng tập và spa.\n\n- **Giá tham khảo:** 4,005,889 VND/phòng/đêm — Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 5,000,782 VND/phòng/đêm — Premium Twin Room. Diện tích 38 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.\n\n- **Giá tham khảo:** 5,332,327 VND/phòng/đêm — Rex Suite Twin. Diện tích 45 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.\n\n- **Địa chỉ:** 141 Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** tripadvisor: 4.0/5 (3,219 đánh giá); google_maps: 4.5/5 (8,629 đánh giá)\n\n- **Điện thoại:** 02838292185"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "place_lookup_input.json": {
+        "request_context": "Cho mình xem giờ hoạt động Chủ nhật của Chợ Thái Bình.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Chợ Thái Bình",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Chợ Thái Bình",
+                "aliases": null,
+                "category": "traditional_market",
+                "address": "Đường Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Chợ Thái Bình nằm trên trục Cống Quỳnh, gần khu Phạm Ngũ Lão, là chợ dân sinh lâu đời trong không gian đô thị trung tâm. Thay vì kiến trúc đồ sộ hay khu trưng bày chuyên đề, nét riêng của chợ nằm ở những quầy hàng phục vụ sinh hoạt: rau củ, trái cây, thực phẩm, hàng khô và các mó"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4de5a784d22d7fddb9c5da10"
+        ],
+        "reason": "Ứng viên p1_1 khớp hoàn toàn tên 'Chợ Thái Bình' và địa chỉ tại Thành phố Hồ Chí Minh theo yêu cầu.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    },
+    "task_2": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 3,
+            "count_explicit": true,
+            "filter": {
+              "tags": [],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": null,
+              "radius_m": 9000,
+              "anchor_ref": "ref_1"
+            },
+            "text_query": null,
+            "time": null,
+            "cost": null,
+            "hotel_star": null,
+            "room_capacity_min": 2,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "recommendation": {
+      "answer_correct": true,
+      "reason": "Trả lời chính xác 3 khách sạn đáp ứng đúng yêu cầu về khoảng cách, sức chứa phòng cho 2 người lớn và cung cấp đầy đủ thông tin chi tiết về giá, địa chỉ, giờ mở cửa, đánh giá, điện thoại theo đúng dữ liệu nguồn.",
+      "claims": [
+        {
+          "quote": "- **Giá tham khảo:** 2,667,600 VND/phòng/đêm — DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 4,064,100 VND/phòng/đêm — NIKKO CLUB DELUXE KING, diện tích 40 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 4,064,100 VND/phòng/đêm — NIKKO CLUB DELUXE TWIN, diện tích 40 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 5,323,800 VND/phòng/đêm — NIKKO CLUB JUNIOR SUITE TWIN, diện tích 60 m², 2 giường đơn. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 5,916,600 VND/phòng/đêm — NIKKO CLUB EXECUTIVE SUITE KING, diện tích 69 m², 1 giường king. Sức chứa: 3 người, bao gồm trẻ em. Giá cho một phòng mỗi đêm.",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Địa chỉ:** 235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Đánh giá:** google_maps: 4.7/5 (9,878 đánh giá)",
+          "supported": true,
+          "evidence_id": "4e8acbec9a524097dc39a5cc"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 71,000,000 VND/phòng/đêm — Club Lounge Access, 3 Bedroom Presidential Suite. Diện tích 210 m². Giường: 1 giường king. Gói dành cho 2 người. Giá cho một phòng mỗi đêm. Chưa bao gồm thuế và phí.",
+          "supported": true,
+          "evidence_id": "4b5d410df964a520d55729e3"
+        },
+        {
+          "quote": "- **Địa chỉ:** 88 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4b5d410df964a520d55729e3"
+        },
+        {
+          "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+          "supported": true,
+          "evidence_id": "4b5d410df964a520d55729e3"
+        },
+        {
+          "quote": "- **Đánh giá:** tripadvisor: 4.5/5 (3,765 đánh giá); google_maps: 4.6/5 (9,633 đánh giá)",
+          "supported": true,
+          "evidence_id": "4b5d410df964a520d55729e3"
+        },
+        {
+          "quote": "- **Điện thoại:** 02838272828",
+          "supported": true,
+          "evidence_id": "4b5d410df964a520d55729e3"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 4,005,889 VND/phòng/đêm — Deluxe King. Diện tích 30 m². Giường: 1 giường đôi cỡ lớn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 5,000,782 VND/phòng/đêm — Premium Twin Room. Diện tích 38 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        },
+        {
+          "quote": "- **Giá tham khảo:** 5,332,327 VND/phòng/đêm — Rex Suite Twin. Diện tích 45 m². Giường: 2 giường đôi. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm. Sức chứa 4 người theo cấu hình giường.",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        },
+        {
+          "quote": "- **Địa chỉ:** 141 Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        },
+        {
+          "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        },
+        {
+          "quote": "- **Đánh giá:** tripadvisor: 4.0/5 (3,219 đánh giá); google_maps: 4.5/5 (8,629 đánh giá)",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        },
+        {
+          "quote": "- **Điện thoại:** 02838292185",
+          "supported": true,
+          "evidence_id": "4b52c8e5f964a520018827e3"
+        }
+      ],
+      "review_id": "3767bd2530dfc244e9f146f21379fea0ed907bbed69e8a73f1102acc4d9234f2"
+    },
+    "tour_guide": {
+      "answer_correct": true,
+      "reason": "Câu trả lời cung cấp chính xác giờ hoạt động ngày Chủ nhật của Chợ Thái Bình (05:00 đến 18:00) dựa trên dữ liệu đối chiếu.",
+      "claims": [
+        {
+          "quote": "Chợ Thái Bình",
+          "supported": true,
+          "evidence_id": "4de5a784d22d7fddb9c5da10"
+        },
+        {
+          "quote": "Đường Cống Quỳnh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4de5a784d22d7fddb9c5da10"
+        },
+        {
+          "quote": "Chợ Thái Bình hoạt động vào Chủ nhật từ 05:00 đến 18:00.",
+          "supported": true,
+          "evidence_id": "4de5a784d22d7fddb9c5da10"
+        },
+        {
+          "quote": "Những quầy ăn và cửa hàng trong chợ có lịch hoạt động riêng; thời gian đông khách không đồng nghĩa mọi dịch vụ đều mở cùng lúc.",
+          "supported": true,
+          "evidence_id": "4de5a784d22d7fddb9c5da10"
+        }
+      ],
+      "review_id": "c80fe4720ee4e9d9be15841efde746e407da943270ffc62fefc36270bbd0b7ee"
+    }
+  },
+  "score": {
+    "case_id": "multi_073",
+    "difficulty": "medium",
+    "pattern": "GR",
+    "task_set_ok": true,
+    "status": "passed",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "exact_match": 1,
+          "passed": true,
+          "statuses": [
+            "matched"
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 4,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      },
+      {
+        "agent": "recommendation",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "precision": 1.0,
+          "requirement_coverage": 1.0,
+          "fields": {
+            "target": true,
+            "location": true,
+            "room_capacity": true,
+            "eligible_option": true,
+            "requested_count": true
+          },
+          "passed": true,
+          "candidates": [
+            {
+              "poi_id": "4e8acbec9a524097dc39a5cc",
+              "name": "Hotel Nikko Saigon",
+              "checks": {
+                "target": true,
+                "location": true,
+                "room_capacity": true,
+                "eligible_option": true
+              }
+            },
+            {
+              "poi_id": "4b5d410df964a520d55729e3",
+              "name": "Sheraton Saigon Grand Opera Hotel",
+              "checks": {
+                "target": true,
+                "location": true,
+                "room_capacity": true,
+                "eligible_option": true
+              }
+            },
+            {
+              "poi_id": "4b52c8e5f964a520018827e3",
+              "name": "Rex Hotel Saigon",
+              "checks": {
+                "target": true,
+                "location": true,
+                "room_capacity": true,
+                "eligible_option": true
+              }
+            }
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 20,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": [
+          "4de5a784d22d7fddb9c5da10"
+        ]
+      }
+    ]
+  }
+}

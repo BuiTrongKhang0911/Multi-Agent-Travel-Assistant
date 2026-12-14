@@ -367,7 +367,7 @@ criteria is an array of objects with exactly query and importance.
 importance is "must" for explicit requirements and "prefer" for optional preferences
 ("ưu tiên", "nếu có thì tốt", "không bắt buộc"). Preserve both kinds in criteria;
 the retriever scores all query values equally. Include the original wording so
-Composer can check mandatory features and distinguish optional preferences.
+The response writer can check mandatory features and distinguish optional preferences.
 Each query expresses ONE facility/feature. Do not put "must/prefer" or ranking
 instructions into the query text. Preserve the preference wording in search_query
 as well. No invented criteria. No criteria => []. Do not copy counts, location,

@@ -1,0 +1,1620 @@
+{
+  "case": {
+    "case_id": "multi_002",
+    "difficulty": "easy",
+    "pattern": "independent_pair",
+    "query": "Số liên lạc của chợ bình tây là bao nhiêu?\nỞ TP.HCM nên ăn phở ở đâu? Cho mình 3 địa chỉ."
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Ở TP.HCM nên ăn phở ở đâu? Cho mình 3 địa chỉ.",
+        "id": "task_1",
+        "depends_on": []
+      },
+      {
+        "agent": "tour_guide",
+        "request": "Số liên lạc của chợ bình tây là bao nhiêu?",
+        "id": "task_2",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Ở TP.HCM nên ăn phở ở đâu? Cho mình 3 địa chỉ.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "meal",
+              "requested_count": 3,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "phở"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": null,
+                "city": "TP.HCM",
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": null,
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "meal",
+            "requested_count": 3,
+            "count_explicit": true,
+            "candidate_count": 23,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "phở"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "4cbb948743ec6dcbc2e8ab31",
+                "canonical_name": "Phở Cao Vân",
+                "category": "pho_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Phở Cao Vân là quán phở Bắc gia đình lâu năm tại số 25 Mạc Đĩnh Chi, Quận 1 cũ. Quán được biết đến với cách nấu nước dùng bằng bếp củi và phong cách phở Hà Nội truyền thống; lịch sử địa điểm gắn với gia đình ông Trần Văn Phồn, người mang nghề phở từ Hà Nội vào Sài Gòn. Đây là một lựa chọn để khám phá di sản ẩm thực lâu đời của thành phố, thay vì một nhà hàng hiện đại.",
+                "phone": "028 3822 0509",
+                "links": [
+                  {
+                    "url": "https://tphcm.chinhphu.vn/pho-bac-o-sai-gon-10113723.htm",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://tuoitre.vn/phunuonline/ghe-4-quan-pho-lau-doi-nhat-tphcm-1101534703.htm",
+                    "kind": "news"
+                  },
+                  {
+                    "url": "https://www.odysseahotels.com/vi/destination/",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.tatlerasia.com/dining/food/lthree-pho-brands-saigon-half-century-vn",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://shopeefood.vn/ho-chi-minh/pho-cao-van",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d11444360-Reviews-Pho_Cao_Van-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  }
+                ],
+                "latitude": 10.78483510815948,
+                "longitude": 106.69936546426007,
+                "address": "25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Tân Định",
+                "district": "Quận 1 (địa giới cũ)",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "northern_vietnamese_pho_dining"
+                ],
+                "facilities": [
+                  "family_restaurant"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "06:00",
+                      "closes_at": "22:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá các món tại Phở Cao Vân, 25 Mạc Đĩnh Chi, theo ShopeeFood.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 40000,
+                      "max_amount": 66000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 15,
+                    "source_url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d11444360-Reviews-Pho_Cao_Van-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 1220,
+                    "source_url": "https://www.google.com/maps?cid=6398210000077558661&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "phở",
+                      "evidence": "phở Hà Nội truyền thống",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": "phở Hà Nội truyền thống",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 53000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e427cde45dd4a1e043a809a",
+                "canonical_name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+                "category": "vegan_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Nhà hàng chay Sen nằm tại 171 Nguyễn Thái Học, khu vực trung tâm Thành phố Hồ Chí Minh, gần phố du lịch Bùi Viện. Nhà hàng được giới thiệu hoạt động từ năm 2008, chuyên các món Việt thuần chay với thực đơn phong phú. Thực khách có thể thưởng thức gỏi cuốn, phở chay, cơm chiên lá sen, các món nấm, đậu hũ và lẩu rau củ. Không gian có khu vực ngồi bàn thông thường và chỗ ngồi bệt theo phong cách Nhật Bản. Nhà hàng phục vụ bữa trưa và bữa tối, có khoảng nghỉ giữa hai ca. Nguồn độc lập ghi nhận Wi-Fi miễn phí, đặt bàn và giao món.",
+                "phone": "02862782186",
+                "links": [
+                  {
+                    "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d1232847-Reviews-Sen_Vegetarian_Restaurant-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.viet-biz.com/sen-vegan-restaurant-028-6278-2186",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.happycow.net/reviews/sen-ho-chi-minh-city-16558",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Quan-Am-Vegan-Cuisine-Ho-Chi-Minh-City",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://localvn.whereplace.com/hcm/?food=sen+vegetarian+restaurant",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.76818269478006,
+                "longitude": 106.69506571021125,
+                "address": "171 Nguyễn Thái Học, phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Bến Thành",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "vegan_dining",
+                  "vietnamese_cuisine_tasting",
+                  "vegetarian_dining"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "seating",
+                  "floor_seating",
+                  "delivery",
+                  "reservations",
+                  "parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "14:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "17:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng chi tiêu tham khảo 100.000–200.000 VND/người được Restaurant Guru công bố cho SEN Vegan Restaurant tại 171 Nguyễn Thái Học.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 100000,
+                      "max_amount": 200000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 87,
+                    "source_url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d1232847-Reviews-Sen_Vegetarian_Restaurant-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-16"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 959,
+                    "source_url": "https://www.google.com/maps?cid=2727647639073601825&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "món chay",
+                      "periods": [
+                        "lunch",
+                        "dinner"
+                      ],
+                      "evidence": "chuyên các món Việt thuần chay",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "phở",
+                      "periods": [
+                        "lunch",
+                        "dinner"
+                      ],
+                      "evidence": "phở chay",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "cơm chiên",
+                      "periods": [
+                        "lunch",
+                        "dinner"
+                      ],
+                      "evidence": "cơm chiên lá sen",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "lẩu",
+                      "periods": [
+                        "lunch",
+                        "dinner"
+                      ],
+                      "evidence": "lẩu rau củ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": "phở chay",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "cơm chiên lá sen",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 150000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4cde142cdf986ea88cded916",
+                "canonical_name": "241 Restaurant",
+                "category": "vietnamese_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "241 Restaurant tại 45 Phạm Viết Chánh, Quận 1 phục vụ phở, hải sản, gỏi cuốn và các món Việt. Nhà hàng có chỗ ngồi ngoài trời và nhận đặt bàn.",
+                "phone": "028 3925 3118",
+                "links": [
+                  {
+                    "url": "https://nhahang241.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/241-Restaurant-Ho-Chi-Minh-City-2",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.viet-biz.com/restaurant_243N-028-3925-3118",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/nha-hang-hai-san-241",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=8522308603106449074",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7668596,
+                "longitude": 106.68402119999999,
+                "address": "45 Phạm Viết Chánh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "vietnamese_dining",
+                  "seafood_dining"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "reservations",
+                  "takeaway",
+                  "delivery"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:30",
+                      "closes_at": "23:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": "https://restaurantguru.com/241-Restaurant-Ho-Chi-Minh-City-2",
+                  "retrieved_at": "2026-11-25",
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống tham khảo do Foody công bố cho Nhà hàng 241 tại 45 Phạm Viết Chánh.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 50000,
+                      "max_amount": 330000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.0,
+                    "scale": 5,
+                    "review_count": 1665,
+                    "source_url": "https://www.google.com/maps?cid=8522308603106449074&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "phở",
+                      "evidence": "phục vụ phở, hải sản, gỏi cuốn",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "hải sản",
+                      "evidence": "phở, hải sản",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": "phục vụ phở, hải sản, gỏi cuốn",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 190000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "curated_city_dataset",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": null,
+                "city": "TP.HCM",
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "output_count": 304
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4cbb948743ec6dcbc2e8ab31",
+            "canonical_name": "Phở Cao Vân",
+            "category": "pho_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Phở Cao Vân là quán phở Bắc gia đình lâu năm tại số 25 Mạc Đĩnh Chi, Quận 1 cũ. Quán được biết đến với cách nấu nước dùng bằng bếp củi và phong cách phở Hà Nội truyền thống; lịch sử địa điểm gắn với gia đình ông Trần Văn Phồn, người mang nghề phở từ Hà Nội vào Sài Gòn. Đây là một lựa chọn để khám phá di sản ẩm thực lâu đời của thành phố, thay vì một nhà hàng hiện đại.",
+            "phone": "028 3822 0509",
+            "links": [
+              {
+                "url": "https://tphcm.chinhphu.vn/pho-bac-o-sai-gon-10113723.htm",
+                "kind": "other"
+              },
+              {
+                "url": "https://tuoitre.vn/phunuonline/ghe-4-quan-pho-lau-doi-nhat-tphcm-1101534703.htm",
+                "kind": "news"
+              },
+              {
+                "url": "https://www.odysseahotels.com/vi/destination/",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.tatlerasia.com/dining/food/lthree-pho-brands-saigon-half-century-vn",
+                "kind": "other"
+              },
+              {
+                "url": "https://shopeefood.vn/ho-chi-minh/pho-cao-van",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d11444360-Reviews-Pho_Cao_Van-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              }
+            ],
+            "latitude": 10.78483510815948,
+            "longitude": 106.69936546426007,
+            "address": "25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Tân Định",
+            "district": "Quận 1 (địa giới cũ)",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "northern_vietnamese_pho_dining"
+            ],
+            "facilities": [
+              "family_restaurant"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "06:00",
+                  "closes_at": "22:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá các món tại Phở Cao Vân, 25 Mạc Đĩnh Chi, theo ShopeeFood.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 40000,
+                  "max_amount": 66000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 15,
+                "source_url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d11444360-Reviews-Pho_Cao_Van-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 1220,
+                "source_url": "https://www.google.com/maps?cid=6398210000077558661&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "phở",
+                  "evidence": "phở Hà Nội truyền thống",
+                  "source": "description"
+                },
+                {
+                  "tag": "món nước",
+                  "evidence": "phở Hà Nội truyền thống",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 53000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4e427cde45dd4a1e043a809a",
+            "canonical_name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "category": "vegan_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "Nhà hàng chay Sen nằm tại 171 Nguyễn Thái Học, khu vực trung tâm Thành phố Hồ Chí Minh, gần phố du lịch Bùi Viện. Nhà hàng được giới thiệu hoạt động từ năm 2008, chuyên các món Việt thuần chay với thực đơn phong phú. Thực khách có thể thưởng thức gỏi cuốn, phở chay, cơm chiên lá sen, các món nấm, đậu hũ và lẩu rau củ. Không gian có khu vực ngồi bàn thông thường và chỗ ngồi bệt theo phong cách Nhật Bản. Nhà hàng phục vụ bữa trưa và bữa tối, có khoảng nghỉ giữa hai ca. Nguồn độc lập ghi nhận Wi-Fi miễn phí, đặt bàn và giao món.",
+            "phone": "02862782186",
+            "links": [
+              {
+                "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d1232847-Reviews-Sen_Vegetarian_Restaurant-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.viet-biz.com/sen-vegan-restaurant-028-6278-2186",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.happycow.net/reviews/sen-ho-chi-minh-city-16558",
+                "kind": "other"
+              },
+              {
+                "url": "https://restaurantguru.com/Quan-Am-Vegan-Cuisine-Ho-Chi-Minh-City",
+                "kind": "review"
+              },
+              {
+                "url": "https://localvn.whereplace.com/hcm/?food=sen+vegetarian+restaurant",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.76818269478006,
+            "longitude": 106.69506571021125,
+            "address": "171 Nguyễn Thái Học, phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "vegan_dining",
+              "vietnamese_cuisine_tasting",
+              "vegetarian_dining"
+            ],
+            "facilities": [
+              "free_wifi",
+              "seating",
+              "floor_seating",
+              "delivery",
+              "reservations",
+              "parking"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "08:00",
+                  "closes_at": "14:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "17:00",
+                  "closes_at": "22:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng chi tiêu tham khảo 100.000–200.000 VND/người được Restaurant Guru công bố cho SEN Vegan Restaurant tại 171 Nguyễn Thái Học.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 100000,
+                  "max_amount": 200000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 87,
+                "source_url": "https://www.tripadvisor.com.vn/Restaurant_Review-g293925-d1232847-Reviews-Sen_Vegetarian_Restaurant-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-16"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 959,
+                "source_url": "https://www.google.com/maps?cid=2727647639073601825&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "món chay",
+                  "periods": [
+                    "lunch",
+                    "dinner"
+                  ],
+                  "evidence": "chuyên các món Việt thuần chay",
+                  "source": "description"
+                },
+                {
+                  "tag": "phở",
+                  "periods": [
+                    "lunch",
+                    "dinner"
+                  ],
+                  "evidence": "phở chay",
+                  "source": "description"
+                },
+                {
+                  "tag": "cơm chiên",
+                  "periods": [
+                    "lunch",
+                    "dinner"
+                  ],
+                  "evidence": "cơm chiên lá sen",
+                  "source": "description"
+                },
+                {
+                  "tag": "lẩu",
+                  "periods": [
+                    "lunch",
+                    "dinner"
+                  ],
+                  "evidence": "lẩu rau củ",
+                  "source": "description"
+                },
+                {
+                  "tag": "món nước",
+                  "evidence": "phở chay",
+                  "source": "catalogue_review_20261214"
+                },
+                {
+                  "tag": "món khô",
+                  "evidence": "cơm chiên lá sen",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 150000.0,
+              "unit": "dish"
+            }
+          },
+          {
+            "_id": "4cde142cdf986ea88cded916",
+            "canonical_name": "241 Restaurant",
+            "category": "vietnamese_restaurant",
+            "family": [
+              "food_drink"
+            ],
+            "planning_role": "food",
+            "description": "241 Restaurant tại 45 Phạm Viết Chánh, Quận 1 phục vụ phở, hải sản, gỏi cuốn và các món Việt. Nhà hàng có chỗ ngồi ngoài trời và nhận đặt bàn.",
+            "phone": "028 3925 3118",
+            "links": [
+              {
+                "url": "https://nhahang241.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://restaurantguru.com/241-Restaurant-Ho-Chi-Minh-City-2",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.viet-biz.com/restaurant_243N-028-3925-3118",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/nha-hang-hai-san-241",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=8522308603106449074",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7668596,
+            "longitude": 106.68402119999999,
+            "address": "45 Phạm Viết Chánh, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": null,
+            "district": "Quận 1",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "vietnamese_dining",
+              "seafood_dining"
+            ],
+            "facilities": [
+              "outdoor_seating",
+              "reservations",
+              "takeaway",
+              "delivery"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "08:30",
+                  "closes_at": "23:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": "https://restaurantguru.com/241-Restaurant-Ho-Chi-Minh-City-2",
+              "retrieved_at": "2026-11-25",
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "food_item",
+                "description": "Khoảng giá ăn uống tham khảo do Foody công bố cho Nhà hàng 241 tại 45 Phạm Viết Chánh.",
+                "currency_code": "VND",
+                "amount": null,
+                "range": {
+                  "min_amount": 50000,
+                  "max_amount": 330000
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.0,
+                "scale": 5,
+                "review_count": 1665,
+                "source_url": "https://www.google.com/maps?cid=8522308603106449074&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "dining": {
+              "serves_main_meal": true,
+              "dish_tags": [
+                {
+                  "tag": "phở",
+                  "evidence": "phục vụ phở, hải sản, gỏi cuốn",
+                  "source": "description"
+                },
+                {
+                  "tag": "hải sản",
+                  "evidence": "phở, hải sản",
+                  "source": "description"
+                },
+                {
+                  "tag": "món nước",
+                  "evidence": "phục vụ phở, hải sản, gỏi cuốn",
+                  "source": "catalogue_review_20261214"
+                }
+              ]
+            },
+            "matched_price": {
+              "amount": 190000.0,
+              "unit": "dish"
+            }
+          }
+        ],
+        "answer": "## Ăn uống\n\n### 1. Phở Cao Vân\n\nPhở Cao Vân là quán phở Bắc gia đình lâu năm, mang đến hương vị phở Hà Nội truyền thống với nước dùng được nấu bằng bếp củi. Đây là một lựa chọn tuyệt vời để thưởng thức món phở và khám phá di sản ẩm thực lâu đời của thành phố.\n\n- **Giá tham khảo:** 53,000 VND/món đại diện\n\n- **Địa chỉ:** 25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 06:00–22:30\n\n- **Đánh giá:** tripadvisor: 4.2/5 (15 đánh giá); google_maps: 4.2/5 (1,220 đánh giá)\n\n- **Điện thoại:** 028 3822 0509\n\n### 2. Nhà hàng chay Sen - Nguyễn Thái Học\n\nNhà hàng chay Sen nằm tại khu vực trung tâm, chuyên phục vụ các món Việt thuần chay phong phú trong đó có phở chay. Thực khách có thể tận hưởng không gian đa dạng với khu vực ngồi bàn thông thường và chỗ ngồi bệt theo phong cách Nhật Bản.\n\n- **Giá tham khảo:** 150,000 VND/món đại diện\n\n- **Địa chỉ:** 171 Nguyễn Thái Học, phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–14:00, 17:00–22:00\n\n- **Đánh giá:** tripadvisor: 4.3/5 (87 đánh giá); google_maps: 4.3/5 (959 đánh giá)\n\n- **Điện thoại:** 02862782186\n\n### 3. 241 Restaurant\n\n241 Restaurant phục vụ phở cùng nhiều món Việt và hải sản hấp dẫn. Nhà hàng có không gian chỗ ngồi ngoài trời thoáng mát và hỗ trợ nhận đặt bàn.\n\n- **Giá tham khảo:** 190,000 VND/món đại diện\n\n- **Địa chỉ:** 45 Phạm Viết Chánh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:30–23:00\n\n- **Đánh giá:** google_maps: 4.0/5 (1,665 đánh giá)\n\n- **Điện thoại:** 028 3925 3118"
+      }
+    },
+    {
+      "agent": "tour_guide",
+      "request": "Số liên lạc của chợ bình tây là bao nhiêu?",
+      "id": "task_2",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "chợ bình tây",
+            "status": "matched",
+            "reason": "Chợ Bình Tây khớp hoàn toàn với tên và địa điểm của ứng viên p1_1 tại Thành phố Hồ Chí Minh.",
+            "matches": [
+              {
+                "poi_id": "4c5e7c5085a1e21e316e5c11",
+                "name": "Chợ Bình Tây",
+                "address": "57A Tháp Mười, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam"
+              }
+            ],
+            "narration": "Số liên lạc của Chợ Bình Tây là 02838571512."
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4c5e7c5085a1e21e316e5c11",
+            "canonical_name": "Chợ Bình Tây",
+            "category": "traditional_market",
+            "family": [
+              "shopping_local_life",
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Chợ Bình Tây trên đường Tháp Mười là một đầu mối thương mại quan trọng của Chợ Lớn. Công trình hình thành vào cuối thập niên 1920, gắn với sự đóng góp đất và kinh phí của thương nhân Quách Đàm. Lịch sử xây chợ phản ánh vai trò của giới thương nhân trong sự phát triển khu buôn bán và cộng đồng người Hoa tại Sài Gòn.\n\nKiến trúc kết hợp kỹ thuật xây dựng hiện đại thời bấy giờ với hình thức mái ngói, tháp và chi tiết trang trí mang ảnh hưởng Á Đông. Sân trong tạo khoảng thoáng giữa các dãy quầy, giúp người xem nhận ra cách tổ chức một chợ quy mô lớn. Các ngành hàng như vải, quần áo, thực phẩm khô, gia vị và đồ gia dụng cho thấy tính chất bán sỉ của khu vực. Giá trị tham quan nằm ở cả công trình lẫn hoạt động thương mại đang tiếp diễn. Khi thuyết minh có thể kết nối câu chuyện Quách Đàm với kiến trúc chợ và văn hóa giao thương Chợ Lớn, đồng thời tránh cản trở việc vận chuyển hàng của tiểu thương.",
+            "phone": "02838571512",
+            "links": [
+              {
+                "url": "https://chobinhtay.gov.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://chobinhtay.gov.vn/vidzgwGem1Win/",
+                "kind": "other"
+              },
+              {
+                "url": "https://chobinhtay.gov.vn/vi/nganh-hang/phuoc-mai/3442",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/binh-tay-market",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.foody.vn/ho-chi-minh/cho-binh-tay",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.funliday.com/pois/27430202?hl=en",
+                "kind": "other"
+              },
+              {
+                "url": "https://gift.luclam.vn/van-hoa/",
+                "kind": "other"
+              },
+              {
+                "url": "https://hataraku-mama.info/hochiminh-city-market/",
+                "kind": "other"
+              },
+              {
+                "url": "https://mytour.vn/vi/blog/bai-viet/kham-pha-8-diem-giai-tri-thu-vi-o-quan-6.html",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/maps/search/?api=1&query=Binh+Tay+Market+Ho+Chi+Minh+City",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=3893127340704664081&hl=vi",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.historicvietnam.com/quach-dam/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7493638,
+            "longitude": 106.6510455,
+            "address": "57A Tháp Mười, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bình Tây",
+            "district": "Quận 6",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "market_shopping",
+              "architecture_sightseeing",
+              "local_life_exploration"
+            ],
+            "facilities": [
+              "courtyard",
+              "wheelchair_accessible_restroom"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "06:00",
+                  "closes_at": "18:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": "project_day_market_visit_window_within_stored_hours"
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Tham quan chợ miễn phí theo Mytour; không gồm mua hàng hoặc gửi xe.",
+                "currency_code": "VND",
+                "amount": 0,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "foody",
+                "via": null,
+                "score": 8.8,
+                "scale": 10,
+                "review_count": 1,
+                "source_url": "https://www.foody.vn/ho-chi-minh/cho-binh-tay",
+                "retrieved_at": "2026-10-22"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.4,
+                "scale": 5,
+                "review_count": 6446,
+                "source_url": "https://www.google.com/maps?cid=3893127340704664081&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 60,
+              "max_minutes": 120,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://itourvn.com/blog/ho-chi-minh-city-tour-on-scooters/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "cho",
+                "relation": "D",
+                "evidence": "Chợ Bình Tây trên đường Tháp Mười là một đầu mối thương mại quan trọng",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "Sân trong tạo khoảng thoáng giữa các dãy quầy",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "mua_sam_dia_phuong",
+                "relation": "S",
+                "evidence": "Các ngành hàng như vải, quần áo, thực phẩm khô, gia vị",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "kien_truc_co",
+                "relation": "S",
+                "evidence": "Kiến trúc kết hợp kỹ thuật xây dựng hiện đại thời bấy giờ với hình thức mái ngói",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "dia_diem_bieu_tuong",
+                "relation": "D",
+                "evidence": "Chợ đầu mối lịch sử của Chợ Lớn, gắn với thương nhân Quách Đàm và lịch sử giao thương khu vực.",
+                "source": "description_rule"
+              }
+            ]
+          }
+        ],
+        "answer": "## Chợ Bình Tây\n\n**Địa chỉ** 57A Tháp Mười, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam\n\nSố liên lạc của Chợ Bình Tây là 02838571512.",
+        "targets": [
+          {
+            "name": "chợ bình tây",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": null
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "meal",
+            "requested_count": 3,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "phở"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "named_area",
+              "ward": null,
+              "district": null,
+              "city": "TP.HCM",
+              "landmark": null,
+              "radius_m": null,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": null,
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    },
+    "task_2": {
+      "place_lookup_input.json": {
+        "request_context": "Số liên lạc của chợ bình tây là bao nhiêu?",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "chợ bình tây",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Chợ Bình Tây",
+                "aliases": null,
+                "category": "traditional_market",
+                "address": "57A Tháp Mười, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Chợ Bình Tây trên đường Tháp Mười là một đầu mối thương mại quan trọng của Chợ Lớn. Công trình hình thành vào cuối thập niên 1920, gắn với sự đóng góp đất và kinh phí của thương nhân Quách Đàm. Lịch sử xây chợ phản ánh vai trò của giới thương nhân trong sự phát triển khu buôn bán"
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4c5e7c5085a1e21e316e5c11"
+        ],
+        "reason": "Chợ Bình Tây khớp hoàn toàn với tên và địa điểm của ứng viên p1_1 tại Thành phố Hồ Chí Minh.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "recommendation": {
+      "answer_correct": true,
+      "reason": "Final answer hoàn toàn chính xác, liệt kê đúng 3 địa chỉ ăn phở tại TP.HCM theo đúng dữ liệu đầu vào, thông tin về địa chỉ, giá, giờ mở cửa, đánh giá và điện thoại của từng quán đều khớp hoàn toàn với evidence.",
+      "claims": [
+        {
+          "quote": "Phở Cao Vân",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "Phở Cao Vân là quán phở Bắc gia đình lâu năm, mang đến hương vị phở Hà Nội truyền thống với nước dùng được nấu bằng bếp củi. Đây là một lựa chọn tuyệt vời để thưởng thức món phở và khám phá di sản ẩm thực lâu đời của thành phố.",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "53,000 VND/món đại diện",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 06:00–22:30",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "tripadvisor: 4.2/5 (15 đánh giá); google_maps: 4.2/5 (1,220 đánh giá)",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "028 3822 0509",
+          "supported": true,
+          "evidence_id": "4cbb948743ec6dcbc2e8ab31"
+        },
+        {
+          "quote": "Nhà hàng chay Sen - Nguyễn Thái Học",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "Nhà hàng chay Sen nằm tại khu vực trung tâm, chuyên phục vụ các món Việt thuần chay phong phú trong đó có phở chay. Thực khách có thể tận hưởng không gian đa dạng với khu vực ngồi bàn thông thường và chỗ ngồi bệt theo phong cách Nhật Bản.",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "150,000 VND/món đại diện",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "171 Nguyễn Thái Học, phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–14:00, 17:00–22:00",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "tripadvisor: 4.3/5 (87 đánh giá); google_maps: 4.3/5 (959 đánh giá)",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "02862782186",
+          "supported": true,
+          "evidence_id": "4e427cde45dd4a1e043a809a"
+        },
+        {
+          "quote": "241 Restaurant",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        },
+        {
+          "quote": "241 Restaurant phục vụ phở cùng nhiều món Việt và hải sản hấp dẫn. Nhà hàng có không gian chỗ ngồi ngoài trời thoáng mát và hỗ trợ nhận đặt bàn.",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        },
+        {
+          "quote": "190,000 VND/món đại diện",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        },
+        {
+          "quote": "45 Phạm Viết Chánh, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        },
+        {
+          "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:30–23:00",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        },
+        {
+          "quote": "google_maps: 4.0/5 (1,665 đánh giá)",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        },
+        {
+          "quote": "028 3925 3118",
+          "supported": true,
+          "evidence_id": "4cde142cdf986ea88cded916"
+        }
+      ],
+      "review_id": "086675a4fb05461699fb216bb845464bd961aba379e6b44d0fbd368be6f46578"
+    },
+    "tour_guide": {
+      "answer_correct": true,
+      "reason": "Câu trả lời đã cung cấp chính xác số liên lạc của Chợ Bình Tây khớp với dữ liệu gốc.",
+      "claims": [
+        {
+          "quote": "57A Tháp Mười, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam",
+          "supported": true,
+          "evidence_id": "4c5e7c5085a1e21e316e5c11"
+        },
+        {
+          "quote": "02838571512",
+          "supported": true,
+          "evidence_id": "4c5e7c5085a1e21e316e5c11"
+        }
+      ],
+      "review_id": "0f54fcd359a6187976fbaf83d07804d127c0bb256dd98c4680f8f35ea6ccbaa3"
+    }
+  },
+  "score": {
+    "case_id": "multi_002",
+    "difficulty": "easy",
+    "pattern": "independent_pair",
+    "task_set_ok": true,
+    "status": "passed",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "exact_match": 1,
+          "passed": true,
+          "statuses": [
+            "matched"
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 2,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      },
+      {
+        "agent": "recommendation",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "precision": 1.0,
+          "requirement_coverage": 1.0,
+          "fields": {
+            "target": true,
+            "labels": true,
+            "requested_count": true
+          },
+          "passed": true,
+          "candidates": [
+            {
+              "poi_id": "4cbb948743ec6dcbc2e8ab31",
+              "name": "Phở Cao Vân",
+              "checks": {
+                "target": true,
+                "labels": true
+              }
+            },
+            {
+              "poi_id": "4e427cde45dd4a1e043a809a",
+              "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+              "checks": {
+                "target": true,
+                "labels": true
+              }
+            },
+            {
+              "poi_id": "4cde142cdf986ea88cded916",
+              "name": "241 Restaurant",
+              "checks": {
+                "target": true,
+                "labels": true
+              }
+            }
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 21,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,1545 @@
+{
+  "case": {
+    "case_id": "single_027",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Mình cần 2 khách sạn 4 sao ở Quận 1, phòng đủ cho 2 người lớn và không quá 3 triệu mỗi đêm.",
+    "features": [
+      "cost",
+      "district",
+      "hotel",
+      "hotel_star",
+      "location",
+      "room_capacity_min"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Mình cần 2 khách sạn 4 sao ở Quận 1, phòng đủ cho 2 người lớn và không quá 3 triệu mỗi đêm.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Mình cần 2 khách sạn 4 sao ở Quận 1, phòng đủ cho 2 người lớn và không quá 3 triệu mỗi đêm.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 3000000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": {
+                "min": 4.0,
+                "max": 4.0
+              },
+              "room_capacity_min": 2,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 20,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "63f5de068520ba1bd8e9c706",
+                "canonical_name": "Au Lac Charner Hotel",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Au Lac Charner Hotel có phòng nghỉ tại khu Hồ Tùng Mậu, gần phố đi bộ Nguyễn Huệ. Khách sạn có Wi-Fi, điều hòa, hồ bơi ngoài trời, bồn tắm nóng, phòng tập và spa. Khách có thể dùng bữa sáng, ăn tại nhà hàng, dùng quầy bar và dịch vụ phòng.",
+                "phone": "02839156666",
+                "links": [
+                  {
+                    "url": "https://aulachotels.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Au+Lac+Charner+Hotel/@10.772207,106.703416,17z/data=!4m9!3m8!1s0x31752f399b148a45:0x5f51df29910da974!5m2!4m1!1i2!8m2!3d10.772125!4d106.703525!16s%2Fg%2F11sghl3fys?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxNC4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.772125,
+                "longitude": 106.703525,
+                "address": "87 Hồ Tùng Mậu, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "swimming",
+                  "on_site_dining",
+                  "fitness_training",
+                  "spa_treatment",
+                  "bar_drinking"
+                ],
+                "facilities": [
+                  "outdoor_pool",
+                  "hot_tub",
+                  "gym",
+                  "spa",
+                  "restaurant",
+                  "bar",
+                  "free_wifi",
+                  "breakfast_included",
+                  "parking",
+                  "air_conditioning",
+                  "laundry_service",
+                  "airport_shuttle",
+                  "room_service",
+                  "business_center"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2680225,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar"
+                      ],
+                      "area_m2": 28.0,
+                      "room_id": "639ceaebba2d585d817013dd13b08fdb",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 2884,
+                    "source_url": "https://www.google.com/maps?cid=6868516276336961908&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 4,
+                  "status": "platform_listed",
+                  "source_url": "https://www.momondo.com/hotels/ho-chi-minh-city/Silverland-Charner-Hotel.mhd439680.ksp",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Momondo lists Au Lac Charner (formerly Silverland Charner), 87-89-91 Ho Tung Mau, as 4 stars; Hotels.com rating 4.0 agrees."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: hot_tub, spa",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bua_sang",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "bai_do_xe",
+                    "relation": "D",
+                    "evidence": "facilities: parking",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: bar",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 2680225.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "private_bathroom",
+                      "air_conditioning",
+                      "free_wifi",
+                      "television",
+                      "minibar"
+                    ],
+                    "area_m2": 28.0,
+                    "room_id": "639ceaebba2d585d817013dd13b08fdb",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "bao gồm bữa sáng",
+                        "source": "description_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2680225.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi",
+                        "television",
+                        "minibar"
+                      ],
+                      "area_m2": 28.0,
+                      "room_id": "639ceaebba2d585d817013dd13b08fdb",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "52297d32498e848be0376868",
+                "canonical_name": "Liberty Central Saigon Riverside",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Liberty Central Saigon Riverside nằm trên đường Tôn Đức Thắng, nhìn ra sông Sài Gòn và gần phố đi bộ Nguyễn Huệ. Khách sạn có phòng điều hòa, Wi-Fi, nhà hàng, quầy bar và khu hội nghị. Hồ bơi ngoài trời trên cao, phòng tập và spa phục vụ nhu cầu thư giãn của khách lưu trú. Một số hạng phòng có quyền sử dụng Executive Lounge.",
+                "phone": "02838271717",
+                "links": [
+                  {
+                    "url": "https://www.odysseahotels.com/riverside-hotel",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Kh%C3%A1ch+s%E1%BA%A1n+Liberty+Central+Saigon+Riverside/@10.7740767,106.7065068,17z/data=!4m9!3m8!1s0x31752f442313aef7:0x12a210b723ba4e66!5m2!4m1!1i2!8m2!3d10.774102!4d106.706214!16s%2Fg%2F1jkxqm5dt?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.libertycorp.vn/en/branch.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://lcsr.libertycentral-dev.com/en/facilities/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.hotels.com/ho438576/liberty-central-saigon-riverside-ho-chi-minh-city-vietnam/",
+                    "kind": "booking"
+                  }
+                ],
+                "latitude": 10.774102,
+                "longitude": 106.706214,
+                "address": "17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "overnight_stay",
+                  "on_site_dining",
+                  "swimming",
+                  "fitness_training",
+                  "spa_treatment"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "restaurant",
+                  "bar",
+                  "meeting_rooms",
+                  "outdoor_pool",
+                  "gym",
+                  "spa",
+                  "laundry_service",
+                  "wheelchair_accessible",
+                  "24_hour_front_desk"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1876800,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "soundproof_rooms",
+                        "blackout_curtains",
+                        "minibar",
+                        "tea_coffee_facilities",
+                        "television"
+                      ],
+                      "area_m2": 24.0,
+                      "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "hướng thành phố",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Premier Riverview King/Twin, diện tích 26 m², hướng sông, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2649920,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "shower",
+                        "soundproof_rooms",
+                        "blackout_curtains",
+                        "minibar",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "3f11e5a4183c5c1d90da379a25b8a8ee",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        },
+                        {
+                          "tag": "view_song",
+                          "relation": "D",
+                          "evidence": "hướng sông",
+                          "source": "description_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.3,
+                    "scale": 5,
+                    "review_count": 3924,
+                    "source_url": "https://www.google.com/maps?cid=1342654017674301030&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 4,
+                  "status": "platform_listed",
+                  "source_url": "https://www.agoda.com/liberty-central-saigon-riverside-hotel/hotel/ho-chi-minh-city-vn.html",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Agoda states the property is rated 4 stars."
+                },
+                "labels": [
+                  {
+                    "tag": "ho_boi",
+                    "relation": "D",
+                    "evidence": "facilities: outdoor_pool",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: spa",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "quay_bar",
+                    "relation": "D",
+                    "evidence": "facilities: bar",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "xe_lan",
+                    "relation": "D",
+                    "evidence": "facilities: wheelchair_accessible",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 1876800.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "free_wifi",
+                      "air_conditioning",
+                      "private_bathroom",
+                      "bathtub",
+                      "shower",
+                      "soundproof_rooms",
+                      "blackout_curtains",
+                      "minibar",
+                      "tea_coffee_facilities",
+                      "television"
+                    ],
+                    "area_m2": 24.0,
+                    "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                    "labels": [
+                      {
+                        "tag": "bon_tam",
+                        "relation": "D",
+                        "evidence": "room.facilities: bathtub",
+                        "source": "facility_rule"
+                      },
+                      {
+                        "tag": "view_thanh_pho",
+                        "relation": "D",
+                        "evidence": "hướng thành phố",
+                        "source": "description_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1876800.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "bathtub",
+                        "shower",
+                        "soundproof_rooms",
+                        "blackout_curtains",
+                        "minibar",
+                        "tea_coffee_facilities",
+                        "television"
+                      ],
+                      "area_m2": 24.0,
+                      "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                      "labels": [
+                        {
+                          "tag": "bon_tam",
+                          "relation": "D",
+                          "evidence": "room.facilities: bathtub",
+                          "source": "facility_rule"
+                        },
+                        {
+                          "tag": "view_thanh_pho",
+                          "relation": "D",
+                          "evidence": "hướng thành phố",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Premier Riverview King/Twin, diện tích 26 m², hướng sông, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 2649920.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "free_wifi",
+                        "air_conditioning",
+                        "private_bathroom",
+                        "shower",
+                        "soundproof_rooms",
+                        "blackout_curtains",
+                        "minibar",
+                        "tea_coffee_facilities",
+                        "television",
+                        "in_room_safe"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "3f11e5a4183c5c1d90da379a25b8a8ee",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "bao gồm bữa sáng",
+                          "source": "description_rule"
+                        },
+                        {
+                          "tag": "view_song",
+                          "relation": "D",
+                          "evidence": "hướng sông",
+                          "source": "description_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "administrative_polygon",
+              "areas": [
+                {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22",
+                  "bbox": [
+                    106.68170128200006,
+                    10.753550838000024,
+                    106.71556011600006,
+                    10.796833408000055
+                  ],
+                  "inside_point": {
+                    "latitude": 10.77463753500004,
+                    "longitude": 106.69957876382708
+                  },
+                  "source": "districts_2020"
+                }
+              ],
+              "distances_m": {},
+              "limitations": [],
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "output_count": 180
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "63f5de068520ba1bd8e9c706",
+            "canonical_name": "Au Lac Charner Hotel",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Au Lac Charner Hotel có phòng nghỉ tại khu Hồ Tùng Mậu, gần phố đi bộ Nguyễn Huệ. Khách sạn có Wi-Fi, điều hòa, hồ bơi ngoài trời, bồn tắm nóng, phòng tập và spa. Khách có thể dùng bữa sáng, ăn tại nhà hàng, dùng quầy bar và dịch vụ phòng.",
+            "phone": "02839156666",
+            "links": [
+              {
+                "url": "https://aulachotels.com/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Au+Lac+Charner+Hotel/@10.772207,106.703416,17z/data=!4m9!3m8!1s0x31752f399b148a45:0x5f51df29910da974!5m2!4m1!1i2!8m2!3d10.772125!4d106.703525!16s%2Fg%2F11sghl3fys?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxNC4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.772125,
+            "longitude": 106.703525,
+            "address": "87 Hồ Tùng Mậu, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "swimming",
+              "on_site_dining",
+              "fitness_training",
+              "spa_treatment",
+              "bar_drinking"
+            ],
+            "facilities": [
+              "outdoor_pool",
+              "hot_tub",
+              "gym",
+              "spa",
+              "restaurant",
+              "bar",
+              "free_wifi",
+              "breakfast_included",
+              "parking",
+              "air_conditioning",
+              "laundry_service",
+              "airport_shuttle",
+              "room_service",
+              "business_center"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2680225,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar"
+                  ],
+                  "area_m2": 28.0,
+                  "room_id": "639ceaebba2d585d817013dd13b08fdb",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 2884,
+                "source_url": "https://www.google.com/maps?cid=6868516276336961908&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 4,
+              "status": "platform_listed",
+              "source_url": "https://www.momondo.com/hotels/ho-chi-minh-city/Silverland-Charner-Hotel.mhd439680.ksp",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Momondo lists Au Lac Charner (formerly Silverland Charner), 87-89-91 Ho Tung Mau, as 4 stars; Hotels.com rating 4.0 agrees."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: hot_tub, spa",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bua_sang",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: breakfast_included; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "bai_do_xe",
+                "relation": "D",
+                "evidence": "facilities: parking",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: bar",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 2680225.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "private_bathroom",
+                  "air_conditioning",
+                  "free_wifi",
+                  "television",
+                  "minibar"
+                ],
+                "area_m2": 28.0,
+                "room_id": "639ceaebba2d585d817013dd13b08fdb",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "bao gồm bữa sáng",
+                    "source": "description_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2680225.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi",
+                    "television",
+                    "minibar"
+                  ],
+                  "area_m2": 28.0,
+                  "room_id": "639ceaebba2d585d817013dd13b08fdb",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "52297d32498e848be0376868",
+            "canonical_name": "Liberty Central Saigon Riverside",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Liberty Central Saigon Riverside nằm trên đường Tôn Đức Thắng, nhìn ra sông Sài Gòn và gần phố đi bộ Nguyễn Huệ. Khách sạn có phòng điều hòa, Wi-Fi, nhà hàng, quầy bar và khu hội nghị. Hồ bơi ngoài trời trên cao, phòng tập và spa phục vụ nhu cầu thư giãn của khách lưu trú. Một số hạng phòng có quyền sử dụng Executive Lounge.",
+            "phone": "02838271717",
+            "links": [
+              {
+                "url": "https://www.odysseahotels.com/riverside-hotel",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Kh%C3%A1ch+s%E1%BA%A1n+Liberty+Central+Saigon+Riverside/@10.7740767,106.7065068,17z/data=!4m9!3m8!1s0x31752f442313aef7:0x12a210b723ba4e66!5m2!4m1!1i2!8m2!3d10.774102!4d106.706214!16s%2Fg%2F1jkxqm5dt?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.libertycorp.vn/en/branch.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://lcsr.libertycentral-dev.com/en/facilities/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.hotels.com/ho438576/liberty-central-saigon-riverside-ho-chi-minh-city-vietnam/",
+                "kind": "booking"
+              }
+            ],
+            "latitude": 10.774102,
+            "longitude": 106.706214,
+            "address": "17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "overnight_stay",
+              "on_site_dining",
+              "swimming",
+              "fitness_training",
+              "spa_treatment"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "restaurant",
+              "bar",
+              "meeting_rooms",
+              "outdoor_pool",
+              "gym",
+              "spa",
+              "laundry_service",
+              "wheelchair_accessible",
+              "24_hour_front_desk"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1876800,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "soundproof_rooms",
+                    "blackout_curtains",
+                    "minibar",
+                    "tea_coffee_facilities",
+                    "television"
+                  ],
+                  "area_m2": 24.0,
+                  "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "hướng thành phố",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Premier Riverview King/Twin, diện tích 26 m², hướng sông, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2649920,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "shower",
+                    "soundproof_rooms",
+                    "blackout_curtains",
+                    "minibar",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "3f11e5a4183c5c1d90da379a25b8a8ee",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    },
+                    {
+                      "tag": "view_song",
+                      "relation": "D",
+                      "evidence": "hướng sông",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.3,
+                "scale": 5,
+                "review_count": 3924,
+                "source_url": "https://www.google.com/maps?cid=1342654017674301030&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 4,
+              "status": "platform_listed",
+              "source_url": "https://www.agoda.com/liberty-central-saigon-riverside-hotel/hotel/ho-chi-minh-city-vn.html",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Agoda states the property is rated 4 stars."
+            },
+            "labels": [
+              {
+                "tag": "ho_boi",
+                "relation": "D",
+                "evidence": "facilities: outdoor_pool",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: spa",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "quay_bar",
+                "relation": "D",
+                "evidence": "facilities: bar",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "xe_lan",
+                "relation": "D",
+                "evidence": "facilities: wheelchair_accessible",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 1876800.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "bathtub",
+                  "shower",
+                  "soundproof_rooms",
+                  "blackout_curtains",
+                  "minibar",
+                  "tea_coffee_facilities",
+                  "television"
+                ],
+                "area_m2": 24.0,
+                "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                "labels": [
+                  {
+                    "tag": "bon_tam",
+                    "relation": "D",
+                    "evidence": "room.facilities: bathtub",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "view_thanh_pho",
+                    "relation": "D",
+                    "evidence": "hướng thành phố",
+                    "source": "description_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1876800.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "bathtub",
+                    "shower",
+                    "soundproof_rooms",
+                    "blackout_curtains",
+                    "minibar",
+                    "tea_coffee_facilities",
+                    "television"
+                  ],
+                  "area_m2": 24.0,
+                  "room_id": "ae4d67d2a70155f5b39a4136c4f5765d",
+                  "labels": [
+                    {
+                      "tag": "bon_tam",
+                      "relation": "D",
+                      "evidence": "room.facilities: bathtub",
+                      "source": "facility_rule"
+                    },
+                    {
+                      "tag": "view_thanh_pho",
+                      "relation": "D",
+                      "evidence": "hướng thành phố",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Premier Riverview King/Twin, diện tích 26 m², hướng sông, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 2649920.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "free_wifi",
+                    "air_conditioning",
+                    "private_bathroom",
+                    "shower",
+                    "soundproof_rooms",
+                    "blackout_curtains",
+                    "minibar",
+                    "tea_coffee_facilities",
+                    "television",
+                    "in_room_safe"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "3f11e5a4183c5c1d90da379a25b8a8ee",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "bao gồm bữa sáng",
+                      "source": "description_rule"
+                    },
+                    {
+                      "tag": "view_song",
+                      "relation": "D",
+                      "evidence": "hướng sông",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Au Lac Charner Hotel\n\nAu Lac Charner Hotel cung cấp các phòng nghỉ tại khu Hồ Tùng Mậu, gần phố đi bộ Nguyễn Huệ với tiện nghi Wi-Fi và điều hòa. Khách lưu trú có thể tận hưởng các dịch vụ hồ bơi ngoài trời, bồn tắm nóng, phòng tập, spa, cũng như nhà hàng, quầy bar và dịch vụ phòng.\n\n- **Giá tham khảo:** 2,680,225 VND/phòng/đêm — Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 87 Hồ Tùng Mậu, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.5/5 (2,884 đánh giá)\n\n- **Điện thoại:** 02839156666\n\n### 2. Liberty Central Saigon Riverside\n\nLiberty Central Saigon Riverside tọa lạc trên đường Tôn Đức Thắng với tầm nhìn ra sông Sài Gòn và vị trí gần phố đi bộ Nguyễn Huệ. Khách sạn cung cấp các phòng nghỉ điều hòa có Wi-Fi cùng hồ bơi ngoài trời trên cao, nhà hàng, quầy bar, phòng tập và spa.\n\n- **Giá tham khảo:** 1,876,800 VND/phòng/đêm — Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 2,649,920 VND/phòng/đêm — Premier Riverview King/Twin, diện tích 26 m², hướng sông, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** google_maps: 4.3/5 (3,924 đánh giá)\n\n- **Điện thoại:** 02838271717"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "named_area",
+              "ward": null,
+              "district": "Quận 1",
+              "city": null,
+              "landmark": null,
+              "radius_m": null,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 3000000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": {
+              "min": 4.0,
+              "max": 4.0
+            },
+            "room_capacity_min": 2,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Final answer đưa ra đúng 2 khách sạn 4 sao ở Quận 1 đáp ứng đủ điều kiện về sức chứa (2 người) và mức giá (dưới 3 triệu mỗi đêm) theo đúng yêu cầu của người dùng, đồng thời trích xuất thông tin chi tiết chính xác từ dữ liệu gốc.",
+    "claims": [
+      {
+        "quote": "Au Lac Charner Hotel",
+        "supported": true,
+        "evidence_id": "63f5de068520ba1bd8e9c706"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 2,680,225 VND/phòng/đêm — Ruffier Deluxe twin (no window) + Afternoon tea on rooftop. Diện tích 28 m². Giường: 2 giường đơn. Gói dành cho 2 người. Bao gồm bữa sáng. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "63f5de068520ba1bd8e9c706"
+      },
+      {
+        "quote": "- **Địa chỉ:** 87 Hồ Tùng Mậu, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "63f5de068520ba1bd8e9c706"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "63f5de068520ba1bd8e9c706"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.5/5 (2,884 đánh giá)",
+        "supported": true,
+        "evidence_id": "63f5de068520ba1bd8e9c706"
+      },
+      {
+        "quote": "- **Điện thoại:** 02839156666",
+        "supported": true,
+        "evidence_id": "63f5de068520ba1bd8e9c706"
+      },
+      {
+        "quote": "Liberty Central Saigon Riverside",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 1,876,800 VND/phòng/đêm — Deluxe King/Twin - Room Only, diện tích 24 m², hướng thành phố, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Không bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "- **Giá tham khảo:** 2,649,920 VND/phòng/đêm — Premier Riverview King/Twin, diện tích 26 m², hướng sông, 1 giường king 1,8 × 2 m hoặc 2 giường đơn 1,2 × 2 m. Bao gồm bữa sáng. Sức chứa: 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "- **Địa chỉ:** 17 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "- **Đánh giá:** google_maps: 4.3/5 (3,924 đánh giá)",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      },
+      {
+        "quote": "- **Điện thoại:** 02838271717",
+        "supported": true,
+        "evidence_id": "52297d32498e848be0376868"
+      }
+    ],
+    "review_id": "89077116fef1038b64b2fc14b0a0bcd87fb11b5383c87ab52f1edcbc0c28d551"
+  },
+  "score": {
+    "case_id": "single_027",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "location": true,
+        "cost": true,
+        "hotel_star": true,
+        "room_capacity": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "63f5de068520ba1bd8e9c706",
+          "name": "Au Lac Charner Hotel",
+          "checks": {
+            "target": true,
+            "location": true,
+            "cost": true,
+            "hotel_star": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "52297d32498e848be0376868",
+          "name": "Liberty Central Saigon Riverside",
+          "checks": {
+            "target": true,
+            "location": true,
+            "cost": true,
+            "hotel_star": true,
+            "room_capacity": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 13,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

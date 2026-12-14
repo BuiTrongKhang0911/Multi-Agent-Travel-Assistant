@@ -141,7 +141,7 @@ class LabelSearchTests(unittest.TestCase):
         self.assertEqual(db.pois['outside'].labels['o_cam_tai_ban'], 'D')
         self.assertEqual([poi['fsq_place_id'] for poi in result['pois']], ['inside'])
 
-    def test_main_handler_sends_pois_and_all_passing_tickets_directly_to_composer(self):
+    def test_main_handler_sends_pois_and_all_passing_tickets_directly_to_narrator(self):
         records = [place('Nhà trưng bày mẫu', 'sightseeing', 'museum',
                          labels=[{'tag': 'bao_tang', 'relation': 'D'}], costs=[
                              price('entrance', 100_000, variant='khu_nuoc', covers=['khu_nuoc']),
@@ -157,7 +157,7 @@ class LabelSearchTests(unittest.TestCase):
                     return {'status': 'route', 'tasks': [{'agent': 'recommendation', 'request': json.loads(payload)['query']}]}
                 if name == 'recommendation_search_planner':
                     return LabelSearchPlan.model_validate(plan)
-                if name == 'recommendation_composer':
+                if name == 'recommendation_narration':
                     task = json.loads(payload)['tasks'][0]
                     self.assertEqual(len(task['pois']), 1)
                     poi = task['pois'][0]
@@ -176,7 +176,7 @@ class LabelSearchTests(unittest.TestCase):
                  patch.object(execution.asyncio, 'sleep', new=AsyncMock()), patch('builtins.print'):
                 asyncio.run(execution.execute(args, records, [{'case_id': 'c', 'query': 'Gợi ý bảo tàng'}], out))
             saved = json.loads((out / 'c/result.json').read_bytes())
-        self.assertEqual(seen, ['router', 'recommendation_search_planner', 'recommendation_composer'])
+        self.assertEqual(seen, ['router', 'recommendation_search_planner', 'recommendation_narration'])
         self.assertEqual(saved['status'], 'completed')
         self.assertIn('100,000 VND/vé người lớn', saved['result']['answer'])
         self.assertIn('200,000 VND/vé người lớn', saved['result']['answer'])

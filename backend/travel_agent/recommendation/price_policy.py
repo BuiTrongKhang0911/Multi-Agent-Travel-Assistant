@@ -40,7 +40,7 @@ Code may widen only the upper bound for candidate retrieval. Thus cheap's
 original 0..100000 becomes allowance 0..200000, medium's original
 300000..1000000 becomes allowance 300000..1300000, and high remains
 1000000..no cap. Do not widen again or claim that allowance is the original band.
-Composer must verify applicable product/unit and disclose a material
+The response writer must verify applicable product/unit and disclose a material
 exceedance rather than claim an over-budget POI fits the requested price level.
 
 ABSTRACT EXTRACTION EXAMPLES — S is a service, X the user's explicit amount

@@ -1,4 +1,4 @@
-"""Execute routed tasks and compose one evidence-grounded answer."""
+"""Execute routed tasks and return answers in task order."""
 
 import asyncio
 from collections import Counter
@@ -6,10 +6,8 @@ from collections import Counter
 from .dependencies import DependencyError
 from .orchestrator import AGENT_ORDER, route
 try:
-    from ..composer.response_composer import compose
     from ..place_lookup.resolver import PlaceLookupError
 except ImportError:
-    from composer.response_composer import compose
     from place_lookup.resolver import PlaceLookupError
 
 
@@ -66,8 +64,7 @@ async def execute_tasks(tasks, handlers, trace=None, *, prepare_dependency=None,
     return [completed[task.id] for task in tasks]
 
 
-async def run(request, router, handlers, composer, checkpoint=None, trace=None, *, compose_result=compose,
-              prepare_dependency=None, context=None):
+async def run(request, router, handlers, *, trace=None, prepare_dependency=None, context=None):
     routing = await asyncio.wait_for(context.route(request, router) if context else route(request, router), timeout=180)
     counts = Counter(task.agent for task in routing.tasks)
     intent_counts = {agent: counts[agent] for agent in AGENT_ORDER}
@@ -76,25 +73,12 @@ async def run(request, router, handlers, composer, checkpoint=None, trace=None, 
         trace('orchestrator.routing', base['routing'])
     if routing.status != "route":
         return {**base,
-                "task_results": [], "composer_input": None, "composer_output": None,
+                "task_results": [],
                 "answer": routing.message, "stage": routing.status}
     task_results = await execute_tasks(routing.tasks, handlers, trace=trace, prepare_dependency=prepare_dependency, context=context)
-    partial = {**base, "task_results": task_results, "stage": "awaiting_composer"}
-    if checkpoint:
-        checkpoint(partial)
-    try:
-        answer, evidence = await compose_result(request.query, task_results, composer, routing.message)
-    except Exception as exc:
-        if checkpoint:
-            checkpoint({**partial, "stage": "composer_failed", "error_type": type(exc).__name__})
-        raise
-    if trace:
-        if 'fallback_error_type' in evidence:
-            trace('composer.fallback', {'error_type': evidence['fallback_error_type']})
-        elif 'semantic_output' not in evidence:
-            trace('composer.skipped',{'reason':'Câu trả lời được tổng hợp trực tiếp từ kết quả các tác vụ.'})
-        trace('composer.evidence', evidence)
-        trace('composer.output', answer.model_dump())
+    # Text-only clients and saved conversations also need a plain answer.
+    blocks = [routing.message]
+    for task in task_results:
+        blocks.append((task.get('result') or {}).get('answer') or task.get('user_message'))
     return {**base, "task_results": task_results,
-            "composer_input": evidence, "composer_output": answer.model_dump(),
-            "answer": answer.answer}
+            "answer": "\n\n".join(block for block in blocks if block)}

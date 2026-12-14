@@ -1,0 +1,122 @@
+{
+  "case": {
+    "case_id": "single_048",
+    "agent": "tour_guide",
+    "difficulty": "easy",
+    "query": "Bảo tàng Mây Ngọc ZX827 nằm ở đâu vậy?",
+    "features": [
+      "fictional",
+      "not_found",
+      "unavailable"
+    ],
+    "lookup_difficulty": "easy",
+    "answer_difficulty": null
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Bảo tàng Mây Ngọc ZX827 nằm ở đâu vậy?",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Bảo tàng Mây Ngọc ZX827 nằm ở đâu vậy?",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Bảo tàng Mây Ngọc ZX827",
+            "status": "not_found",
+            "reason": "Không có ứng cử viên nào khớp với tên Bảo tàng Mây Ngọc ZX827 trong cơ sở dữ liệu.",
+            "matches": []
+          }
+        ],
+        "pois": [],
+        "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Bảo tàng Mây Ngọc ZX827”.",
+        "targets": [
+          {
+            "name": "Bảo tàng Mây Ngọc ZX827",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": null
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "place_lookup_input.json": {
+        "request_context": "Bảo tàng Mây Ngọc ZX827 nằm ở đâu vậy?",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Bảo tàng Mây Ngọc ZX827",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Bảo tàng Áo Dài",
+                "aliases": null,
+                "category": "heritage_museum",
+                "address": "206/19/30 Long Thuận, Phường Long Phước, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Bảo tàng Áo Dài trên đường Long Thuận, phường Long Phước là không gian tìm hiểu lịch sử áo dài và văn hóa trang phục Việt Nam. Bảo tàng mở cửa năm 2014, trưng bày áo dài qua các thời kỳ cùng tư liệu và hiện vật liên quan. Kiến trúc nhà rường và khuôn viên cây xanh tạo thêm không "
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [],
+        "reason": "Không có ứng cử viên nào khớp với tên Bảo tàng Mây Ngọc ZX827 trong cơ sở dữ liệu.",
+        "status": "not_found",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Địa điểm Bảo tàng Mây Ngọc ZX827 có trạng thái not_found trong cơ sở dữ liệu. Câu trả lời final_answer đã thông báo chính xác rằng chưa có thông tin về địa điểm này, hoàn toàn phù hợp với yêu cầu unavailable và dữ liệu tra cứu.",
+    "claims": [
+      {
+        "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Bảo tàng Mây Ngọc ZX827”.",
+        "supported": true,
+        "evidence_id": "lookup"
+      }
+    ],
+    "review_id": "f0c1a2acdc13d91417f24ed56093adbf451c38c41a78d1141bab4e55163856d9"
+  },
+  "score": {
+    "case_id": "single_048",
+    "agent": "tour_guide",
+    "difficulty": "easy",
+    "branch": {
+      "exact_match": 1,
+      "passed": true,
+      "statuses": [
+        "not_found"
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 1,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

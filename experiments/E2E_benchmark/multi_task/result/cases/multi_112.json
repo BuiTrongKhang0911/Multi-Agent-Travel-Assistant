@@ -1,0 +1,187 @@
+{
+  "case": {
+    "case_id": "multi_112",
+    "difficulty": "hard",
+    "pattern": "fanout_G",
+    "query": "Mô tả quán Morico tại 8888 đường Nguyễn Huệ, Quận 1 giúp mình. Chọn cho mình 2 quán có giao hàng trong vòng 8 km tính từ địa điểm mình vừa hỏi, mỗi món không quá 300.000 đồng, mở cửa vào buổi trưa thứ Tư. Mình muốn lên lịch đi TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Bảy. Cho mình ghé chỗ bạn vừa tìm thông tin. Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng. Thời gian đi xe giữa hai điểm không quá 55 phút. Ngân sách phòng nghỉ tối đa 3.600.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Phòng nghỉ phải trang bị điều hòa. Dành ít nhất một điểm tham quan cho khu vực Quận 1. Ăn tối ít nhất một lần ở Quận 1."
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Mô tả quán Morico tại 8888 đường Nguyễn Huệ, Quận 1 giúp mình.",
+        "id": "task_1",
+        "depends_on": []
+      },
+      {
+        "agent": "recommendation",
+        "request": "Chọn cho mình 2 quán có giao hàng trong vòng 8 km tính từ địa điểm mình vừa hỏi, mỗi món không quá 300.000 đồng, mở cửa vào buổi trưa thứ Tư.",
+        "id": "task_2",
+        "depends_on": [
+          "task_1"
+        ]
+      },
+      {
+        "agent": "planning",
+        "request": "Mình muốn lên lịch đi TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Bảy. Cho mình ghé chỗ bạn vừa tìm thông tin. Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng. Thời gian đi xe giữa hai điểm không quá 55 phút. Ngân sách phòng nghỉ tối đa 3.600.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Phòng nghỉ phải trang bị điều hòa. Dành ít nhất một điểm tham quan cho khu vực Quận 1. Ăn tối ít nhất một lần ở Quận 1.",
+        "id": "task_3",
+        "depends_on": [
+          "task_1"
+        ]
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Mô tả quán Morico tại 8888 đường Nguyễn Huệ, Quận 1 giúp mình.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Morico",
+            "status": "not_found",
+            "reason": "Không có ứng cử viên nào tên Morico nằm ở địa chỉ 8888 đường Nguyễn Huệ. [Code: no ID returned although candidates contain every requested word.] [Code: removed IDs whose address conflicts with location_hint.]",
+            "matches": []
+          }
+        ],
+        "pois": [],
+        "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Morico, 8888 đường Nguyễn Huệ, Quận 1”.",
+        "targets": [
+          {
+            "name": "Morico",
+            "address_hint": "8888 đường Nguyễn Huệ",
+            "ward": null,
+            "district": "Quận 1",
+            "city": null
+          }
+        ]
+      }
+    },
+    {
+      "agent": "recommendation",
+      "request": "Chọn cho mình 2 quán có giao hàng trong vòng 8 km tính từ địa điểm mình vừa hỏi, mỗi món không quá 300.000 đồng, mở cửa vào buổi trưa thứ Tư.",
+      "id": "task_2",
+      "depends_on": [
+        "task_1"
+      ],
+      "status": "skipped_dependency",
+      "result": {
+        "answer": "Mình cần địa điểm đã xác định ở phần thuyết minh để xử lý tiếp.",
+        "dependency_status": "needs_clarification",
+        "dependency_reason": "not_found",
+        "pois": []
+      }
+    },
+    {
+      "agent": "planning",
+      "request": "Mình muốn lên lịch đi TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Bảy. Cho mình ghé chỗ bạn vừa tìm thông tin. Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng. Thời gian đi xe giữa hai điểm không quá 55 phút. Ngân sách phòng nghỉ tối đa 3.600.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Phòng nghỉ phải trang bị điều hòa. Dành ít nhất một điểm tham quan cho khu vực Quận 1. Ăn tối ít nhất một lần ở Quận 1.",
+      "id": "task_3",
+      "depends_on": [
+        "task_1"
+      ],
+      "status": "skipped_dependency",
+      "result": {
+        "answer": "Mình cần địa điểm đã xác định ở phần thuyết minh để xử lý tiếp.",
+        "dependency_status": "needs_clarification",
+        "dependency_reason": "not_found",
+        "pois": []
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "place_lookup_input.json": {
+        "request_context": "Mô tả quán Morico tại 8888 đường Nguyễn Huệ, Quận 1 giúp mình.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Morico",
+            "location_hint": "8888 đường Nguyễn Huệ",
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Morico — Lê Lợi",
+                "aliases": null,
+                "category": "japanese_restaurant_cafe",
+                "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này."
+              }
+            ],
+            "verified_area": {
+              "district": "Quận 1"
+            }
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [],
+        "reason": "Không có ứng cử viên nào tên Morico nằm ở địa chỉ 8888 đường Nguyễn Huệ. [Code: no ID returned although candidates contain every requested word.] [Code: removed IDs whose address conflicts with location_hint.]",
+        "status": "not_found",
+        "unlisted": 0
+      }
+    },
+    "task_2": {},
+    "task_3": {}
+  },
+  "judgment": {
+    "tour_guide": {
+      "answer_correct": true,
+      "reason": "Địa điểm không tồn tại trong hệ thống (not_found), và câu trả lời đã thông báo chính xác rằng cơ sở dữ liệu chưa có thông tin về địa điểm này theo đúng yêu cầu unavailable.",
+      "claims": [
+        {
+          "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Morico, 8888 đường Nguyễn Huệ, Quận 1”.",
+          "supported": true,
+          "evidence_id": "lookup"
+        }
+      ],
+      "review_id": "46918cfe33544eff23c7db0be6a032b1b73d435375976c872067c0fa635afdbc"
+    }
+  },
+  "score": {
+    "case_id": "multi_112",
+    "difficulty": "hard",
+    "pattern": "fanout_G",
+    "task_set_ok": true,
+    "status": "passed",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "exact_match": 1,
+          "passed": true,
+          "statuses": [
+            "not_found"
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 1,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      },
+      {
+        "agent": "recommendation",
+        "status": "skipped_dependency",
+        "code_pass": true,
+        "expected_skip": true
+      },
+      {
+        "agent": "planning",
+        "status": "skipped_dependency",
+        "code_pass": true,
+        "expected_skip": true
+      }
+    ]
+  }
+}

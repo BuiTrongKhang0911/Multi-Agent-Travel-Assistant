@@ -1,0 +1,127 @@
+{
+  "case": {
+    "case_id": "multi_049",
+    "difficulty": "medium",
+    "pattern": "GR",
+    "query": "Cho mình biết giá vé vào Vườn hoa Đà Lạt ở Lâm Đồng.\nChọn cho mình 2 công viên hoặc chợ trong vòng 7 km tính từ chỗ bạn vừa tìm thông tin."
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "request": "Cho mình biết giá vé vào Vườn hoa Đà Lạt ở Lâm Đồng.",
+        "id": "task_1",
+        "depends_on": []
+      },
+      {
+        "agent": "recommendation",
+        "request": "Chọn cho mình 2 công viên hoặc chợ trong vòng 7 km tính từ Vườn hoa Đà Lạt ở Lâm Đồng.",
+        "id": "task_2",
+        "depends_on": [
+          "task_1"
+        ]
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "tour_guide",
+      "request": "Cho mình biết giá vé vào Vườn hoa Đà Lạt ở Lâm Đồng.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "places": [
+          {
+            "query": "Vườn hoa Đà Lạt",
+            "status": "not_found",
+            "reason": "No name candidates",
+            "matches": []
+          }
+        ],
+        "pois": [],
+        "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Vườn hoa Đà Lạt, Lâm Đồng”.",
+        "targets": [
+          {
+            "name": "Vườn hoa Đà Lạt",
+            "address_hint": null,
+            "ward": null,
+            "district": null,
+            "city": "Lâm Đồng"
+          }
+        ]
+      }
+    },
+    {
+      "agent": "recommendation",
+      "request": "Chọn cho mình 2 công viên hoặc chợ trong vòng 7 km tính từ Vườn hoa Đà Lạt ở Lâm Đồng.",
+      "id": "task_2",
+      "depends_on": [
+        "task_1"
+      ],
+      "status": "skipped_dependency",
+      "result": {
+        "answer": "Mình cần địa điểm đã xác định ở phần thuyết minh để xử lý tiếp.",
+        "dependency_status": "needs_clarification",
+        "dependency_reason": "not_found",
+        "pois": []
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {},
+    "task_2": {}
+  },
+  "judgment": {
+    "tour_guide": {
+      "answer_correct": true,
+      "reason": "Cau tra loi da xac nhan dung trang thai khong co thong tin ve dia diem theo du lieu tra cuu.",
+      "claims": [
+        {
+          "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Vườn hoa Đà Lạt, Lâm Đồng”.",
+          "supported": true,
+          "evidence_id": "lookup"
+        }
+      ],
+      "review_id": "e68757f2833e421afc58b18991f3b2a76739179e4b19bc8eef7205ae9e3c1553"
+    }
+  },
+  "score": {
+    "case_id": "multi_049",
+    "difficulty": "medium",
+    "pattern": "GR",
+    "task_set_ok": true,
+    "status": "passed",
+    "tasks": [
+      {
+        "agent": "tour_guide",
+        "status": "completed",
+        "code_pass": true,
+        "branch": {
+          "exact_match": 1,
+          "passed": true,
+          "statuses": [
+            "not_found"
+          ]
+        },
+        "final": {
+          "code_pass": true,
+          "judge_pass": true,
+          "answer_correctness": 1,
+          "groundedness": 1.0,
+          "claims": 1,
+          "unsupported_claims": 0
+        },
+        "resolved_ids": []
+      },
+      {
+        "agent": "recommendation",
+        "status": "skipped_dependency",
+        "code_pass": true,
+        "expected_skip": true
+      }
+    ]
+  }
+}

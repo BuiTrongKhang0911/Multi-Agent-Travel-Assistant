@@ -182,13 +182,12 @@ class LookupTests(unittest.TestCase):
         self.assertEqual(result['pois'][0]['fsq_place_id'],'near')
         self.assertEqual(context,{'city':'Ho Chi Minh City'})
 
-    def test_failure_message_reaches_answer_without_composer_call(self):
+    def test_failure_message_reaches_answer_directly(self):
         from ..orchestrator.pipeline import run
         from ..orchestrator.orchestrator import RoutingInput
         async def router(*args):return {'status':'route','tasks':[{'agent':'recommendation','request':'Near missing anchor'}],'message':None}
         async def handler(*args):raise PlaceLookupError('Missing Anchor','not_found')
-        async def composer(*args):raise AssertionError('Failed anchor must not trigger Composer')
-        result=asyncio.run(run(RoutingInput(query='Gợi ý quán gần Missing Anchor'),router,{'recommendation':handler},composer))
+        result=asyncio.run(run(RoutingInput(query='Gợi ý quán gần Missing Anchor'),router,{'recommendation':handler}))
         self.assertEqual(result['task_results'][0]['status'],'failed')
         self.assertIn('Missing Anchor',result['answer'])
         self.assertIn('Không có địa điểm',result['answer'])

@@ -34,10 +34,10 @@ from .retriever.geography import component, coordinates, filter_geography, named
 from .retriever.rating import DEFAULT_REVIEW_SHARE, rank_by_rating
 
 try:
-    from ..composer.presentation import details, number, text
+    from ..shared.presentation import details, number, text
     from ..place_lookup.resolver import PlaceLookupError, resolve_place
 except ImportError:
-    from composer.presentation import details, number, text
+    from shared.presentation import details, number, text
     from place_lookup.resolver import PlaceLookupError, resolve_place
 
 
@@ -426,7 +426,7 @@ def price_options(poi, search, store, flt, day):
 
 
 def _project_poi(poi, target, options):
-    """Give the composer only the ticket or room options that passed the search."""
+    """Give the narrator only the ticket or room options that passed the search."""
     projected = {**poi.raw}
     if options:
         cheapest, _ = options[0]

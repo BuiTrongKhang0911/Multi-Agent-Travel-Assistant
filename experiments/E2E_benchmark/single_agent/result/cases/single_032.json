@@ -1,0 +1,1680 @@
+{
+  "case": {
+    "case_id": "single_032",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "query": "Trong bán kính 4 km quanh Nhà thờ Tân Định, chọn 3 bảo tàng mở sáng thứ Tư với vé tối đa 100.000 đồng mỗi người.",
+    "features": [
+      "anchor",
+      "cost",
+      "location",
+      "sight",
+      "time"
+    ],
+    "condition_count": 4
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Trong bán kính 4 km quanh Nhà thờ Tân Định, chọn 3 bảo tàng mở sáng thứ Tư với vé tối đa 100.000 đồng mỗi người.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Trong bán kính 4 km quanh Nhà thờ Tân Định, chọn 3 bảo tàng mở sáng thứ Tư với vé tối đa 100.000 đồng mỗi người.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "sight",
+              "requested_count": 3,
+              "count_explicit": true,
+              "filter": {
+                "tags": [
+                  "bao_tang"
+                ],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Nhà thờ Tân Định",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 4000,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": {
+                "mode": "day_period",
+                "day_of_week": "wednesday",
+                "period": "morning",
+                "start_time": null,
+                "end_time": null
+              },
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 100000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": null,
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "sight",
+            "requested_count": 3,
+            "count_explicit": true,
+            "candidate_count": 7,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [
+                "bao_tang"
+              ],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "5c4bb8657a0eff0032487a79",
+                "canonical_name": "Bảo tàng Chứng tích Chiến tranh",
+                "category": "war_history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+                "phone": "02839306325",
+                "links": [
+                  {
+                    "url": "https://baotangchungtichchientranh.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/War+Remnants+Museum/@10.779641,106.69277,17z/data=!4m6!3m5!1s0x31752f30a23708cf:0x7cd94adf2b1474aa!8m2!3d10.7795106!4d106.6920916!16s%2Fm%2F02pt71k?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://ticket.baotangchungtichchientranh.vn/terms-and-conditions-en.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotangchungtichchientranh.vn/vi/trung-bay-va-su-kien/trung-bay-thuong-xuyen",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotangchungtichchientranh.vn/en/exhibitions-and-events/exhibitions",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://ticket.baotangchungtichchientranh.vn/terms-and-conditions.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotangchungtichchientranh.vn/vi/trung-bay-va-su-kien/hoat-dong",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://nvsk.vnanet.vn/print/photo-khach-quoc-te-tim-hieu-noi-dau-da-cam-tai-bao-tang-chung-tich-chien-tranh-150372.vna",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=8996304053010199722&hl=vi",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.baotangchungtichchientranh.vn/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7795106,
+                "longitude": 106.6920916,
+                "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "war_history_learning",
+                  "historical_exhibition_viewing",
+                  "agent_orange_history_learning",
+                  "historical_photography_viewing",
+                  "humanitarian_history_learning"
+                ],
+                "facilities": [
+                  "vehicle_parking",
+                  "online_ticketing",
+                  "card_payment",
+                  "indoor_exhibition_space",
+                  "historical_photograph_display",
+                  "historical_document_display",
+                  "wartime_artifact_display"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:30",
+                      "closes_at": "17:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+                    "currency_code": "VND",
+                    "amount": 60000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 41895,
+                    "source_url": "https://www.google.com/maps?cid=8996304053010199722&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 150,
+                  "max_minutes": 240,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://hk.trip.com/travel-guide/attraction/ho-chi-minh-city/war-remnants-museum-78926"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "các phòng trong nhà tổ chức nội dung theo chuyên đề",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "ngoai_troi",
+                    "relation": "S",
+                    "evidence": "Khu ngoài trời giới thiệu các phương tiện quân sự",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Bảo tàng chuyên đề về chiến tranh và hòa bình có bộ trưng bày đặc trưng, cùng lượng đánh giá lớn trong dữ liệu.",
+                    "source": "description_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+                  "currency_code": "VND",
+                  "amount": 60000.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": null,
+                  "covers": [],
+                  "date": "2026-11-25",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+                    "currency_code": "VND",
+                    "amount": 60000.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": null,
+                    "covers": [],
+                    "date": "2026-11-25",
+                    "assumed_residency": false
+                  }
+                ]
+              },
+              {
+                "_id": "0b1757f59a1b9a010628f093",
+                "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "category": "history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+                "phone": "02838258783",
+                "links": [
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.788075,
+                "longitude": 106.7047291,
+                "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "history_learning",
+                  "exhibition_viewing"
+                ],
+                "facilities": [],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                    "currency_code": "VND",
+                    "amount": 60000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 4241,
+                    "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "retrieved_at": "2026-10-29"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 120,
+                  "max_minutes": 180,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://www.baotanglichsutphcm.com.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Khách có thể xem các phòng trưng bày",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "nghe_thuat_trien_lam",
+                    "relation": "S",
+                    "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "các thời kỳ lịch sử Việt Nam",
+                    "source": "llm_offline"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                  "currency_code": "VND",
+                  "amount": 60000.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": null,
+                  "covers": [],
+                  "date": "2026-11-25",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                    "currency_code": "VND",
+                    "amount": 60000.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": null,
+                    "covers": [],
+                    "date": "2026-11-25",
+                    "assumed_residency": false
+                  }
+                ]
+              },
+              {
+                "_id": "4e1117bd1495c8d31bc43585",
+                "canonical_name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+                "category": "history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bến Nhà Rồng là di tích ven sông Sài Gòn, hiện là Bảo tàng Hồ Chí Minh – Chi nhánh Thành phố Hồ Chí Minh. Tòa Nhà Rồng được xây dựng năm 1863 để phục vụ hoạt động của hãng vận tải biển Pháp, gắn với quá trình phát triển thương cảng Sài Gòn. Công trình kết hợp bố cục kiến trúc phương Tây với đôi rồng trang trí trên mái, từ đó hình thành tên gọi Nhà Rồng quen thuộc. Ý nghĩa lịch sử nổi bật của địa điểm gắn với ngày 5/6/1911, khi người thanh niên Nguyễn Tất Thành rời cảng Sài Gòn trên tàu Amiral Latouche-Tréville, bắt đầu hành trình tìm đường cứu nước. Bảo tàng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời, hoạt động cách mạng của Chủ tịch Hồ Chí Minh cùng tình cảm giữa Người với đồng bào miền Nam. Tham quan kết hợp đọc tư liệu trong các phòng trưng bày, quan sát kiến trúc tòa nhà và tìm hiểu không gian cảng cũ; tượng Nguyễn Tất Thành trong khuôn viên là một hạng mục tưởng niệm riêng. Địa điểm nổi tiếng vì mối liên hệ trực tiếp với một sự kiện lịch sử quan trọng, không chỉ vì cảnh quan bờ sông.",
+                "phone": "02839401053",
+                "links": [
+                  {
+                    "url": "https://bennharong.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://vinpearl.com/vi/tham-quan-ben-nha-rong-noi-bac-ra-di-tim-duong-cuu-nuoc",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=5579796624018008206&hl=vi",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://scov.gov.vn/dat-nuoc-con-nguoi/dat-nuoc-viet-nam/ben-nha-rong-150-nam-truoc.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://bennharong.vn/trung-bay",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://bennharong.vn/thong-bao-dong-cua-trung-tu-bao-tang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baochinhphu.vn/ky-niem-100-nam-ngay-bac-ho-ra-di-tim-duong-cuu-nuoc-5-6-1911-5-6-2011-10281640.htm",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7682488,
+                "longitude": 106.7068028,
+                "address": "1 Nguyễn Tất Thành, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Xóm Chiếu",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "history_learning",
+                  "architecture_viewing",
+                  "historical_artifact_viewing"
+                ],
+                "facilities": [
+                  "parking",
+                  "exhibition_galleries"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "13:30",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "13:30",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "13:30",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "13:30",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "13:30",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:30",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "13:30",
+                      "closes_at": "17:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.7,
+                    "scale": 5,
+                    "review_count": 2165,
+                    "source_url": "https://www.google.com/maps?cid=5579796624018008206&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 90,
+                  "max_minutes": 150,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://bennharong.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "Bảo tàng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Tham quan kết hợp đọc tư liệu trong các phòng trưng bày",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "Bến Nhà Rồng là di tích ven sông Sài Gòn",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "kien_truc_co",
+                    "relation": "S",
+                    "evidence": "Công trình kết hợp bố cục kiến trúc phương Tây với đôi rồng trang trí trên mái",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Di tích thương cảng và nơi Nguyễn Tất Thành rời Sài Gòn năm 1911.",
+                    "source": "description_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "entrance",
+                  "description": "Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+                  "currency_code": "VND",
+                  "amount": 20000.0,
+                  "range": null,
+                  "unit": "adult_ticket",
+                  "is_default": true,
+                  "variant": null,
+                  "covers": [],
+                  "date": "2026-11-25",
+                  "assumed_residency": false
+                },
+                "eligible_ticket_options": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+                    "currency_code": "VND",
+                    "amount": 20000.0,
+                    "range": null,
+                    "unit": "adult_ticket",
+                    "is_default": true,
+                    "variant": null,
+                    "covers": [],
+                    "date": "2026-11-25",
+                    "assumed_residency": false
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "mongo_geospatial_radius",
+              "areas": [],
+              "distances_m": {},
+              "limitations": [],
+              "landmark_resolution": {
+                "status": "resolved",
+                "poi_id": "4d46718d1911a093d37debd8",
+                "name": "Nhà thờ Tân Định",
+                "latitude": 10.788493931166537,
+                "longitude": 106.6909837957623,
+                "reason": "Ứng viên p1_1 có tên Nhà thờ Tân Định khớp hoàn toàn với truy vấn và địa chỉ tại Thành phố Hồ Chí Minh."
+              },
+              "anchor_poi_id": "4d46718d1911a093d37debd8",
+              "radius_m": 4000,
+              "location": {
+                "mode": "near_place",
+                "ward": null,
+                "district": null,
+                "city": null,
+                "landmark": {
+                  "name": "Nhà thờ Tân Định",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "radius_m": 4000,
+                "anchor_ref": null
+              },
+              "output_count": 62
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "5c4bb8657a0eff0032487a79",
+            "canonical_name": "Bảo tàng Chứng tích Chiến tranh",
+            "category": "war_history_museum",
+            "family": [
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+            "phone": "02839306325",
+            "links": [
+              {
+                "url": "https://baotangchungtichchientranh.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.google.com/maps/place/War+Remnants+Museum/@10.779641,106.69277,17z/data=!4m6!3m5!1s0x31752f30a23708cf:0x7cd94adf2b1474aa!8m2!3d10.7795106!4d106.6920916!16s%2Fm%2F02pt71k?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                "kind": "map"
+              },
+              {
+                "url": "https://ticket.baotangchungtichchientranh.vn/terms-and-conditions-en.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://baotangchungtichchientranh.vn/vi/trung-bay-va-su-kien/trung-bay-thuong-xuyen",
+                "kind": "other"
+              },
+              {
+                "url": "https://baotangchungtichchientranh.vn/en/exhibitions-and-events/exhibitions",
+                "kind": "other"
+              },
+              {
+                "url": "https://ticket.baotangchungtichchientranh.vn/terms-and-conditions.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://baotangchungtichchientranh.vn/vi/trung-bay-va-su-kien/hoat-dong",
+                "kind": "other"
+              },
+              {
+                "url": "https://nvsk.vnanet.vn/print/photo-khach-quoc-te-tim-hieu-noi-dau-da-cam-tai-bao-tang-chung-tich-chien-tranh-150372.vna",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=8996304053010199722&hl=vi",
+                "kind": "map"
+              },
+              {
+                "url": "https://www.baotangchungtichchientranh.vn/",
+                "kind": "other"
+              },
+              {
+                "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7795106,
+            "longitude": 106.6920916,
+            "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": null,
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "museum_visit",
+              "war_history_learning",
+              "historical_exhibition_viewing",
+              "agent_orange_history_learning",
+              "historical_photography_viewing",
+              "humanitarian_history_learning"
+            ],
+            "facilities": [
+              "vehicle_parking",
+              "online_ticketing",
+              "card_payment",
+              "indoor_exhibition_space",
+              "historical_photograph_display",
+              "historical_document_display",
+              "wartime_artifact_display"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:30",
+                  "closes_at": "17:30"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+                "currency_code": "VND",
+                "amount": 60000,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 41895,
+                "source_url": "https://www.google.com/maps?cid=8996304053010199722&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 150,
+              "max_minutes": 240,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://hk.trip.com/travel-guide/attraction/ho-chi-minh-city/war-remnants-museum-78926"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "bao_tang",
+                "relation": "D",
+                "evidence": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "các phòng trong nhà tổ chức nội dung theo chuyên đề",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "ngoai_troi",
+                "relation": "S",
+                "evidence": "Khu ngoài trời giới thiệu các phương tiện quân sự",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "di_tich_lich_su",
+                "relation": "S",
+                "evidence": "giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "dia_diem_bieu_tuong",
+                "relation": "D",
+                "evidence": "Bảo tàng chuyên đề về chiến tranh và hòa bình có bộ trưng bày đặc trưng, cùng lượng đánh giá lớn trong dữ liệu.",
+                "source": "description_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+              "currency_code": "VND",
+              "amount": 60000.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": null,
+              "covers": [],
+              "date": "2026-11-25",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+                "currency_code": "VND",
+                "amount": 60000.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": null,
+                "covers": [],
+                "date": "2026-11-25",
+                "assumed_residency": false
+              }
+            ]
+          },
+          {
+            "_id": "0b1757f59a1b9a010628f093",
+            "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "category": "history_museum",
+            "family": [
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+            "phone": "02838258783",
+            "links": [
+              {
+                "url": "https://www.baotanglichsutphcm.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                "kind": "other"
+              },
+              {
+                "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.788075,
+            "longitude": 106.7047291,
+            "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Sài Gòn",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "museum_visit",
+              "history_learning",
+              "exhibition_viewing"
+            ],
+            "facilities": [],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "08:00",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "13:00",
+                  "closes_at": "17:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                "currency_code": "VND",
+                "amount": 60000,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.5,
+                "scale": 5,
+                "review_count": 4241,
+                "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                "retrieved_at": "2026-10-29"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 120,
+              "max_minutes": 180,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://www.baotanglichsutphcm.com.vn/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "bao_tang",
+                "relation": "D",
+                "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "Khách có thể xem các phòng trưng bày",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "nghe_thuat_trien_lam",
+                "relation": "S",
+                "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "di_tich_lich_su",
+                "relation": "S",
+                "evidence": "các thời kỳ lịch sử Việt Nam",
+                "source": "llm_offline"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+              "currency_code": "VND",
+              "amount": 60000.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": null,
+              "covers": [],
+              "date": "2026-11-25",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                "currency_code": "VND",
+                "amount": 60000.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": null,
+                "covers": [],
+                "date": "2026-11-25",
+                "assumed_residency": false
+              }
+            ]
+          },
+          {
+            "_id": "4e1117bd1495c8d31bc43585",
+            "canonical_name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "category": "history_museum",
+            "family": [
+              "culture_heritage",
+              "attractions_entertainment"
+            ],
+            "planning_role": "sightseeing",
+            "description": "Bến Nhà Rồng là di tích ven sông Sài Gòn, hiện là Bảo tàng Hồ Chí Minh – Chi nhánh Thành phố Hồ Chí Minh. Tòa Nhà Rồng được xây dựng năm 1863 để phục vụ hoạt động của hãng vận tải biển Pháp, gắn với quá trình phát triển thương cảng Sài Gòn. Công trình kết hợp bố cục kiến trúc phương Tây với đôi rồng trang trí trên mái, từ đó hình thành tên gọi Nhà Rồng quen thuộc. Ý nghĩa lịch sử nổi bật của địa điểm gắn với ngày 5/6/1911, khi người thanh niên Nguyễn Tất Thành rời cảng Sài Gòn trên tàu Amiral Latouche-Tréville, bắt đầu hành trình tìm đường cứu nước. Bảo tàng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời, hoạt động cách mạng của Chủ tịch Hồ Chí Minh cùng tình cảm giữa Người với đồng bào miền Nam. Tham quan kết hợp đọc tư liệu trong các phòng trưng bày, quan sát kiến trúc tòa nhà và tìm hiểu không gian cảng cũ; tượng Nguyễn Tất Thành trong khuôn viên là một hạng mục tưởng niệm riêng. Địa điểm nổi tiếng vì mối liên hệ trực tiếp với một sự kiện lịch sử quan trọng, không chỉ vì cảnh quan bờ sông.",
+            "phone": "02839401053",
+            "links": [
+              {
+                "url": "https://bennharong.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://vinpearl.com/vi/tham-quan-ben-nha-rong-noi-bac-ra-di-tim-duong-cuu-nuoc",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/maps?cid=5579796624018008206&hl=vi",
+                "kind": "map"
+              },
+              {
+                "url": "https://scov.gov.vn/dat-nuoc-con-nguoi/dat-nuoc-viet-nam/ben-nha-rong-150-nam-truoc.html",
+                "kind": "other"
+              },
+              {
+                "url": "https://bennharong.vn/trung-bay",
+                "kind": "other"
+              },
+              {
+                "url": "https://bennharong.vn/thong-bao-dong-cua-trung-tu-bao-tang",
+                "kind": "other"
+              },
+              {
+                "url": "https://baochinhphu.vn/ky-niem-100-nam-ngay-bac-ho-ra-di-tim-duong-cuu-nuoc-5-6-1911-5-6-2011-10281640.htm",
+                "kind": "other"
+              }
+            ],
+            "latitude": 10.7682488,
+            "longitude": 106.7068028,
+            "address": "1 Nguyễn Tất Thành, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Xóm Chiếu",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "museum_visit",
+              "history_learning",
+              "architecture_viewing",
+              "historical_artifact_viewing"
+            ],
+            "facilities": [
+              "parking",
+              "exhibition_galleries"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "13:30",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "13:30",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "13:30",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "13:30",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "13:30",
+                  "closes_at": "17:00"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "07:30",
+                  "closes_at": "11:30"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "13:30",
+                  "closes_at": "17:00"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+                "currency_code": "VND",
+                "amount": 20000,
+                "range": null,
+                "unit": "person",
+                "is_default": true
+              }
+            ],
+            "rating": [
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.7,
+                "scale": 5,
+                "review_count": 2165,
+                "source_url": "https://www.google.com/maps?cid=5579796624018008206&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "visit_duration": {
+              "min_minutes": 90,
+              "max_minutes": 150,
+              "basis": "source_informed_total_estimate",
+              "scope": null,
+              "source_urls": [
+                "https://bennharong.vn/"
+              ],
+              "reviewed_at": "2026-11-02",
+              "reviewed_by": "human"
+            },
+            "labels": [
+              {
+                "tag": "bao_tang",
+                "relation": "D",
+                "evidence": "Bảo tàng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "trong_nha",
+                "relation": "D",
+                "evidence": "Tham quan kết hợp đọc tư liệu trong các phòng trưng bày",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "di_tich_lich_su",
+                "relation": "S",
+                "evidence": "Bến Nhà Rồng là di tích ven sông Sài Gòn",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "kien_truc_co",
+                "relation": "S",
+                "evidence": "Công trình kết hợp bố cục kiến trúc phương Tây với đôi rồng trang trí trên mái",
+                "source": "llm_offline"
+              },
+              {
+                "tag": "dia_diem_bieu_tuong",
+                "relation": "D",
+                "evidence": "Di tích thương cảng và nơi Nguyễn Tất Thành rời Sài Gòn năm 1911.",
+                "source": "description_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "entrance",
+              "description": "Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+              "currency_code": "VND",
+              "amount": 20000.0,
+              "range": null,
+              "unit": "adult_ticket",
+              "is_default": true,
+              "variant": null,
+              "covers": [],
+              "date": "2026-11-25",
+              "assumed_residency": false
+            },
+            "eligible_ticket_options": [
+              {
+                "type": "entrance",
+                "description": "Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+                "currency_code": "VND",
+                "amount": 20000.0,
+                "range": null,
+                "unit": "adult_ticket",
+                "is_default": true,
+                "variant": null,
+                "covers": [],
+                "date": "2026-11-25",
+                "assumed_residency": false
+              }
+            ]
+          }
+        ],
+        "answer": "## Tham quan\n\n### 1. Bảo tàng Chứng tích Chiến tranh\n\nBảo tàng Chứng tích Chiến tranh chuyên nghiên cứu, sưu tầm và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam nhằm giáo dục về hậu quả chiến tranh và giá trị hòa bình. Khu ngoài trời trưng bày các phương tiện quân sự lớn trong khi các phòng trong nhà tổ chức nội dung theo chuyên đề.\n\n- **Giá tham khảo:** 60,000 VND/vé người lớn — Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026. (2026-11-25)\n\n- **Địa chỉ:** 28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:30–17:30\n\n- **Đánh giá:** google_maps: 4.5/5 (41,895 đánh giá)\n\n- **Điện thoại:** 02839306325\n\n### 2. Bảo tàng Lịch sử Thành phố Hồ Chí Minh\n\nBảo tàng Lịch sử Thành phố Hồ Chí Minh giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Khách đến đây có thể tham quan các phòng trưng bày để tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cũng như văn hóa Óc Eo và Champa.\n\n- **Giá tham khảo:** 60,000 VND/vé người lớn — Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng. (2026-11-25)\n\n- **Địa chỉ:** 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–11:30, 13:00–17:00\n\n- **Đánh giá:** google_maps: 4.5/5 (4,241 đánh giá)\n\n- **Điện thoại:** 02838258783\n\n### 3. Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)\n\nBảo tàng Hồ Chí Minh – Chi nhánh Thành phố Hồ Chí Minh tại Bến Nhà Rồng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời, hoạt động cách mạng của Chủ tịch Hồ Chí Minh. Nơi đây kết hợp tham quan các phòng trưng bày, quan sát kiến trúc tòa nhà phương Tây và tìm hiểu không gian cảng cũ.\n\n- **Giá tham khảo:** 20,000 VND/vé người lớn — Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl. (2026-11-25)\n\n- **Địa chỉ:** 1 Nguyễn Tất Thành, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:30–11:30, 13:30–17:00\n\n- **Đánh giá:** google_maps: 4.7/5 (2,165 đánh giá)\n\n- **Điện thoại:** 02839401053"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "sight",
+            "requested_count": 3,
+            "count_explicit": true,
+            "filter": {
+              "tags": [
+                "bao_tang"
+              ],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "near_place",
+              "ward": null,
+              "district": null,
+              "city": null,
+              "landmark": {
+                "name": "Nhà thờ Tân Định",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              },
+              "radius_m": 4000,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": {
+              "mode": "day_period",
+              "day_of_week": "wednesday",
+              "period": "morning",
+              "start_time": null,
+              "end_time": null
+            },
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 100000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": null,
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      },
+      "place_lookup_input.json": {
+        "request_context": "Trong bán kính 4 km quanh Nhà thờ Tân Định, chọn 3 bảo tàng mở sáng thứ Tư với vé tối đa 100.000 đồng mỗi người.",
+        "lookups": [
+          {
+            "ref": "p1",
+            "query": "Nhà thờ Tân Định",
+            "location_hint": null,
+            "candidates": [
+              {
+                "_id": "p1_1",
+                "canonical_name": "Nhà thờ Tân Định",
+                "aliases": null,
+                "category": "catholic_church",
+                "address": "289 Hai Bà Trưng, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                "description": "Nhà thờ Tân Định là công trình Công giáo trên đường Hai Bà Trưng, được khánh thành năm 1876 và tiếp tục được mở rộng, tu sửa qua nhiều giai đoạn. Nhà thờ gắn với sự hình thành cộng đồng giáo dân Tân Định cùng những hoạt động giáo dục, bác ái và xuất bản của khu vực. Màu hồng bên "
+              }
+            ]
+          }
+        ]
+      },
+      "place_lookup_output.json": {
+        "poi_ids": [
+          "4d46718d1911a093d37debd8"
+        ],
+        "reason": "Ứng viên p1_1 có tên Nhà thờ Tân Định khớp hoàn toàn với truy vấn và địa chỉ tại Thành phố Hồ Chí Minh.",
+        "status": "matched",
+        "unlisted": 0
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời đã chọn đúng 3 bảo tàng mở cửa sáng thứ Tư, đáp ứng các tiêu chí về khoảng cách và giá vé, đồng thời cung cấp thông tin chính xác theo dữ liệu đối chiếu.",
+    "claims": [
+      {
+        "quote": "Bảo tàng Chứng tích Chiến tranh",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "Bảo tàng Chứng tích Chiến tranh chuyên nghiên cứu, sưu tầm và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam nhằm giáo dục về hậu quả chiến tranh và giá trị hòa bình. Khu ngoài trời trưng bày các phương tiện quân sự lớn trong khi các phòng trong nhà tổ chức nội dung theo chuyên đề.",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "60,000 VND/vé người lớn — Vé tham quan tiêu chuẩn theo bảng giá chính chủ, áp dụng từ 01/10/2026.",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:30–17:30",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "google_maps: 4.5/5 (41,895 đánh giá)",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "02839306325",
+        "supported": true,
+        "evidence_id": "5c4bb8657a0eff0032487a79"
+      },
+      {
+        "quote": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Khách đến đây có thể tham quan các phòng trưng bày để tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cũng như văn hóa Óc Eo và Champa.",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "60,000 VND/vé người lớn — Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–11:30, 13:00–17:00",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "google_maps: 4.5/5 (4,241 đánh giá)",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "02838258783",
+        "supported": true,
+        "evidence_id": "0b1757f59a1b9a010628f093"
+      },
+      {
+        "quote": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      },
+      {
+        "quote": "Bảo tàng Hồ Chí Minh – Chi nhánh Thành phố Hồ Chí Minh tại Bến Nhà Rồng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời, hoạt động cách mạng của Chủ tịch Hồ Chí Minh. Nơi đây kết hợp tham quan các phòng trưng bày, quan sát kiến trúc tòa nhà phương Tây và tìm hiểu không gian cảng cũ.",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      },
+      {
+        "quote": "20,000 VND/vé người lớn — Vé tham quan tham khảo: 20.000 đồng/người theo Vinpearl.",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      },
+      {
+        "quote": "1 Nguyễn Tất Thành, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      },
+      {
+        "quote": "Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:30–11:30, 13:30–17:00",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      },
+      {
+        "quote": "google_maps: 4.7/5 (2,165 đánh giá)",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      },
+      {
+        "quote": "02839401053",
+        "supported": true,
+        "evidence_id": "4e1117bd1495c8d31bc43585"
+      }
+    ],
+    "review_id": "ca98e69f3621e5cb0692c82d0997301c3589b351d6dd6dcde041a410032831ec"
+  },
+  "score": {
+    "case_id": "single_032",
+    "agent": "recommendation",
+    "difficulty": "hard",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "labels": true,
+        "location": true,
+        "time": true,
+        "cost": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "0b1757f59a1b9a010628f093",
+          "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        },
+        {
+          "poi_id": "4e1117bd1495c8d31bc43585",
+          "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+          "checks": {
+            "target": true,
+            "labels": true,
+            "location": true,
+            "time": true,
+            "cost": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 21,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}

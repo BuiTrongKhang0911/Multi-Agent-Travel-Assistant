@@ -40,8 +40,6 @@ class TourGuideTests(unittest.TestCase):
                 if name == 'tour_guide_narration':
                     self.assertNotIn('linked_context', data)
                     return {'text': data['poi']['canonical_name']}
-                if name == 'response_composer':
-                    return {'answer_task_ids': ['task_1', 'task_2']}
                 raise AssertionError(f'Unexpected caller {name}')
 
             return call
@@ -152,7 +150,6 @@ class TourGuideTests(unittest.TestCase):
 
         self.assertEqual(callers['tour_guide_identity'].await_count, 4)
         callers['tour_guide_narration'].assert_awaited_once()
-        callers['response_composer'].assert_not_awaited()
         for case_id, expected in [('matched', 'matched'), ('ambiguous', 'ambiguous'),
                                   ('rejected', 'not_found'), ('empty', 'not_found')]:
             saved = results[case_id]

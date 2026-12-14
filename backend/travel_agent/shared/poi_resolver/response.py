@@ -1,4 +1,4 @@
-from travel_agent.composer.presentation import text
+from travel_agent.shared.presentation import text
 from .retriever import address_of
 
 

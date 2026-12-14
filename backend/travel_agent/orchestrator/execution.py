@@ -30,9 +30,8 @@ try:
     from ..recommendation.retriever.hybrid_search import unique_pois
     from ..recommendation.retriever.data_loader import PLANNING_SOURCE, load_sources
     from ..recommendation.retriever.rating import DEFAULT_REVIEW_SHARE
-    from ..composer.response_composer import (
-        COMPOSE_ANSWERS_PROMPT, RECOMMENDATION_NARRATION_PROMPT,
-        AnswerLayout, Composition, compose_answers, compose_recommendation,
+    from ..recommendation.narration import (
+        RECOMMENDATION_NARRATION_PROMPT, RecommendationNarration, narrate_recommendation,
     )
     from ..place_lookup.resolver import PlaceChoice, INSTRUCTIONS as LOOKUP_PROMPT, MODEL as LOOKUP_MODEL
     from ..place_lookup.tour_guide import (
@@ -45,9 +44,8 @@ except ImportError:
     from recommendation.retriever.hybrid_search import unique_pois
     from recommendation.retriever.data_loader import PLANNING_SOURCE, load_sources
     from recommendation.retriever.rating import DEFAULT_REVIEW_SHARE
-    from composer.response_composer import (
-        COMPOSE_ANSWERS_PROMPT, RECOMMENDATION_NARRATION_PROMPT,
-        AnswerLayout, Composition, compose_answers, compose_recommendation,
+    from recommendation.narration import (
+        RECOMMENDATION_NARRATION_PROMPT, RecommendationNarration, narrate_recommendation,
     )
     from place_lookup.resolver import PlaceChoice, INSTRUCTIONS as LOOKUP_PROMPT, MODEL as LOOKUP_MODEL
     from place_lookup.tour_guide import (
@@ -74,7 +72,6 @@ AGENT_GEMINI_KEYS = {
     'recommendation': 'GEMINI_API_KEY_RECOMMENDATION',
     'tour_guide': 'GEMINI_API_KEY_TOUR_GUIDE',
     'planning': 'GEMINI_API_KEY_PLANNING',
-    'composer': 'GEMINI_API_KEY_ORCHESTRATOR',
 }
 
 
@@ -245,7 +242,6 @@ class Trace:
             'retriever.candidates':'candidates.json',
             'agent2.input':'agent2_input.json',
             'agent2.selection':'agent2_output.json',
-            'composer.output':'composer_output.json',
         }
         if stage in artifacts:
             task_id = self.task_id.get()
@@ -271,7 +267,7 @@ class Trace:
         if stage.endswith('.input') and stage!='case.input':
             print(f'  → Đang gọi {stage.split(".")[0]}…',flush=True)
             return
-        if stage in {'composer.evidence','retriever.candidates','retriever.ranking',
+        if stage in {'retriever.candidates','retriever.ranking',
                      'retriever.well_known','retriever.constraints'}:return
         if stage=='model.cooldown':
             print(f'  … Nghỉ {value["seconds"]:.1f}s trước {value["next_stage"]}',flush=True)
@@ -287,8 +283,6 @@ class Trace:
             'retriever.search_started':'RETRIEVER — ĐANG TÌM VÀ XẾP HẠNG',
             'retriever.ranking':'4. RETRIEVER — XẾP HẠNG POI (ĐIỂM CUỐI)',
             'agent2.selection':'5. AGENT 2 — CHỌN / LOẠI VÀ EVIDENCE',
-            'composer.output':'6. COMPOSER — OUTPUT',
-            'composer.skipped':'COMPOSER — TRẢ LỜI TRỰC TIẾP',
             'model.retry':'API TẠM LỖI — THỬ LẠI',
             'final.answer':'CÂU TRẢ LỜI CUỐI',
             'case.failed':'LỖI XỬ LÝ CÂU HỎI',
@@ -317,7 +311,7 @@ class Trace:
 
 
 def parser():
-    p=argparse.ArgumentParser(description='Orchestrator -> Recommendation / Tour Guide / Planning -> Composer.')
+    p=argparse.ArgumentParser(description='Orchestrator -> Recommendation / Tour Guide / Planning.')
     g=p.add_mutually_exclusive_group(required=True)
     g.add_argument('--query');g.add_argument('--cases',type=Path,help='Run requests from a JSON or JSONL file.')
     p.add_argument('--limit',type=int,default=10);p.add_argument('--offset',type=int,default=0)
@@ -332,7 +326,7 @@ def parser():
     p.add_argument('--env-file',type=Path,default=env_path())
     p.add_argument('--provider',choices=['gemini','openai'],default='gemini')
     p.add_argument('--gemini-agent-keys', action='store_true',
-                   help='Use separate Gemini keys for the specialist agents and a shared key for Orchestrator and Composer.')
+                   help='Use separate Gemini keys for the specialist agents and a key for Orchestrator.')
     p.add_argument('--device', default='auto', help=argparse.SUPPRESS)
     p.add_argument('--default-radius-m',type=int,default=3000)
     p.add_argument('--rating-review-share',type=float,choices=(0.2,0.3,0.4),default=DEFAULT_REVIEW_SHARE,
@@ -364,9 +358,9 @@ async def execute(args, records, cases, out, *, recommendation_records=None, aft
             model_variable='OPENAI_PLACE_LOOKUP_MODEL',max_output_tokens=8192),
         'agent1':model_caller('recommendation',instructions=LABEL_PLAN_PROMPT,output_type=LabelSearchPlan,
             name='recommendation_search_planner',model_variable='OPENAI_FAMILY_MODEL'),
-        'recommendation_composer':model_caller('recommendation',instructions=RECOMMENDATION_NARRATION_PROMPT,
-            output_type=Composition,name='recommendation_composer',
-            model_variable='OPENAI_COMPOSER_MODEL',max_output_tokens=8192),
+        'recommendation_narration':model_caller('recommendation',instructions=RECOMMENDATION_NARRATION_PROMPT,
+            output_type=RecommendationNarration,name='recommendation_narration',
+            model_variable='OPENAI_RECOMMENDATION_NARRATION_MODEL',max_output_tokens=8192),
         'recommendation_label':model_caller('recommendation',instructions=LABEL_PROMPT+LODGING_NOTE,output_type=TagAssignments,
             name='recommendation_label',model_variable='OPENAI_FAMILY_MODEL',max_output_tokens=8192),
         'recommendation_label_check':model_caller('recommendation',instructions=CHECK_PROMPT,output_type=TagChecks,
@@ -377,8 +371,7 @@ async def execute(args, records, cases, out, *, recommendation_records=None, aft
             name='tour_guide_identity',model_variable='OPENAI_TOUR_GUIDE_IDENTITY_MODEL',max_output_tokens=8192),
         'tour_guide_narration':model_caller('tour_guide',instructions=NARRATION_PROMPT,output_type=TourNarration,
             name='tour_guide_narration',model_variable='OPENAI_TOUR_GUIDE_NARRATION_MODEL'),
-        'composer':model_caller('composer',instructions=COMPOSE_ANSWERS_PROMPT,output_type=AnswerLayout,
-            name='response_composer',model_variable='OPENAI_COMPOSER_MODEL',max_output_tokens=16384)}
+    }
     catalogue = None
     last_model_call_started=None
     model_start_lock=asyncio.Lock()
@@ -579,7 +572,7 @@ async def execute(args, records, cases, out, *, recommendation_records=None, aft
                 catalogue, wrap('agent1'), LabelCaller(wrap('recommendation_label'), wrap('recommendation_label_check')),
                 geo_context=context, default_radius_m=args.default_radius_m, trace=trace,
                 landmark_caller=wrap('landmark'), rating_review_share=getattr(args,'rating_review_share',DEFAULT_REVIEW_SHARE),
-                narrator=partial(compose_recommendation, caller=wrap('recommendation_composer')),
+                narrator=partial(narrate_recommendation, caller=wrap('recommendation_narration')),
                 **linked)
         async def tour_guide_handler(task, _prior_results, handoff=None):
             options = {}
@@ -694,8 +687,6 @@ async def execute(args, records, cases, out, *, recommendation_records=None, aft
                     store = Store(poi_repository.by_ids(ids), label_repository=mongo_label_repository())
                 result['dependency_events'] = planning_events(plan, store, references)
             return result
-        def checkpoint(partial):
-            pass  # Resume retries incomplete cases from their beginning.
         begin=time.monotonic()
         try:
             supplied={k:v for k,v in (case.get('context') or {}).items() if k in RoutingInput.model_fields and k!='query'}
@@ -704,7 +695,7 @@ async def execute(args, records, cases, out, *, recommendation_records=None, aft
                 supplied['previous_turn'] = previous_turn
             handlers={'recommendation':handler,'tour_guide':tour_guide_handler,'planning':planning_handler}
             result=await run(RoutingInput(query=case['query'],**supplied),wrap('follow_router' if follow else 'orchestrator'),handlers,
-                             wrap('composer'),checkpoint,trace=trace,compose_result=compose_answers,
+                             trace=trace,
                              prepare_dependency=prepare_dependency,context=follow)
             if memory:
                 result['_memory'] = memory.finish(result['task_results'])

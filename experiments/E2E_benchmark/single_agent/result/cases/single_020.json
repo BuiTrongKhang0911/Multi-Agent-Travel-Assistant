@@ -1,0 +1,1438 @@
+{
+  "case": {
+    "case_id": "single_020",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "query": "Ở Quận 1 có khách sạn 3 sao nào giá tối đa 2 triệu một phòng mỗi đêm? Chọn 2 nơi.",
+    "features": [
+      "cost",
+      "district",
+      "hotel",
+      "hotel_star",
+      "location"
+    ],
+    "condition_count": 3
+  },
+  "routing": {
+    "status": "route",
+    "tasks": [
+      {
+        "agent": "recommendation",
+        "request": "Ở Quận 1 có khách sạn 3 sao nào giá tối đa 2 triệu một phòng mỗi đêm? Chọn 2 nơi.",
+        "id": "task_1",
+        "depends_on": []
+      }
+    ],
+    "message": null
+  },
+  "task_results": [
+    {
+      "agent": "recommendation",
+      "request": "Ở Quận 1 có khách sạn 3 sao nào giá tối đa 2 triệu một phòng mỗi đêm? Chọn 2 nơi.",
+      "id": "task_1",
+      "depends_on": [],
+      "status": "completed",
+      "result": {
+        "search_plan": {
+          "searches": [
+            {
+              "target": "hotel",
+              "requested_count": 2,
+              "count_explicit": true,
+              "filter": {
+                "tags": [],
+                "exclude_tags": [],
+                "new_tags": [],
+                "match": "all"
+              },
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "text_query": null,
+              "time": null,
+              "cost": {
+                "exact_amount": null,
+                "min_amount": null,
+                "max_amount": 2000000.0,
+                "currency_code": "VND"
+              },
+              "hotel_star": {
+                "min": 3.0,
+                "max": 3.0
+              },
+              "room_capacity_min": null,
+              "time_ref": null,
+              "exclude_refs": []
+            }
+          ],
+          "clarification": null
+        },
+        "search_results": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "candidate_count": 33,
+            "selection_mode": "rating",
+            "status": "complete",
+            "filter": {
+              "tags": [],
+              "exclude_tags": [],
+              "match": "all"
+            },
+            "pois": [
+              {
+                "_id": "4cd68842a42b236a5243f608",
+                "canonical_name": "Khách sạn Viễn Đông",
+                "aliases": [
+                  "Khách sạn Viễn Đông – 275A Phạm Ngũ Lão"
+                ],
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+                "phone": "028 3836 8941",
+                "links": [
+                  {
+                    "url": "https://viendonghotel.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.tiimhotel.vn/hotel/vien-dong-hotel",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://benthanhtourist.com/storage/file/benthanh-tourist-profile-final-2026-web-v2.pdf",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/travel/hotels/entity/ChcIn6rg1MrM2OZJGgsvZy8xdjc2eDQ0NBAB",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.traveloka.com/en-vn/hotel/vietnam/vien-dong-hotel-1000000324152",
+                    "kind": "booking"
+                  }
+                ],
+                "latitude": 10.767986415323097,
+                "longitude": 106.69203662049748,
+                "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "city_center_overnight_stay",
+                  "on_site_restaurant_and_hotel_facility_use"
+                ],
+                "facilities": [
+                  "restaurant",
+                  "cafe_or_bar_counter",
+                  "gym",
+                  "massage_service"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 1150329,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "private_bathroom",
+                        "television",
+                        "minibar",
+                        "free_wifi",
+                        "breakfast_included",
+                        "window",
+                        "view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "tripadvisor",
+                    "via": null,
+                    "score": 3.9,
+                    "scale": 5,
+                    "review_count": 609,
+                    "source_url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.2,
+                    "scale": 5,
+                    "review_count": 3197,
+                    "source_url": "https://www.google.com/maps?cid=5318014919492769055&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "star_rating": {
+                  "value": 3,
+                  "status": "text_mention",
+                  "source_url": "https://vien-dong-ho-chi-minh-city.ohotel.com.sg/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator describes Vien Dong Hotel as 3-star with 147 rooms."
+                },
+                "labels": [
+                  {
+                    "tag": "phong_gym",
+                    "relation": "D",
+                    "evidence": "facilities: gym",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "spa",
+                    "relation": "D",
+                    "evidence": "facilities: massage_service",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "nha_hang",
+                    "relation": "D",
+                    "evidence": "facilities: restaurant",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                  "currency_code": "VND",
+                  "amount": 1150329.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "air_conditioning",
+                      "private_bathroom",
+                      "television",
+                      "minibar",
+                      "free_wifi",
+                      "breakfast_included",
+                      "window",
+                      "view"
+                    ],
+                    "area_m2": 26.0,
+                    "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                    "labels": [
+                      {
+                        "tag": "bua_sang",
+                        "relation": "D",
+                        "evidence": "room.facilities: breakfast_included",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                    "currency_code": "VND",
+                    "amount": 1150329.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "air_conditioning",
+                        "private_bathroom",
+                        "television",
+                        "minibar",
+                        "free_wifi",
+                        "breakfast_included",
+                        "window",
+                        "view"
+                      ],
+                      "area_m2": 26.0,
+                      "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                      "labels": [
+                        {
+                          "tag": "bua_sang",
+                          "relation": "D",
+                          "evidence": "room.facilities: breakfast_included",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              },
+              {
+                "_id": "667584d9d1a0267fee7905e9",
+                "canonical_name": "Express by M Village Nguyễn Du",
+                "category": "hotel",
+                "family": [
+                  "accommodation"
+                ],
+                "planning_role": "lodging",
+                "description": "Express by M Village Nguyễn Du thuộc hệ thống Modern Village Lifestyle, nằm tại 157 Nguyễn Du, khu vực trung tâm Thành phố Hồ Chí Minh. Cơ sở có phòng Economy, Studio, Deluxe, căn một phòng ngủ và phòng Duplex, phù hợp cho một hoặc hai khách. Một số phòng có cửa sổ đón ánh sáng tự nhiên, bàn làm việc, bếp nhỏ và phòng tắm riêng. Khách lưu trú có thể sử dụng Wi-Fi tốc độ cao, sân thượng, khu giặt đồ miễn phí, thang máy và dịch vụ dọn phòng. Quầy lễ tân phục vụ 24 giờ, thuận tiện cho việc khám phá công viên Tao Đàn và Dinh Độc Lập.",
+                "phone": "19003311",
+                "links": [
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/?brand=express",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-thach-thi-thanh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                    "kind": "booking"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Express+by+M+Village+Nguy%E1%BB%85n+Du,+a+brand+of+Modern+Village+Lifestyle/data=!4m10!3m9!1s0x31752f63ba334aab:0xc2694d9b0b7daddc!5m2!4m1!1i2!8m2!3d10.7722731!4d106.6929065!16s%2Fg%2F11tj85g2sq!19sChIJq0ozumMvdTER3K19C5tNacI?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.7722731,
+                "longitude": 106.6929065,
+                "address": "157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "hotel_stay",
+                  "self_catering",
+                  "rooftop_relaxation",
+                  "city_exploration"
+                ],
+                "facilities": [
+                  "free_wifi",
+                  "air_conditioning",
+                  "private_bathroom",
+                  "kitchenette",
+                  "rooftop_terrace",
+                  "free_laundry",
+                  "daily_housekeeping",
+                  "elevator",
+                  "24_hour_front_desk",
+                  "security_24h",
+                  "airport_shuttle"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "00:00",
+                      "closes_at": "23:59"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "room",
+                    "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1197432,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "room",
+                    "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1217815,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "traveloka",
+                    "via": null,
+                    "score": 9.4,
+                    "scale": 10,
+                    "review_count": 37,
+                    "source_url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "booking_com",
+                    "via": null,
+                    "score": 8.6,
+                    "scale": 10,
+                    "review_count": 166,
+                    "source_url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                    "retrieved_at": "2026-10-18"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.8,
+                    "scale": 5,
+                    "review_count": 677,
+                    "source_url": "https://www.google.com/maps?cid=14008813444220693980&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "star_rating": {
+                  "value": 3,
+                  "status": "text_mention",
+                  "source_url": "https://m-village-nguyen-du.ho-chi-minh-city-hotels.com/tw/",
+                  "retrieved_at": "2026-11-25",
+                  "evidence": "Aggregator sites describe Express by M Village Nguyen Du as 3-star."
+                },
+                "labels": [
+                  {
+                    "tag": "bep",
+                    "relation": "S",
+                    "evidence": "facilities của cơ sở: kitchenette; chưa xác nhận theo hạng phòng",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "dua_don_san_bay",
+                    "relation": "D",
+                    "evidence": "facilities: airport_shuttle",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "thang_may",
+                    "relation": "D",
+                    "evidence": "facilities: elevator",
+                    "source": "facility_rule"
+                  },
+                  {
+                    "tag": "le_tan_24h",
+                    "relation": "D",
+                    "evidence": "facilities: 24_hour_front_desk",
+                    "source": "facility_rule"
+                  }
+                ],
+                "matched_price": {
+                  "type": "room",
+                  "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                  "currency_code": "VND",
+                  "amount": 1197432.0,
+                  "range": null,
+                  "room": {
+                    "capacity_adults": 2,
+                    "capacity_basis": "stated",
+                    "facilities": [
+                      "kitchenette",
+                      "private_bathroom",
+                      "air_conditioning",
+                      "free_wifi"
+                    ],
+                    "area_m2": 22.0,
+                    "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                    "labels": [
+                      {
+                        "tag": "bep",
+                        "relation": "D",
+                        "evidence": "room.facilities: kitchenette",
+                        "source": "facility_rule"
+                      }
+                    ]
+                  },
+                  "unit": "room"
+                },
+                "eligible_rooms": [
+                  {
+                    "type": "room",
+                    "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1197432.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  },
+                  {
+                    "type": "room",
+                    "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                    "currency_code": "VND",
+                    "amount": 1217815.0,
+                    "range": null,
+                    "room": {
+                      "capacity_adults": 2,
+                      "capacity_basis": "stated",
+                      "facilities": [
+                        "kitchenette",
+                        "private_bathroom",
+                        "air_conditioning",
+                        "free_wifi"
+                      ],
+                      "area_m2": 22.0,
+                      "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                      "labels": [
+                        {
+                          "tag": "bep",
+                          "relation": "D",
+                          "evidence": "room.facilities: kitchenette",
+                          "source": "facility_rule"
+                        }
+                      ]
+                    },
+                    "unit": "room"
+                  }
+                ]
+              }
+            ],
+            "geography": {
+              "status": "resolved",
+              "basis": "administrative_polygon",
+              "areas": [
+                {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22",
+                  "bbox": [
+                    106.68170128200006,
+                    10.753550838000024,
+                    106.71556011600006,
+                    10.796833408000055
+                  ],
+                  "inside_point": {
+                    "latitude": 10.77463753500004,
+                    "longitude": 106.69957876382708
+                  },
+                  "source": "districts_2020"
+                }
+              ],
+              "distances_m": {},
+              "limitations": [],
+              "location": {
+                "mode": "named_area",
+                "ward": null,
+                "district": "Quận 1",
+                "city": null,
+                "landmark": null,
+                "radius_m": null,
+                "anchor_ref": null
+              },
+              "output_count": 180
+            },
+            "missing_price_or_hours": 0,
+            "limitations": []
+          }
+        ],
+        "pois": [
+          {
+            "_id": "4cd68842a42b236a5243f608",
+            "canonical_name": "Khách sạn Viễn Đông",
+            "aliases": [
+              "Khách sạn Viễn Đông – 275A Phạm Ngũ Lão"
+            ],
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+            "phone": "028 3836 8941",
+            "links": [
+              {
+                "url": "https://viendonghotel.com.vn/",
+                "kind": "official"
+              },
+              {
+                "url": "https://www.tiimhotel.vn/hotel/vien-dong-hotel",
+                "kind": "other"
+              },
+              {
+                "url": "https://benthanhtourist.com/storage/file/benthanh-tourist-profile-final-2026-web-v2.pdf",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.google.com/travel/hotels/entity/ChcIn6rg1MrM2OZJGgsvZy8xdjc2eDQ0NBAB",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                "kind": "review"
+              },
+              {
+                "url": "https://www.traveloka.com/en-vn/hotel/vietnam/vien-dong-hotel-1000000324152",
+                "kind": "booking"
+              }
+            ],
+            "latitude": 10.767986415323097,
+            "longitude": 106.69203662049748,
+            "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": "Quận 1",
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "city_center_overnight_stay",
+              "on_site_restaurant_and_hotel_facility_use"
+            ],
+            "facilities": [
+              "restaurant",
+              "cafe_or_bar_counter",
+              "gym",
+              "massage_service"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                "currency_code": "VND",
+                "amount": 1150329,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "private_bathroom",
+                    "television",
+                    "minibar",
+                    "free_wifi",
+                    "breakfast_included",
+                    "window",
+                    "view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "tripadvisor",
+                "via": null,
+                "score": 3.9,
+                "scale": 5,
+                "review_count": 609,
+                "source_url": "https://www.tripadvisor.com.vn/Hotel_Review-g293925-d456985-Reviews-Vien_Dong_Hotel-Ho_Chi_Minh_City.html",
+                "retrieved_at": "2026-10-12"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.2,
+                "scale": 5,
+                "review_count": 3197,
+                "source_url": "https://www.google.com/maps?cid=5318014919492769055&hl=vi",
+                "retrieved_at": "2026-10-25"
+              }
+            ],
+            "star_rating": {
+              "value": 3,
+              "status": "text_mention",
+              "source_url": "https://vien-dong-ho-chi-minh-city.ohotel.com.sg/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator describes Vien Dong Hotel as 3-star with 147 rooms."
+            },
+            "labels": [
+              {
+                "tag": "phong_gym",
+                "relation": "D",
+                "evidence": "facilities: gym",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "spa",
+                "relation": "D",
+                "evidence": "facilities: massage_service",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "nha_hang",
+                "relation": "D",
+                "evidence": "facilities: restaurant",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+              "currency_code": "VND",
+              "amount": 1150329.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "air_conditioning",
+                  "private_bathroom",
+                  "television",
+                  "minibar",
+                  "free_wifi",
+                  "breakfast_included",
+                  "window",
+                  "view"
+                ],
+                "area_m2": 26.0,
+                "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                "labels": [
+                  {
+                    "tag": "bua_sang",
+                    "relation": "D",
+                    "evidence": "room.facilities: breakfast_included",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+                "currency_code": "VND",
+                "amount": 1150329.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "air_conditioning",
+                    "private_bathroom",
+                    "television",
+                    "minibar",
+                    "free_wifi",
+                    "breakfast_included",
+                    "window",
+                    "view"
+                  ],
+                  "area_m2": 26.0,
+                  "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+                  "labels": [
+                    {
+                      "tag": "bua_sang",
+                      "relation": "D",
+                      "evidence": "room.facilities: breakfast_included",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          },
+          {
+            "_id": "667584d9d1a0267fee7905e9",
+            "canonical_name": "Express by M Village Nguyễn Du",
+            "category": "hotel",
+            "family": [
+              "accommodation"
+            ],
+            "planning_role": "lodging",
+            "description": "Express by M Village Nguyễn Du thuộc hệ thống Modern Village Lifestyle, nằm tại 157 Nguyễn Du, khu vực trung tâm Thành phố Hồ Chí Minh. Cơ sở có phòng Economy, Studio, Deluxe, căn một phòng ngủ và phòng Duplex, phù hợp cho một hoặc hai khách. Một số phòng có cửa sổ đón ánh sáng tự nhiên, bàn làm việc, bếp nhỏ và phòng tắm riêng. Khách lưu trú có thể sử dụng Wi-Fi tốc độ cao, sân thượng, khu giặt đồ miễn phí, thang máy và dịch vụ dọn phòng. Quầy lễ tân phục vụ 24 giờ, thuận tiện cho việc khám phá công viên Tao Đàn và Dinh Độc Lập.",
+            "phone": "19003311",
+            "links": [
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/",
+                "kind": "official"
+              },
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-nguyen-du/?brand=express",
+                "kind": "other"
+              },
+              {
+                "url": "https://modernvillagelifestyle.vn/vi/chi-nhanh/express-by-m-village-thach-thi-thanh/",
+                "kind": "other"
+              },
+              {
+                "url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                "kind": "booking"
+              },
+              {
+                "url": "https://www.google.com/maps/place/Express+by+M+Village+Nguy%E1%BB%85n+Du,+a+brand+of+Modern+Village+Lifestyle/data=!4m10!3m9!1s0x31752f63ba334aab:0xc2694d9b0b7daddc!5m2!4m1!1i2!8m2!3d10.7722731!4d106.6929065!16s%2Fg%2F11tj85g2sq!19sChIJq0ozumMvdTER3K19C5tNacI?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                "kind": "map"
+              }
+            ],
+            "latitude": 10.7722731,
+            "longitude": 106.6929065,
+            "address": "157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+            "ward": "Phường Bến Thành",
+            "district": null,
+            "city": "Ho Chi Minh City",
+            "activities": [
+              "hotel_stay",
+              "self_catering",
+              "rooftop_relaxation",
+              "city_exploration"
+            ],
+            "facilities": [
+              "free_wifi",
+              "air_conditioning",
+              "private_bathroom",
+              "kitchenette",
+              "rooftop_terrace",
+              "free_laundry",
+              "daily_housekeeping",
+              "elevator",
+              "24_hour_front_desk",
+              "security_24h",
+              "airport_shuttle"
+            ],
+            "opening_hours": {
+              "weekly_periods": [
+                {
+                  "day_of_week": "monday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "tuesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "wednesday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "thursday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "friday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "saturday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                },
+                {
+                  "day_of_week": "sunday",
+                  "opens_at": "00:00",
+                  "closes_at": "23:59"
+                }
+              ],
+              "status": "source_listed",
+              "source_url": null,
+              "retrieved_at": null,
+              "notes": null
+            },
+            "costs": [
+              {
+                "type": "room",
+                "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1197432,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "room",
+                "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1217815,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rating": [
+              {
+                "source": "traveloka",
+                "via": null,
+                "score": 9.4,
+                "scale": 10,
+                "review_count": 37,
+                "source_url": "https://www.traveloka.com/vi-vn/hotel/vietnam/express-by-m-village-nguyen-du-9000001202391",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "booking_com",
+                "via": null,
+                "score": 8.6,
+                "scale": 10,
+                "review_count": 166,
+                "source_url": "https://www.booking.com/hotel/vn/m-village-nguyen-du.html",
+                "retrieved_at": "2026-10-18"
+              },
+              {
+                "source": "google_maps",
+                "via": null,
+                "score": 4.8,
+                "scale": 5,
+                "review_count": 677,
+                "source_url": "https://www.google.com/maps?cid=14008813444220693980&hl=vi",
+                "retrieved_at": "2026-10-22"
+              }
+            ],
+            "star_rating": {
+              "value": 3,
+              "status": "text_mention",
+              "source_url": "https://m-village-nguyen-du.ho-chi-minh-city-hotels.com/tw/",
+              "retrieved_at": "2026-11-25",
+              "evidence": "Aggregator sites describe Express by M Village Nguyen Du as 3-star."
+            },
+            "labels": [
+              {
+                "tag": "bep",
+                "relation": "S",
+                "evidence": "facilities của cơ sở: kitchenette; chưa xác nhận theo hạng phòng",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "dua_don_san_bay",
+                "relation": "D",
+                "evidence": "facilities: airport_shuttle",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "thang_may",
+                "relation": "D",
+                "evidence": "facilities: elevator",
+                "source": "facility_rule"
+              },
+              {
+                "tag": "le_tan_24h",
+                "relation": "D",
+                "evidence": "facilities: 24_hour_front_desk",
+                "source": "facility_rule"
+              }
+            ],
+            "matched_price": {
+              "type": "room",
+              "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+              "currency_code": "VND",
+              "amount": 1197432.0,
+              "range": null,
+              "room": {
+                "capacity_adults": 2,
+                "capacity_basis": "stated",
+                "facilities": [
+                  "kitchenette",
+                  "private_bathroom",
+                  "air_conditioning",
+                  "free_wifi"
+                ],
+                "area_m2": 22.0,
+                "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                "labels": [
+                  {
+                    "tag": "bep",
+                    "relation": "D",
+                    "evidence": "room.facilities: kitchenette",
+                    "source": "facility_rule"
+                  }
+                ]
+              },
+              "unit": "room"
+            },
+            "eligible_rooms": [
+              {
+                "type": "room",
+                "description": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1197432.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "3625eed0a7895f34901e5b4d9d32111e",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              },
+              {
+                "type": "room",
+                "description": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+                "currency_code": "VND",
+                "amount": 1217815.0,
+                "range": null,
+                "room": {
+                  "capacity_adults": 2,
+                  "capacity_basis": "stated",
+                  "facilities": [
+                    "kitchenette",
+                    "private_bathroom",
+                    "air_conditioning",
+                    "free_wifi"
+                  ],
+                  "area_m2": 22.0,
+                  "room_id": "8a0fb7b8ba3f5f8e875da8dc8591afcf",
+                  "labels": [
+                    {
+                      "tag": "bep",
+                      "relation": "D",
+                      "evidence": "room.facilities: kitchenette",
+                      "source": "facility_rule"
+                    }
+                  ]
+                },
+                "unit": "room"
+              }
+            ]
+          }
+        ],
+        "answer": "## Lưu trú\n\n### 1. Khách sạn Viễn Đông\n\nKhách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage.\n\n- **Giá tham khảo:** 1,150,329 VND/phòng/đêm — Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.\n\n- **Địa chỉ:** 275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** tripadvisor: 3.9/5 (609 đánh giá); google_maps: 4.2/5 (3,197 đánh giá)\n\n- **Điện thoại:** 028 3836 8941\n\n### 2. Express by M Village Nguyễn Du\n\nExpress by M Village Nguyễn Du thuộc hệ thống Modern Village Lifestyle, nằm tại 157 Nguyễn Du, khu vực trung tâm Thành phố Hồ Chí Minh. Cơ sở có phòng Economy, Studio, Deluxe, căn một phòng ngủ và phòng Duplex, phù hợp cho một hoặc hai khách.\n\n- **Giá tham khảo:** 1,197,432 VND/phòng/đêm — Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Giá tham khảo:** 1,217,815 VND/phòng/đêm — Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.\n\n- **Địa chỉ:** 157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59\n\n- **Đánh giá:** traveloka: 9.4/10 (37 đánh giá); booking_com: 8.6/10 (166 đánh giá); google_maps: 4.8/5 (677 đánh giá)\n\n- **Điện thoại:** 19003311"
+      }
+    }
+  ],
+  "artifacts": {
+    "task_1": {
+      "agent1_output.json": {
+        "searches": [
+          {
+            "target": "hotel",
+            "requested_count": 2,
+            "count_explicit": true,
+            "filter": {
+              "tags": [],
+              "exclude_tags": [],
+              "new_tags": [],
+              "match": "all"
+            },
+            "location": {
+              "mode": "named_area",
+              "ward": null,
+              "district": "Quận 1",
+              "city": null,
+              "landmark": null,
+              "radius_m": null,
+              "anchor_ref": null
+            },
+            "text_query": null,
+            "time": null,
+            "cost": {
+              "exact_amount": null,
+              "min_amount": null,
+              "max_amount": 2000000.0,
+              "currency_code": "VND"
+            },
+            "hotel_star": {
+              "min": 3.0,
+              "max": 3.0
+            },
+            "room_capacity_min": null,
+            "time_ref": null,
+            "exclude_refs": []
+          }
+        ],
+        "clarification": null
+      }
+    }
+  },
+  "judgment": {
+    "answer_correct": true,
+    "reason": "Câu trả lời hoàn toàn chính xác, cung cấp đủ 2 khách sạn 3 sao tại Quận 1 có giá tối đa 2 triệu đồng mỗi đêm theo đúng yêu cầu của người dùng, các thông tin về giá, địa chỉ, giờ mở cửa, đánh giá và điện thoại đều khớp hoàn toàn với dữ liệu gốc.",
+    "claims": [
+      {
+        "quote": "Khách sạn Viễn Đông",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage.",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "1,150,329 VND/phòng/đêm",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "Superior Twin with window internal view, diện tích 26 m², gồm 2 giường đơn. Gói dành cho 2 người. Giá gói đầu cho một phòng mỗi đêm, bao gồm bữa sáng, thuế và phí.",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "tripadvisor: 3.9/5 (609 đánh giá); google_maps: 4.2/5 (3,197 đánh giá)",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "028 3836 8941",
+        "supported": true,
+        "evidence_id": "4cd68842a42b236a5243f608"
+      },
+      {
+        "quote": "Express by M Village Nguyễn Du",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "Express by M Village Nguyễn Du thuộc hệ thống Modern Village Lifestyle, nằm tại 157 Nguyễn Du, khu vực trung tâm Thành phố Hồ Chí Minh. Cơ sở có phòng Economy, Studio, Deluxe, căn một phòng ngủ và phòng Duplex, phù hợp cho một hoặc hai khách.",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "1,197,432 VND/phòng/đêm",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "Economy Double Room. Diện tích 22 m². Giường: 1 giường đôi. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "1,217,815 VND/phòng/đêm",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "Studio No Window. Diện tích 22 m². Giường: 1 giường đôi lớn. Gói dành cho 2 người. Giá cho một phòng mỗi đêm.",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "157 Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 00:00–23:59",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "traveloka: 9.4/10 (37 đánh giá); booking_com: 8.6/10 (166 đánh giá); google_maps: 4.8/5 (677 đánh giá)",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      },
+      {
+        "quote": "19003311",
+        "supported": true,
+        "evidence_id": "667584d9d1a0267fee7905e9"
+      }
+    ],
+    "review_id": "82ff11d5030ac29827ec06c62eb500a9b22909db04c617152f676e19a1147233"
+  },
+  "score": {
+    "case_id": "single_020",
+    "agent": "recommendation",
+    "difficulty": "medium",
+    "branch": {
+      "precision": 1.0,
+      "requirement_coverage": 1.0,
+      "fields": {
+        "target": true,
+        "location": true,
+        "cost": true,
+        "hotel_star": true,
+        "eligible_option": true,
+        "requested_count": true
+      },
+      "passed": true,
+      "candidates": [
+        {
+          "poi_id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "checks": {
+            "target": true,
+            "location": true,
+            "cost": true,
+            "hotel_star": true,
+            "eligible_option": true
+          }
+        },
+        {
+          "poi_id": "667584d9d1a0267fee7905e9",
+          "name": "Express by M Village Nguyễn Du",
+          "checks": {
+            "target": true,
+            "location": true,
+            "cost": true,
+            "hotel_star": true,
+            "eligible_option": true
+          }
+        }
+      ]
+    },
+    "final": {
+      "code_pass": true,
+      "judge_pass": true,
+      "answer_correctness": 1,
+      "groundedness": 1.0,
+      "claims": 18,
+      "unsupported_claims": 0
+    },
+    "status": "passed",
+    "grounding_version": 8
+  },
+  "review_variant": "v8"
+}
