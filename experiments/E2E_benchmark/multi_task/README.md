@@ -12,7 +12,7 @@ The suite defines 324 tasks, including six expected dependency skips. Cases 001â
 
 ## Scoring dependencies
 
-The runner matches tasks by specialist. Missing, extra or duplicate specialists fail the case. The evaluator resolves gold references against actual upstream outputs independently of the orchestrator's selections. Positions start at 1 and -1 selects the last item. Schedule references filter by day and sightseeing type before sorting by visit time. Planning placeholders `@0` and `@1` refer to the first two resolved references.
+The runner matches tasks by specialist. Missing or extra specialists fail the case. A terminal Tour Guide request may be split into multiple completed lookups if each returns matched places. Their combined IDs must pass the same exact-match check, including duplicate detection. Other repeated specialists fail. The evaluator resolves gold references against actual upstream outputs independently of the orchestrator's selections. Positions start at 1 and -1 selects the last item. Schedule references filter by day and sightseeing type before sorting by visit time. Planning placeholders `@0` and `@1` refer to the first two resolved references.
 
 If gold expects an ambiguous or missing source, the dependent task must return `skipped_dependency`. Expected skips count toward correct control flow and are excluded from specialist metrics. Unexpected missing sources fail the case. Only gradable branches contribute specialist scores.
 

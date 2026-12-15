@@ -45,4 +45,12 @@ The catalog covers Ho Chi Minh City. Prices, opening hours and travel times are 
 
 ## Evaluation
 
-The [benchmark guide](experiments/README.md) covers question difficulty, scoring, saved outputs and offline verification. The current reports include **116 of 120** passing single-agent cases and **103 of 114** passing multi-task cases. The latter run has 16 cases remaining. Both figures use programmatic checks. Answer quality is reported separately.
+The backend passed **276 of 300 cases (92%)** across 405 user messages in a project-built Vietnamese benchmark. Each conversation counts once and passes only if every turn passes the programmatic checks.
+
+| Suite | Cases passed | Pass rate |
+| --- | ---: | ---: |
+| [Single agent](experiments/E2E_benchmark/single_agent/result/summary.json) | 116/120 | 96.67% |
+| [Multi-task](experiments/E2E_benchmark/multi_task/README.md) | 114/130 | 87.69% |
+| [Multi-turn](experiments/E2E_benchmark/multi_turn/README.md) | 46/50 | 92.00% |
+
+The [evaluation guide](experiments/README.md) explains the scoring rules, revisions after review and separate LLM assessments of answer quality. The benchmark exercises the backend directly and excludes the Android UI.

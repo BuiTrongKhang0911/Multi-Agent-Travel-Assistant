@@ -145,7 +145,7 @@ class Pipeline:
                 typesense_search.rebuild(self.repo)
                 save_report(marker, dict(read(marker), indexed=True))
 
-    async def __call__(self, case, now):
+    async def __call__(self, case, now, *, memory=None):
         cid = case['case_id']
         folder = self.cache / cid
         if execution.reusable_case(folder):
@@ -155,6 +155,8 @@ class Pipeline:
         args = execution.parser().parse_args(['--query', case['query'], '--mongo', '--quiet',
                                               '--gemini-agent-keys', '--out', str(self.cache)])
         request = dict(case_id=cid, query=case['query'], context={'current_time': now})
+        if memory is not None:
+            request['memory'] = memory
         errors = []
         def observe(stage, data):
             if stage.endswith('.error') or stage in ('case.failed', 'planning.summary', 'task.finished'):

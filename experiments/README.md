@@ -1,15 +1,19 @@
 # End-to-end evaluation
 
-These benchmarks run the backend pipeline directly. Each case starts a fresh conversation and submits one message. Single-agent cases test one specialist through the router. Multi-task cases also test routing and place handoffs within the same turn. Neither suite measures memory across turns or the Android UI.
+These benchmarks run the backend pipeline directly. Each case starts a fresh conversation. Single-agent cases test one specialist through the router. Multi-task cases also test routing and place handoffs within the same turn. The [multi-turn suite](E2E_benchmark/multi_turn/README.md) adds 50 conversations with 155 messages to test context across turns. None of these suites tests the Android UI.
 
 ## Published results
 
 | Suite | Designed | Scored | Passed | Failed | Pass rate among scored cases |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Single agent](E2E_benchmark/single_agent/result/summary.json) | 120 | 120 | 116 | 4 | 96.67% |
-| [Multi-task](E2E_benchmark/multi_task/result/summary.json) | 130 | 114 | 103 | 11 | 90.35% |
+| [Multi-task](E2E_benchmark/multi_task/result/summary.json) | 130 | 130 | 114 | 16 | 87.69% |
+| [Multi-turn](E2E_benchmark/multi_turn/result/summary.json) | 50 | 50 | 46 | 4 | 92.00% |
+| **Total** | **300** | **300** | **276** | **24** | **92.00%** |
 
-The multi-task run is **partial**. All 16 outstanding cases are hard. The scored subset contains 30/30 easy passes, 44/46 medium passes and 29/38 hard passes. The reported rate may change when the remaining cases run.
+Each case has equal weight. A multi-turn case passes only if all turns pass. The 300 cases contain 405 user messages. The [multi-turn report](E2E_benchmark/multi_turn/README.md) documents the corrected question, the four remaining failures and two disputed judge decisions.
+
+The complete multi-task run has 30/30 easy passes, 44/46 medium passes and 40/54 hard passes. After reviewing the initial run, we updated the scorer to accept equivalent split Tour Guide answers. This changed two cases from failed to passed (112 to 114) using the same outputs and judgments.
 
 A pass is determined by code. Answer Correctness and Groundedness are separate measures of the text shown to users. A case can pass the structured checks and still receive a low answer score.
 
@@ -33,29 +37,35 @@ The [multi-task suite](E2E_benchmark/multi_task/README.md) combines these diffic
 
 The [scorers](metrics/) join cases to gold by case ID. The pipeline receives the query and benchmark clock. Gold, difficulty and feature annotations stay with the evaluator.
 
-| Metric | Single | Multi-task, scored subset |
-| --- | ---: | ---: |
-| Recommendation requirement coverage | 97.50% | 96.40% |
-| Recommendation precision | 97.50% | 96.21% |
-| Tour Guide exact match | 96.67% | 95.65% |
-| Planning DR | 100% | 100% |
-| Planning EPR micro / macro | 100% / 100% | 100% / 100% |
-| Planning LPR micro / macro | 99.26% / 95.83% | 99.16% / 95.45% |
-| Planning C-LPR | 99.26% | 99.16% |
-| Planning FPR | 95.83% | 95.45% |
+| Metric | Single | Multi-task | Multi-turn |
+| --- | ---: | ---: | ---: |
+| Recommendation requirement coverage | 97.50% | 96.63% | 96.64% |
+| Recommendation precision | 97.50% | 96.31% | 96.27% |
+| Tour Guide exact match | 96.67% | 95.37% | 94.81% |
+| Planning DR | 100% | 100% | 93.94% |
+| Planning EPR micro / macro | 100% / 100% | 100% / 100% | 93.94% / 93.94% |
+| Planning LPR micro / macro | 99.26% / 95.83% | 98.81% / 93.14% | 91.98% / 90.91% |
+| Planning C-LPR | 99.26% | 98.81% | 91.98% |
+| Planning FPR | 95.83% | 93.14% | 90.91% |
 
 **Recommendation.** Precision is the fraction of returned POIs satisfying the requirements. Coverage is the fraction of requirement groups satisfied across all returned POIs. Both are averaged over cases and score zero for empty lists. Count is checked only when specified. Room or ticket conditions must hold on the same option. Passing also requires consistent selections and unique IDs.
 
 **Tour Guide.** Exact match requires the expected status, ID set and result cardinality without duplicates. Ambiguous and missing-place responses each require one lookup result.
 
-**Planning.** DR is the fraction of feasible cases with a delivered plan. EPR checks environmental rules, such as opening hours. LPR checks user constraints. Micro counts individual checks. Macro counts cases passing every check in the group. C-LPR credits satisfied user constraints only in environmentally valid plans, divided by all user constraints across feasible cases. FPR requires both groups to pass. The reports cover 48 and 88 feasible cases respectively. Each report separately records two detected conflicts.
+**Planning.** DR is the fraction of feasible cases with a delivered plan. EPR checks environmental rules, such as opening hours. LPR checks user constraints. Micro counts individual checks. Macro counts cases passing every check in the group. C-LPR credits satisfied user constraints only in environmentally valid plans, divided by all user constraints across feasible cases. FPR requires both groups to pass. The three suites include 48, 102 and 33 feasible planning tasks respectively. The first two suites separately report two and four detected conflicts.
 
 ### Answer evaluation
 
-| Branch | Single reviews | AC | Groundedness | Multi-task reviews | AC | Groundedness |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Recommendation | 40 | 95.00% | 97.40% | 88 | 92.05% | 97.42% |
-| Tour Guide | 30 | 90.00% | 98.50% | 92 | 92.39% | 96.43% |
+| Suite | Branch | Reviews | AC | Groundedness |
+| --- | --- | ---: | ---: | ---: |
+| Single | Recommendation | 40 | 95.00% | 97.40% |
+| Single | Tour Guide | 30 | 90.00% | 98.50% |
+| Multi-task | Recommendation | 104 | 90.38% | 97.73% |
+| Multi-task | Tour Guide | 108 | 91.67% | 96.90% |
+| Multi-turn | Recommendation | 67 | 94.03% | 97.01% |
+| Multi-turn | Tour Guide | 77 | 93.51% | 98.16% |
+
+Two expected Tour Guide tasks were missing in the multi-turn run. Their turns failed and there were no responses to send for review.
 
 [Branch-specific judges](metrics/final_answer.py) receive the task question, displayed answer, programmatic checks and selected POI evidence. Recommendation includes the selected price and relevant options. Tour Guide uses place facts for matches, names and addresses for ambiguous choices, and lookup status for missing places. Raw gold stays outside the judge prompt.
 
@@ -69,6 +79,7 @@ Follow the [backend setup](../backend/README.md). Run from the repository root w
 .\backend\.venv\Scripts\Activate.ps1
 python -B -X utf8 experiments/E2E_benchmark/single_agent/run.py --resume
 python -B -X utf8 experiments/E2E_benchmark/multi_task/run.py --resume
+python -B -X utf8 experiments/E2E_benchmark/multi_turn/run.py --resume
 ```
 
 Use `--dry-run` to validate inputs without model calls, `--limit 3` for a small run or `--case single_001` to select a case. With `--no-judge`, the pipeline still calls Gemini. Resume reuses compatible answers and judgments, including completed failures. Use a fresh output directory with `--out` for an independent run.

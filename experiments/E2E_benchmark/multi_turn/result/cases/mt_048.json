@@ -1,0 +1,1349 @@
+{
+  "case": {
+    "case_id": "mt_048",
+    "difficulty": "hard",
+    "pattern": "cross",
+    "turns": [
+      "Kể cho mình về kiến trúc Nhà hát Thành phố Hồ Chí Minh. Quanh nhà hát trong 4 km tìm hai quán cà phê mở sáng thứ Sáu giá tối đa 125 nghìn mỗi món. Sắp lịch TP.HCM 2 ngày từ thứ Sáu cho hai người lớn, ghé nhà hát này cùng Bưu điện Trung tâm và Dinh Độc Lập, tránh đi chùa. Chọn khách sạn ba sao giá phòng tối đa 2,5 triệu một đêm và giới hạn mỗi chặng một tiếng.",
+      "Riêng phần cà phê, giảm khoảng cách từ nhà hát còn 2 km và lấy ba quán.",
+      "Trong danh sách ba quán mới, quán ở giữa ở địa chỉ nào?",
+      "Quay lại lịch, đổi Bưu điện sang Chợ Bến Thành, vẫn ghé nhà hát và Dinh.",
+      "Nói rõ hơn về điểm tham quan cuối ngày đầu của lịch vừa đổi."
+    ]
+  },
+  "outputs": [
+    {
+      "query": "Kể cho mình về kiến trúc Nhà hát Thành phố Hồ Chí Minh. Quanh nhà hát trong 4 km tìm hai quán cà phê mở sáng thứ Sáu giá tối đa 125 nghìn mỗi món. Sắp lịch TP.HCM 2 ngày từ thứ Sáu cho hai người lớn, ghé nhà hát này cùng Bưu điện Trung tâm và Dinh Độc Lập, tránh đi chùa. Chọn khách sạn ba sao giá phòng tối đa 2,5 triệu một đêm và giới hạn mỗi chặng một tiếng.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "request": "Quanh nhà hát trong 4 km tìm hai quán cà phê mở sáng thứ Sáu giá tối đa 125 nghìn mỗi món.",
+            "id": "task_1",
+            "depends_on": []
+          },
+          {
+            "agent": "tour_guide",
+            "request": "Kể cho mình về kiến trúc Nhà hát Thành phố Hồ Chí Minh.",
+            "id": "task_2",
+            "depends_on": []
+          },
+          {
+            "agent": "planning",
+            "request": "Sắp lịch TP.HCM 2 ngày từ thứ Sáu cho hai người lớn, ghé nhà hát này cùng Bưu điện Trung tâm và Dinh Độc Lập, tránh đi chùa. Chọn khách sạn ba sao giá phòng tối đa 2,5 triệu một đêm và giới hạn mỗi chặng một tiếng.",
+            "id": "task_3",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "recommendation",
+          "request": "Quanh nhà hát trong 4 km tìm hai quán cà phê mở sáng thứ Sáu giá tối đa 125 nghìn mỗi món.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "search_plan": {
+              "searches": [
+                {
+                  "target": "meal",
+                  "requested_count": 2,
+                  "count_explicit": true,
+                  "filter": {
+                    "tags": [
+                      "quan_ca_phe"
+                    ],
+                    "exclude_tags": [],
+                    "new_tags": [],
+                    "match": "all"
+                  },
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "nhà hát",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 4000,
+                    "anchor_ref": null
+                  },
+                  "text_query": null,
+                  "time": {
+                    "mode": "day_period",
+                    "day_of_week": "friday",
+                    "period": "morning",
+                    "start_time": null,
+                    "end_time": null
+                  },
+                  "cost": {
+                    "exact_amount": null,
+                    "min_amount": null,
+                    "max_amount": 125000.0,
+                    "currency_code": "VND"
+                  },
+                  "hotel_star": null,
+                  "room_capacity_min": null,
+                  "time_ref": null,
+                  "exclude_refs": []
+                }
+              ],
+              "clarification": null
+            },
+            "search_results": [
+              {
+                "target": "meal",
+                "requested_count": 2,
+                "count_explicit": true,
+                "status": "needs_clarification",
+                "geography": {
+                  "status": "needs_clarification",
+                  "reason": "ambiguous",
+                  "query": "nhà hát",
+                  "choices": [
+                    {
+                      "_id": "4cd9efab34bb8cfa3c7abbbf",
+                      "name": "Nhà hát Hòa Bình",
+                      "address": "240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam"
+                    },
+                    {
+                      "_id": "5447fa544792d93be7a5f1d1",
+                      "name": "Nhà hát Thành phố Hồ Chí Minh",
+                      "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                    }
+                  ]
+                },
+                "candidate_count": 0,
+                "pois": [],
+                "limitations": [
+                  "Bạn muốn chọn địa điểm nào dưới đây cho “nhà hát”?\n\n- **Nhà hát Hòa Bình** — 240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam\n- **Nhà hát Thành phố Hồ Chí Minh** — 7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                ],
+                "filter": {}
+              }
+            ],
+            "pois": [],
+            "answer": "## Ăn uống\n\nBạn muốn chọn địa điểm nào dưới đây cho “nhà hát”?\n\n- **Nhà hát Hòa Bình** — 240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam\n- **Nhà hát Thành phố Hồ Chí Minh** — 7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+          }
+        },
+        {
+          "agent": "tour_guide",
+          "request": "Kể cho mình về kiến trúc Nhà hát Thành phố Hồ Chí Minh.",
+          "id": "task_2",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Nhà hát Thành phố Hồ Chí Minh",
+                "status": "matched",
+                "reason": "Ứng viên p1_1 có tên trùng khớp hoàn toàn với Nhà hát Thành phố Hồ Chí Minh, trong khi p1_2 là Nhà hát Hòa Bình.",
+                "matches": [
+                  {
+                    "poi_id": "5447fa544792d93be7a5f1d1",
+                    "name": "Nhà hát Thành phố Hồ Chí Minh",
+                    "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Nhà hát Thành phố Hồ Chí Minh, còn được gọi là Nhà hát Lớn Sài Gòn, là một dấu mốc tiêu biểu của kiến trúc nhà hát thời Pháp. Công trình nổi bật với mặt tiền được trang trí công phu bằng các phù điêu, tượng, cột và cửa vòm. Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm thành phố. Những đợt trùng tu, trong đó có đợt năm 1998, đã góp phần quan trọng trong việc khôi phục diện mạo kiến trúc này."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "5447fa544792d93be7a5f1d1",
+                "canonical_name": "Nhà hát Thành phố Hồ Chí Minh",
+                "category": "historic_opera_house",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Nhà hát Thành phố Hồ Chí Minh, còn gọi là Nhà hát Lớn Sài Gòn, tọa lạc tại Công trường Lam Sơn và được khánh thành ngày 1/1/1900. Công trình là một dấu mốc của kiến trúc nhà hát thời Pháp, với mặt tiền trang trí phù điêu, tượng, cột và cửa vòm. Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm.\n\nTrong thế kỷ XX, nhà hát từng thay đổi công năng và có giai đoạn được sử dụng làm trụ sở cơ quan lập pháp. Sau năm 1975, công trình trở lại phục vụ hoạt động nghệ thuật. Những đợt trùng tu, trong đó có đợt năm 1998, góp phần khôi phục diện mạo kiến trúc, cho thấy quá trình bảo tồn một sân khấu lịch sử giữa đô thị hiện đại.\n\nNgày nay, nơi đây tổ chức hòa nhạc, giao hưởng, opera, ballet và các chương trình sân khấu theo lịch của những đơn vị biểu diễn. Giá trị trải nghiệm gồm quan sát kiến trúc bên ngoài và thưởng thức nghệ thuật trong khán phòng. Việc vào bên trong phụ thuộc vé hoặc chương trình tham quan được tổ chức, không có một mức vé chung cho mọi sự kiện. Số điện thoại phòng vé HBSO phục vụ chương trình của đơn vị này, không đại diện cho tất cả sự kiện tại nhà hát.",
+                "phone": "02838237295",
+                "links": [
+                  {
+                    "url": "https://www.qdnd.vn/trang-thanh-pho-ho-chi-minh/nha-hat-tp-ho-chi-minh-462764",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/node/470",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Opera_House",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=6193911520574615099&hl=vi",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.hbso.org.vn/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.hbso.org.vn/dat-ve.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://hbso.org.vn/chuong-trinh/dem-nhac-debussy-ravel-973.html",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.776612799999999,
+                "longitude": 106.7031715,
+                "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "architecture_sightseeing",
+                  "historical_learning",
+                  "scheduled_classical_concert_attendance",
+                  "scheduled_opera_attendance",
+                  "scheduled_ballet_attendance"
+                ],
+                "facilities": [
+                  "auditorium",
+                  "stage",
+                  "ticket_office"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "09:00",
+                      "closes_at": "16:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "09:00",
+                      "closes_at": "16:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "09:00",
+                      "closes_at": "16:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "09:00",
+                      "closes_at": "16:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "09:00",
+                      "closes_at": "16:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "09:00",
+                      "closes_at": "12:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "09:00",
+                      "closes_at": "12:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": "https://www.vietnamairlines.com/jp/ja/plan-book/travel/travel-guide/saigon-opera-house-ho-chi-minh-city",
+                  "retrieved_at": "2026-11-25",
+                  "notes": "Giờ mở cửa tham quan theo hướng dẫn Vietnam Airlines; nguồn ghi cuối tuần 9:00-12:00 (diễn giải là trưa). Suất diễn buổi tối theo lịch."
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "0 VND chỉ cho ngắm kiến trúc, chụp ảnh từ không gian công cộng bên ngoài; không phải vé vào khán phòng hoặc vé xem biểu diễn.",
+                    "currency_code": "VND",
+                    "amount": 0,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true,
+                    "variant": "ngoai_canh"
+                  },
+                  {
+                    "type": "performance",
+                    "description": "Giá lịch sử của riêng Đêm nhạc Debussy & Ravel, 20:00 ngày 19/04/2026 tại Nhà hát Thành phố, theo HBSO: 550.000–1.000.000 VND/vé thường tùy hạng ghế. Sự kiện đã qua; chỉ làm tham khảo, không phải giá vé hiện hành hoặc giá chung của nhà hát.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 550000,
+                      "max_amount": 1000000
+                    },
+                    "unit": "person",
+                    "variant": "su_kien"
+                  },
+                  {
+                    "type": "performance",
+                    "description": "Vé HSSV của riêng Đêm nhạc Debussy & Ravel ngày 19/04/2026, theo HBSO: 200.000 VND/vé. Chỉ áp dụng đối tượng HSSV của sự kiện đã qua; không dùng thay vé người lớn hay giá vé hiện hành.",
+                    "currency_code": "VND",
+                    "amount": 200000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "su_kien",
+                    "audience": "student"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.6,
+                    "scale": 5,
+                    "review_count": 18148,
+                    "source_url": "https://www.google.com/maps?cid=6193911520574615099&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 60,
+                  "max_minutes": 120,
+                  "basis": "project_category_default_v1",
+                  "scope": null,
+                  "source_urls": [],
+                  "reviewed_at": "2026-11-25",
+                  "reviewed_by": "rule"
+                },
+                "labels": [
+                  {
+                    "tag": "bieu_dien_nghe_thuat",
+                    "relation": "D",
+                    "evidence": "Ngày nay, nơi đây tổ chức hòa nhạc, giao hưởng, opera, ballet",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "thưởng thức nghệ thuật trong khán phòng",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "kien_truc_co",
+                    "relation": "S",
+                    "evidence": "dấu mốc của kiến trúc nhà hát thời Pháp",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Dấu mốc kiến trúc nhà hát thời Pháp tại Công trường Lam Sơn và trục Đồng Khởi.",
+                    "source": "description_rule"
+                  }
+                ]
+              }
+            ],
+            "answer": "## Nhà hát Thành phố Hồ Chí Minh\n\n**Địa chỉ** 7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\nNhà hát Thành phố Hồ Chí Minh, còn được gọi là Nhà hát Lớn Sài Gòn, là một dấu mốc tiêu biểu của kiến trúc nhà hát thời Pháp. Công trình nổi bật với mặt tiền được trang trí công phu bằng các phù điêu, tượng, cột và cửa vòm. Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm thành phố. Những đợt trùng tu, trong đó có đợt năm 1998, đã góp phần quan trọng trong việc khôi phục diện mạo kiến trúc này.",
+            "targets": [
+              {
+                "name": "Nhà hát Thành phố Hồ Chí Minh",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": "Thành phố Hồ Chí Minh"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "planning",
+          "request": "Sắp lịch TP.HCM 2 ngày từ thứ Sáu cho hai người lớn, ghé nhà hát này cùng Bưu điện Trung tâm và Dinh Độc Lập, tránh đi chùa. Chọn khách sạn ba sao giá phòng tối đa 2,5 triệu một đêm và giới hạn mỗi chặng một tiếng.",
+          "id": "task_3",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "answer": "Mình chưa tìm thấy địa điểm khớp với “nhà hát này”.",
+            "planning_status": "asked_user",
+            "session": {
+              "spec": {
+                "core": {
+                  "city": "TP.HCM",
+                  "days": 2,
+                  "start_weekday": "friday",
+                  "start_date": null,
+                  "party": {
+                    "adults": 2,
+                    "children": [],
+                    "seniors": 0,
+                    "students": 0
+                  },
+                  "arrival_time": null,
+                  "departure_time": null,
+                  "day_start": null,
+                  "day_end": null,
+                  "pace": "normal"
+                },
+                "requirements": [
+                  {
+                    "id": "r1",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_1"
+                    },
+                    "source_text": "ghé nhà hát này"
+                  },
+                  {
+                    "id": "r2",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_2"
+                    },
+                    "source_text": "cùng Bưu điện Trung tâm"
+                  },
+                  {
+                    "id": "r3",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_3"
+                    },
+                    "source_text": "Dinh Độc Lập"
+                  },
+                  {
+                    "id": "r4",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "avoid",
+                    "params": {
+                      "target": "sight",
+                      "filter": {
+                        "tags": [
+                          "chua"
+                        ]
+                      },
+                      "scope": null
+                    },
+                    "source_text": "tránh đi chùa"
+                  },
+                  {
+                    "id": "r5",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "hotel_star",
+                    "params": {
+                      "min": 3,
+                      "max": 3
+                    },
+                    "source_text": "Chọn khách sạn ba sao"
+                  },
+                  {
+                    "id": "r6",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "price_cap",
+                    "params": {
+                      "target": "hotel",
+                      "unit": "night_room",
+                      "amount": 2500000
+                    },
+                    "source_text": "giá phòng tối đa 2,5 triệu một đêm"
+                  },
+                  {
+                    "id": "r7",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "travel_limit",
+                    "params": {
+                      "per_leg_minutes": 60,
+                      "per_day_minutes": null
+                    },
+                    "source_text": "giới hạn mỗi chặng một tiếng"
+                  }
+                ],
+                "unsupported": [],
+                "ambiguities": [],
+                "ignored": [],
+                "missing": [],
+                "core_source_texts": [
+                  "Sắp lịch TP.HCM 2 ngày từ thứ Sáu",
+                  "cho hai người lớn"
+                ],
+                "removed": [],
+                "named_places": {
+                  "place_1": {
+                    "name": "nhà hát này",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  },
+                  "place_2": {
+                    "name": "Bưu điện Trung tâm",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  },
+                  "place_3": {
+                    "name": "Dinh Độc Lập",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  }
+                }
+              },
+              "unresolved": [
+                {
+                  "key": "place_1",
+                  "name": "nhà hát này",
+                  "reason": "not_found",
+                  "matches": []
+                }
+              ],
+              "bindings": {
+                "place_2": "7eca9635583347659215fa41",
+                "place_3": "4b653c9af964a52015ea2ae3"
+              },
+              "declarations": {
+                "place_1": {
+                  "name": "nhà hát này",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "place_2": {
+                  "name": "Bưu điện Trung tâm",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "place_3": {
+                  "name": "Dinh Độc Lập",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                }
+              },
+              "asked": true
+            }
+          }
+        }
+      ],
+      "judgments": {
+        "recommendation": {
+          "answer_correct": false,
+          "reason": "Ứng viên không trả lời đúng yêu cầu tìm quán cà phê mà thay vào đó lại đưa ra danh sách các nhà hát.",
+          "claims": [
+            {
+              "quote": "Nhà hát Hòa Bình",
+              "supported": false,
+              "evidence_id": null
+            },
+            {
+              "quote": "Nhà hát Thành phố Hồ Chí Minh",
+              "supported": false,
+              "evidence_id": null
+            }
+          ],
+          "review_id": "dd01a5e9ad7fd6d026be2926419c303d2d72e0ec45b95a65a9b99afb80d9614c"
+        },
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời hoàn toàn chính xác, cung cấp thông tin mô tả và địa chỉ đúng với dữ liệu gốc của Nhà hát Thành phố Hồ Chí Minh.",
+          "claims": [
+            {
+              "quote": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "5447fa544792d93be7a5f1d1"
+            },
+            {
+              "quote": "Nhà hát Thành phố Hồ Chí Minh, còn được gọi là Nhà hát Lớn Sài Gòn, là một dấu mốc tiêu biểu của kiến trúc nhà hát thời Pháp.",
+              "supported": true,
+              "evidence_id": "5447fa544792d93be7a5f1d1"
+            },
+            {
+              "quote": "Công trình nổi bật với mặt tiền được trang trí công phu bằng các phù điêu, tượng, cột và cửa vòm.",
+              "supported": true,
+              "evidence_id": "5447fa544792d93be7a5f1d1"
+            },
+            {
+              "quote": "Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm thành phố.",
+              "supported": true,
+              "evidence_id": "5447fa544792d93be7a5f1d1"
+            },
+            {
+              "quote": "Những đợt trùng tu, trong đó có đợt năm 1998, đã góp phần quan trọng trong việc khôi phục diện mạo kiến trúc này.",
+              "supported": true,
+              "evidence_id": "5447fa544792d93be7a5f1d1"
+            }
+          ],
+          "review_id": "d3df3f24656f2ab356329b97d746ee410ec8fdd98a2f0dabb3772d8c61313670"
+        }
+      }
+    },
+    {
+      "query": "Riêng phần cà phê, giảm khoảng cách từ nhà hát còn 2 km và lấy ba quán.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "request": "Riêng phần cà phê, giảm khoảng cách từ nhà hát còn 2 km và lấy ba quán.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "recommendation",
+          "request": "Riêng phần cà phê, giảm khoảng cách từ nhà hát còn 2 km và lấy ba quán.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "search_plan": {
+              "searches": [
+                {
+                  "target": "meal",
+                  "requested_count": 3,
+                  "count_explicit": true,
+                  "filter": {
+                    "tags": [
+                      "quan_ca_phe"
+                    ],
+                    "exclude_tags": [],
+                    "new_tags": [],
+                    "match": "all"
+                  },
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "nhà hát",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 2000,
+                    "anchor_ref": null
+                  },
+                  "text_query": null,
+                  "time": {
+                    "mode": "day_period",
+                    "day_of_week": "friday",
+                    "period": "morning",
+                    "start_time": null,
+                    "end_time": null
+                  },
+                  "cost": {
+                    "exact_amount": null,
+                    "min_amount": null,
+                    "max_amount": 125000.0,
+                    "currency_code": "VND"
+                  },
+                  "hotel_star": null,
+                  "room_capacity_min": null,
+                  "time_ref": null,
+                  "exclude_refs": []
+                }
+              ],
+              "clarification": null
+            },
+            "search_results": [
+              {
+                "target": "meal",
+                "requested_count": 3,
+                "count_explicit": true,
+                "status": "needs_clarification",
+                "geography": {
+                  "status": "needs_clarification",
+                  "reason": "ambiguous",
+                  "query": "nhà hát",
+                  "choices": [
+                    {
+                      "_id": "4cd9efab34bb8cfa3c7abbbf",
+                      "name": "Nhà hát Hòa Bình",
+                      "address": "240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam"
+                    },
+                    {
+                      "_id": "5447fa544792d93be7a5f1d1",
+                      "name": "Nhà hát Thành phố Hồ Chí Minh",
+                      "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                    }
+                  ]
+                },
+                "candidate_count": 0,
+                "pois": [],
+                "limitations": [
+                  "Bạn muốn chọn địa điểm nào dưới đây cho “nhà hát”?\n\n- **Nhà hát Hòa Bình** — 240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam\n- **Nhà hát Thành phố Hồ Chí Minh** — 7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                ],
+                "filter": {}
+              }
+            ],
+            "pois": [],
+            "answer": "## Ăn uống\n\nBạn muốn chọn địa điểm nào dưới đây cho “nhà hát”?\n\n- **Nhà hát Hòa Bình** — 240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam\n- **Nhà hát Thành phố Hồ Chí Minh** — 7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+          }
+        }
+      ],
+      "judgments": {
+        "recommendation": {
+          "answer_correct": false,
+          "reason": "final_answer không cung cấp 3 quán cà phê theo yêu cầu của truy vấn mà lại đưa ra danh sách các nhà hát (Nhà hát Hòa Bình và Nhà hát Thành phố Hồ Chí Minh).",
+          "claims": [
+            {
+              "quote": "Nhà hát Hòa Bình",
+              "supported": false,
+              "evidence_id": null
+            },
+            {
+              "quote": "240 Đường 3 Tháng 2, Phường Hòa Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": false,
+              "evidence_id": null
+            },
+            {
+              "quote": "Nhà hát Thành phố Hồ Chí Minh",
+              "supported": false,
+              "evidence_id": null
+            },
+            {
+              "quote": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": false,
+              "evidence_id": null
+            }
+          ],
+          "review_id": "973fcc71dd5c73c663436e3b833bffcb5c03b35e31d4dd3bebcbeb2553397b6d"
+        }
+      }
+    },
+    {
+      "query": "Trong danh sách ba quán mới, quán ở giữa ở địa chỉ nào?",
+      "routing": {
+        "status": "clarification_required",
+        "tasks": [],
+        "message": "Bạn muốn tiếp tục yêu cầu nào, hay bắt đầu một yêu cầu mới?"
+      },
+      "task_results": [],
+      "judgments": {}
+    },
+    {
+      "query": "Quay lại lịch, đổi Bưu điện sang Chợ Bến Thành, vẫn ghé nhà hát và Dinh.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "planning",
+            "request": "Quay lại lịch, đổi Bưu điện sang Chợ Bến Thành, vẫn ghé nhà hát và Dinh.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "planning",
+          "request": "Quay lại lịch, đổi Bưu điện sang Chợ Bến Thành, vẫn ghé nhà hát và Dinh.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "answer": "Mình chưa tìm thấy địa điểm khớp với “nhà hát này”.",
+            "planning_status": "asked_user",
+            "session": {
+              "spec": {
+                "core": {
+                  "city": "TP.HCM",
+                  "days": 2,
+                  "start_weekday": "friday",
+                  "start_date": null,
+                  "party": {
+                    "adults": 2,
+                    "children": [],
+                    "seniors": 0,
+                    "students": 0
+                  },
+                  "arrival_time": null,
+                  "departure_time": null,
+                  "day_start": null,
+                  "day_end": null,
+                  "pace": "normal"
+                },
+                "requirements": [
+                  {
+                    "id": "r1",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_1"
+                    },
+                    "source_text": "ghé nhà hát này"
+                  },
+                  {
+                    "id": "r3",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_3"
+                    },
+                    "source_text": "Dinh Độc Lập"
+                  },
+                  {
+                    "id": "r4",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "avoid",
+                    "params": {
+                      "target": "sight",
+                      "filter": {
+                        "tags": [
+                          "chua"
+                        ]
+                      },
+                      "scope": null
+                    },
+                    "source_text": "tránh đi chùa"
+                  },
+                  {
+                    "id": "r5",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "hotel_star",
+                    "params": {
+                      "min": 3,
+                      "max": 3
+                    },
+                    "source_text": "Chọn khách sạn ba sao"
+                  },
+                  {
+                    "id": "r6",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "price_cap",
+                    "params": {
+                      "target": "hotel",
+                      "unit": "night_room",
+                      "amount": 2500000
+                    },
+                    "source_text": "giá phòng tối đa 2,5 triệu một đêm"
+                  },
+                  {
+                    "id": "r7",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "travel_limit",
+                    "params": {
+                      "per_leg_minutes": 60,
+                      "per_day_minutes": null
+                    },
+                    "source_text": "giới hạn mỗi chặng một tiếng"
+                  },
+                  {
+                    "id": "r8",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_4"
+                    },
+                    "source_text": "đổi Bưu điện sang Chợ Bến Thành"
+                  }
+                ],
+                "unsupported": [],
+                "ambiguities": [],
+                "ignored": [
+                  {
+                    "source_text": "Quay lại lịch",
+                    "reason": "context"
+                  },
+                  {
+                    "source_text": "vẫn ghé nhà hát và Dinh",
+                    "reason": "duplicate"
+                  }
+                ],
+                "missing": [],
+                "core_source_texts": [
+                  "Sắp lịch TP.HCM 2 ngày từ thứ Sáu",
+                  "cho hai người lớn"
+                ],
+                "removed": [
+                  {
+                    "id": "r2",
+                    "because": "đổi Bưu điện sang Chợ Bến Thành"
+                  }
+                ],
+                "named_places": {
+                  "place_1": {
+                    "name": "nhà hát này",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  },
+                  "place_3": {
+                    "name": "Dinh Độc Lập",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  },
+                  "place_4": {
+                    "name": "Chợ Bến Thành",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  }
+                }
+              },
+              "bindings": {
+                "place_3": "4b653c9af964a52015ea2ae3",
+                "place_4": "4bb0afc2f964a520e6543ce3"
+              },
+              "declarations": {
+                "place_1": {
+                  "name": "nhà hát này",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "place_3": {
+                  "name": "Dinh Độc Lập",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                },
+                "place_4": {
+                  "name": "Chợ Bến Thành",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                }
+              },
+              "unresolved": [
+                {
+                  "key": "place_1",
+                  "name": "nhà hát này",
+                  "reason": "not_found",
+                  "matches": []
+                }
+              ],
+              "asked": true
+            }
+          }
+        }
+      ],
+      "judgments": {}
+    },
+    {
+      "query": "Nói rõ hơn về điểm tham quan cuối ngày đầu của lịch vừa đổi.",
+      "routing": {
+        "status": "clarification_required",
+        "tasks": [],
+        "message": "Bạn muốn tiếp tục yêu cầu nào, hay bắt đầu một yêu cầu mới?"
+      },
+      "task_results": [],
+      "judgments": {}
+    }
+  ],
+  "score": {
+    "case_id": "mt_048",
+    "difficulty": "hard",
+    "pattern": "cross",
+    "status": "failed",
+    "turns": [
+      {
+        "case_id": "mt_048_01",
+        "difficulty": "hard",
+        "pattern": "cross",
+        "task_set_ok": true,
+        "status": "failed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 5,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          },
+          {
+            "agent": "recommendation",
+            "status": "completed",
+            "code_pass": false,
+            "branch": {
+              "precision": 0.0,
+              "requirement_coverage": 0.0,
+              "fields": {
+                "target": false,
+                "labels": false,
+                "location": false,
+                "time": false,
+                "cost": false,
+                "requested_count": false
+              },
+              "passed": false,
+              "candidates": []
+            },
+            "final": {
+              "code_pass": false,
+              "judge_pass": false,
+              "answer_correctness": 0,
+              "groundedness": 0.0,
+              "claims": 2,
+              "unsupported_claims": 2
+            },
+            "resolved_ids": [
+              "5447fa544792d93be7a5f1d1"
+            ]
+          },
+          {
+            "agent": "planning",
+            "status": "completed",
+            "code_pass": false,
+            "branch": {
+              "delivered": false,
+              "environment": {
+                "trip_shape": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "poi_role": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "opening_hours": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "chronology": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "routing": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "meal_service": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "visit_duration": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "unique_pois": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "lodging": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "costs": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "tickets": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                }
+              },
+              "logical": {
+                "g1": {
+                  "status": "unverified",
+                  "source_text": "ghé @0"
+                },
+                "g2": {
+                  "status": "unverified",
+                  "source_text": "ghé Bưu điện Trung tâm Sài Gòn"
+                },
+                "g3": {
+                  "status": "unverified",
+                  "source_text": "ghé Dinh Độc Lập"
+                },
+                "g4": {
+                  "status": "unverified",
+                  "source_text": "mỗi chặng tối đa 60 phút"
+                },
+                "g5": {
+                  "status": "unverified",
+                  "source_text": "phòng tối đa 2500000 đồng/đêm"
+                },
+                "g6": {
+                  "status": "unverified",
+                  "source_text": "khách sạn đúng 3 sao"
+                },
+                "g7": {
+                  "status": "unverified",
+                  "source_text": "không ghé chùa"
+                }
+              },
+              "environment_ok": false,
+              "logical_ok": false,
+              "final_pass": false,
+              "passed": false
+            },
+            "final": {
+              "code_pass": false
+            },
+            "resolved_ids": [
+              "5447fa544792d93be7a5f1d1"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "mt_048_02",
+        "difficulty": "hard",
+        "pattern": "cross",
+        "task_set_ok": true,
+        "status": "failed",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "status": "completed",
+            "code_pass": false,
+            "branch": {
+              "precision": 0.0,
+              "requirement_coverage": 0.0,
+              "fields": {
+                "target": false,
+                "labels": false,
+                "location": false,
+                "time": false,
+                "cost": false,
+                "requested_count": false
+              },
+              "passed": false,
+              "candidates": []
+            },
+            "final": {
+              "code_pass": false,
+              "judge_pass": false,
+              "answer_correctness": 0,
+              "groundedness": 0.0,
+              "claims": 4,
+              "unsupported_claims": 4
+            },
+            "resolved_ids": [
+              "5447fa544792d93be7a5f1d1"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "mt_048_03",
+        "difficulty": "hard",
+        "pattern": "cross",
+        "task_set_ok": false,
+        "status": "failed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "missing",
+            "code_pass": false,
+            "error": "missing_upstream_poi"
+          }
+        ]
+      },
+      {
+        "case_id": "mt_048_04",
+        "difficulty": "hard",
+        "pattern": "cross",
+        "task_set_ok": true,
+        "status": "failed",
+        "tasks": [
+          {
+            "agent": "planning",
+            "status": "completed",
+            "code_pass": false,
+            "branch": {
+              "delivered": false,
+              "environment": {
+                "trip_shape": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "poi_role": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "opening_hours": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "chronology": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "routing": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "meal_service": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "visit_duration": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "unique_pois": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "lodging": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "costs": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                },
+                "tickets": {
+                  "status": "fail",
+                  "errors": [
+                    "không có lịch đúng định dạng"
+                  ]
+                }
+              },
+              "logical": {
+                "g1": {
+                  "status": "unverified",
+                  "source_text": "ghé Nhà hát Thành phố Hồ Chí Minh"
+                },
+                "g2": {
+                  "status": "unverified",
+                  "source_text": "ghé Chợ Bến Thành"
+                },
+                "g3": {
+                  "status": "unverified",
+                  "source_text": "ghé Dinh Độc Lập"
+                },
+                "g4": {
+                  "status": "unverified",
+                  "source_text": "mỗi chặng tối đa 60 phút"
+                },
+                "g5": {
+                  "status": "unverified",
+                  "source_text": "phòng tối đa 2500000 đồng/đêm"
+                },
+                "g6": {
+                  "status": "unverified",
+                  "source_text": "khách sạn đúng 3 sao"
+                },
+                "g7": {
+                  "status": "unverified",
+                  "source_text": "không ghé chùa"
+                }
+              },
+              "environment_ok": false,
+              "logical_ok": false,
+              "final_pass": false,
+              "passed": false
+            },
+            "final": {
+              "code_pass": false
+            },
+            "resolved_ids": []
+          }
+        ]
+      },
+      {
+        "case_id": "mt_048_05",
+        "difficulty": "hard",
+        "pattern": "cross",
+        "task_set_ok": false,
+        "status": "failed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "missing",
+            "code_pass": false,
+            "error": "missing_upstream_poi"
+          }
+        ]
+      }
+    ]
+  }
+}

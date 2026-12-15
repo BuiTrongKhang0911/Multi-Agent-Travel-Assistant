@@ -1,0 +1,2685 @@
+{
+  "case": {
+    "case_id": "mt_039",
+    "difficulty": "hard",
+    "pattern": "reference",
+    "turns": [
+      "Ba quán cà phê nào cách Nhà thờ Tân Định tối đa 5 km, giá dưới hoặc bằng 130 nghìn một món và mở sáng thứ Ba?",
+      "Cho mình địa chỉ quán thứ ba trong danh sách cà phê.",
+      "Tìm 2 quán cà phê quanh quán thứ nhất ban đầu, trong 4 km, mở sáng thứ Bảy, mỗi món tối đa 90 nghìn.",
+      "Quán cuối của lần tìm mới mở cửa những giờ nào?"
+    ]
+  },
+  "outputs": [
+    {
+      "query": "Ba quán cà phê nào cách Nhà thờ Tân Định tối đa 5 km, giá dưới hoặc bằng 130 nghìn một món và mở sáng thứ Ba?",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "request": "Ba quán cà phê nào cách Nhà thờ Tân Định tối đa 5 km, giá dưới hoặc bằng 130 nghìn một món và mở sáng thứ Ba?",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "recommendation",
+          "request": "Ba quán cà phê nào cách Nhà thờ Tân Định tối đa 5 km, giá dưới hoặc bằng 130 nghìn một món và mở sáng thứ Ba?",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "search_plan": {
+              "searches": [
+                {
+                  "target": "meal",
+                  "requested_count": 3,
+                  "count_explicit": true,
+                  "filter": {
+                    "tags": [
+                      "quan_ca_phe"
+                    ],
+                    "exclude_tags": [],
+                    "new_tags": [],
+                    "match": "all"
+                  },
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "Nhà thờ Tân Định",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 5000,
+                    "anchor_ref": null
+                  },
+                  "text_query": null,
+                  "time": {
+                    "mode": "day_period",
+                    "day_of_week": "tuesday",
+                    "period": "morning",
+                    "start_time": null,
+                    "end_time": null
+                  },
+                  "cost": {
+                    "exact_amount": null,
+                    "min_amount": null,
+                    "max_amount": 130000.0,
+                    "currency_code": "VND"
+                  },
+                  "hotel_star": null,
+                  "room_capacity_min": null,
+                  "time_ref": null,
+                  "exclude_refs": []
+                }
+              ],
+              "clarification": null
+            },
+            "search_results": [
+              {
+                "target": "meal",
+                "requested_count": 3,
+                "count_explicit": true,
+                "candidate_count": 23,
+                "selection_mode": "rating",
+                "status": "complete",
+                "filter": {
+                  "tags": [
+                    "quan_ca_phe"
+                  ],
+                  "exclude_tags": [],
+                  "match": "all"
+                },
+                "pois": [
+                  {
+                    "_id": "4d1e046d16cfb60c96854461",
+                    "canonical_name": "Cafe Sân Vườn Thủy Trúc",
+                    "category": "garden_cafe",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Mitsubishi Satsco từng chọn quán làm địa điểm tổ chức sự kiện lái thử xe trong tháng 3/2026.",
+                    "phone": "0838995737",
+                    "links": [
+                      {
+                        "url": "https://thodia.vn/cafe-san-vuon-thuy-truc-ho-chi-minh.html",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.mitsubishi-satsco.com.vn/tin-tuc/su-kien-trung-bay-038-lai-thu-xe-mitsubishi-tai-binh-thanh-ngay-28032026-n3506.html",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://xembando.vn/3986/Cafe_Th%E1%BB%A7y_Tr%C3%BAc.aspx",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/thuy-truc-cafe",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://saigonamthuc.vn/quan-ca-phe-san-vuon-binh-thanh/",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                        "kind": "review"
+                      }
+                    ],
+                    "latitude": 10.810317517121184,
+                    "longitude": 106.70843943701992,
+                    "address": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": "Phường Bình Thạnh",
+                    "district": "Bình Thạnh",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "garden_coffee_drinking",
+                      "cafe_rest_stop"
+                    ],
+                    "facilities": [
+                      "outdoor_garden_seating",
+                      "free_wifi",
+                      "air_conditioning",
+                      "car_parking",
+                      "children_play_area",
+                      "free_motorbike_parking_reported_by_foody",
+                      "fish_pond_reported_2019",
+                      "small_children_pool_reported_2019"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ uống/món ăn 20.000–55.000 VND được ghi trên Foody đúng quán 197 Đinh Bộ Lĩnh.",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 20000,
+                          "max_amount": 55000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "dia_diem_247",
+                        "via": null,
+                        "score": 4.5,
+                        "scale": 5,
+                        "review_count": 1,
+                        "source_url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                        "retrieved_at": "2026-10-12"
+                      },
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.0,
+                        "scale": 5,
+                        "review_count": 3014,
+                        "source_url": "https://www.google.com/maps?cid=18377542585603513761&hl=vi",
+                        "retrieved_at": "2026-10-25"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": []
+                    },
+                    "matched_price": {
+                      "amount": 37500.0,
+                      "unit": "dish"
+                    }
+                  },
+                  {
+                    "_id": "4e224f8e1f6effe84f7b2406",
+                    "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                    "category": "coffee_shop",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                    "phone": "02873000110",
+                    "links": [
+                      {
+                        "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                        "kind": "map"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                        "kind": "other"
+                      }
+                    ],
+                    "latitude": 10.7854157,
+                    "longitude": 106.6986876,
+                    "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": null,
+                    "district": "Quận 1",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "coffee_drinking",
+                      "tea_drinking"
+                    ],
+                    "facilities": [
+                      "outdoor_seating",
+                      "parking",
+                      "takeaway"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 9000,
+                          "max_amount": 65000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.1,
+                        "scale": 5,
+                        "review_count": 2145,
+                        "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                        "retrieved_at": "2026-10-22"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": [
+                        {
+                          "tag": "bánh ngọt",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "description"
+                        },
+                        {
+                          "tag": "tráng miệng",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "catalogue_review_20261214"
+                        }
+                      ]
+                    },
+                    "matched_price": {
+                      "amount": 37000.0,
+                      "unit": "dish"
+                    }
+                  },
+                  {
+                    "_id": "4ccbd0a7511b236ac325edc9",
+                    "canonical_name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                    "category": "cafe",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Highlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay. Tòa nhà hiện có tên Menas Mall Saigon Airport, vì vậy hãy hỏi quầy thông tin về vị trí tầng nếu cần.",
+                    "phone": "0836 021 974",
+                    "links": [
+                      {
+                        "url": "https://www.highlandscoffee.com.vn/",
+                        "kind": "official"
+                      },
+                      {
+                        "url": "https://diadiem247.com/tp-ho-chi-minh/highlands-coffee-parkson-ct-plaza-l164102.html",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/parkson-ct-plaza-truong-son",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://vpexpress.vn/toa-nha-ct-plaza-tan-binh/",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://food.be.com.vn/ho-chi-minh/highlands-coffee-60a-truong-son-9379",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.google.com/maps?cid=11588159940369818350",
+                        "kind": "map"
+                      }
+                    ],
+                    "latitude": 10.8132459,
+                    "longitude": 106.66529179999999,
+                    "address": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": "Phường Tân Sơn Hòa",
+                    "district": "Quận Tân Bình (địa giới cũ)",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "coffee_drinking",
+                      "beverage_drinking",
+                      "airport_area_rest_stop"
+                    ],
+                    "facilities": [
+                      "air_conditioning",
+                      "free_wifi",
+                      "shopping_mall_parking"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "08:00",
+                          "closes_at": "22:30"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Phin Đen Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; giá giao món, nguồn không nêu dung tích.",
+                        "currency_code": "VND",
+                        "amount": 35000,
+                        "range": null
+                      },
+                      {
+                        "type": "food_item",
+                        "description": "Phin Sữa Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                        "currency_code": "VND",
+                        "amount": 35000,
+                        "range": null
+                      },
+                      {
+                        "type": "food_item",
+                        "description": "Trà Sen Vàng (Củ Năng): giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                        "currency_code": "VND",
+                        "amount": 49000,
+                        "range": null
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.1,
+                        "scale": 5,
+                        "review_count": 1375,
+                        "source_url": "https://www.google.com/maps?cid=11588159940369818350&hl=vi",
+                        "retrieved_at": "2026-10-22"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": []
+                    },
+                    "matched_price": {
+                      "amount": 35000.0,
+                      "unit": "dish"
+                    }
+                  }
+                ],
+                "geography": {
+                  "status": "resolved",
+                  "basis": "mongo_geospatial_radius",
+                  "areas": [],
+                  "distances_m": {},
+                  "limitations": [],
+                  "landmark_resolution": {
+                    "status": "resolved",
+                    "poi_id": "4d46718d1911a093d37debd8",
+                    "name": "Nhà thờ Tân Định",
+                    "latitude": 10.788493931166537,
+                    "longitude": 106.6909837957623,
+                    "reason": "Nhà thờ Tân Định khớp hoàn toàn với tên của ứng viên p1_1 tại Thành phố Hồ Chí Minh."
+                  },
+                  "anchor_poi_id": "4d46718d1911a093d37debd8",
+                  "radius_m": 5000,
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "Nhà thờ Tân Định",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 5000,
+                    "anchor_ref": null
+                  },
+                  "output_count": 217
+                },
+                "missing_price_or_hours": 0,
+                "limitations": []
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4d1e046d16cfb60c96854461",
+                "canonical_name": "Cafe Sân Vườn Thủy Trúc",
+                "category": "garden_cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Mitsubishi Satsco từng chọn quán làm địa điểm tổ chức sự kiện lái thử xe trong tháng 3/2026.",
+                "phone": "0838995737",
+                "links": [
+                  {
+                    "url": "https://thodia.vn/cafe-san-vuon-thuy-truc-ho-chi-minh.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.mitsubishi-satsco.com.vn/tin-tuc/su-kien-trung-bay-038-lai-thu-xe-mitsubishi-tai-binh-thanh-ngay-28032026-n3506.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://xembando.vn/3986/Cafe_Th%E1%BB%A7y_Tr%C3%BAc.aspx",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/thuy-truc-cafe",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://saigonamthuc.vn/quan-ca-phe-san-vuon-binh-thanh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                    "kind": "review"
+                  }
+                ],
+                "latitude": 10.810317517121184,
+                "longitude": 106.70843943701992,
+                "address": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bình Thạnh",
+                "district": "Bình Thạnh",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "garden_coffee_drinking",
+                  "cafe_rest_stop"
+                ],
+                "facilities": [
+                  "outdoor_garden_seating",
+                  "free_wifi",
+                  "air_conditioning",
+                  "car_parking",
+                  "children_play_area",
+                  "free_motorbike_parking_reported_by_foody",
+                  "fish_pond_reported_2019",
+                  "small_children_pool_reported_2019"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ uống/món ăn 20.000–55.000 VND được ghi trên Foody đúng quán 197 Đinh Bộ Lĩnh.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 20000,
+                      "max_amount": 55000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "dia_diem_247",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 1,
+                    "source_url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.0,
+                    "scale": 5,
+                    "review_count": 3014,
+                    "source_url": "https://www.google.com/maps?cid=18377542585603513761&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": []
+                },
+                "matched_price": {
+                  "amount": 37500.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e224f8e1f6effe84f7b2406",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                "phone": "02873000110",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "tea_drinking"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "parking",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 9000,
+                      "max_amount": 65000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 2145,
+                    "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 37000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4ccbd0a7511b236ac325edc9",
+                "canonical_name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                "category": "cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay. Tòa nhà hiện có tên Menas Mall Saigon Airport, vì vậy hãy hỏi quầy thông tin về vị trí tầng nếu cần.",
+                "phone": "0836 021 974",
+                "links": [
+                  {
+                    "url": "https://www.highlandscoffee.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://diadiem247.com/tp-ho-chi-minh/highlands-coffee-parkson-ct-plaza-l164102.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/parkson-ct-plaza-truong-son",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://vpexpress.vn/toa-nha-ct-plaza-tan-binh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://food.be.com.vn/ho-chi-minh/highlands-coffee-60a-truong-son-9379",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=11588159940369818350",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.8132459,
+                "longitude": 106.66529179999999,
+                "address": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Tân Sơn Hòa",
+                "district": "Quận Tân Bình (địa giới cũ)",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "beverage_drinking",
+                  "airport_area_rest_stop"
+                ],
+                "facilities": [
+                  "air_conditioning",
+                  "free_wifi",
+                  "shopping_mall_parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Phin Đen Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; giá giao món, nguồn không nêu dung tích.",
+                    "currency_code": "VND",
+                    "amount": 35000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Phin Sữa Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                    "currency_code": "VND",
+                    "amount": 35000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Trà Sen Vàng (Củ Năng): giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                    "currency_code": "VND",
+                    "amount": 49000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 1375,
+                    "source_url": "https://www.google.com/maps?cid=11588159940369818350&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": []
+                },
+                "matched_price": {
+                  "amount": 35000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "answer": "## Ăn uống\n\n### 1. Cafe Sân Vườn Thủy Trúc\n\nCafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Quán phục vụ nhu cầu uống cà phê sân vườn và nghỉ chân trong khung giờ hoạt động hằng ngày.\n\n- **Giá tham khảo:** 37,500 VND/món đại diện\n\n- **Địa chỉ:** 197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00\n\n- **Đánh giá:** dia_diem_247: 4.5/5 (1 đánh giá); google_maps: 4.0/5 (3,014 đánh giá)\n\n- **Điện thoại:** 0838995737\n\n### 2. Highlands Coffee AQ - Mạc Đĩnh Chi\n\nHighlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ.\n\n- **Giá tham khảo:** 37,000 VND/món đại diện\n\n- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00\n\n- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)\n\n- **Điện thoại:** 02873000110\n\n### 3. Highlands Coffee – Citi Ground (60A Trường Sơn)\n\nHighlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay.\n\n- **Giá tham khảo:** 35,000 VND/món đại diện\n\n- **Địa chỉ:** 60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–22:30\n\n- **Đánh giá:** google_maps: 4.1/5 (1,375 đánh giá)\n\n- **Điện thoại:** 0836 021 974"
+          }
+        }
+      ],
+      "judgments": {
+        "recommendation": {
+          "answer_correct": true,
+          "reason": "Final answer hoàn toàn chính xác, đáp ứng đầy đủ các tiêu chuẩn về quán cà phê, khoảng cách, giá cả, thời gian hoạt động và số lượng quán theo yêu cầu. Các thông tin chi tiết về địa chỉ, giờ mở cửa, giá tham khảo, đánh giá và điện thoại của từng quán đều khớp hoàn toàn với dữ liệu gốc trong evidence.",
+          "claims": [
+            {
+              "quote": "### 1. Cafe Sân Vườn Thủy Trúc",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Quán phục vụ nhu cầu uống cà phê sân vườn và nghỉ chân trong khung giờ hoạt động hằng ngày.",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "- **Giá tham khảo:** 37,500 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "- **Địa chỉ:** 197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "- **Đánh giá:** dia_diem_247: 4.5/5 (1 đánh giá); google_maps: 4.0/5 (3,014 đánh giá)",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "- **Điện thoại:** 0838995737",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "### 2. Highlands Coffee AQ - Mạc Đĩnh Chi",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ.",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "- **Giá tham khảo:** 37,000 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "- **Điện thoại:** 02873000110",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "### 3. Highlands Coffee – Citi Ground (60A Trường Sơn)",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "Highlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay.",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "- **Giá tham khảo:** 35,000 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "- **Địa chỉ:** 60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 08:00–22:30",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "- **Đánh giá:** google_maps: 4.1/5 (1,375 đánh giá)",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "- **Điện thoại:** 0836 021 974",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            }
+          ],
+          "review_id": "af9c39f998b38984398848a603a2932de91d38c06f2ec0719f6d1fdf09ec2ca1"
+        }
+      }
+    },
+    {
+      "query": "Cho mình địa chỉ quán thứ ba trong danh sách cà phê.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "Cho mình địa chỉ quán thứ ba trong danh sách cà phê.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "Cho mình địa chỉ quán thứ ba trong danh sách cà phê.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                "status": "matched",
+                "reason": "Resolved from a linked task result",
+                "matches": [
+                  {
+                    "poi_id": "4ccbd0a7511b236ac325edc9",
+                    "name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                    "address": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Highlands Coffee – Citi Ground (60A Trường Sơn) tọa lạc tại địa chỉ 60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4ccbd0a7511b236ac325edc9",
+                "canonical_name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                "category": "cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay. Tòa nhà hiện có tên Menas Mall Saigon Airport, vì vậy hãy hỏi quầy thông tin về vị trí tầng nếu cần.",
+                "phone": "0836 021 974",
+                "links": [
+                  {
+                    "url": "https://www.highlandscoffee.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://diadiem247.com/tp-ho-chi-minh/highlands-coffee-parkson-ct-plaza-l164102.html",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/parkson-ct-plaza-truong-son",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://vpexpress.vn/toa-nha-ct-plaza-tan-binh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://food.be.com.vn/ho-chi-minh/highlands-coffee-60a-truong-son-9379",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=11588159940369818350",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.8132459,
+                "longitude": 106.66529179999999,
+                "address": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Tân Sơn Hòa",
+                "district": "Quận Tân Bình (địa giới cũ)",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "beverage_drinking",
+                  "airport_area_rest_stop"
+                ],
+                "facilities": [
+                  "air_conditioning",
+                  "free_wifi",
+                  "shopping_mall_parking"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "22:30"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Phin Đen Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; giá giao món, nguồn không nêu dung tích.",
+                    "currency_code": "VND",
+                    "amount": 35000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Phin Sữa Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                    "currency_code": "VND",
+                    "amount": 35000,
+                    "range": null
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Trà Sen Vàng (Củ Năng): giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                    "currency_code": "VND",
+                    "amount": 49000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 1375,
+                    "source_url": "https://www.google.com/maps?cid=11588159940369818350&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": []
+                }
+              }
+            ],
+            "answer": "## Highlands Coffee – Citi Ground (60A Trường Sơn)\n\n**Địa chỉ** 60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam\n\nHighlands Coffee – Citi Ground (60A Trường Sơn) tọa lạc tại địa chỉ 60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam.",
+            "dependency_events": [
+              {
+                "poi": {
+                  "_id": "4ccbd0a7511b236ac325edc9",
+                  "canonical_name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                  "category": "cafe",
+                  "family": [
+                    "food_drink"
+                  ],
+                  "planning_role": "food",
+                  "description": "Highlands Coffee – CT Plaza là quán cà phê trong trung tâm thương mại CT Plaza, gần sân bay Tân Sơn Nhất. Đây là điểm dừng thuận tiện để uống cà phê, gặp gỡ hoặc nghỉ chân trước và sau chuyến bay. Tòa nhà hiện có tên Menas Mall Saigon Airport, vì vậy hãy hỏi quầy thông tin về vị trí tầng nếu cần.",
+                  "phone": "0836 021 974",
+                  "links": [
+                    {
+                      "url": "https://www.highlandscoffee.com.vn/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://diadiem247.com/tp-ho-chi-minh/highlands-coffee-parkson-ct-plaza-l164102.html",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://www.foody.vn/ho-chi-minh/parkson-ct-plaza-truong-son",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://vpexpress.vn/toa-nha-ct-plaza-tan-binh/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://food.be.com.vn/ho-chi-minh/highlands-coffee-60a-truong-son-9379",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps?cid=11588159940369818350",
+                      "kind": "map"
+                    }
+                  ],
+                  "latitude": 10.8132459,
+                  "longitude": 106.66529179999999,
+                  "address": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Tân Sơn Hòa",
+                  "district": "Quận Tân Bình (địa giới cũ)",
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "coffee_drinking",
+                    "beverage_drinking",
+                    "airport_area_rest_stop"
+                  ],
+                  "facilities": [
+                    "air_conditioning",
+                    "free_wifi",
+                    "shopping_mall_parking"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "08:00",
+                        "closes_at": "22:30"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "food_item",
+                      "description": "Phin Đen Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; giá giao món, nguồn không nêu dung tích.",
+                      "currency_code": "VND",
+                      "amount": 35000,
+                      "range": null
+                    },
+                    {
+                      "type": "food_item",
+                      "description": "Phin Sữa Đá: giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                      "currency_code": "VND",
+                      "amount": 35000,
+                      "range": null
+                    },
+                    {
+                      "type": "food_item",
+                      "description": "Trà Sen Vàng (Củ Năng): giá một ly trên thực đơn beFood của Highlands Coffee 60A Trường Sơn; nguồn không nêu dung tích.",
+                      "currency_code": "VND",
+                      "amount": 49000,
+                      "range": null
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.1,
+                      "scale": 5,
+                      "review_count": 1375,
+                      "source_url": "https://www.google.com/maps?cid=11588159940369818350&hl=vi",
+                      "retrieved_at": "2026-10-22"
+                    }
+                  ],
+                  "dining": {
+                    "serves_main_meal": false,
+                    "dish_tags": []
+                  }
+                }
+              }
+            ],
+            "targets": [
+              {
+                "name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời cung cấp chính xác địa chỉ của Highlands Coffee – Citi Ground (60A Trường Sơn) đúng với dữ liệu trong evidence.",
+          "claims": [
+            {
+              "quote": "60A Trường Sơn",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            },
+            {
+              "quote": "60A Trường Sơn, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4ccbd0a7511b236ac325edc9"
+            }
+          ],
+          "review_id": "f5d24e01f180115ccca5a21832161391216c60d2cb8f34cc1c2d6095a7837ee8"
+        }
+      }
+    },
+    {
+      "query": "Tìm 2 quán cà phê quanh quán thứ nhất ban đầu, trong 4 km, mở sáng thứ Bảy, mỗi món tối đa 90 nghìn.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "request": "Tìm 2 quán cà phê quanh quán thứ nhất ban đầu, trong 4 km, mở sáng thứ Bảy, mỗi món tối đa 90 nghìn.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "recommendation",
+          "request": "Tìm 2 quán cà phê quanh quán thứ nhất ban đầu, trong 4 km, mở sáng thứ Bảy, mỗi món tối đa 90 nghìn.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "search_plan": {
+              "searches": [
+                {
+                  "target": "meal",
+                  "requested_count": 2,
+                  "count_explicit": true,
+                  "filter": {
+                    "tags": [
+                      "quan_ca_phe"
+                    ],
+                    "exclude_tags": [],
+                    "new_tags": [],
+                    "match": "all"
+                  },
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": null,
+                    "radius_m": 4000,
+                    "anchor_ref": "ref_1"
+                  },
+                  "text_query": null,
+                  "time": {
+                    "mode": "day_period",
+                    "day_of_week": "saturday",
+                    "period": "morning",
+                    "start_time": null,
+                    "end_time": null
+                  },
+                  "cost": {
+                    "exact_amount": null,
+                    "min_amount": null,
+                    "max_amount": 90000.0,
+                    "currency_code": "VND"
+                  },
+                  "hotel_star": null,
+                  "room_capacity_min": null,
+                  "time_ref": null,
+                  "exclude_refs": []
+                }
+              ],
+              "clarification": null
+            },
+            "search_results": [
+              {
+                "target": "meal",
+                "requested_count": 2,
+                "count_explicit": true,
+                "candidate_count": 10,
+                "selection_mode": "rating",
+                "status": "complete",
+                "filter": {
+                  "tags": [
+                    "quan_ca_phe"
+                  ],
+                  "exclude_tags": [],
+                  "match": "all"
+                },
+                "pois": [
+                  {
+                    "_id": "4d1e046d16cfb60c96854461",
+                    "canonical_name": "Cafe Sân Vườn Thủy Trúc",
+                    "category": "garden_cafe",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Mitsubishi Satsco từng chọn quán làm địa điểm tổ chức sự kiện lái thử xe trong tháng 3/2026.",
+                    "phone": "0838995737",
+                    "links": [
+                      {
+                        "url": "https://thodia.vn/cafe-san-vuon-thuy-truc-ho-chi-minh.html",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.mitsubishi-satsco.com.vn/tin-tuc/su-kien-trung-bay-038-lai-thu-xe-mitsubishi-tai-binh-thanh-ngay-28032026-n3506.html",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://xembando.vn/3986/Cafe_Th%E1%BB%A7y_Tr%C3%BAc.aspx",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/thuy-truc-cafe",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://saigonamthuc.vn/quan-ca-phe-san-vuon-binh-thanh/",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                        "kind": "review"
+                      }
+                    ],
+                    "latitude": 10.810317517121184,
+                    "longitude": 106.70843943701992,
+                    "address": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": "Phường Bình Thạnh",
+                    "district": "Bình Thạnh",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "garden_coffee_drinking",
+                      "cafe_rest_stop"
+                    ],
+                    "facilities": [
+                      "outdoor_garden_seating",
+                      "free_wifi",
+                      "air_conditioning",
+                      "car_parking",
+                      "children_play_area",
+                      "free_motorbike_parking_reported_by_foody",
+                      "fish_pond_reported_2019",
+                      "small_children_pool_reported_2019"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ uống/món ăn 20.000–55.000 VND được ghi trên Foody đúng quán 197 Đinh Bộ Lĩnh.",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 20000,
+                          "max_amount": 55000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "dia_diem_247",
+                        "via": null,
+                        "score": 4.5,
+                        "scale": 5,
+                        "review_count": 1,
+                        "source_url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                        "retrieved_at": "2026-10-12"
+                      },
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.0,
+                        "scale": 5,
+                        "review_count": 3014,
+                        "source_url": "https://www.google.com/maps?cid=18377542585603513761&hl=vi",
+                        "retrieved_at": "2026-10-25"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": []
+                    },
+                    "matched_price": {
+                      "amount": 37500.0,
+                      "unit": "dish"
+                    }
+                  },
+                  {
+                    "_id": "4e224f8e1f6effe84f7b2406",
+                    "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                    "category": "coffee_shop",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                    "phone": "02873000110",
+                    "links": [
+                      {
+                        "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                        "kind": "map"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                        "kind": "other"
+                      }
+                    ],
+                    "latitude": 10.7854157,
+                    "longitude": 106.6986876,
+                    "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": null,
+                    "district": "Quận 1",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "coffee_drinking",
+                      "tea_drinking"
+                    ],
+                    "facilities": [
+                      "outdoor_seating",
+                      "parking",
+                      "takeaway"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 9000,
+                          "max_amount": 65000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.1,
+                        "scale": 5,
+                        "review_count": 2145,
+                        "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                        "retrieved_at": "2026-10-22"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": [
+                        {
+                          "tag": "bánh ngọt",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "description"
+                        },
+                        {
+                          "tag": "tráng miệng",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "catalogue_review_20261214"
+                        }
+                      ]
+                    },
+                    "matched_price": {
+                      "amount": 37000.0,
+                      "unit": "dish"
+                    }
+                  }
+                ],
+                "geography": {
+                  "status": "resolved",
+                  "basis": "mongo_geospatial_radius",
+                  "areas": [],
+                  "distances_m": {},
+                  "limitations": [],
+                  "anchor_ref": "ref_1",
+                  "anchor_poi_id": "4d1e046d16cfb60c96854461",
+                  "anchor_name": "Cafe Sân Vườn Thủy Trúc",
+                  "radius_m": 4000,
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": null,
+                    "radius_m": 4000,
+                    "anchor_ref": "ref_1"
+                  },
+                  "output_count": 87
+                },
+                "missing_price_or_hours": 0,
+                "limitations": []
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4d1e046d16cfb60c96854461",
+                "canonical_name": "Cafe Sân Vườn Thủy Trúc",
+                "category": "garden_cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Mitsubishi Satsco từng chọn quán làm địa điểm tổ chức sự kiện lái thử xe trong tháng 3/2026.",
+                "phone": "0838995737",
+                "links": [
+                  {
+                    "url": "https://thodia.vn/cafe-san-vuon-thuy-truc-ho-chi-minh.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.mitsubishi-satsco.com.vn/tin-tuc/su-kien-trung-bay-038-lai-thu-xe-mitsubishi-tai-binh-thanh-ngay-28032026-n3506.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://xembando.vn/3986/Cafe_Th%E1%BB%A7y_Tr%C3%BAc.aspx",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/thuy-truc-cafe",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://saigonamthuc.vn/quan-ca-phe-san-vuon-binh-thanh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                    "kind": "review"
+                  }
+                ],
+                "latitude": 10.810317517121184,
+                "longitude": 106.70843943701992,
+                "address": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bình Thạnh",
+                "district": "Bình Thạnh",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "garden_coffee_drinking",
+                  "cafe_rest_stop"
+                ],
+                "facilities": [
+                  "outdoor_garden_seating",
+                  "free_wifi",
+                  "air_conditioning",
+                  "car_parking",
+                  "children_play_area",
+                  "free_motorbike_parking_reported_by_foody",
+                  "fish_pond_reported_2019",
+                  "small_children_pool_reported_2019"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ uống/món ăn 20.000–55.000 VND được ghi trên Foody đúng quán 197 Đinh Bộ Lĩnh.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 20000,
+                      "max_amount": 55000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "dia_diem_247",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 1,
+                    "source_url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.0,
+                    "scale": 5,
+                    "review_count": 3014,
+                    "source_url": "https://www.google.com/maps?cid=18377542585603513761&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": []
+                },
+                "matched_price": {
+                  "amount": 37500.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e224f8e1f6effe84f7b2406",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                "phone": "02873000110",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "tea_drinking"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "parking",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 9000,
+                      "max_amount": 65000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 2145,
+                    "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 37000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "answer": "## Ăn uống\n\n### 1. Cafe Sân Vườn Thủy Trúc\n\nCafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Quán phục vụ các hoạt động uống cà phê sân vườn và nghỉ chân với nhiều tiện ích như chỗ ngồi ngoài trời, điều hòa, bãi đỗ xe và khu vui chơi cho trẻ em.\n\n- **Giá tham khảo:** 37,500 VND/món đại diện\n\n- **Địa chỉ:** 197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00\n\n- **Đánh giá:** dia_diem_247: 4.5/5 (1 đánh giá); google_maps: 4.0/5 (3,014 đánh giá)\n\n- **Điện thoại:** 0838995737\n\n### 2. Highlands Coffee AQ - Mạc Đĩnh Chi\n\nHighlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Quán là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm với các tiện ích như chỗ ngồi ngoài trời, bãi đỗ xe và dịch vụ mang đi.\n\n- **Giá tham khảo:** 37,000 VND/món đại diện\n\n- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00\n\n- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)\n\n- **Điện thoại:** 02873000110"
+          }
+        }
+      ],
+      "judgments": {
+        "recommendation": {
+          "answer_correct": true,
+          "reason": "Câu trả lời đã đáp ứng đúng yêu cầu của người dùng, cung cấp chính xác 2 quán cà phê thỏa mãn các tiêu chí về khoảng cách, giá, thời gian mở cửa, đồng thời các thông tin về tên, địa chỉ, giờ mở cửa, điện thoại, đánh giá và giá tham khảo của cả hai quán đều khớp hoàn toàn với dữ liệu gốc trong evidence.",
+          "claims": [
+            {
+              "quote": "Cafe Sân Vườn Thủy Trúc",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn.",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "37,500 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "dia_diem_247: 4.5/5 (1 đánh giá); google_maps: 4.0/5 (3,014 đánh giá)",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "0838995737",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ.",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "37,000 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "google_maps: 4.1/5 (2,145 đánh giá)",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "02873000110",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            }
+          ],
+          "review_id": "4d1ba94b4180f8df14e0077d20cc015eec4d2ba4978806026265fb8227b8d946"
+        }
+      }
+    },
+    {
+      "query": "Quán cuối của lần tìm mới mở cửa những giờ nào?",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "Quán cuối của lần tìm mới mở cửa những giờ nào?",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "Quán cuối của lần tìm mới mở cửa những giờ nào?",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "status": "matched",
+                "reason": "Resolved from a linked task result",
+                "matches": [
+                  {
+                    "poi_id": "4e224f8e1f6effe84f7b2406",
+                    "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                    "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Highlands Coffee AQ - Mạc Đĩnh Chi mở cửa phục vụ từ 07:00 đến 22:00 tất cả các ngày trong tuần từ thứ Hai đến chủ Nhật."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4e224f8e1f6effe84f7b2406",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                "phone": "02873000110",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "tea_drinking"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "parking",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 9000,
+                      "max_amount": 65000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 2145,
+                    "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                }
+              }
+            ],
+            "answer": "## Highlands Coffee AQ - Mạc Đĩnh Chi\n\n**Địa chỉ** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam\n\nHighlands Coffee AQ - Mạc Đĩnh Chi mở cửa phục vụ từ 07:00 đến 22:00 tất cả các ngày trong tuần từ thứ Hai đến chủ Nhật.",
+            "dependency_events": [
+              {
+                "poi": {
+                  "_id": "4e224f8e1f6effe84f7b2406",
+                  "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                  "category": "coffee_shop",
+                  "family": [
+                    "food_drink"
+                  ],
+                  "planning_role": "food",
+                  "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                  "phone": "02873000110",
+                  "links": [
+                    {
+                      "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                      "kind": "other"
+                    }
+                  ],
+                  "latitude": 10.7854157,
+                  "longitude": 106.6986876,
+                  "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": null,
+                  "district": "Quận 1",
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "coffee_drinking",
+                    "tea_drinking"
+                  ],
+                  "facilities": [
+                    "outdoor_seating",
+                    "parking",
+                    "takeaway"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "07:00",
+                        "closes_at": "22:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "food_item",
+                      "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                      "currency_code": "VND",
+                      "amount": null,
+                      "range": {
+                        "min_amount": 9000,
+                        "max_amount": 65000
+                      }
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.1,
+                      "scale": 5,
+                      "review_count": 2145,
+                      "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                      "retrieved_at": "2026-10-22"
+                    }
+                  ],
+                  "dining": {
+                    "serves_main_meal": false,
+                    "dish_tags": [
+                      {
+                        "tag": "bánh ngọt",
+                        "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                        "source": "description"
+                      },
+                      {
+                        "tag": "tráng miệng",
+                        "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                        "source": "catalogue_review_20261214"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "targets": [
+              {
+                "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời đã cung cấp chính xác giờ mở cửa của địa điểm Highlands Coffee AQ - Mạc Đĩnh Chi dựa trên dữ liệu đối chiếu.",
+          "claims": [
+            {
+              "quote": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "Highlands Coffee AQ - Mạc Đĩnh Chi mở cửa phục vụ từ 07:00 đến 22:00 tất cả các ngày trong tuần từ thứ Hai đến chủ Nhật.",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            }
+          ],
+          "review_id": "6f309b6ccf860a7901d4ff20f0ba8ceafb6ca4bde33033a8dae858a0270cbfa4"
+        }
+      }
+    }
+  ],
+  "score": {
+    "case_id": "mt_039",
+    "difficulty": "hard",
+    "pattern": "reference",
+    "status": "passed",
+    "turns": [
+      {
+        "case_id": "mt_039_01",
+        "difficulty": "hard",
+        "pattern": "reference",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "precision": 1.0,
+              "requirement_coverage": 1.0,
+              "fields": {
+                "target": true,
+                "labels": true,
+                "location": true,
+                "time": true,
+                "cost": true,
+                "requested_count": true
+              },
+              "passed": true,
+              "candidates": [
+                {
+                  "poi_id": "4d1e046d16cfb60c96854461",
+                  "name": "Cafe Sân Vườn Thủy Trúc",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true,
+                    "time": true,
+                    "cost": true
+                  }
+                },
+                {
+                  "poi_id": "4e224f8e1f6effe84f7b2406",
+                  "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true,
+                    "time": true,
+                    "cost": true
+                  }
+                },
+                {
+                  "poi_id": "4ccbd0a7511b236ac325edc9",
+                  "name": "Highlands Coffee – Citi Ground (60A Trường Sơn)",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true,
+                    "time": true,
+                    "cost": true
+                  }
+                }
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 21,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          }
+        ]
+      },
+      {
+        "case_id": "mt_039_02",
+        "difficulty": "hard",
+        "pattern": "reference",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 2,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": [
+              "4ccbd0a7511b236ac325edc9"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "mt_039_03",
+        "difficulty": "hard",
+        "pattern": "reference",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "precision": 1.0,
+              "requirement_coverage": 1.0,
+              "fields": {
+                "target": true,
+                "labels": true,
+                "location": true,
+                "time": true,
+                "cost": true,
+                "requested_count": true
+              },
+              "passed": true,
+              "candidates": [
+                {
+                  "poi_id": "4d1e046d16cfb60c96854461",
+                  "name": "Cafe Sân Vườn Thủy Trúc",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true,
+                    "time": true,
+                    "cost": true
+                  }
+                },
+                {
+                  "poi_id": "4e224f8e1f6effe84f7b2406",
+                  "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true,
+                    "time": true,
+                    "cost": true
+                  }
+                }
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 14,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": [
+              "4d1e046d16cfb60c96854461"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "mt_039_04",
+        "difficulty": "hard",
+        "pattern": "reference",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 2,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": [
+              "4e224f8e1f6effe84f7b2406"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "case": {
+    "case_id": "mt_026",
+    "difficulty": "medium",
+    "pattern": "not_found",
+    "turns": [
+      "Cho mình giờ mở cửa của Bảo tàng Điêu Khắc Mây Xanh QV18 ở Cần Thơ.",
+      "Mình sửa lại cả tên lẫn thành phố, Bảo tàng Lịch sử Thành phố Hồ Chí Minh nhé.",
+      "Địa chỉ để đặt xe đến bảo tàng đó là gì?"
+    ]
+  },
+  "outputs": [
+    {
+      "query": "Cho mình giờ mở cửa của Bảo tàng Điêu Khắc Mây Xanh QV18 ở Cần Thơ.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "Cho mình giờ mở cửa của Bảo tàng Điêu Khắc Mây Xanh QV18 ở Cần Thơ.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "Cho mình giờ mở cửa của Bảo tàng Điêu Khắc Mây Xanh QV18 ở Cần Thơ.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Bảo tàng Điêu Khắc Mây Xanh QV18",
+                "status": "not_found",
+                "reason": "No name candidates",
+                "matches": []
+              }
+            ],
+            "pois": [],
+            "answer": "Cơ sở dữ liệu của tôi chưa có thông tin về “Bảo tàng Điêu Khắc Mây Xanh QV18, Cần Thơ”.",
+            "targets": [
+              {
+                "name": "Bảo tàng Điêu Khắc Mây Xanh QV18",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": "Cần Thơ"
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Địa điểm không có trong cơ sở dữ liệu (not_found) và câu trả lời đã thông báo chính xác việc chưa có thông tin.",
+          "claims": [
+            {
+              "quote": "Cơ sở dữ liệu của tôi chưa có thông tin về “Bảo tàng Điêu Khắc Mây Xanh QV18, Cần Thơ”.",
+              "supported": true,
+              "evidence_id": "lookup"
+            }
+          ],
+          "review_id": "8a41c6b3062309d3c8da2c62247c04d736f1d317124d938882e2470e55dd9e8c"
+        }
+      }
+    },
+    {
+      "query": "Mình sửa lại cả tên lẫn thành phố, Bảo tàng Lịch sử Thành phố Hồ Chí Minh nhé.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "Mình sửa lại cả tên lẫn thành phố, Bảo tàng Lịch sử Thành phố Hồ Chí Minh nhé.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "Mình sửa lại cả tên lẫn thành phố, Bảo tàng Lịch sử Thành phố Hồ Chí Minh nhé.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "status": "matched",
+                "reason": "Ứng viên p1_1 khớp hoàn toàn với tên 'Bảo tàng Lịch sử Thành phố Hồ Chí Minh' và nằm tại Thành phố Hồ Chí Minh theo đúng yêu cầu đã được người dùng sửa lại.",
+                "matches": [
+                  {
+                    "poi_id": "0b1757f59a1b9a010628f093",
+                    "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                    "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh mở cửa từ thứ Ba đến Chủ Nhật hàng tuần, nghỉ thứ Hai và nghỉ giữa buổi trưa. Cụ thể, giờ mở cửa các ngày trong tuần diễn ra trong hai khung giờ: từ 08:00 đến 11:30 sáng và từ 13:00 đến 17:00 chiều."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "0b1757f59a1b9a010628f093",
+                "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "category": "history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+                "phone": "02838258783",
+                "links": [
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.788075,
+                "longitude": 106.7047291,
+                "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "history_learning",
+                  "exhibition_viewing"
+                ],
+                "facilities": [],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                    "currency_code": "VND",
+                    "amount": 60000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 4241,
+                    "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "retrieved_at": "2026-10-29"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 120,
+                  "max_minutes": 180,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://www.baotanglichsutphcm.com.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Khách có thể xem các phòng trưng bày",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "nghe_thuat_trien_lam",
+                    "relation": "S",
+                    "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "các thời kỳ lịch sử Việt Nam",
+                    "source": "llm_offline"
+                  }
+                ]
+              }
+            ],
+            "answer": "## Bảo tàng Lịch sử Thành phố Hồ Chí Minh\n\n**Địa chỉ** 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\nBảo tàng Lịch sử Thành phố Hồ Chí Minh mở cửa từ thứ Ba đến Chủ Nhật hàng tuần, nghỉ thứ Hai và nghỉ giữa buổi trưa. Cụ thể, giờ mở cửa các ngày trong tuần diễn ra trong hai khung giờ: từ 08:00 đến 11:30 sáng và từ 13:00 đến 17:00 chiều.",
+            "targets": [
+              {
+                "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": "Thành phố Hồ Chí Minh"
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời đã cung cấp chính xác giờ mở cửa của Bảo tàng Lịch sử Thành phố Hồ Chí Minh theo đúng dữ liệu trong evidence (mở cửa từ thứ Ba đến Chủ Nhật, chia thành hai khung giờ 08:00-11:30 và 13:00-17:00, nghỉ thứ Hai và nghỉ giữa buổi trưa).",
+          "claims": [
+            {
+              "quote": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+              "supported": true,
+              "evidence_id": "0b1757f59a1b9a010628f093"
+            },
+            {
+              "quote": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "0b1757f59a1b9a010628f093"
+            },
+            {
+              "quote": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh mở cửa từ thứ Ba đến Chủ Nhật hàng tuần, nghỉ thứ Hai và nghỉ giữa buổi trưa.",
+              "supported": true,
+              "evidence_id": "0b1757f59a1b9a010628f093"
+            },
+            {
+              "quote": "Cụ thể, giờ mở cửa các ngày trong tuần diễn ra trong hai khung giờ: từ 08:00 đến 11:30 sáng và từ 13:00 đến 17:00 chiều.",
+              "supported": true,
+              "evidence_id": "0b1757f59a1b9a010628f093"
+            }
+          ],
+          "review_id": "0d82f7254580c7d118edd5b8ff8c504c0352869fa7f981b3ca894e0e3e3c8e8e"
+        }
+      }
+    },
+    {
+      "query": "Địa chỉ để đặt xe đến bảo tàng đó là gì?",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "Địa chỉ để đặt xe đến bảo tàng đó là gì?",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "Địa chỉ để đặt xe đến bảo tàng đó là gì?",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "status": "matched",
+                "reason": "Resolved from a linked task result",
+                "matches": [
+                  {
+                    "poi_id": "0b1757f59a1b9a010628f093",
+                    "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                    "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Địa chỉ để đặt xe đến Bảo tàng Lịch sử Thành phố Hồ Chí Minh là số 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "0b1757f59a1b9a010628f093",
+                "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "category": "history_museum",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+                "phone": "02838258783",
+                "links": [
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "kind": "map"
+                  }
+                ],
+                "latitude": 10.788075,
+                "longitude": 106.7047291,
+                "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Sài Gòn",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "museum_visit",
+                  "history_learning",
+                  "exhibition_viewing"
+                ],
+                "facilities": [],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "08:00",
+                      "closes_at": "11:30"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "13:00",
+                      "closes_at": "17:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                    "currency_code": "VND",
+                    "amount": 60000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 4241,
+                    "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                    "retrieved_at": "2026-10-29"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 120,
+                  "max_minutes": 180,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://www.baotanglichsutphcm.com.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "bao_tang",
+                    "relation": "D",
+                    "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Khách có thể xem các phòng trưng bày",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "nghe_thuat_trien_lam",
+                    "relation": "S",
+                    "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "S",
+                    "evidence": "các thời kỳ lịch sử Việt Nam",
+                    "source": "llm_offline"
+                  }
+                ]
+              }
+            ],
+            "answer": "## Bảo tàng Lịch sử Thành phố Hồ Chí Minh\n\n**Địa chỉ** 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam\n\nĐịa chỉ để đặt xe đến Bảo tàng Lịch sử Thành phố Hồ Chí Minh là số 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam.",
+            "dependency_events": [
+              {
+                "poi": {
+                  "_id": "0b1757f59a1b9a010628f093",
+                  "canonical_name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                  "category": "history_museum",
+                  "family": [
+                    "culture_heritage",
+                    "attractions_entertainment"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+                  "phone": "02838258783",
+                  "links": [
+                    {
+                      "url": "https://www.baotanglichsutphcm.com.vn/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://www.baotanglichsutphcm.com.vn/tham-quan/chinh-sach",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.baotanglichsutphcm.com.vn/ban-tin/thong-bao-thay-doi-muc-phi-tham-quan-bao-tang",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/121",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                      "kind": "map"
+                    }
+                  ],
+                  "latitude": 10.788075,
+                  "longitude": 106.7047291,
+                  "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Sài Gòn",
+                  "district": null,
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "museum_visit",
+                    "history_learning",
+                    "exhibition_viewing"
+                  ],
+                  "facilities": [],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "08:00",
+                        "closes_at": "11:30"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "13:00",
+                        "closes_at": "17:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "08:00",
+                        "closes_at": "11:30"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "13:00",
+                        "closes_at": "17:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "08:00",
+                        "closes_at": "11:30"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "13:00",
+                        "closes_at": "17:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "08:00",
+                        "closes_at": "11:30"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "13:00",
+                        "closes_at": "17:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "08:00",
+                        "closes_at": "11:30"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "13:00",
+                        "closes_at": "17:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "08:00",
+                        "closes_at": "11:30"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "13:00",
+                        "closes_at": "17:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "Phí tham quan thông thường 60.000 đồng/người/lượt, áp dụng từ 01/10/2026 theo thông báo chính thức; đối tượng miễn, giảm xét riêng.",
+                      "currency_code": "VND",
+                      "amount": 60000,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.5,
+                      "scale": 5,
+                      "review_count": 4241,
+                      "source_url": "https://www.google.com/maps?cid=2673741245472634261&hl=vi",
+                      "retrieved_at": "2026-10-29"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 120,
+                    "max_minutes": 180,
+                    "basis": "source_informed_total_estimate",
+                    "scope": null,
+                    "source_urls": [
+                      "https://www.baotanglichsutphcm.com.vn/"
+                    ],
+                    "reviewed_at": "2026-11-02",
+                    "reviewed_by": "human"
+                  },
+                  "labels": [
+                    {
+                      "tag": "bao_tang",
+                      "relation": "D",
+                      "evidence": "giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "trong_nha",
+                      "relation": "D",
+                      "evidence": "Khách có thể xem các phòng trưng bày",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "nghe_thuat_trien_lam",
+                      "relation": "S",
+                      "evidence": "hiện vật khảo cổ, mỹ thuật và tư liệu",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "di_tich_lich_su",
+                      "relation": "S",
+                      "evidence": "các thời kỳ lịch sử Việt Nam",
+                      "source": "llm_offline"
+                    }
+                  ]
+                }
+              }
+            ],
+            "targets": [
+              {
+                "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời cung cấp chính xác địa chỉ của Bảo tàng Lịch sử Thành phố Hồ Chí Minh theo đúng thông tin trong evidence.",
+          "claims": [
+            {
+              "quote": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "0b1757f59a1b9a010628f093"
+            },
+            {
+              "quote": "số 2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "0b1757f59a1b9a010628f093"
+            }
+          ],
+          "review_id": "2e897875c2253b10e82755e1288cbdae4dc9665e03c35f3cdee6dc97618ef750"
+        }
+      }
+    }
+  ],
+  "score": {
+    "case_id": "mt_026",
+    "difficulty": "medium",
+    "pattern": "not_found",
+    "status": "passed",
+    "turns": [
+      {
+        "case_id": "mt_026_01",
+        "difficulty": "medium",
+        "pattern": "not_found",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "not_found"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 1,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          }
+        ]
+      },
+      {
+        "case_id": "mt_026_02",
+        "difficulty": "medium",
+        "pattern": "not_found",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 4,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          }
+        ]
+      },
+      {
+        "case_id": "mt_026_03",
+        "difficulty": "medium",
+        "pattern": "not_found",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 2,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          }
+        ]
+      }
+    ]
+  }
+}

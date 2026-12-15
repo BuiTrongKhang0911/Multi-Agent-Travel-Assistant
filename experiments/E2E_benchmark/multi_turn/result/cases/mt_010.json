@@ -1,0 +1,2219 @@
+{
+  "case": {
+    "case_id": "mt_010",
+    "difficulty": "easy",
+    "pattern": "reference",
+    "turns": [
+      "Xếp giúp một ngày thứ Ba cho hai người lớn ở Sài Gòn, nhớ có Bưu điện Trung tâm.",
+      "Điểm tham quan đầu tiên của hôm đó có địa chỉ cụ thể thế nào?"
+    ]
+  },
+  "outputs": [
+    {
+      "query": "Xếp giúp một ngày thứ Ba cho hai người lớn ở Sài Gòn, nhớ có Bưu điện Trung tâm.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "planning",
+            "request": "Xếp giúp một ngày thứ Ba cho hai người lớn ở Sài Gòn, nhớ có Bưu điện Trung tâm.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "planning",
+          "request": "Xếp giúp một ngày thứ Ba cho hai người lớn ở Sài Gòn, nhớ có Bưu điện Trung tâm.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "answer": "Mình đã xếp lịch cho ngày thứ Ba của bạn có ghé Bưu điện Trung tâm Sài Gòn đúng yêu cầu.\n\n**Chuyến trong ngày, không xếp khách sạn.**\n\n### Ngày 1 — Thứ Ba\n- 09:00 rời điểm xuất phát\n- 09:07–12:22 **Dinh Độc Lập** — vé toàn bộ 160.000đ\n- 12:37–13:12 **Bưu điện Trung tâm Sài Gòn** (đi xe 8 phút) — miễn phí\n- 13:25–18:25 **Thảo Cầm Viên Sài Gòn** (đi xe 6 phút) — vé cổng 120.000đ; ăn trưa trong khu\n- 18:32–19:32 Ăn tối: **Morico — Lê Lợi** (đi xe 7 phút) — món nhật, tráng miệng, khoảng 235.000đ cho cả đoàn\n- 19:45–21:00 **Bitexco Financial Tower** (đi xe 6 phút) — vé 480.000đ\n- 21:00 về kết thúc\n\n**Vì sao chọn**\n- Buổi sáng, mình xếp Dinh Độc Lập với vé toàn bộ để hai người tham quan thoải mái.\n- Bữa tối, mình chọn quán Morico — Lê Lợi để hai người dùng món Nhật và tráng miệng.\n- Buổi tối kết thúc tại tháp Bitexco Financial Tower từ 19:45 đến 21:00.\n\n**Chi phí ước tính cho cả đoàn:** tổng 1.315.892đ (khách sạn 0đ, vé 760.000đ, ăn uống 442.000đ, xe 113.892đ).\n\n**Kiểm tra yêu cầu**\n- Đạt: “nhớ có Bưu điện Trung tâm” — ngày 1, 12:37–13:12\n\n**Ghi nhận, không phải điều kiện của lịch**\n- “Xếp giúp”\n\n**Phương án khác:** Bưu điện Trung tâm Sài Gòn, Bảo tàng Chứng tích Chiến tranh, Thảo Cầm Viên Sài Gòn, Chợ hoa Hồ Thị Kỷ — tổng 834.886đ (−481.006đ).\n\n_Giờ đi lại là ước tính; giá lấy từ dữ liệu tham khảo, chưa kiểm tra chỗ trống thực tế._",
+            "planning_status": "complete",
+            "session": {
+              "spec": {
+                "core": {
+                  "city": "Sài Gòn",
+                  "days": 1,
+                  "start_weekday": "tuesday",
+                  "start_date": null,
+                  "party": {
+                    "adults": 2,
+                    "children": [],
+                    "seniors": 0,
+                    "students": 0
+                  },
+                  "arrival_time": null,
+                  "departure_time": null,
+                  "day_start": null,
+                  "day_end": null,
+                  "pace": "normal"
+                },
+                "requirements": [
+                  {
+                    "id": "r1",
+                    "kind": "hard",
+                    "priority": 2,
+                    "template": "visit",
+                    "params": {
+                      "target": "sight",
+                      "name": "place_1",
+                      "day": null,
+                      "meal": null,
+                      "start_after": null,
+                      "end_before": null,
+                      "min_minutes": null,
+                      "max_minutes": null,
+                      "zones": null,
+                      "forbid_zones": null
+                    },
+                    "source_text": "nhớ có Bưu điện Trung tâm"
+                  }
+                ],
+                "unsupported": [],
+                "ambiguities": [],
+                "ignored": [
+                  {
+                    "source_text": "Xếp giúp",
+                    "reason": "instruction"
+                  }
+                ],
+                "missing": [],
+                "core_source_texts": [
+                  "Xếp giúp một ngày thứ Ba cho hai người lớn ở Sài Gòn"
+                ],
+                "removed": [],
+                "named_places": {
+                  "place_1": {
+                    "name": "Bưu điện Trung tâm",
+                    "address_hint": null,
+                    "ward": null,
+                    "district": null,
+                    "city": null
+                  }
+                }
+              },
+              "unresolved": [],
+              "bindings": {
+                "place_1": "7eca9635583347659215fa41"
+              },
+              "declarations": {
+                "place_1": {
+                  "name": "Bưu điện Trung tâm",
+                  "address_hint": null,
+                  "ward": null,
+                  "district": null,
+                  "city": null
+                }
+              },
+              "asked": true,
+              "plan_sights": [
+                "4b653c9af964a52015ea2ae3",
+                "7eca9635583347659215fa41",
+                "4e1d4de3b0fb93d2d0613a66",
+                "8d027cb8c44e1933511db9aa"
+              ]
+            },
+            "plan": {
+              "status": "FEASIBLE",
+              "solver_seconds": 20.09,
+              "objective": 54475.0,
+              "hotel": null,
+              "days": [
+                {
+                  "day": 1,
+                  "weekday": "tuesday",
+                  "leave": 540,
+                  "return": 1260,
+                  "return_travel_minutes": 0,
+                  "return_fare_vnd": 0,
+                  "events": [
+                    {
+                      "kind": "sight",
+                      "poi_id": "4b653c9af964a52015ea2ae3",
+                      "name": "Dinh Độc Lập",
+                      "arrival": 540,
+                      "start": 547,
+                      "end": 742,
+                      "duration": 195,
+                      "travel_minutes": 0,
+                      "travel_km": 0.0,
+                      "fare_vnd": 0,
+                      "wait_minutes": 0,
+                      "ticket_variant": "toan_bo",
+                      "ticket_covers": [],
+                      "cost_vnd": 160000,
+                      "max_person_vnd": 80000,
+                      "estimate": false,
+                      "quality": 91.92,
+                      "onsite_meals": [],
+                      "onsite_cost_vnd": 0
+                    },
+                    {
+                      "kind": "sight",
+                      "poi_id": "7eca9635583347659215fa41",
+                      "name": "Bưu điện Trung tâm Sài Gòn",
+                      "arrival": 750,
+                      "start": 757,
+                      "end": 792,
+                      "duration": 35,
+                      "travel_minutes": 8,
+                      "travel_km": 1.575,
+                      "fare_vnd": 28473,
+                      "wait_minutes": 0,
+                      "ticket_variant": null,
+                      "ticket_covers": [],
+                      "cost_vnd": 0,
+                      "max_person_vnd": 0,
+                      "estimate": false,
+                      "quality": 83.29,
+                      "onsite_meals": [],
+                      "onsite_cost_vnd": 0
+                    },
+                    {
+                      "kind": "sight",
+                      "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                      "name": "Thảo Cầm Viên Sài Gòn",
+                      "arrival": 798,
+                      "start": 805,
+                      "end": 1105,
+                      "duration": 300,
+                      "travel_minutes": 6,
+                      "travel_km": 1.136,
+                      "fare_vnd": 28473,
+                      "wait_minutes": 0,
+                      "ticket_variant": "cong_vao",
+                      "ticket_covers": [
+                        "cong_vao"
+                      ],
+                      "cost_vnd": 120000,
+                      "max_person_vnd": 60000,
+                      "estimate": false,
+                      "quality": 88.56,
+                      "onsite_meals": [
+                        "lunch"
+                      ],
+                      "onsite_cost_vnd": 207000
+                    },
+                    {
+                      "kind": "dinner",
+                      "poi_id": "4c0e22efc700c9b6a755a3dd",
+                      "name": "Morico — Lê Lợi",
+                      "arrival": 1112,
+                      "start": 1112,
+                      "end": 1172,
+                      "duration": 60,
+                      "travel_minutes": 7,
+                      "travel_km": 1.921,
+                      "fare_vnd": 28473,
+                      "wait_minutes": 0,
+                      "cost_vnd": 235000,
+                      "dish_tags": [
+                        "món nhật",
+                        "tráng miệng"
+                      ],
+                      "quality": 89.29
+                    },
+                    {
+                      "kind": "sight",
+                      "poi_id": "8d027cb8c44e1933511db9aa",
+                      "name": "Bitexco Financial Tower",
+                      "arrival": 1178,
+                      "start": 1185,
+                      "end": 1260,
+                      "duration": 75,
+                      "travel_minutes": 6,
+                      "travel_km": 1.048,
+                      "fare_vnd": 28473,
+                      "wait_minutes": 0,
+                      "ticket_variant": null,
+                      "ticket_covers": [],
+                      "cost_vnd": 480000,
+                      "max_person_vnd": 240000,
+                      "estimate": false,
+                      "quality": 88.71,
+                      "onsite_meals": [],
+                      "onsite_cost_vnd": 0
+                    }
+                  ],
+                  "missing_meals": []
+                }
+              ],
+              "costs": {
+                "hotel": 0,
+                "tickets": 760000,
+                "food": 442000,
+                "transport": 113892,
+                "total": 1315892
+              },
+              "violated": []
+            },
+            "dependency_events": [
+              {
+                "kind": "sight",
+                "start": 547,
+                "end": 742,
+                "ticket_variant": "toan_bo",
+                "ticket_covers": [],
+                "cost_vnd": 160000,
+                "day": 1,
+                "weekday": "tuesday",
+                "poi": {
+                  "_id": "4b653c9af964a52015ea2ae3",
+                  "canonical_name": "Dinh Độc Lập",
+                  "category": "historic_palace",
+                  "family": [
+                    "culture_heritage",
+                    "attractions_entertainment"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+                  "phone": "02838223652",
+                  "links": [
+                    {
+                      "url": "https://dinhdoclap.gov.vn/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/lien-he/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://mapcarta.com/24884854",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/trung-bay/trien-lam-tu-dinh-norodom-den-dinh-doc-lap/",
+                      "kind": "other"
+                    }
+                  ],
+                  "latitude": 10.776975,
+                  "longitude": 106.695377,
+                  "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Bến Thành",
+                  "district": "Quận 1",
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "historical_site_visiting",
+                    "exhibition_visiting"
+                  ],
+                  "facilities": [
+                    "audio_guide",
+                    "tour_guide_service",
+                    "paid_parking",
+                    "wheelchair_accessible_entrance",
+                    "wheelchair_accessible_parking",
+                    "wheelchair_accessible_restroom",
+                    "wheelchair_accessible_seating"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ Dinh và Nhà Trưng bày, 18–59 tuổi; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 80000,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true,
+                      "variant": "toan_bo",
+                      "min_age": 18,
+                      "max_age": 59
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ, từ 60 tuổi; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "toan_bo",
+                      "min_age": 60,
+                      "audience": "senior"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ, sinh viên Việt Nam; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "toan_bo",
+                      "audience": "student",
+                      "residency": "vn"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ, 6–17 tuổi; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 20000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "toan_bo",
+                      "min_age": 6,
+                      "max_age": 17,
+                      "audience": "child"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn chỉ Dinh hoặc Nhà Trưng bày, 18–59 tuổi.",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "min_age": 18,
+                      "max_age": 59
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn, từ 60 tuổi.",
+                      "currency_code": "VND",
+                      "amount": 20000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "min_age": 60,
+                      "audience": "senior"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn, sinh viên Việt Nam.",
+                      "currency_code": "VND",
+                      "amount": 20000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "audience": "student",
+                      "residency": "vn"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn, 6–17 tuổi.",
+                      "currency_code": "VND",
+                      "amount": 10000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "min_age": 6,
+                      "max_age": 17,
+                      "audience": "child"
+                    },
+                    {
+                      "type": "service",
+                      "description": "Vé xe điện một lượt/người, áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 25000,
+                      "range": null
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.5,
+                      "scale": 5,
+                      "review_count": 48853,
+                      "source_url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                      "retrieved_at": "2026-10-13"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 150,
+                    "max_minutes": 240,
+                    "basis": "source_informed_total_estimate",
+                    "scope": null,
+                    "source_urls": [
+                      "https://sg.trip.com/travel-guide/attraction/ho-chi-minh-city/independence-palace-78927",
+                      "https://dinhdoclap.gov.vn/"
+                    ],
+                    "reviewed_at": "2026-11-02",
+                    "reviewed_by": "human"
+                  },
+                  "labels": [
+                    {
+                      "tag": "di_tich_lich_su",
+                      "relation": "D",
+                      "evidence": "Dinh Độc Lập là di tích lịch sử tại trung tâm",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "trong_nha",
+                      "relation": "D",
+                      "evidence": "Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "bao_tang",
+                      "relation": "S",
+                      "evidence": "giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "dia_diem_bieu_tuong",
+                      "relation": "D",
+                      "evidence": "Di tích ở trung tâm thành phố, gắn trực tiếp với sự kiện 30/4/1975.",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sight",
+                "start": 757,
+                "end": 792,
+                "ticket_variant": null,
+                "ticket_covers": [],
+                "cost_vnd": 0,
+                "day": 1,
+                "weekday": "tuesday",
+                "poi": {
+                  "_id": "7eca9635583347659215fa41",
+                  "canonical_name": "Bưu điện Trung tâm Sài Gòn",
+                  "category": "historic_post_office",
+                  "family": [
+                    "culture_heritage",
+                    "attractions_entertainment"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Bưu điện Trung tâm Sài Gòn tại số 2 Công trường Công xã Paris là công trình bưu chính lịch sử nằm đối diện Nhà thờ Đức Bà. Tòa nhà hiện nay được xây dựng từ năm 1886 đến năm 1891, thuộc giai đoạn Sài Gòn phát triển các thiết chế và hạ tầng đô thị thời Pháp. Mặt tiền có bố cục cân xứng, đồng hồ lớn phía trên lối vào và những dãy cửa vòm; đại sảnh bên trong gây ấn tượng bởi mái vòm cao, kết cấu kim loại, sàn lát và các quầy phục vụ chạy dọc hai bên. Các bản đồ lịch sử trên tường và những buồng điện thoại gỗ gợi lại thời kỳ liên lạc bằng thư tín, điện báo và điện thoại đường dài. Bưu điện không chỉ là một công trình để ngắm kiến trúc mà vẫn có chức năng phục vụ bưu chính: khách có thể mua bưu thiếp, tem, gửi thư hoặc bưu phẩm tại các quầy đang hoạt động. Những gian hàng lưu niệm là dịch vụ riêng trong khu vực đón khách. Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX và tiếp tục duy trì công năng giữa trung tâm thành phố hiện đại. Du khách có thể quan sát không gian công cộng, tìm hiểu lịch sử thông tin liên lạc, chụp ảnh và kết hợp Nhà thờ Đức Bà, Đường sách trong cùng hành trình. Cần tôn trọng khu làm việc, khách đang giao dịch và những vị trí hạn chế tiếp cận.",
+                  "phone": "02838296862",
+                  "links": [
+                    {
+                      "url": "https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/buu-dien-trung-tam-sai-gon-cong-trinh-kien-truc-dac-biet-o-thanh-pho-ho-chi-minh-1528452.vov5",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://sites.google.com/view/hochiminhcompass/sightseeing/ho-chi-minh-city-post-office",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://s5saigon.com/page/cua-hang.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps/dir//Saigon+Central+Post+Office,+02+C%C3%B4ng+tr%C6%B0%E1%BB%9Dng+C%C3%B4ng+x%C3%A3+Paris,+B%E1%BA%BFn+Ngh%C3%A9,+Qu%E1%BA%ADn+1,+H%E1%BB%93+Ch%C3%AD+Minh+70000,+Vietnam/@10.7799129,106.699902,17z/data=!4m16!1m7!3m6!1s0x31752e8e801c1a47:0xb0f8d5737b239bb2!2sSaigon+Central+Post+Office!8m2!3d10.7799129!4d106.699902!16s%2Fm%2F02px4y6!4m7!1m0!1m5!1m1!1s0x31752e8e801c1a47:0xb0f8d5737b239bb2!2m2!1d106.6998457!2d10.7798523?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://svhtt.hochiminhcity.gov.vn/documents/10184/428712/Ban%2Bchot_ban%2Bphu%2Bluc%2Bso%2Blieu.pdf/c0efdbf8-7e2f-488e-b62a-5aa34c2240f0",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vnexpress.net/lich-su-cac-cong-trinh-dau-tien-o-sai-gon-4386601-p11.html",
+                      "kind": "news"
+                    }
+                  ],
+                  "latitude": 10.7799129,
+                  "longitude": 106.699902,
+                  "address": "2 Công trường Công xã Paris, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Sài Gòn",
+                  "district": null,
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "architecture_sightseeing",
+                    "heritage_exploration",
+                    "photography",
+                    "postcard_mailing",
+                    "souvenir_shopping"
+                  ],
+                  "facilities": [
+                    "postal_service_counters",
+                    "souvenir_stalls",
+                    "indoor_visitor_area"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:30",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:30",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:30",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:30",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:30",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:30",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "08:00",
+                        "closes_at": "17:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "Tham quan Bưu điện Trung tâm Sài Gòn miễn phí theo Ho Chi Minh Compass.",
+                      "currency_code": "VND",
+                      "amount": 0,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.4,
+                      "scale": 5,
+                      "review_count": 5941,
+                      "source_url": "https://www.google.com/maps?cid=12752177036863445938&hl=vi",
+                      "retrieved_at": "2026-10-22"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 30,
+                    "max_minutes": 60,
+                    "basis": "source_informed_total_estimate",
+                    "scope": null,
+                    "source_urls": [
+                      "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/saigon-central-post-office-10558858/"
+                    ],
+                    "reviewed_at": "2026-11-02",
+                    "reviewed_by": "human"
+                  },
+                  "labels": [
+                    {
+                      "tag": "kien_truc_co",
+                      "relation": "D",
+                      "evidence": "Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "trong_nha",
+                      "relation": "D",
+                      "evidence": "đại sảnh bên trong gây ấn tượng bởi mái vòm cao",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "mua_sam_dia_phuong",
+                      "relation": "S",
+                      "evidence": "khách có thể mua bưu thiếp, tem",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "song_ao_chup_anh",
+                      "relation": "S",
+                      "evidence": "chụp ảnh và kết hợp Nhà thờ Đức Bà",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "dia_diem_bieu_tuong",
+                      "relation": "D",
+                      "evidence": "Công trình bưu chính thời Pháp có vị trí và kiến trúc nhận diện tại Công trường Công xã Paris.",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sight",
+                "start": 805,
+                "end": 1105,
+                "ticket_variant": "cong_vao",
+                "ticket_covers": [
+                  "cong_vao"
+                ],
+                "cost_vnd": 120000,
+                "day": 1,
+                "weekday": "tuesday",
+                "poi": {
+                  "_id": "4e1d4de3b0fb93d2d0613a66",
+                  "canonical_name": "Thảo Cầm Viên Sài Gòn",
+                  "category": "zoo_botanical_garden",
+                  "family": [
+                    "attractions_entertainment",
+                    "nature_outdoor"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Giai đoạn đầu, Louis Adolphe Germain được giao tổ chức khu vườn trên vùng đất gần xưởng hải quân; sau đó nhà thực vật học Jean Baptiste Louis Pierre có vai trò phát triển sưu tập và trồng thử nghiệm nhiều loài cây. Lịch sử nơi đây gắn với quá trình sưu tầm động, thực vật, nghiên cứu thích nghi và hình thành một khu vườn công cộng giữa đô thị. Hiện Thảo Cầm Viên kết hợp chăm sóc, bảo tồn động vật với duy trì bộ sưu tập thực vật và giáo dục cộng đồng về đa dạng sinh học. Cây cổ thụ, những tuyến dạo bộ, khu chuồng nuôi và hệ thống cảnh quan tạo trải nghiệm vừa quan sát thiên nhiên vừa tìm hiểu lịch sử phát triển thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng. Không phải mọi hoạt động đều bao gồm trong vé vào cổng hoặc diễn ra mỗi ngày. Số lượng loài và cá thể có thể thay đổi theo công tác chăm sóc, bảo tồn và trao đổi, nên không dùng một con số cố định để khẳng định cho mọi thời điểm. Đây là điểm đến nổi tiếng nhờ kết hợp giá trị di sản đô thị với vai trò bảo tồn và học tập; khách cần tuân thủ hướng dẫn, không tự ý cho thú ăn hay vượt rào khu chăm sóc.",
+                  "phone": "02838291425",
+                  "links": [
+                    {
+                      "url": "https://saigonzoo.vn/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://www.google.com/maps/place/Saigon+Zoo+%26+Botanical+Gardens/@10.7904581,106.7055804,17z/data=!4m6!3m5!1s0x31752f4b3330bcc7:0x4db964d76bf6e18e!8m2!3d10.7873344!4d106.7050566!16s%2Fm%2F02pxd7b?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://www.saigonzoo.vn/p/cau-hoi-thuong-gap-hp16.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://saigonzoo.vn/ve-tham-quan",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://saigonzoo.vn/nhung-cau-hoi-ve-thong-tin-can-biet-khi-tham-quan-thao-cam-vien-sai-gon-47.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://saigonzoo.vn/en/saigon-zoo-and-botanical-gardens-formation-and-development-133.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.saigonzoo.vn/",
+                      "kind": "other"
+                    }
+                  ],
+                  "latitude": 10.7873344,
+                  "longitude": 106.7050566,
+                  "address": "2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Sài Gòn",
+                  "district": null,
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "wildlife_viewing",
+                    "botanical_garden_walking",
+                    "animal_education"
+                  ],
+                  "facilities": [
+                    "electric_cart_tours",
+                    "food_outlets",
+                    "children_play_area",
+                    "wheelchair_accessible_entrance",
+                    "wheelchair_accessible_parking"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "Vé vào cổng cho khách cao từ 1 m đến dưới 1,3 m",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "min_height_cm": 100,
+                      "max_height_cm": 130,
+                      "variant": "cong_vao",
+                      "covers": [
+                        "cong_vao"
+                      ],
+                      "audience": "child"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Trẻ dưới 1 m đi cùng phụ huynh được miễn vé vào cổng",
+                      "currency_code": "VND",
+                      "amount": 0,
+                      "range": null,
+                      "unit": "person",
+                      "max_height_cm": 100,
+                      "variant": "cong_vao",
+                      "covers": [
+                        "cong_vao"
+                      ],
+                      "audience": "child"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                      "currency_code": "VND",
+                      "amount": 60000,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true,
+                      "variant": "cong_vao",
+                      "covers": [
+                        "cong_vao"
+                      ],
+                      "min_height_cm": 130,
+                      "price_basis": "official_site",
+                      "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                      "retrieved_at": "2026-11-25"
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.3,
+                      "scale": 5,
+                      "review_count": 37087,
+                      "source_url": "https://www.google.com/maps?cid=5600618488004010382&hl=vi",
+                      "retrieved_at": "2026-10-22"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 240,
+                    "max_minutes": 360,
+                    "basis": "source_informed_total_estimate",
+                    "scope": "ngoại lệ: onsite_meals_when_window_overlaps",
+                    "source_urls": [
+                      "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/saigon-zoo-and-botanical-garden-10521719",
+                      "https://saigonzoo.vn/"
+                    ],
+                    "reviewed_at": "2026-11-02",
+                    "reviewed_by": "human"
+                  },
+                  "onsite_dining": {
+                    "meal_periods": [
+                      "lunch"
+                    ],
+                    "cost_per_person_vnd": {
+                      "min_amount": 42000.0,
+                      "max_amount": 165000.0
+                    },
+                    "cost_source_url": null,
+                    "approved_by": "user",
+                    "note": "Từ ONSITE_MEAL_POI_IDS; chưa tìm được giá ăn nội khu. Giá ước tính theo khoảng tứ phân vị 25–75% bữa chính của các quán cùng thành phố (peer_imputation_v1).",
+                    "dish_tags": []
+                  },
+                  "labels": [
+                    {
+                      "tag": "so_thu_dong_vat",
+                      "relation": "D",
+                      "evidence": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "ngoai_troi",
+                      "relation": "D",
+                      "evidence": "Khách có thể xem động vật ở các khu nuôi, nhận diện cây",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "sinh_thai_thien_nhien",
+                      "relation": "S",
+                      "evidence": "Cây cổ thụ, những tuyến dạo bộ",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "dia_diem_bieu_tuong",
+                      "relation": "D",
+                      "evidence": "Vườn thú và vườn thực vật từ năm 1864, là thiết chế văn hóa lâu đời của thành phố.",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "lunch",
+                "day": 1,
+                "weekday": "tuesday",
+                "poi": {
+                  "_id": "4e1d4de3b0fb93d2d0613a66",
+                  "canonical_name": "Thảo Cầm Viên Sài Gòn",
+                  "category": "zoo_botanical_garden",
+                  "family": [
+                    "attractions_entertainment",
+                    "nature_outdoor"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Giai đoạn đầu, Louis Adolphe Germain được giao tổ chức khu vườn trên vùng đất gần xưởng hải quân; sau đó nhà thực vật học Jean Baptiste Louis Pierre có vai trò phát triển sưu tập và trồng thử nghiệm nhiều loài cây. Lịch sử nơi đây gắn với quá trình sưu tầm động, thực vật, nghiên cứu thích nghi và hình thành một khu vườn công cộng giữa đô thị. Hiện Thảo Cầm Viên kết hợp chăm sóc, bảo tồn động vật với duy trì bộ sưu tập thực vật và giáo dục cộng đồng về đa dạng sinh học. Cây cổ thụ, những tuyến dạo bộ, khu chuồng nuôi và hệ thống cảnh quan tạo trải nghiệm vừa quan sát thiên nhiên vừa tìm hiểu lịch sử phát triển thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng. Không phải mọi hoạt động đều bao gồm trong vé vào cổng hoặc diễn ra mỗi ngày. Số lượng loài và cá thể có thể thay đổi theo công tác chăm sóc, bảo tồn và trao đổi, nên không dùng một con số cố định để khẳng định cho mọi thời điểm. Đây là điểm đến nổi tiếng nhờ kết hợp giá trị di sản đô thị với vai trò bảo tồn và học tập; khách cần tuân thủ hướng dẫn, không tự ý cho thú ăn hay vượt rào khu chăm sóc.",
+                  "phone": "02838291425",
+                  "links": [
+                    {
+                      "url": "https://saigonzoo.vn/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://www.google.com/maps/place/Saigon+Zoo+%26+Botanical+Gardens/@10.7904581,106.7055804,17z/data=!4m6!3m5!1s0x31752f4b3330bcc7:0x4db964d76bf6e18e!8m2!3d10.7873344!4d106.7050566!16s%2Fm%2F02pxd7b?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://www.saigonzoo.vn/p/cau-hoi-thuong-gap-hp16.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://saigonzoo.vn/ve-tham-quan",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://saigonzoo.vn/nhung-cau-hoi-ve-thong-tin-can-biet-khi-tham-quan-thao-cam-vien-sai-gon-47.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://saigonzoo.vn/en/saigon-zoo-and-botanical-gardens-formation-and-development-133.html",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.saigonzoo.vn/",
+                      "kind": "other"
+                    }
+                  ],
+                  "latitude": 10.7873344,
+                  "longitude": 106.7050566,
+                  "address": "2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Sài Gòn",
+                  "district": null,
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "wildlife_viewing",
+                    "botanical_garden_walking",
+                    "animal_education"
+                  ],
+                  "facilities": [
+                    "electric_cart_tours",
+                    "food_outlets",
+                    "children_play_area",
+                    "wheelchair_accessible_entrance",
+                    "wheelchair_accessible_parking"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:30"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "Vé vào cổng cho khách cao từ 1 m đến dưới 1,3 m",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "min_height_cm": 100,
+                      "max_height_cm": 130,
+                      "variant": "cong_vao",
+                      "covers": [
+                        "cong_vao"
+                      ],
+                      "audience": "child"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Trẻ dưới 1 m đi cùng phụ huynh được miễn vé vào cổng",
+                      "currency_code": "VND",
+                      "amount": 0,
+                      "range": null,
+                      "unit": "person",
+                      "max_height_cm": 100,
+                      "variant": "cong_vao",
+                      "covers": [
+                        "cong_vao"
+                      ],
+                      "audience": "child"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé cổng người lớn cho khách cao từ 1,3 m, áp dụng mọi ngày; bán tại quầy và trên saigonzoo.vn.",
+                      "currency_code": "VND",
+                      "amount": 60000,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true,
+                      "variant": "cong_vao",
+                      "covers": [
+                        "cong_vao"
+                      ],
+                      "min_height_cm": 130,
+                      "price_basis": "official_site",
+                      "source_url": "https://saigonzoo.vn/ve-tham-quan",
+                      "retrieved_at": "2026-11-25"
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.3,
+                      "scale": 5,
+                      "review_count": 37087,
+                      "source_url": "https://www.google.com/maps?cid=5600618488004010382&hl=vi",
+                      "retrieved_at": "2026-10-22"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 240,
+                    "max_minutes": 360,
+                    "basis": "source_informed_total_estimate",
+                    "scope": "ngoại lệ: onsite_meals_when_window_overlaps",
+                    "source_urls": [
+                      "https://www.trip.com/travel-guide/attraction/ho-chi-minh-city/saigon-zoo-and-botanical-garden-10521719",
+                      "https://saigonzoo.vn/"
+                    ],
+                    "reviewed_at": "2026-11-02",
+                    "reviewed_by": "human"
+                  },
+                  "onsite_dining": {
+                    "meal_periods": [
+                      "lunch"
+                    ],
+                    "cost_per_person_vnd": {
+                      "min_amount": 42000.0,
+                      "max_amount": 165000.0
+                    },
+                    "cost_source_url": null,
+                    "approved_by": "user",
+                    "note": "Từ ONSITE_MEAL_POI_IDS; chưa tìm được giá ăn nội khu. Giá ước tính theo khoảng tứ phân vị 25–75% bữa chính của các quán cùng thành phố (peer_imputation_v1).",
+                    "dish_tags": []
+                  },
+                  "labels": [
+                    {
+                      "tag": "so_thu_dong_vat",
+                      "relation": "D",
+                      "evidence": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "ngoai_troi",
+                      "relation": "D",
+                      "evidence": "Khách có thể xem động vật ở các khu nuôi, nhận diện cây",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "sinh_thai_thien_nhien",
+                      "relation": "S",
+                      "evidence": "Cây cổ thụ, những tuyến dạo bộ",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "dia_diem_bieu_tuong",
+                      "relation": "D",
+                      "evidence": "Vườn thú và vườn thực vật từ năm 1864, là thiết chế văn hóa lâu đời của thành phố.",
+                      "source": "description_rule"
+                    }
+                  ]
+                },
+                "onsite": true
+              },
+              {
+                "kind": "dinner",
+                "start": 1112,
+                "end": 1172,
+                "dish_tags": [
+                  "món nhật",
+                  "tráng miệng"
+                ],
+                "cost_vnd": 235000,
+                "day": 1,
+                "weekday": "tuesday",
+                "poi": {
+                  "_id": "4c0e22efc700c9b6a755a3dd",
+                  "canonical_name": "Morico — Lê Lợi",
+                  "category": "japanese_restaurant_cafe",
+                  "family": [
+                    "food_drink"
+                  ],
+                  "planning_role": "food",
+                  "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này.",
+                  "phone": "0903034041",
+                  "links": [
+                    {
+                      "url": "https://morico.life/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://vneconomy.vn/morico-ten-goi-moi-cua-thien-duong-trang-mieng-mof-sai-gon.htm",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.moriconcepts.co/pages/he-thong-cua-hang",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://morico.life/menu/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi/binh-luan-18160034",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://morico.life/portfolio-item/morico-le-loi/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps?cid=15905664982102823802",
+                      "kind": "map"
+                    }
+                  ],
+                  "latitude": 10.7743207,
+                  "longitude": 106.7006484,
+                  "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Sài Gòn",
+                  "district": "Quận 1",
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "japanese_dining",
+                    "dessert_dining"
+                  ],
+                  "facilities": [
+                    "free_wifi",
+                    "seating",
+                    "delivery"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      },
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "09:00",
+                        "closes_at": "22:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "food_item",
+                      "description": "Khoảng giá địa điểm do Foody công bố cho Morico Lê Lợi.",
+                      "currency_code": "VND",
+                      "amount": null,
+                      "range": {
+                        "min_amount": 70000,
+                        "max_amount": 165000
+                      }
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "foody",
+                      "via": null,
+                      "score": 7.7,
+                      "scale": 10,
+                      "review_count": 1422,
+                      "source_url": "https://www.foody.vn/ho-chi-minh/morico-modern-japanese-restaurant-cafe-le-loi",
+                      "retrieved_at": "2026-10-13"
+                    },
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.6,
+                      "scale": 5,
+                      "review_count": 2962,
+                      "source_url": "https://www.google.com/maps/search/?api=1&query=Morico+%E2%80%94+L%C3%AA+L%E1%BB%A3i+30+L%C3%AA+L%E1%BB%A3i+Ho+Chi+Minh+City",
+                      "retrieved_at": "2026-10-13"
+                    }
+                  ],
+                  "dining": {
+                    "serves_main_meal": true,
+                    "dish_tags": [
+                      {
+                        "tag": "món nhật",
+                        "evidence": "nhà hàng và café Nhật Bản",
+                        "source": "description"
+                      },
+                      {
+                        "tag": "tráng miệng",
+                        "evidence": "uống và món tráng miệng tại chi nhánh trung tâm",
+                        "source": "catalogue_review_20261214"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "sight",
+                "start": 1185,
+                "end": 1260,
+                "ticket_variant": null,
+                "ticket_covers": [],
+                "cost_vnd": 480000,
+                "day": 1,
+                "weekday": "tuesday",
+                "poi": {
+                  "_id": "8d027cb8c44e1933511db9aa",
+                  "canonical_name": "Bitexco Financial Tower",
+                  "category": "mixed_use_skyscraper",
+                  "family": [
+                    "attractions_entertainment"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Bitexco Financial Tower tại số 2 Hải Triều được khánh thành ngày 31/10/2010, gồm 68 tầng nổi và cao khoảng 262 m. Thiết kế của kiến trúc sư Carlos Zapata lấy cảm hứng từ hình búp sen. Thân kính thuôn cùng sân đỗ trực thăng nhô khỏi tòa tháp tạo nên hình dáng dễ nhận biết trên đường chân trời Sài Gòn, đánh dấu một giai đoạn phát triển công trình cao tầng của thành phố.\n\nĐiểm đáng quan sát là sự thay đổi hình khối khi nhìn từ các tuyến phố khác nhau và mối tương quan giữa tòa tháp với khu phố thương mại quanh đường Hàm Nghi, Hải Triều và Nguyễn Huệ. Công trình thể hiện cách một biểu tượng kiến trúc đương đại được đặt vào khu trung tâm vốn có nhiều lớp lịch sử đô thị. Tòa nhà kết hợp văn phòng với các không gian thương mại và dịch vụ, thay vì chỉ phục vụ mục đích ngắm cảnh.\n\nSaigon Skydeck ở tầng 49 là dịch vụ đài quan sát riêng trong tòa nhà. Khách có thể ngắm ngoại thất từ không gian công cộng hoặc tìm hiểu kiến trúc, nhưng việc lên đài quan sát cần theo điều kiện của đơn vị vận hành. Các tầng văn phòng, khu kỹ thuật và sân đỗ trực thăng không phải khu tham quan tự do; giờ và vé của một dịch vụ không áp dụng cho toàn bộ công trình.",
+                  "phone": "02839156868 ext. 100",
+                  "links": [
+                    {
+                      "url": "https://bitexcofinancialtower.com/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://bitexco.com.vn/du-an/thap-tai-chinh-bitexco-3/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://en.vietnamplus.vn/bitexco-dedicates-nations-tallest-tower-post23768.vnp",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vietnam.travel/node/905",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://en.wikipedia.org/wiki/Bitexco_Financial_Tower",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://bitexco.com.vn/na%CC%82ng-cao-tra%CC%89i-nghie%CC%82m-voi-he%CC%82-thong-ung-du%CC%A3ng-3d-360/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps?cid=14513308945688027946&hl=vi",
+                      "kind": "map"
+                    }
+                  ],
+                  "latitude": 10.7717064,
+                  "longitude": 106.7043759,
+                  "address": "2 Hải Triều, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Sài Gòn",
+                  "district": null,
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "exterior_architecture_viewing",
+                    "exterior_photography",
+                    "landmark_sightseeing"
+                  ],
+                  "facilities": [
+                    "elevator",
+                    "retail_area"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "09:30",
+                        "closes_at": "21:30"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "0 VND chỉ áp dụng cho ngắm và chụp ảnh ngoại thất từ không gian công cộng bên ngoài. Không bao gồm vé Saigon Skydeck tầng 49, quyền vào văn phòng, sân đỗ trực thăng hoặc dịch vụ bên trong; không có vé tham quan chung toàn tòa tháp.",
+                      "currency_code": "VND",
+                      "amount": 0,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "ngoai_canh"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé người lớn lên đài quan sát Saigon Skydeck tầng 49",
+                      "currency_code": "VND",
+                      "amount": 240000,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true,
+                      "price_basis": "platform_listing",
+                      "source_url": "https://gtrip.vn/vietnam-tours/attractions/saigon-skydeck",
+                      "retrieved_at": "2026-11-25"
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.5,
+                      "scale": 5,
+                      "review_count": 19621,
+                      "source_url": "https://www.google.com/maps?cid=14513308945688027946&hl=vi",
+                      "retrieved_at": "2026-10-25"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 60,
+                    "max_minutes": 90,
+                    "basis": "project_category_default_v1",
+                    "scope": "Saigon Skydeck tầng 49",
+                    "source_urls": [],
+                    "reviewed_at": "2026-11-25",
+                    "reviewed_by": "rule"
+                  },
+                  "labels": [
+                    {
+                      "tag": "ngoai_troi",
+                      "relation": "D",
+                      "evidence": "Khách có thể ngắm ngoại thất từ không gian công cộng",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "ngam_canh_tren_cao",
+                      "relation": "S",
+                      "evidence": "Saigon Skydeck ở tầng 49 là dịch vụ đài quan sát riêng",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "dia_diem_bieu_tuong",
+                      "relation": "D",
+                      "evidence": "Tòa tháp hình búp sen với sân đỗ trực thăng nhô ra, được mô tả là biểu tượng kiến trúc đương đại ở trung tâm.",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {}
+    },
+    {
+      "query": "Điểm tham quan đầu tiên của hôm đó có địa chỉ cụ thể thế nào?",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "Điểm tham quan đầu tiên của hôm đó có địa chỉ cụ thể thế nào?",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "Điểm tham quan đầu tiên của hôm đó có địa chỉ cụ thể thế nào?",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Dinh Độc Lập",
+                "status": "matched",
+                "reason": "Resolved from a linked task result",
+                "matches": [
+                  {
+                    "poi_id": "4b653c9af964a52015ea2ae3",
+                    "name": "Dinh Độc Lập",
+                    "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Điểm tham quan đầu tiên của hôm đó, Dinh Độc Lập, có địa chỉ cụ thể tại 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4b653c9af964a52015ea2ae3",
+                "canonical_name": "Dinh Độc Lập",
+                "category": "historic_palace",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+                "phone": "02838223652",
+                "links": [
+                  {
+                    "url": "https://dinhdoclap.gov.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/lien-he/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://mapcarta.com/24884854",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/trung-bay/trien-lam-tu-dinh-norodom-den-dinh-doc-lap/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.776975,
+                "longitude": 106.695377,
+                "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "historical_site_visiting",
+                  "exhibition_visiting"
+                ],
+                "facilities": [
+                  "audio_guide",
+                  "tour_guide_service",
+                  "paid_parking",
+                  "wheelchair_accessible_entrance",
+                  "wheelchair_accessible_parking",
+                  "wheelchair_accessible_restroom",
+                  "wheelchair_accessible_seating"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ Dinh và Nhà Trưng bày, 18–59 tuổi; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 80000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true,
+                    "variant": "toan_bo",
+                    "min_age": 18,
+                    "max_age": 59
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ, từ 60 tuổi; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 40000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "toan_bo",
+                    "min_age": 60,
+                    "audience": "senior"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ, sinh viên Việt Nam; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 40000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "toan_bo",
+                    "audience": "student",
+                    "residency": "vn"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ, 6–17 tuổi; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "toan_bo",
+                    "min_age": 6,
+                    "max_age": 17,
+                    "audience": "child"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn chỉ Dinh hoặc Nhà Trưng bày, 18–59 tuổi.",
+                    "currency_code": "VND",
+                    "amount": 40000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "min_age": 18,
+                    "max_age": 59
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn, từ 60 tuổi.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "min_age": 60,
+                    "audience": "senior"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn, sinh viên Việt Nam.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "audience": "student",
+                    "residency": "vn"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn, 6–17 tuổi.",
+                    "currency_code": "VND",
+                    "amount": 10000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "min_age": 6,
+                    "max_age": 17,
+                    "audience": "child"
+                  },
+                  {
+                    "type": "service",
+                    "description": "Vé xe điện một lượt/người, áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 25000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 48853,
+                    "source_url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                    "retrieved_at": "2026-10-13"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 150,
+                  "max_minutes": 240,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://sg.trip.com/travel-guide/attraction/ho-chi-minh-city/independence-palace-78927",
+                    "https://dinhdoclap.gov.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "D",
+                    "evidence": "Dinh Độc Lập là di tích lịch sử tại trung tâm",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "bao_tang",
+                    "relation": "S",
+                    "evidence": "giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Di tích ở trung tâm thành phố, gắn trực tiếp với sự kiện 30/4/1975.",
+                    "source": "description_rule"
+                  }
+                ]
+              }
+            ],
+            "answer": "## Dinh Độc Lập\n\n**Địa chỉ** 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\nĐiểm tham quan đầu tiên của hôm đó, Dinh Độc Lập, có địa chỉ cụ thể tại 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam.",
+            "dependency_events": [
+              {
+                "poi": {
+                  "_id": "4b653c9af964a52015ea2ae3",
+                  "canonical_name": "Dinh Độc Lập",
+                  "category": "historic_palace",
+                  "family": [
+                    "culture_heritage",
+                    "attractions_entertainment"
+                  ],
+                  "planning_role": "sightseeing",
+                  "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+                  "phone": "02838223652",
+                  "links": [
+                    {
+                      "url": "https://dinhdoclap.gov.vn/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/lien-he/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://mapcarta.com/24884854",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                      "kind": "map"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://dinhdoclap.gov.vn/trung-bay/trien-lam-tu-dinh-norodom-den-dinh-doc-lap/",
+                      "kind": "other"
+                    }
+                  ],
+                  "latitude": 10.776975,
+                  "longitude": 106.695377,
+                  "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Bến Thành",
+                  "district": "Quận 1",
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "historical_site_visiting",
+                    "exhibition_visiting"
+                  ],
+                  "facilities": [
+                    "audio_guide",
+                    "tour_guide_service",
+                    "paid_parking",
+                    "wheelchair_accessible_entrance",
+                    "wheelchair_accessible_parking",
+                    "wheelchair_accessible_restroom",
+                    "wheelchair_accessible_seating"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "07:00",
+                        "closes_at": "18:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ Dinh và Nhà Trưng bày, 18–59 tuổi; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 80000,
+                      "range": null,
+                      "unit": "person",
+                      "is_default": true,
+                      "variant": "toan_bo",
+                      "min_age": 18,
+                      "max_age": 59
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ, từ 60 tuổi; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "toan_bo",
+                      "min_age": 60,
+                      "audience": "senior"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ, sinh viên Việt Nam; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "toan_bo",
+                      "audience": "student",
+                      "residency": "vn"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé toàn bộ, 6–17 tuổi; áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 20000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "toan_bo",
+                      "min_age": 6,
+                      "max_age": 17,
+                      "audience": "child"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn chỉ Dinh hoặc Nhà Trưng bày, 18–59 tuổi.",
+                      "currency_code": "VND",
+                      "amount": 40000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "min_age": 18,
+                      "max_age": 59
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn, từ 60 tuổi.",
+                      "currency_code": "VND",
+                      "amount": 20000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "min_age": 60,
+                      "audience": "senior"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn, sinh viên Việt Nam.",
+                      "currency_code": "VND",
+                      "amount": 20000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "audience": "student",
+                      "residency": "vn"
+                    },
+                    {
+                      "type": "entrance",
+                      "description": "Vé giới hạn, 6–17 tuổi.",
+                      "currency_code": "VND",
+                      "amount": 10000,
+                      "range": null,
+                      "unit": "person",
+                      "variant": "gioi_han",
+                      "min_age": 6,
+                      "max_age": 17,
+                      "audience": "child"
+                    },
+                    {
+                      "type": "service",
+                      "description": "Vé xe điện một lượt/người, áp dụng từ 01/01/2026.",
+                      "currency_code": "VND",
+                      "amount": 25000,
+                      "range": null
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.5,
+                      "scale": 5,
+                      "review_count": 48853,
+                      "source_url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                      "retrieved_at": "2026-10-13"
+                    }
+                  ],
+                  "visit_duration": {
+                    "min_minutes": 150,
+                    "max_minutes": 240,
+                    "basis": "source_informed_total_estimate",
+                    "scope": null,
+                    "source_urls": [
+                      "https://sg.trip.com/travel-guide/attraction/ho-chi-minh-city/independence-palace-78927",
+                      "https://dinhdoclap.gov.vn/"
+                    ],
+                    "reviewed_at": "2026-11-02",
+                    "reviewed_by": "human"
+                  },
+                  "labels": [
+                    {
+                      "tag": "di_tich_lich_su",
+                      "relation": "D",
+                      "evidence": "Dinh Độc Lập là di tích lịch sử tại trung tâm",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "trong_nha",
+                      "relation": "D",
+                      "evidence": "Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "bao_tang",
+                      "relation": "S",
+                      "evidence": "giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật",
+                      "source": "llm_offline"
+                    },
+                    {
+                      "tag": "dia_diem_bieu_tuong",
+                      "relation": "D",
+                      "evidence": "Di tích ở trung tâm thành phố, gắn trực tiếp với sự kiện 30/4/1975.",
+                      "source": "description_rule"
+                    }
+                  ]
+                }
+              }
+            ],
+            "targets": [
+              {
+                "name": "Dinh Độc Lập",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời đã cung cấp chính xác địa chỉ của Dinh Độc Lập khớp với dữ liệu nguồn.",
+          "claims": [
+            {
+              "quote": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4b653c9af964a52015ea2ae3"
+            }
+          ],
+          "review_id": "008474f47a9f4a8c7d655e33b062683242f2f5935efc63ecd8cf81c5aee09975"
+        }
+      }
+    }
+  ],
+  "score": {
+    "case_id": "mt_010",
+    "difficulty": "easy",
+    "pattern": "reference",
+    "status": "passed",
+    "turns": [
+      {
+        "case_id": "mt_010_01",
+        "difficulty": "easy",
+        "pattern": "reference",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "planning",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "delivered": true,
+              "environment": {
+                "trip_shape": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "poi_role": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "opening_hours": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "chronology": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "routing": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "meal_service": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "visit_duration": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "unique_pois": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "lodging": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "costs": {
+                  "status": "pass",
+                  "errors": []
+                },
+                "tickets": {
+                  "status": "pass",
+                  "errors": []
+                }
+              },
+              "logical": {
+                "g1": {
+                  "id": "g1",
+                  "kind": "hard",
+                  "template": "visit",
+                  "source_text": "ghé Bưu điện Trung tâm Sài Gòn",
+                  "status": "pass",
+                  "evidence": "ngày 1, 12:37–13:12"
+                }
+              },
+              "environment_ok": true,
+              "logical_ok": true,
+              "final_pass": true,
+              "passed": true
+            },
+            "final": {
+              "code_pass": true
+            },
+            "resolved_ids": []
+          }
+        ]
+      },
+      {
+        "case_id": "mt_010_02",
+        "difficulty": "easy",
+        "pattern": "reference",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 1,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": [
+              "4b653c9af964a52015ea2ae3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "cases": 114,
+  "cases": 130,
   "statuses": {
-    "passed": 103,
-    "failed": 11
+    "passed": 114,
+    "failed": 16
   },
   "by_difficulty": {
     "easy": {
@@ -13,53 +13,53 @@
       "failed": 2
     },
     "hard": {
-      "passed": 29,
-      "failed": 9
+      "passed": 40,
+      "failed": 14
     }
   },
   "task_statuses": {
-    "passed": 258,
+    "passed": 300,
     "expected_skip": 6,
-    "failed": 12
+    "failed": 18
   },
   "missing_upstream": 1,
   "judge_pending": 0,
   "metrics": {
     "recommendation": {
-      "requirement_coverage": 0.9640151515151515,
-      "precision": 0.9621212121212122,
+      "requirement_coverage": 0.9663461538461539,
+      "precision": 0.9631410256410257,
       "answer_correctness": {
-        "count": 88,
-        "mean": 0.9204545454545454
+        "count": 104,
+        "mean": 0.9038461538461539
       },
       "groundedness": {
-        "count": 88,
-        "mean": 0.9741735537190083
+        "count": 104,
+        "mean": 0.9772727272727273
       }
     },
     "tour_guide": {
-      "exact_match": 0.9565217391304348,
+      "exact_match": 0.9537037037037037,
       "answer_correctness": {
-        "count": 92,
-        "mean": 0.9239130434782609
+        "count": 108,
+        "mean": 0.9166666666666666
       },
       "groundedness": {
-        "count": 92,
-        "mean": 0.9642857142857143
+        "count": 108,
+        "mean": 0.9689980158730159
       }
     },
     "planning": {
-      "cases": 88,
+      "cases": 102,
       "DR": 1.0,
       "EPR-micro": 1.0,
       "EPR-macro": 1.0,
-      "LPR-micro": 0.9915611814345991,
-      "LPR-macro": 0.9545454545454546,
-      "C-LPR": 0.9915611814345991,
-      "FPR": 0.9545454545454546
+      "LPR-micro": 0.9880546075085325,
+      "LPR-macro": 0.9313725490196079,
+      "C-LPR": 0.9880546075085325,
+      "FPR": 0.9313725490196079
     },
     "conflicts": {
-      "True": 2
+      "True": 4
     }
   },
   "results": [
@@ -18685,6 +18685,3656 @@
           },
           "resolved_ids": [
             "752413b5d8cd43263ca52dbf"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_115",
+      "difficulty": "hard",
+      "pattern": "fanout_G",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 12,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "cost": true,
+              "room_capacity": true,
+              "eligible_option": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "4e8acbec9a524097dc39a5cc",
+                "name": "Hotel Nikko Saigon",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "cost": true,
+                  "room_capacity": true,
+                  "eligible_option": true
+                }
+              },
+              {
+                "poi_id": "4b52c8e5f964a520018827e3",
+                "name": "Rex Hotel Saigon",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "cost": true,
+                  "room_capacity": true,
+                  "eligible_option": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 15,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "658ef2da59df2b49ce177aa0"
+          ]
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Cho mình ghé địa điểm vừa tra cứu",
+                "status": "pass",
+                "evidence": "ngày 2, 16:12–17:19"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 2 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng",
+                "status": "pass",
+                "evidence": "ngày 2, 17:32–18:17"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Thời gian đi xe giữa hai điểm không quá 70 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 3",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_3",
+                  "name": "Quận 3",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Nhà thờ Tân Định"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Thảo Cầm Viên Sài Gòn"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một chùa trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Chùa Ngọc Hoàng – Phước Hải Tự"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "658ef2da59df2b49ce177aa0"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_116",
+      "difficulty": "hard",
+      "pattern": "fanout_P",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng",
+                "status": "pass",
+                "evidence": "ngày 1, 09:15–09:46"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Mỗi chặng chỉ đi tối đa 45 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 2.400.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Phòng nghỉ phải trang bị điều hòa",
+                "status": "pass",
+                "evidence": "đếm được 1"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 5",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Công viên Lê Văn Tám",
+                  "Phố đi bộ Bùi Viện",
+                  "Bảo tàng Tôn Đức Thắng",
+                  "Thảo Cầm Viên Sài Gòn",
+                  "Chùa Ngọc Hoàng – Phước Hải Tự"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Ashima Nguyễn Đình Chiểu"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một bảo tàng trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Bảo tàng Tôn Đức Thắng"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 2,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "2b16c808a5cc507c15db4751"
+          ]
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "116dba49d9ec475461647a33",
+                "name": "Texas Chicken - Nguyễn Thái Học",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4cbacc4890c9a143f4f590d6",
+                "name": "Bánh mì Huỳnh Hoa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 14,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "3aeb6b031f4f99c761b56193"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_117",
+      "difficulty": "hard",
+      "pattern": "fanout_R",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "752413b5d8cd43263ca52dbf",
+                "name": "Công viên Tao Đàn",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "39e93ae3027973eb76b6fc71",
+                "name": "Công viên Vinhomes Central Park",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4bf20c0b3506ef3bc878bd22",
+                "name": "Công viên 23 Tháng 9",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 19,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Nhớ đưa vào lịch nơi đầu tiên trong danh sách đề xuất",
+                "status": "pass",
+                "evidence": "ngày 2, 19:39–20:54"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Mình nhất định muốn ghé nơi thứ hai trong danh sách đề xuất",
+                "status": "pass",
+                "evidence": "ngày 3, 17:46–18:38"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 50 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 4.200.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 4 sao",
+                "status": "pass",
+                "evidence": "4 sao (nguồn: platform_listed)"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn",
+                "status": "pass",
+                "evidence": "đếm được 3",
+                "area": {
+                  "area_id": "ward_2025_29_38",
+                  "name": "Phường Sài Gòn",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Bưu điện Trung tâm Sài Gòn",
+                  "Thảo Cầm Viên Sài Gòn",
+                  "Bảo tàng Lịch sử Thành phố Hồ Chí Minh"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Thảo Cầm Viên Sài Gòn"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một công viên trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "matched": [
+                  "Công viên Tao Đàn",
+                  "Công viên Vinhomes Central Park"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "752413b5d8cd43263ca52dbf",
+            "39e93ae3027973eb76b6fc71"
+          ]
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 7,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "39e93ae3027973eb76b6fc71"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_118",
+      "difficulty": "hard",
+      "pattern": "fanout_G",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 7,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "4cbacc4890c9a143f4f590d6",
+                "name": "Bánh mì Huỳnh Hoa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4b5e7d71f964a520b49029e3",
+                "name": "Au Parc Saigon",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 12,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "c4102ca2ccf2f265c2eeedf2"
+          ]
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Đừng bỏ qua địa điểm mình vừa hỏi",
+                "status": "pass",
+                "evidence": "ngày 1, 09:16–10:31"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng",
+                "status": "pass",
+                "evidence": "ngày 1, 10:45–12:00"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Thời gian đi xe giữa hai điểm không quá 55 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 3.000.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "area": {
+                  "area_id": "ward_2025_29_41",
+                  "name": "Phường Bến Thành",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Dinh Độc Lập",
+                  "Công viên 23 Tháng 9"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Texas Chicken - Nguyễn Thái Học"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một chùa trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Chùa Vĩnh Nghiêm"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "c4102ca2ccf2f265c2eeedf2"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_119",
+      "difficulty": "hard",
+      "pattern": "join_RG_P",
+      "task_set_ok": true,
+      "status": "failed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "752413b5d8cd43263ca52dbf",
+                "name": "Công viên Tao Đàn",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4bf20c0b3506ef3bc878bd22",
+                "name": "Công viên 23 Tháng 9",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": false,
+            "answer_correctness": 0,
+            "groundedness": 0.9090909090909091,
+            "claims": 11,
+            "unsupported_claims": 1
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 8,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": false,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Trong lịch phải có địa điểm đầu tiên bạn gợi ý",
+                "status": "pass",
+                "evidence": "ngày 1, 19:37–20:52"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Nhớ đưa vào lịch nơi vừa được giới thiệu",
+                "status": "fail",
+                "evidence": "không có trong lịch"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Mỗi chặng chỉ đi tối đa 60 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 3.300.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 3",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_3",
+                  "name": "Quận 3",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Bảo tàng Chứng tích Chiến tranh"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Au Parc Saigon"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một bảo tàng trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Bảo tàng Chứng tích Chiến tranh"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": false,
+            "final_pass": false,
+            "passed": false
+          },
+          "final": {
+            "code_pass": false
+          },
+          "resolved_ids": [
+            "752413b5d8cd43263ca52dbf",
+            "e4426eea28b15a31ff5e1579"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_120",
+      "difficulty": "hard",
+      "pattern": "join_RP_G",
+      "task_set_ok": true,
+      "status": "failed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "116dba49d9ec475461647a33",
+                "name": "Texas Chicken - Nguyễn Thái Học",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4cbacc4890c9a143f4f590d6",
+                "name": "Bánh mì Huỳnh Hoa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4e159f37b61c42e7c54c7b01",
+                "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 21,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": false,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Phố đi bộ Nguyễn Huệ ở Đường Nguyễn Huệ",
+                "status": "pass",
+                "evidence": "ngày 1, 18:40–19:25"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 65 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 5.100.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 4 sao",
+                "status": "pass",
+                "evidence": "4 sao (nguồn: platform_listed)"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Phòng nghỉ phải trang bị điều hòa",
+                "status": "fail",
+                "evidence": "có 0, cần >= 1"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 5",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Phố đi bộ Nguyễn Huệ",
+                  "Bitexco Financial Tower",
+                  "Nhà thờ Đức Bà Sài Gòn",
+                  "Chợ Bến Thành",
+                  "Dinh Độc Lập"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Morico — Lê Lợi",
+                  "Nhà hàng Ngon - 160 Pasteur"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một công viên trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Công viên Làng Hoa Gò Vấp"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": false,
+            "final_pass": false,
+            "passed": false
+          },
+          "final": {
+            "code_pass": false
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched",
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": false,
+            "answer_correctness": 0,
+            "groundedness": 0.9375,
+            "claims": 16,
+            "unsupported_claims": 1
+          },
+          "resolved_ids": [
+            "4cbacc4890c9a143f4f590d6",
+            "39106c545339c434c95abaa3"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_121",
+      "difficulty": "hard",
+      "pattern": "diamond_GR_P",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 8,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "5c4bb8657a0eff0032487a79",
+                "name": "Bảo tàng Chứng tích Chiến tranh",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "c4102ca2ccf2f265c2eeedf2",
+                "name": "Chùa Vĩnh Nghiêm",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4e2114ec45dd950bb021fc70",
+                "name": "Chùa Phổ Quang - Huỳnh Lan Khanh",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 19,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "4e0c5342aeb7af850d677a87"
+          ]
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "conflict_detected": true,
+            "expected_reason": "visit_after_return",
+            "planning_status": "asked_conflict"
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "4e0c5342aeb7af850d677a87",
+            "c4102ca2ccf2f265c2eeedf2"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_122",
+      "difficulty": "hard",
+      "pattern": "diamond_PR_G",
+      "task_set_ok": true,
+      "status": "failed",
+      "tasks": [
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Đền Bà Mariamman ở 45 Trương Định",
+                "status": "pass",
+                "evidence": "ngày 1, 19:54–20:54"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Thời gian đi xe giữa hai điểm không quá 45 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 4.200.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+                "status": "pass",
+                "evidence": "đếm được 5",
+                "area": {
+                  "area_id": "ward_2025_29_41",
+                  "name": "Phường Bến Thành",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+                  "Đền Bà Mariamman",
+                  "Dinh Độc Lập",
+                  "Chợ Bến Thành",
+                  "Công viên 23 Tháng 9"
+                ]
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Texas Chicken - Nguyễn Thái Học"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một bảo tàng trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Mỗi ngày phải tham quan ít nhất 2 nơi",
+                "status": "pass",
+                "evidence": "đếm được [4, 4]",
+                "matched": [
+                  "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+                  "Thảo Cầm Viên Sài Gòn",
+                  "Chợ hoa Hồ Thị Kỷ",
+                  "Đền Bà Mariamman",
+                  "Dinh Độc Lập",
+                  "Chợ Bến Thành",
+                  "Công viên 23 Tháng 9",
+                  "Landmark 81"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": false,
+          "branch": {
+            "precision": 0.5,
+            "requirement_coverage": 0.8333333333333334,
+            "fields": {
+              "target": true,
+              "labels": false,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": false,
+            "candidates": [
+              {
+                "poi_id": "4e03099ad22d034599edb273",
+                "name": "Morico - Saigon Pearl",
+                "checks": {
+                  "target": true,
+                  "labels": false,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4b8086cbf964a520157a30e3",
+                "name": "Country House Cafe",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": false,
+            "judge_pass": true,
+            "answer_correctness": 0,
+            "groundedness": 1.0,
+            "claims": 12,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "2b16c808a5cc507c15db4751"
+          ]
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched",
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 18,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "2b16c808a5cc507c15db4751",
+            "4e03099ad22d034599edb273"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_123",
+      "difficulty": "hard",
+      "pattern": "join_RG_P",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "5c4bb8657a0eff0032487a79",
+                "name": "Bảo tàng Chứng tích Chiến tranh",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4bb0afc2f964a520e6543ce3",
+                "name": "Chợ Bến Thành",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "251853307634d7d0bd48c74e",
+                "name": "Chợ hoa Hồ Thị Kỷ",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 14,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 6,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Mình nhất định muốn ghé lựa chọn thứ hai trong danh sách gợi ý",
+                "status": "pass",
+                "evidence": "ngày 1, 14:42–17:42"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Nhớ đưa vào lịch chỗ bạn vừa tìm thông tin",
+                "status": "pass",
+                "evidence": "ngày 1, 19:08–20:23"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Mỗi chặng chỉ đi tối đa 50 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 6.000.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 4 sao",
+                "status": "pass",
+                "evidence": "4 sao (nguồn: platform_listed)"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 3",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_3",
+                  "name": "Quận 3",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Bảo tàng Chứng tích Chiến tranh"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Morico — Lê Lợi"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một công viên trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Công viên Hoàng Văn Thụ"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "4bb0afc2f964a520e6543ce3",
+            "4d0cd85e7d28721e364ff520"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_124",
+      "difficulty": "hard",
+      "pattern": "join_RP_G",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "116dba49d9ec475461647a33",
+                "name": "Texas Chicken - Nguyễn Thái Học",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4cbacc4890c9a143f4f590d6",
+                "name": "Bánh mì Huỳnh Hoa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 14,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh ở 97 Phó Đức Chính",
+                "status": "pass",
+                "evidence": "ngày 1, 09:13–11:38"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Mỗi chặng chỉ đi tối đa 55 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 2.400.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Phòng nghỉ phải trang bị điều hòa",
+                "status": "pass",
+                "evidence": "đếm được 1"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 6",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+                  "Nhà hát Thành phố Hồ Chí Minh",
+                  "Dinh Độc Lập",
+                  "Đường sách Nguyễn Văn Bình",
+                  "Nhà thờ Đức Bà Sài Gòn",
+                  "Bitexco Financial Tower"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Morico — Lê Lợi"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một chùa trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Chùa Vĩnh Nghiêm"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched",
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 10,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "4cbacc4890c9a143f4f590d6",
+            "8d027cb8c44e1933511db9aa"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_125",
+      "difficulty": "hard",
+      "pattern": "diamond_GR_P",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 9,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "5c4bb8657a0eff0032487a79",
+                "name": "Bảo tàng Chứng tích Chiến tranh",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "752413b5d8cd43263ca52dbf",
+                "name": "Công viên Tao Đàn",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 13,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "4e86d208775b326975c83efe"
+          ]
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Trong lịch phải có chỗ bạn vừa tìm thông tin",
+                "status": "pass",
+                "evidence": "ngày 3, 18:20–19:00"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Đừng bỏ qua nơi cuối cùng trong danh sách đề xuất",
+                "status": "pass",
+                "evidence": "ngày 3, 19:22–20:37"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Mỗi chặng chỉ đi tối đa 60 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 2.700.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn",
+                "status": "pass",
+                "evidence": "đếm được 4",
+                "area": {
+                  "area_id": "ward_2025_29_38",
+                  "name": "Phường Sài Gòn",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Bitexco Financial Tower",
+                  "Ba Son Harbour Park",
+                  "Đường sách Nguyễn Văn Bình",
+                  "Thảo Cầm Viên Sài Gòn"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Au Parc Saigon",
+                  "Thảo Cầm Viên Sài Gòn"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một bảo tàng trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "matched": [
+                  "Bảo tàng Áo Dài",
+                  "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "4e86d208775b326975c83efe",
+            "752413b5d8cd43263ca52dbf"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_126",
+      "difficulty": "hard",
+      "pattern": "diamond_PR_G",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Chùa Pháp Hoa (Trường Sa) ở 870 Trường Sa",
+                "status": "pass",
+                "evidence": "ngày 1, 09:14–10:44"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Thời gian đi xe giữa hai điểm không quá 65 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 4 sao",
+                "status": "pass",
+                "evidence": "4 sao (nguồn: platform_listed)"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+                "status": "pass",
+                "evidence": "đếm được 4",
+                "area": {
+                  "area_id": "ward_2025_29_41",
+                  "name": "Phường Bến Thành",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Công viên Tao Đàn",
+                  "Phố đi bộ Bùi Viện",
+                  "Dinh Độc Lập",
+                  "Chợ Thái Bình"
+                ]
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Bánh mì Huỳnh Hoa",
+                  "Texas Chicken - Nguyễn Thái Học"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một công viên trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Công viên Tao Đàn"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Mỗi ngày phải tham quan ít nhất 2 nơi",
+                "status": "pass",
+                "evidence": "đếm được [4, 4]",
+                "matched": [
+                  "Chùa Pháp Hoa (Trường Sa)",
+                  "Bảo tàng Chứng tích Chiến tranh",
+                  "Công viên Tao Đàn",
+                  "Phố đi bộ Bùi Viện",
+                  "Dinh Độc Lập",
+                  "Chợ Thái Bình",
+                  "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+                  "Bitexco Financial Tower"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "4c0e22efc700c9b6a755a3dd",
+                "name": "Morico — Lê Lợi",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4e03099ad22d034599edb273",
+                "name": "Morico - Saigon Pearl",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4e0c77fb6284f2bbda59631f",
+                "name": "Al Fresco's - Nguyễn Thị Nghĩa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 21,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "62a6f28df8f79c5a1f29c109"
+          ]
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched",
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 9,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "62a6f28df8f79c5a1f29c109",
+            "4e03099ad22d034599edb273"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_127",
+      "difficulty": "hard",
+      "pattern": "join_RG_P",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "752413b5d8cd43263ca52dbf",
+                "name": "Công viên Tao Đàn",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "39e93ae3027973eb76b6fc71",
+                "name": "Công viên Vinhomes Central Park",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 12,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 9,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "conflict_detected": true,
+            "expected_reason": "visit_after_return",
+            "planning_status": "asked_conflict"
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": [
+            "39e93ae3027973eb76b6fc71",
+            "4fb4ddffe282aad0e44b5313"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_128",
+      "difficulty": "hard",
+      "pattern": "join_RP_G",
+      "task_set_ok": true,
+      "status": "passed",
+      "tasks": [
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "116dba49d9ec475461647a33",
+                "name": "Texas Chicken - Nguyễn Thái Học",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4cbacc4890c9a143f4f590d6",
+                "name": "Bánh mì Huỳnh Hoa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 14,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Chợ Bà Chiểu ở 40 Diên Hồng",
+                "status": "pass",
+                "evidence": "ngày 1, 11:45–13:15"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Thời gian đi xe giữa hai điểm không quá 45 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 3.600.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Phòng nghỉ phải trang bị điều hòa",
+                "status": "pass",
+                "evidence": "đếm được 1"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 4",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+                  "Thảo Cầm Viên Sài Gòn",
+                  "Công viên 23 Tháng 9",
+                  "Đường sách Nguyễn Văn Bình"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Morico — Lê Lợi"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một bảo tàng trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Bảo tàng Lịch sử Thành phố Hồ Chí Minh"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched",
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 12,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "116dba49d9ec475461647a33",
+            "0b1757f59a1b9a010628f093"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_129",
+      "difficulty": "hard",
+      "pattern": "diamond_GR_P",
+      "task_set_ok": true,
+      "status": "failed",
+      "tasks": [
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "exact_match": 1,
+            "passed": true,
+            "statuses": [
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 4,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 1.0,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": true
+            },
+            "passed": true,
+            "candidates": [
+              {
+                "poi_id": "752413b5d8cd43263ca52dbf",
+                "name": "Công viên Tao Đàn",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "39e93ae3027973eb76b6fc71",
+                "name": "Công viên Vinhomes Central Park",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": true,
+            "judge_pass": true,
+            "answer_correctness": 1,
+            "groundedness": 1.0,
+            "claims": 12,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "251853307634d7d0bd48c74e"
+          ]
+        },
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": false,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Trong lịch phải có địa điểm mình vừa hỏi",
+                "status": "fail",
+                "evidence": "không có trong lịch"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Cho mình ghé địa điểm đầu tiên bạn gợi ý",
+                "status": "pass",
+                "evidence": "ngày 1, 19:39–20:54"
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Mỗi chặng chỉ đi tối đa 50 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 5.400.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 4 sao",
+                "status": "pass",
+                "evidence": "4 sao (nguồn: platform_listed)"
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn",
+                "status": "pass",
+                "evidence": "đếm được 6",
+                "area": {
+                  "area_id": "ward_2025_29_38",
+                  "name": "Phường Sài Gòn",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Bảo tàng Tôn Đức Thắng",
+                  "Chợ Nga",
+                  "Đường sách Nguyễn Văn Bình",
+                  "Bưu điện Trung tâm Sài Gòn",
+                  "Thảo Cầm Viên Sài Gòn",
+                  "Thánh đường Hồi giáo Đông Du"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 2",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Morico — Lê Lợi",
+                  "Thảo Cầm Viên Sài Gòn"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một công viên trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Công viên Tao Đàn"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": false,
+            "final_pass": false,
+            "passed": false
+          },
+          "final": {
+            "code_pass": false
+          },
+          "resolved_ids": [
+            "251853307634d7d0bd48c74e",
+            "752413b5d8cd43263ca52dbf"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi_130",
+      "difficulty": "hard",
+      "pattern": "diamond_PR_G",
+      "task_set_ok": true,
+      "status": "failed",
+      "tasks": [
+        {
+          "agent": "planning",
+          "status": "completed",
+          "code_pass": true,
+          "branch": {
+            "delivered": true,
+            "environment": {
+              "trip_shape": {
+                "status": "pass",
+                "errors": []
+              },
+              "poi_role": {
+                "status": "pass",
+                "errors": []
+              },
+              "opening_hours": {
+                "status": "pass",
+                "errors": []
+              },
+              "chronology": {
+                "status": "pass",
+                "errors": []
+              },
+              "routing": {
+                "status": "pass",
+                "errors": []
+              },
+              "meal_service": {
+                "status": "pass",
+                "errors": []
+              },
+              "visit_duration": {
+                "status": "pass",
+                "errors": []
+              },
+              "unique_pois": {
+                "status": "pass",
+                "errors": []
+              },
+              "lodging": {
+                "status": "pass",
+                "errors": []
+              },
+              "costs": {
+                "status": "pass",
+                "errors": []
+              },
+              "tickets": {
+                "status": "pass",
+                "errors": []
+              }
+            },
+            "logical": {
+              "g1": {
+                "id": "g1",
+                "kind": "hard",
+                "template": "visit",
+                "source_text": "Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng",
+                "status": "pass",
+                "evidence": "ngày 1, 16:13–18:00"
+              },
+              "g2": {
+                "id": "g2",
+                "kind": "hard",
+                "template": "travel_limit",
+                "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 55 phút",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g3": {
+                "id": "g3",
+                "kind": "hard",
+                "template": "price_cap",
+                "source_text": "Ngân sách phòng nghỉ tối đa 4.200.000 đồng mỗi phòng mỗi đêm",
+                "status": "pass",
+                "evidence": ""
+              },
+              "g4": {
+                "id": "g4",
+                "kind": "hard",
+                "template": "hotel_star",
+                "source_text": "Chọn khách sạn đúng 3 sao",
+                "status": "pass",
+                "evidence": "3 sao (nguồn: text_mention)",
+                "confidence": "low"
+              },
+              "g5": {
+                "id": "g5",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "ward_2025_29_41",
+                  "name": "Phường Bến Thành",
+                  "level": "ward",
+                  "era": "current_2025"
+                },
+                "matched": [
+                  "Dinh Độc Lập"
+                ]
+              },
+              "g6": {
+                "id": "g6",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "area": {
+                  "area_id": "district_legacy_quan_1",
+                  "name": "Quận 1",
+                  "level": "district",
+                  "era": "legacy_22"
+                },
+                "matched": [
+                  "Texas Chicken - Nguyễn Thái Học"
+                ]
+              },
+              "g7": {
+                "id": "g7",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Muốn có ít nhất một chùa trong chuyến đi",
+                "status": "pass",
+                "evidence": "đếm được 1",
+                "matched": [
+                  "Chùa Ấn Quang"
+                ]
+              },
+              "g8": {
+                "id": "g8",
+                "kind": "hard",
+                "template": "count",
+                "source_text": "Mỗi ngày phải tham quan ít nhất 2 nơi",
+                "status": "pass",
+                "evidence": "đếm được [4, 3]",
+                "matched": [
+                  "Nhà hát Thành phố Hồ Chí Minh",
+                  "Thảo Cầm Viên Sài Gòn",
+                  "Chợ Tân Định",
+                  "Chùa Ấn Quang",
+                  "Dinh Độc Lập",
+                  "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+                  "Bitexco Financial Tower"
+                ]
+              }
+            },
+            "environment_ok": true,
+            "logical_ok": true,
+            "final_pass": true,
+            "passed": true
+          },
+          "final": {
+            "code_pass": true
+          },
+          "resolved_ids": []
+        },
+        {
+          "agent": "recommendation",
+          "status": "completed",
+          "code_pass": false,
+          "branch": {
+            "precision": 1.0,
+            "requirement_coverage": 0.8333333333333334,
+            "fields": {
+              "target": true,
+              "labels": true,
+              "location": true,
+              "time": true,
+              "cost": true,
+              "requested_count": false
+            },
+            "passed": false,
+            "candidates": [
+              {
+                "poi_id": "4cbacc4890c9a143f4f590d6",
+                "name": "Bánh mì Huỳnh Hoa",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4b5e7d71f964a520b49029e3",
+                "name": "Au Parc Saigon",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4be64fa1910020a17341d414",
+                "name": "TOUS les JOURS — Hai Bà Trưng",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4e427cde45dd4a1e043a809a",
+                "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              },
+              {
+                "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                "name": "Phở Cao Vân",
+                "checks": {
+                  "target": true,
+                  "labels": true,
+                  "location": true,
+                  "time": true,
+                  "cost": true
+                }
+              }
+            ]
+          },
+          "final": {
+            "code_pass": false,
+            "judge_pass": false,
+            "answer_correctness": 0,
+            "groundedness": 1.0,
+            "claims": 40,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "8d027cb8c44e1933511db9aa"
+          ]
+        },
+        {
+          "agent": "tour_guide",
+          "status": "completed",
+          "code_pass": false,
+          "branch": {
+            "exact_match": 0,
+            "passed": false,
+            "statuses": [
+              "matched",
+              "matched"
+            ]
+          },
+          "final": {
+            "code_pass": false,
+            "judge_pass": true,
+            "answer_correctness": 0,
+            "groundedness": 1.0,
+            "claims": 16,
+            "unsupported_claims": 0
+          },
+          "resolved_ids": [
+            "8d027cb8c44e1933511db9aa",
+            "4cbb948743ec6dcbc2e8ab31"
           ]
         }
       ]

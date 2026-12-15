@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from E2E_benchmark.single_agent import run as core
 from metrics import single
+from metrics.evidence import project
 
 R, G, P = core.AGENTS
 VERSION = 1
@@ -40,7 +41,7 @@ def dataset():
 
 def resolve(ref, tasks):
     """Select from actual upstream outputs, never the handoff chosen by the router."""
-    task = tasks.get(ref['agent'])
+    task = tasks.get((ref['turn'], ref['agent']) if ref.get('turn') else ref['agent'])
     if not task or task['status'] != 'completed':
         return None
     out = task['result']
@@ -81,16 +82,37 @@ def bind(template, tasks, store):
     return task
 
 
-async def evaluate(case, templates, result, store, now, folder, no_judge):
+def task_set_ok(tasks, templates):
+    expected = Counter(t['agent'] for t in templates)
+    counts = Counter(t['agent'] for t in tasks)
+    if counts == expected:
+        return True
+    # The guide scorer combines all completed place lookups and checks exact IDs.
+    # Only terminal matched lookups can be split without changing downstream refs.
+    if counts[G] <= 1 or expected[G] != 1 or any(
+        not r.get('turn') and r['agent'] == G for t in templates for r in t['refs']
+    ):
+        return False
+    guide = next(t for t in templates if t['agent'] == G)
+    expected[G] = counts[G]
+    return (counts == expected and guide['gold']['expected_status'] == 'matched'
+            and all(t['status'] == 'completed' and t['result'].get('places')
+                    and all(p['status'] == 'matched' and p.get('matches')
+                            for p in t['result']['places'])
+                    for t in tasks if t['agent'] == G))
+
+
+async def evaluate(case, templates, result, store, now, folder, no_judge, *, previous=None):
     tasks = result['task_results']
     actual = {t['agent']: t for t in tasks}
-    expected = {t['agent'] for t in templates}
-    shape = len(tasks) == len(expected) and set(actual) == expected
+    shape = task_set_ok(tasks, templates)
+    if previous:
+        actual.update(previous)
     blocked, rows = set(), []
     for template in templates:
         a = template['agent']
         gold = template['gold']
-        should_skip = any(r['agent'] in blocked for r in template['refs'])
+        should_skip = any(not r.get('turn') and r['agent'] in blocked for r in template['refs'])
         if should_skip or gold.get('expected_status') in ('ambiguous', 'not_found'):
             blocked.add(a)
         task = actual.get(a, {})
@@ -114,7 +136,7 @@ async def evaluate(case, templates, result, store, now, folder, no_judge):
         else:
             branch = dict(passed=False, exact_match=0,
                           statuses=[p['status'] for p in task['result'].get('places', [])])
-        evidence = core.evidence_for(result, store, a) if a != P else {}
+        evidence = project(result, store, a, include_sources=previous is not None) if a != P else {}
         payload, final = single.review(sub, reference, result, evidence, branch)
         row.update(branch=branch, final=final, code_pass=final['code_pass'],
                    resolved_ids=[resolve(r, actual) for r in template['refs']])

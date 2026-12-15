@@ -1,0 +1,2653 @@
+{
+  "case": {
+    "case_id": "mt_031",
+    "difficulty": "medium",
+    "pattern": "switch",
+    "turns": [
+      "Mình cần hai quán cà phê trong bán kính 3 km từ Bưu điện Trung tâm Sài Gòn. Rồi tra giúp giờ hoạt động của quán sau cùng.",
+      "À tiện thể tra giờ tham quan Dinh Độc Lập ngày Chủ nhật nhé.",
+      "Quay về chuyện cà phê lúc đầu, mở rộng phạm vi thành 5 km giúp mình."
+    ]
+  },
+  "outputs": [
+    {
+      "query": "Mình cần hai quán cà phê trong bán kính 3 km từ Bưu điện Trung tâm Sài Gòn. Rồi tra giúp giờ hoạt động của quán sau cùng.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "request": "Mình cần hai quán cà phê trong bán kính 3 km từ Bưu điện Trung tâm Sài Gòn.",
+            "id": "task_1",
+            "depends_on": []
+          },
+          {
+            "agent": "tour_guide",
+            "request": "Rồi tra giúp giờ hoạt động của quán sau cùng.",
+            "id": "task_2",
+            "depends_on": [
+              "task_1"
+            ]
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "recommendation",
+          "request": "Mình cần hai quán cà phê trong bán kính 3 km từ Bưu điện Trung tâm Sài Gòn.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "search_plan": {
+              "searches": [
+                {
+                  "target": "meal",
+                  "requested_count": 2,
+                  "count_explicit": true,
+                  "filter": {
+                    "tags": [
+                      "quan_ca_phe"
+                    ],
+                    "exclude_tags": [],
+                    "new_tags": [],
+                    "match": "all"
+                  },
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "Bưu điện Trung tâm Sài Gòn",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 3000,
+                    "anchor_ref": null
+                  },
+                  "text_query": null,
+                  "time": null,
+                  "cost": null,
+                  "hotel_star": null,
+                  "room_capacity_min": null,
+                  "time_ref": null,
+                  "exclude_refs": []
+                }
+              ],
+              "clarification": null
+            },
+            "search_results": [
+              {
+                "target": "meal",
+                "requested_count": 2,
+                "count_explicit": true,
+                "candidate_count": 14,
+                "selection_mode": "rating",
+                "status": "complete",
+                "filter": {
+                  "tags": [
+                    "quan_ca_phe"
+                  ],
+                  "exclude_tags": [],
+                  "match": "all"
+                },
+                "pois": [
+                  {
+                    "_id": "4e224f8e1f6effe84f7b2406",
+                    "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                    "category": "coffee_shop",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                    "phone": "02873000110",
+                    "links": [
+                      {
+                        "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                        "kind": "map"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                        "kind": "other"
+                      }
+                    ],
+                    "latitude": 10.7854157,
+                    "longitude": 106.6986876,
+                    "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": null,
+                    "district": "Quận 1",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "coffee_drinking",
+                      "tea_drinking"
+                    ],
+                    "facilities": [
+                      "outdoor_seating",
+                      "parking",
+                      "takeaway"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 9000,
+                          "max_amount": 65000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.1,
+                        "scale": 5,
+                        "review_count": 2145,
+                        "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                        "retrieved_at": "2026-10-22"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": [
+                        {
+                          "tag": "bánh ngọt",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "description"
+                        },
+                        {
+                          "tag": "tráng miệng",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "catalogue_review_20261214"
+                        }
+                      ]
+                    },
+                    "matched_price": {
+                      "amount": 37000.0,
+                      "unit": "dish"
+                    }
+                  },
+                  {
+                    "_id": "4c6e7e1a4d24b60cb1bed8d8",
+                    "canonical_name": "343 Cafe - Cafe Văn Phòng",
+                    "category": "cafe_restaurant",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "343 Cafe là quán cà phê kết hợp phục vụ ăn uống tại số 343 Nguyễn Trãi, Quận 1, Thành phố Hồ Chí Minh. Quán có không gian trong nhà và ngoài trời, khu vực máy lạnh cùng nhiều chỗ ngồi để gặp gỡ bạn bè, tiếp khách hoặc thư giãn. Ngoài cà phê, thực đơn từng có nước ép, sinh tố, kem cà phê, kem chiên và các món ăn như hủ tiếu, phở, bò kho, cơm sườn. Khách có thể thưởng thức bữa sáng, dùng bữa trưa hoặc uống cà phê trong không gian có nhạc và hồ nước trang trí.",
+                    "phone": "+842839200988",
+                    "links": [
+                      {
+                        "url": "https://cafe343.com/",
+                        "kind": "official"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/343-cafe/binh-luan",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://travelm.de/en-US/place/chijczgmcv0udterdljfdk9facy-en-cafe-343",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://acchcm.vn/top-10-quan-cafe-nguyen-trai-quan-1/",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://cafe343.com/gioi-thieu",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://cafe343.com/san-pham",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.waze.com/live-map/directions/vn/ho-chi-minh/thanh-pho-ho-chi-minh/cafe-343?to=place.ChIJcZgMcv0udTERDljfDK9faCY",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://varplus.vn/top-10-quan-cafe-xem-bong-da-tai-tphcm/",
+                        "kind": "other"
+                      }
+                    ],
+                    "latitude": 10.761286224062216,
+                    "longitude": 106.68621634973977,
+                    "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": "Phường Cầu Ông Lãnh",
+                    "district": null,
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "coffee_drinking",
+                      "beverage_drinking",
+                      "juice_drinking",
+                      "smoothie_drinking",
+                      "coffee_ice_cream_tasting",
+                      "fried_ice_cream_tasting",
+                      "breakfast",
+                      "office_lunch",
+                      "socializing",
+                      "guest_entertaining"
+                    ],
+                    "facilities": [
+                      "indoor_seating",
+                      "outdoor_seating",
+                      "air_conditioning",
+                      "free_wifi",
+                      "decorative_pond"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "21:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá ăn uống 50.000–110.000 VND được hiển thị trên Foody của 343 Cafe tại 343 Nguyễn Trãi.",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 50000,
+                          "max_amount": 110000
+                        }
+                      },
+                      {
+                        "type": "food_item",
+                        "description": "Một phần cơm sườn chả ốp la, giá tham khảo 70.000 VND theo trải nghiệm khách hàng ngày 16/12/2019 trên Foody.",
+                        "currency_code": "VND",
+                        "amount": 70000,
+                        "range": null,
+                        "unit": "dish"
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "foody",
+                        "via": null,
+                        "score": 7.1,
+                        "scale": 10,
+                        "review_count": 35,
+                        "source_url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                        "retrieved_at": "2026-10-22"
+                      },
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.1,
+                        "scale": 5,
+                        "review_count": 1070,
+                        "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20343&query_place_id=ChIJcZgMcv0udTERDljfDK9faCY",
+                        "retrieved_at": "2026-10-24"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": true,
+                      "dish_tags": [
+                        {
+                          "tag": "hủ tiếu",
+                          "evidence": "hủ tiếu, phở",
+                          "source": "description",
+                          "periods": [
+                            "breakfast",
+                            "lunch"
+                          ]
+                        },
+                        {
+                          "tag": "phở",
+                          "evidence": "hủ tiếu, phở",
+                          "source": "description",
+                          "periods": [
+                            "breakfast",
+                            "lunch"
+                          ]
+                        },
+                        {
+                          "tag": "cơm",
+                          "evidence": "cơm sườn",
+                          "source": "description",
+                          "periods": [
+                            "breakfast",
+                            "lunch"
+                          ]
+                        },
+                        {
+                          "tag": "kem",
+                          "evidence": "kem cà phê, kem chiên",
+                          "source": "description",
+                          "periods": [
+                            "breakfast",
+                            "lunch"
+                          ]
+                        },
+                        {
+                          "tag": "món nước",
+                          "evidence": "hủ tiếu, phở",
+                          "source": "catalogue_review_20261214"
+                        },
+                        {
+                          "tag": "món khô",
+                          "evidence": "cơm sườn",
+                          "source": "catalogue_review_20261214"
+                        },
+                        {
+                          "tag": "tráng miệng",
+                          "evidence": "kem cà phê, kem chiên",
+                          "source": "catalogue_review_20261214"
+                        }
+                      ]
+                    },
+                    "matched_price": {
+                      "amount": 75000.0,
+                      "unit": "dish"
+                    }
+                  }
+                ],
+                "geography": {
+                  "status": "resolved",
+                  "basis": "mongo_geospatial_radius",
+                  "areas": [],
+                  "distances_m": {},
+                  "limitations": [],
+                  "landmark_resolution": {
+                    "status": "resolved",
+                    "poi_id": "7eca9635583347659215fa41",
+                    "name": "Bưu điện Trung tâm Sài Gòn",
+                    "latitude": 10.7799129,
+                    "longitude": 106.699902,
+                    "reason": "Bưu điện Trung tâm Sài Gòn khớp hoàn toàn với tên của ứng viên tại địa chỉ số 2 Công trường Công xã Paris, Thành phố Hồ Chí Minh."
+                  },
+                  "anchor_poi_id": "7eca9635583347659215fa41",
+                  "radius_m": 3000,
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "Bưu điện Trung tâm Sài Gòn",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 3000,
+                    "anchor_ref": null
+                  },
+                  "output_count": 148
+                },
+                "missing_price_or_hours": 0,
+                "limitations": []
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4e224f8e1f6effe84f7b2406",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                "phone": "02873000110",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "tea_drinking"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "parking",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 9000,
+                      "max_amount": 65000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 2145,
+                    "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 37000.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4c6e7e1a4d24b60cb1bed8d8",
+                "canonical_name": "343 Cafe - Cafe Văn Phòng",
+                "category": "cafe_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "343 Cafe là quán cà phê kết hợp phục vụ ăn uống tại số 343 Nguyễn Trãi, Quận 1, Thành phố Hồ Chí Minh. Quán có không gian trong nhà và ngoài trời, khu vực máy lạnh cùng nhiều chỗ ngồi để gặp gỡ bạn bè, tiếp khách hoặc thư giãn. Ngoài cà phê, thực đơn từng có nước ép, sinh tố, kem cà phê, kem chiên và các món ăn như hủ tiếu, phở, bò kho, cơm sườn. Khách có thể thưởng thức bữa sáng, dùng bữa trưa hoặc uống cà phê trong không gian có nhạc và hồ nước trang trí.",
+                "phone": "+842839200988",
+                "links": [
+                  {
+                    "url": "https://cafe343.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/343-cafe/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://travelm.de/en-US/place/chijczgmcv0udterdljfdk9facy-en-cafe-343",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://acchcm.vn/top-10-quan-cafe-nguyen-trai-quan-1/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cafe343.com/gioi-thieu",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cafe343.com/san-pham",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.waze.com/live-map/directions/vn/ho-chi-minh/thanh-pho-ho-chi-minh/cafe-343?to=place.ChIJcZgMcv0udTERDljfDK9faCY",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://varplus.vn/top-10-quan-cafe-xem-bong-da-tai-tphcm/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.761286224062216,
+                "longitude": 106.68621634973977,
+                "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "beverage_drinking",
+                  "juice_drinking",
+                  "smoothie_drinking",
+                  "coffee_ice_cream_tasting",
+                  "fried_ice_cream_tasting",
+                  "breakfast",
+                  "office_lunch",
+                  "socializing",
+                  "guest_entertaining"
+                ],
+                "facilities": [
+                  "indoor_seating",
+                  "outdoor_seating",
+                  "air_conditioning",
+                  "free_wifi",
+                  "decorative_pond"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống 50.000–110.000 VND được hiển thị trên Foody của 343 Cafe tại 343 Nguyễn Trãi.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 50000,
+                      "max_amount": 110000
+                    }
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Một phần cơm sườn chả ốp la, giá tham khảo 70.000 VND theo trải nghiệm khách hàng ngày 16/12/2019 trên Foody.",
+                    "currency_code": "VND",
+                    "amount": 70000,
+                    "range": null,
+                    "unit": "dish"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "foody",
+                    "via": null,
+                    "score": 7.1,
+                    "scale": 10,
+                    "review_count": 35,
+                    "source_url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                    "retrieved_at": "2026-10-22"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 1070,
+                    "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20343&query_place_id=ChIJcZgMcv0udTERDljfDK9faCY",
+                    "retrieved_at": "2026-10-24"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "hủ tiếu",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "phở",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "cơm",
+                      "evidence": "cơm sườn",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "kem",
+                      "evidence": "kem cà phê, kem chiên",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "cơm sườn",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "kem cà phê, kem chiên",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 75000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "answer": "## Ăn uống\n\n### 1. Highlands Coffee AQ - Mạc Đĩnh Chi\n\nHighlands Coffee AQ là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, sở hữu khu ngồi ngoài trời và sân vườn, chuyên phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ.\n\n- **Giá tham khảo:** 37,000 VND/món đại diện\n\n- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00\n\n- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)\n\n- **Điện thoại:** 02873000110\n\n### 2. 343 Cafe - Cafe Văn Phòng\n\n343 Cafe là quán cà phê kết hợp ăn uống với không gian trong nhà, ngoài trời và phòng máy lạnh, mang đến các lựa chọn thưởng thức cà phê, đồ uống, món ăn cùng khu vực hồ nước trang trí thư giãn.\n\n- **Giá tham khảo:** 75,000 VND/món đại diện\n\n- **Địa chỉ:** 343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–21:00\n\n- **Đánh giá:** foody: 7.1/10 (35 đánh giá); google_maps: 4.1/5 (1,070 đánh giá)\n\n- **Điện thoại:** +842839200988"
+          }
+        },
+        {
+          "agent": "tour_guide",
+          "request": "Rồi tra giúp giờ hoạt động của quán sau cùng.",
+          "id": "task_2",
+          "depends_on": [
+            "task_1"
+          ],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "343 Cafe - Cafe Văn Phòng",
+                "status": "matched",
+                "reason": "Resolved from a linked task result",
+                "matches": [
+                  {
+                    "poi_id": "4c6e7e1a4d24b60cb1bed8d8",
+                    "name": "343 Cafe - Cafe Văn Phòng",
+                    "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Giờ hoạt động của 343 Cafe - Cafe Văn Phòng từ thứ Hai đến Chủ Nhật là từ 07:00 đến 21:00."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4c6e7e1a4d24b60cb1bed8d8",
+                "canonical_name": "343 Cafe - Cafe Văn Phòng",
+                "category": "cafe_restaurant",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "343 Cafe là quán cà phê kết hợp phục vụ ăn uống tại số 343 Nguyễn Trãi, Quận 1, Thành phố Hồ Chí Minh. Quán có không gian trong nhà và ngoài trời, khu vực máy lạnh cùng nhiều chỗ ngồi để gặp gỡ bạn bè, tiếp khách hoặc thư giãn. Ngoài cà phê, thực đơn từng có nước ép, sinh tố, kem cà phê, kem chiên và các món ăn như hủ tiếu, phở, bò kho, cơm sườn. Khách có thể thưởng thức bữa sáng, dùng bữa trưa hoặc uống cà phê trong không gian có nhạc và hồ nước trang trí.",
+                "phone": "+842839200988",
+                "links": [
+                  {
+                    "url": "https://cafe343.com/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/343-cafe/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://travelm.de/en-US/place/chijczgmcv0udterdljfdk9facy-en-cafe-343",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://acchcm.vn/top-10-quan-cafe-nguyen-trai-quan-1/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cafe343.com/gioi-thieu",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://cafe343.com/san-pham",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.waze.com/live-map/directions/vn/ho-chi-minh/thanh-pho-ho-chi-minh/cafe-343?to=place.ChIJcZgMcv0udTERDljfDK9faCY",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://varplus.vn/top-10-quan-cafe-xem-bong-da-tai-tphcm/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.761286224062216,
+                "longitude": 106.68621634973977,
+                "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Cầu Ông Lãnh",
+                "district": null,
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "beverage_drinking",
+                  "juice_drinking",
+                  "smoothie_drinking",
+                  "coffee_ice_cream_tasting",
+                  "fried_ice_cream_tasting",
+                  "breakfast",
+                  "office_lunch",
+                  "socializing",
+                  "guest_entertaining"
+                ],
+                "facilities": [
+                  "indoor_seating",
+                  "outdoor_seating",
+                  "air_conditioning",
+                  "free_wifi",
+                  "decorative_pond"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "21:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá ăn uống 50.000–110.000 VND được hiển thị trên Foody của 343 Cafe tại 343 Nguyễn Trãi.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 50000,
+                      "max_amount": 110000
+                    }
+                  },
+                  {
+                    "type": "food_item",
+                    "description": "Một phần cơm sườn chả ốp la, giá tham khảo 70.000 VND theo trải nghiệm khách hàng ngày 16/12/2019 trên Foody.",
+                    "currency_code": "VND",
+                    "amount": 70000,
+                    "range": null,
+                    "unit": "dish"
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "foody",
+                    "via": null,
+                    "score": 7.1,
+                    "scale": 10,
+                    "review_count": 35,
+                    "source_url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                    "retrieved_at": "2026-10-22"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 1070,
+                    "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20343&query_place_id=ChIJcZgMcv0udTERDljfDK9faCY",
+                    "retrieved_at": "2026-10-24"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": true,
+                  "dish_tags": [
+                    {
+                      "tag": "hủ tiếu",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "phở",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "cơm",
+                      "evidence": "cơm sườn",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "kem",
+                      "evidence": "kem cà phê, kem chiên",
+                      "source": "description",
+                      "periods": [
+                        "breakfast",
+                        "lunch"
+                      ]
+                    },
+                    {
+                      "tag": "món nước",
+                      "evidence": "hủ tiếu, phở",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "món khô",
+                      "evidence": "cơm sườn",
+                      "source": "catalogue_review_20261214"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "kem cà phê, kem chiên",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 75000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "answer": "## 343 Cafe - Cafe Văn Phòng\n\n**Địa chỉ** 343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam\n\nGiờ hoạt động của 343 Cafe - Cafe Văn Phòng từ thứ Hai đến Chủ Nhật là từ 07:00 đến 21:00.",
+            "dependency_events": [
+              {
+                "poi": {
+                  "_id": "4c6e7e1a4d24b60cb1bed8d8",
+                  "canonical_name": "343 Cafe - Cafe Văn Phòng",
+                  "category": "cafe_restaurant",
+                  "family": [
+                    "food_drink"
+                  ],
+                  "planning_role": "food",
+                  "description": "343 Cafe là quán cà phê kết hợp phục vụ ăn uống tại số 343 Nguyễn Trãi, Quận 1, Thành phố Hồ Chí Minh. Quán có không gian trong nhà và ngoài trời, khu vực máy lạnh cùng nhiều chỗ ngồi để gặp gỡ bạn bè, tiếp khách hoặc thư giãn. Ngoài cà phê, thực đơn từng có nước ép, sinh tố, kem cà phê, kem chiên và các món ăn như hủ tiếu, phở, bò kho, cơm sườn. Khách có thể thưởng thức bữa sáng, dùng bữa trưa hoặc uống cà phê trong không gian có nhạc và hồ nước trang trí.",
+                  "phone": "+842839200988",
+                  "links": [
+                    {
+                      "url": "https://cafe343.com/",
+                      "kind": "official"
+                    },
+                    {
+                      "url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://www.foody.vn/ho-chi-minh/343-cafe/binh-luan",
+                      "kind": "review"
+                    },
+                    {
+                      "url": "https://travelm.de/en-US/place/chijczgmcv0udterdljfdk9facy-en-cafe-343",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://acchcm.vn/top-10-quan-cafe-nguyen-trai-quan-1/",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://cafe343.com/gioi-thieu",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://cafe343.com/san-pham",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://www.waze.com/live-map/directions/vn/ho-chi-minh/thanh-pho-ho-chi-minh/cafe-343?to=place.ChIJcZgMcv0udTERDljfDK9faCY",
+                      "kind": "other"
+                    },
+                    {
+                      "url": "https://varplus.vn/top-10-quan-cafe-xem-bong-da-tai-tphcm/",
+                      "kind": "other"
+                    }
+                  ],
+                  "latitude": 10.761286224062216,
+                  "longitude": 106.68621634973977,
+                  "address": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+                  "ward": "Phường Cầu Ông Lãnh",
+                  "district": null,
+                  "city": "Ho Chi Minh City",
+                  "activities": [
+                    "coffee_drinking",
+                    "beverage_drinking",
+                    "juice_drinking",
+                    "smoothie_drinking",
+                    "coffee_ice_cream_tasting",
+                    "fried_ice_cream_tasting",
+                    "breakfast",
+                    "office_lunch",
+                    "socializing",
+                    "guest_entertaining"
+                  ],
+                  "facilities": [
+                    "indoor_seating",
+                    "outdoor_seating",
+                    "air_conditioning",
+                    "free_wifi",
+                    "decorative_pond"
+                  ],
+                  "opening_hours": {
+                    "weekly_periods": [
+                      {
+                        "day_of_week": "monday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      },
+                      {
+                        "day_of_week": "tuesday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      },
+                      {
+                        "day_of_week": "wednesday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      },
+                      {
+                        "day_of_week": "thursday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      },
+                      {
+                        "day_of_week": "friday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      },
+                      {
+                        "day_of_week": "saturday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      },
+                      {
+                        "day_of_week": "sunday",
+                        "opens_at": "07:00",
+                        "closes_at": "21:00"
+                      }
+                    ],
+                    "status": "source_listed",
+                    "source_url": null,
+                    "retrieved_at": null,
+                    "notes": null
+                  },
+                  "costs": [
+                    {
+                      "type": "food_item",
+                      "description": "Khoảng giá ăn uống 50.000–110.000 VND được hiển thị trên Foody của 343 Cafe tại 343 Nguyễn Trãi.",
+                      "currency_code": "VND",
+                      "amount": null,
+                      "range": {
+                        "min_amount": 50000,
+                        "max_amount": 110000
+                      }
+                    },
+                    {
+                      "type": "food_item",
+                      "description": "Một phần cơm sườn chả ốp la, giá tham khảo 70.000 VND theo trải nghiệm khách hàng ngày 16/12/2019 trên Foody.",
+                      "currency_code": "VND",
+                      "amount": 70000,
+                      "range": null,
+                      "unit": "dish"
+                    }
+                  ],
+                  "rating": [
+                    {
+                      "source": "foody",
+                      "via": null,
+                      "score": 7.1,
+                      "scale": 10,
+                      "review_count": 35,
+                      "source_url": "https://www.foody.vn/ho-chi-minh/343-cafe",
+                      "retrieved_at": "2026-10-22"
+                    },
+                    {
+                      "source": "google_maps",
+                      "via": null,
+                      "score": 4.1,
+                      "scale": 5,
+                      "review_count": 1070,
+                      "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20343&query_place_id=ChIJcZgMcv0udTERDljfDK9faCY",
+                      "retrieved_at": "2026-10-24"
+                    }
+                  ],
+                  "dining": {
+                    "serves_main_meal": true,
+                    "dish_tags": [
+                      {
+                        "tag": "hủ tiếu",
+                        "evidence": "hủ tiếu, phở",
+                        "source": "description",
+                        "periods": [
+                          "breakfast",
+                          "lunch"
+                        ]
+                      },
+                      {
+                        "tag": "phở",
+                        "evidence": "hủ tiếu, phở",
+                        "source": "description",
+                        "periods": [
+                          "breakfast",
+                          "lunch"
+                        ]
+                      },
+                      {
+                        "tag": "cơm",
+                        "evidence": "cơm sườn",
+                        "source": "description",
+                        "periods": [
+                          "breakfast",
+                          "lunch"
+                        ]
+                      },
+                      {
+                        "tag": "kem",
+                        "evidence": "kem cà phê, kem chiên",
+                        "source": "description",
+                        "periods": [
+                          "breakfast",
+                          "lunch"
+                        ]
+                      },
+                      {
+                        "tag": "món nước",
+                        "evidence": "hủ tiếu, phở",
+                        "source": "catalogue_review_20261214"
+                      },
+                      {
+                        "tag": "món khô",
+                        "evidence": "cơm sườn",
+                        "source": "catalogue_review_20261214"
+                      },
+                      {
+                        "tag": "tráng miệng",
+                        "evidence": "kem cà phê, kem chiên",
+                        "source": "catalogue_review_20261214"
+                      }
+                    ]
+                  },
+                  "matched_price": {
+                    "amount": 75000.0,
+                    "unit": "dish"
+                  }
+                }
+              }
+            ],
+            "targets": [
+              {
+                "name": "343 Cafe - Cafe Văn Phòng",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "recommendation": {
+          "answer_correct": true,
+          "reason": "Nội dung final_answer hoàn toàn chính xác, khớp với toàn bộ thông tin từ các đối tượng evidence và các điều kiện đã được xác minh.",
+          "claims": [
+            {
+              "quote": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "Highlands Coffee AQ là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, sở hữu khu ngồi ngoài trời và sân vườn, chuyên phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ.",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "37,000 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "google_maps: 4.1/5 (2,145 đánh giá)",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "02873000110",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "343 Cafe - Cafe Văn Phòng",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "343 Cafe là quán cà phê kết hợp ăn uống với không gian trong nhà, ngoài trời và phòng máy lạnh, mang đến các lựa chọn thưởng thức cà phê, đồ uống, món ăn cùng khu vực hồ nước trang trí thư giãn.",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "75,000 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–21:00",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "foody: 7.1/10 (35 đánh giá); google_maps: 4.1/5 (1,070 đánh giá)",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "+842839200988",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            }
+          ],
+          "review_id": "bb243ee7238519c7226cd51cb87c53bb59b98e6f85973fbb4e4aa33eac032f50"
+        },
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời cung cấp chính xác giờ mở cửa của địa điểm 343 Cafe - Cafe Văn Phòng từ thứ Hai đến Chủ Nhật là từ 07:00 đến 21:00 đúng với dữ liệu trong evidence.",
+          "claims": [
+            {
+              "quote": "343 Cafe - Cafe Văn Phòng",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "343 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            },
+            {
+              "quote": "Giờ hoạt động của 343 Cafe - Cafe Văn Phòng từ thứ Hai đến Chủ Nhật là từ 07:00 đến 21:00.",
+              "supported": true,
+              "evidence_id": "4c6e7e1a4d24b60cb1bed8d8"
+            }
+          ],
+          "review_id": "d4f3142266f37102dc284e438d2a83f41064653843d9d6cbf702d77ae7fb35d9"
+        }
+      }
+    },
+    {
+      "query": "À tiện thể tra giờ tham quan Dinh Độc Lập ngày Chủ nhật nhé.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "request": "À tiện thể tra giờ tham quan Dinh Độc Lập ngày Chủ nhật nhé.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "tour_guide",
+          "request": "À tiện thể tra giờ tham quan Dinh Độc Lập ngày Chủ nhật nhé.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "places": [
+              {
+                "query": "Dinh Độc Lập",
+                "status": "matched",
+                "reason": "Ứng viên p1_1 có tên chính xác là Dinh Độc Lập và nằm tại Thành phố Hồ Chí Minh, hoàn toàn khớp với yêu cầu tìm kiếm.",
+                "matches": [
+                  {
+                    "poi_id": "4b653c9af964a52015ea2ae3",
+                    "name": "Dinh Độc Lập",
+                    "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam"
+                  }
+                ],
+                "narration": "Dinh Độc Lập mở cửa đón khách tham quan vào ngày Chủ nhật từ 07:00 đến 18:00."
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4b653c9af964a52015ea2ae3",
+                "canonical_name": "Dinh Độc Lập",
+                "category": "historic_palace",
+                "family": [
+                  "culture_heritage",
+                  "attractions_entertainment"
+                ],
+                "planning_role": "sightseeing",
+                "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+                "phone": "02838223652",
+                "links": [
+                  {
+                    "url": "https://dinhdoclap.gov.vn/",
+                    "kind": "official"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/lien-he/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://mapcarta.com/24884854",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://vietnam.travel/things-to-do/10-tourist-spots-not-be-missed-ho-chi-minh-city/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://dinhdoclap.gov.vn/trung-bay/trien-lam-tu-dinh-norodom-den-dinh-doc-lap/",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.776975,
+                "longitude": 106.695377,
+                "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bến Thành",
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "historical_site_visiting",
+                  "exhibition_visiting"
+                ],
+                "facilities": [
+                  "audio_guide",
+                  "tour_guide_service",
+                  "paid_parking",
+                  "wheelchair_accessible_entrance",
+                  "wheelchair_accessible_parking",
+                  "wheelchair_accessible_restroom",
+                  "wheelchair_accessible_seating"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "18:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ Dinh và Nhà Trưng bày, 18–59 tuổi; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 80000,
+                    "range": null,
+                    "unit": "person",
+                    "is_default": true,
+                    "variant": "toan_bo",
+                    "min_age": 18,
+                    "max_age": 59
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ, từ 60 tuổi; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 40000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "toan_bo",
+                    "min_age": 60,
+                    "audience": "senior"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ, sinh viên Việt Nam; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 40000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "toan_bo",
+                    "audience": "student",
+                    "residency": "vn"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé toàn bộ, 6–17 tuổi; áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "toan_bo",
+                    "min_age": 6,
+                    "max_age": 17,
+                    "audience": "child"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn chỉ Dinh hoặc Nhà Trưng bày, 18–59 tuổi.",
+                    "currency_code": "VND",
+                    "amount": 40000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "min_age": 18,
+                    "max_age": 59
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn, từ 60 tuổi.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "min_age": 60,
+                    "audience": "senior"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn, sinh viên Việt Nam.",
+                    "currency_code": "VND",
+                    "amount": 20000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "audience": "student",
+                    "residency": "vn"
+                  },
+                  {
+                    "type": "entrance",
+                    "description": "Vé giới hạn, 6–17 tuổi.",
+                    "currency_code": "VND",
+                    "amount": 10000,
+                    "range": null,
+                    "unit": "person",
+                    "variant": "gioi_han",
+                    "min_age": 6,
+                    "max_age": 17,
+                    "audience": "child"
+                  },
+                  {
+                    "type": "service",
+                    "description": "Vé xe điện một lượt/người, áp dụng từ 01/01/2026.",
+                    "currency_code": "VND",
+                    "amount": 25000,
+                    "range": null
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 48853,
+                    "source_url": "https://www.google.com/maps/place/Independence+Palace/data=!4m7!3m6!1s0x31752f385570472f:0x1787491df0ed8d6a!8m2!3d10.7769942!4d106.6953021!16zL20vMDk4NHg5!19sChIJL0dwVTgvdTERao3t8B1Jhxc?authuser=0&hl=en&g_ep=EgoyMDI2MTAwNy4wIJJjKgBIAVAD&rclk=1",
+                    "retrieved_at": "2026-10-13"
+                  }
+                ],
+                "visit_duration": {
+                  "min_minutes": 150,
+                  "max_minutes": 240,
+                  "basis": "source_informed_total_estimate",
+                  "scope": null,
+                  "source_urls": [
+                    "https://sg.trip.com/travel-guide/attraction/ho-chi-minh-city/independence-palace-78927",
+                    "https://dinhdoclap.gov.vn/"
+                  ],
+                  "reviewed_at": "2026-11-02",
+                  "reviewed_by": "human"
+                },
+                "labels": [
+                  {
+                    "tag": "di_tich_lich_su",
+                    "relation": "D",
+                    "evidence": "Dinh Độc Lập là di tích lịch sử tại trung tâm",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "trong_nha",
+                    "relation": "D",
+                    "evidence": "Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "bao_tang",
+                    "relation": "S",
+                    "evidence": "giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật",
+                    "source": "llm_offline"
+                  },
+                  {
+                    "tag": "dia_diem_bieu_tuong",
+                    "relation": "D",
+                    "evidence": "Di tích ở trung tâm thành phố, gắn trực tiếp với sự kiện 30/4/1975.",
+                    "source": "description_rule"
+                  }
+                ]
+              }
+            ],
+            "answer": "## Dinh Độc Lập\n\n**Địa chỉ** 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam\n\nDinh Độc Lập mở cửa đón khách tham quan vào ngày Chủ nhật từ 07:00 đến 18:00.",
+            "targets": [
+              {
+                "name": "Dinh Độc Lập",
+                "address_hint": null,
+                "ward": null,
+                "district": null,
+                "city": null
+              }
+            ]
+          }
+        }
+      ],
+      "judgments": {
+        "tour_guide": {
+          "answer_correct": true,
+          "reason": "Câu trả lời đã cung cấp chính xác giờ mở cửa ngày Chủ nhật của Dinh Độc Lập là từ 07:00 đến 18:00, hoàn toàn khớp với dữ liệu trong evidence.",
+          "claims": [
+            {
+              "quote": "Dinh Độc Lập",
+              "supported": true,
+              "evidence_id": "4b653c9af964a52015ea2ae3"
+            },
+            {
+              "quote": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4b653c9af964a52015ea2ae3"
+            },
+            {
+              "quote": "Dinh Độc Lập mở cửa đón khách tham quan vào ngày Chủ nhật từ 07:00 đến 18:00.",
+              "supported": true,
+              "evidence_id": "4b653c9af964a52015ea2ae3"
+            }
+          ],
+          "review_id": "94337d492a21f5f10387feea782a36ed8665d238a0af721e21dcd7aac7009cd2"
+        }
+      }
+    },
+    {
+      "query": "Quay về chuyện cà phê lúc đầu, mở rộng phạm vi thành 5 km giúp mình.",
+      "routing": {
+        "status": "route",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "request": "Quay về chuyện cà phê lúc đầu, mở rộng phạm vi thành 5 km giúp mình.",
+            "id": "task_1",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "task_results": [
+        {
+          "agent": "recommendation",
+          "request": "Quay về chuyện cà phê lúc đầu, mở rộng phạm vi thành 5 km giúp mình.",
+          "id": "task_1",
+          "depends_on": [],
+          "status": "completed",
+          "result": {
+            "search_plan": {
+              "searches": [
+                {
+                  "target": "meal",
+                  "requested_count": 2,
+                  "count_explicit": true,
+                  "filter": {
+                    "tags": [
+                      "quan_ca_phe"
+                    ],
+                    "exclude_tags": [],
+                    "new_tags": [],
+                    "match": "all"
+                  },
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "Bưu điện Trung tâm Sài Gòn",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 5000,
+                    "anchor_ref": null
+                  },
+                  "text_query": null,
+                  "time": null,
+                  "cost": null,
+                  "hotel_star": null,
+                  "room_capacity_min": null,
+                  "time_ref": null,
+                  "exclude_refs": []
+                }
+              ],
+              "clarification": null
+            },
+            "search_results": [
+              {
+                "target": "meal",
+                "requested_count": 2,
+                "count_explicit": true,
+                "candidate_count": 20,
+                "selection_mode": "rating",
+                "status": "complete",
+                "filter": {
+                  "tags": [
+                    "quan_ca_phe"
+                  ],
+                  "exclude_tags": [],
+                  "match": "all"
+                },
+                "pois": [
+                  {
+                    "_id": "4d1e046d16cfb60c96854461",
+                    "canonical_name": "Cafe Sân Vườn Thủy Trúc",
+                    "category": "garden_cafe",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Mitsubishi Satsco từng chọn quán làm địa điểm tổ chức sự kiện lái thử xe trong tháng 3/2026.",
+                    "phone": "0838995737",
+                    "links": [
+                      {
+                        "url": "https://thodia.vn/cafe-san-vuon-thuy-truc-ho-chi-minh.html",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.mitsubishi-satsco.com.vn/tin-tuc/su-kien-trung-bay-038-lai-thu-xe-mitsubishi-tai-binh-thanh-ngay-28032026-n3506.html",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://xembando.vn/3986/Cafe_Th%E1%BB%A7y_Tr%C3%BAc.aspx",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/thuy-truc-cafe",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://saigonamthuc.vn/quan-ca-phe-san-vuon-binh-thanh/",
+                        "kind": "other"
+                      },
+                      {
+                        "url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                        "kind": "review"
+                      }
+                    ],
+                    "latitude": 10.810317517121184,
+                    "longitude": 106.70843943701992,
+                    "address": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": "Phường Bình Thạnh",
+                    "district": "Bình Thạnh",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "garden_coffee_drinking",
+                      "cafe_rest_stop"
+                    ],
+                    "facilities": [
+                      "outdoor_garden_seating",
+                      "free_wifi",
+                      "air_conditioning",
+                      "car_parking",
+                      "children_play_area",
+                      "free_motorbike_parking_reported_by_foody",
+                      "fish_pond_reported_2019",
+                      "small_children_pool_reported_2019"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "23:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ uống/món ăn 20.000–55.000 VND được ghi trên Foody đúng quán 197 Đinh Bộ Lĩnh.",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 20000,
+                          "max_amount": 55000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "dia_diem_247",
+                        "via": null,
+                        "score": 4.5,
+                        "scale": 5,
+                        "review_count": 1,
+                        "source_url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                        "retrieved_at": "2026-10-12"
+                      },
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.0,
+                        "scale": 5,
+                        "review_count": 3014,
+                        "source_url": "https://www.google.com/maps?cid=18377542585603513761&hl=vi",
+                        "retrieved_at": "2026-10-25"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": []
+                    },
+                    "matched_price": {
+                      "amount": 37500.0,
+                      "unit": "dish"
+                    }
+                  },
+                  {
+                    "_id": "4e224f8e1f6effe84f7b2406",
+                    "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                    "category": "coffee_shop",
+                    "family": [
+                      "food_drink"
+                    ],
+                    "planning_role": "food",
+                    "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                    "phone": "02873000110",
+                    "links": [
+                      {
+                        "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                        "kind": "map"
+                      },
+                      {
+                        "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                        "kind": "review"
+                      },
+                      {
+                        "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                        "kind": "other"
+                      }
+                    ],
+                    "latitude": 10.7854157,
+                    "longitude": 106.6986876,
+                    "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                    "ward": null,
+                    "district": "Quận 1",
+                    "city": "Ho Chi Minh City",
+                    "activities": [
+                      "coffee_drinking",
+                      "tea_drinking"
+                    ],
+                    "facilities": [
+                      "outdoor_seating",
+                      "parking",
+                      "takeaway"
+                    ],
+                    "opening_hours": {
+                      "weekly_periods": [
+                        {
+                          "day_of_week": "monday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "tuesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "wednesday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "thursday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "friday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "saturday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        },
+                        {
+                          "day_of_week": "sunday",
+                          "opens_at": "07:00",
+                          "closes_at": "22:00"
+                        }
+                      ],
+                      "status": "source_listed",
+                      "source_url": null,
+                      "retrieved_at": null,
+                      "notes": null
+                    },
+                    "costs": [
+                      {
+                        "type": "food_item",
+                        "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                        "currency_code": "VND",
+                        "amount": null,
+                        "range": {
+                          "min_amount": 9000,
+                          "max_amount": 65000
+                        }
+                      }
+                    ],
+                    "rating": [
+                      {
+                        "source": "google_maps",
+                        "via": null,
+                        "score": 4.1,
+                        "scale": 5,
+                        "review_count": 2145,
+                        "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                        "retrieved_at": "2026-10-22"
+                      }
+                    ],
+                    "dining": {
+                      "serves_main_meal": false,
+                      "dish_tags": [
+                        {
+                          "tag": "bánh ngọt",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "description"
+                        },
+                        {
+                          "tag": "tráng miệng",
+                          "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                          "source": "catalogue_review_20261214"
+                        }
+                      ]
+                    },
+                    "matched_price": {
+                      "amount": 37000.0,
+                      "unit": "dish"
+                    }
+                  }
+                ],
+                "geography": {
+                  "status": "resolved",
+                  "basis": "mongo_geospatial_radius",
+                  "areas": [],
+                  "distances_m": {},
+                  "limitations": [],
+                  "landmark_resolution": {
+                    "poi_id": "7eca9635583347659215fa41",
+                    "name": "Bưu điện Trung tâm Sài Gòn",
+                    "latitude": 10.7799129,
+                    "longitude": 106.699902
+                  },
+                  "anchor_poi_id": "7eca9635583347659215fa41",
+                  "radius_m": 5000,
+                  "location": {
+                    "mode": "near_place",
+                    "ward": null,
+                    "district": null,
+                    "city": null,
+                    "landmark": {
+                      "name": "Bưu điện Trung tâm Sài Gòn",
+                      "address_hint": null,
+                      "ward": null,
+                      "district": null,
+                      "city": null
+                    },
+                    "radius_m": 5000,
+                    "anchor_ref": null
+                  },
+                  "output_count": 206
+                },
+                "missing_price_or_hours": 0,
+                "limitations": []
+              }
+            ],
+            "pois": [
+              {
+                "_id": "4d1e046d16cfb60c96854461",
+                "canonical_name": "Cafe Sân Vườn Thủy Trúc",
+                "category": "garden_cafe",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Cafe Sân Vườn Thủy Trúc tại 197 Đinh Bộ Lĩnh, Bình Thạnh có không gian cây xanh và chỗ ngồi thư giãn. Mitsubishi Satsco từng chọn quán làm địa điểm tổ chức sự kiện lái thử xe trong tháng 3/2026.",
+                "phone": "0838995737",
+                "links": [
+                  {
+                    "url": "https://thodia.vn/cafe-san-vuon-thuy-truc-ho-chi-minh.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.mitsubishi-satsco.com.vn/tin-tuc/su-kien-trung-bay-038-lai-thu-xe-mitsubishi-tai-binh-thanh-ngay-28032026-n3506.html",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://xembando.vn/3986/Cafe_Th%E1%BB%A7y_Tr%C3%BAc.aspx",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/thuy-truc-cafe",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://saigonamthuc.vn/quan-ca-phe-san-vuon-binh-thanh/",
+                    "kind": "other"
+                  },
+                  {
+                    "url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                    "kind": "review"
+                  }
+                ],
+                "latitude": 10.810317517121184,
+                "longitude": 106.70843943701992,
+                "address": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": "Phường Bình Thạnh",
+                "district": "Bình Thạnh",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "garden_coffee_drinking",
+                  "cafe_rest_stop"
+                ],
+                "facilities": [
+                  "outdoor_garden_seating",
+                  "free_wifi",
+                  "air_conditioning",
+                  "car_parking",
+                  "children_play_area",
+                  "free_motorbike_parking_reported_by_foody",
+                  "fish_pond_reported_2019",
+                  "small_children_pool_reported_2019"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "23:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ uống/món ăn 20.000–55.000 VND được ghi trên Foody đúng quán 197 Đinh Bộ Lĩnh.",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 20000,
+                      "max_amount": 55000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "dia_diem_247",
+                    "via": null,
+                    "score": 4.5,
+                    "scale": 5,
+                    "review_count": 1,
+                    "source_url": "https://diadiem247.com/tp-ho-chi-minh/thuy-truc-cafe-cafe-san-vuon-l146034.html",
+                    "retrieved_at": "2026-10-12"
+                  },
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.0,
+                    "scale": 5,
+                    "review_count": 3014,
+                    "source_url": "https://www.google.com/maps?cid=18377542585603513761&hl=vi",
+                    "retrieved_at": "2026-10-25"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": []
+                },
+                "matched_price": {
+                  "amount": 37500.0,
+                  "unit": "dish"
+                }
+              },
+              {
+                "_id": "4e224f8e1f6effe84f7b2406",
+                "canonical_name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                "category": "coffee_shop",
+                "family": [
+                  "food_drink"
+                ],
+                "planning_role": "food",
+                "description": "Highlands Coffee AQ nằm tại 39 Mạc Đĩnh Chi, gần góc Trần Cao Vân. Cửa hàng có khu ngồi ngoài trời và sân vườn, phục vụ cà phê, trà cùng bánh và đồ ăn nhẹ. Đây là điểm nghỉ chân hoặc gặp gỡ ở khu trung tâm, với giờ phục vụ từ 07:00 đến 22:00. Khoảng giá tham khảo được Foody công bố là 9.000–65.000 đồng.",
+                "phone": "02873000110",
+                "links": [
+                  {
+                    "url": "https://www.google.com/maps/place/Highlands+Coffee+AQ/data=!4m7!3m6!1s0x31752f3594ff6a6b:0x8cf7539d65ee44e2!8m2!3d10.7854157!4d106.6986876!16s%2Fg%2F1tftbts7!19sChIJa2r_lDUvdTER4kTuZZ1T94w?authuser=0&hl=en&g_ep=EgoyMDI2MTAxMy4wIJJjKgBIAVAD&rclk=1",
+                    "kind": "map"
+                  },
+                  {
+                    "url": "https://www.foody.vn/ho-chi-minh/highlands-coffee-tra-ca-phe-banh-mac-dinh-chi/binh-luan",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://restaurantguru.com/Highlands-Coffee-Ho-Chi-Minh-City-89",
+                    "kind": "review"
+                  },
+                  {
+                    "url": "https://spacet.vn/blog/nguon-cam-hung/review-khong-gian-va-do-uong-highland-quan-1",
+                    "kind": "other"
+                  }
+                ],
+                "latitude": 10.7854157,
+                "longitude": 106.6986876,
+                "address": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+                "ward": null,
+                "district": "Quận 1",
+                "city": "Ho Chi Minh City",
+                "activities": [
+                  "coffee_drinking",
+                  "tea_drinking"
+                ],
+                "facilities": [
+                  "outdoor_seating",
+                  "parking",
+                  "takeaway"
+                ],
+                "opening_hours": {
+                  "weekly_periods": [
+                    {
+                      "day_of_week": "monday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "tuesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "wednesday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "thursday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "friday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "saturday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    },
+                    {
+                      "day_of_week": "sunday",
+                      "opens_at": "07:00",
+                      "closes_at": "22:00"
+                    }
+                  ],
+                  "status": "source_listed",
+                  "source_url": null,
+                  "retrieved_at": null,
+                  "notes": null
+                },
+                "costs": [
+                  {
+                    "type": "food_item",
+                    "description": "Khoảng giá đồ ăn, thức uống do Foody công bố",
+                    "currency_code": "VND",
+                    "amount": null,
+                    "range": {
+                      "min_amount": 9000,
+                      "max_amount": 65000
+                    }
+                  }
+                ],
+                "rating": [
+                  {
+                    "source": "google_maps",
+                    "via": null,
+                    "score": 4.1,
+                    "scale": 5,
+                    "review_count": 2145,
+                    "source_url": "https://www.google.com/maps?cid=10157679420042527970&hl=vi",
+                    "retrieved_at": "2026-10-22"
+                  }
+                ],
+                "dining": {
+                  "serves_main_meal": false,
+                  "dish_tags": [
+                    {
+                      "tag": "bánh ngọt",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "description"
+                    },
+                    {
+                      "tag": "tráng miệng",
+                      "evidence": "cà phê, trà cùng bánh và đồ ăn nhẹ",
+                      "source": "catalogue_review_20261214"
+                    }
+                  ]
+                },
+                "matched_price": {
+                  "amount": 37000.0,
+                  "unit": "dish"
+                }
+              }
+            ],
+            "answer": "## Ăn uống\n\n### 1. Cafe Sân Vườn Thủy Trúc\n\nCafe Sân Vườn Thủy Trúc mang đến không gian cây xanh và chỗ ngồi thư giãn với hoạt động uống cà phê sân vườn hoặc dừng chân nghỉ ngơi. Quán trang bị khu vườn ngoài trời, wifi miễn phí, điều hòa, bãi đỗ xe ô tô và xe máy cùng khu vui chơi cho trẻ em.\n\n- **Giá tham khảo:** 37,500 VND/món đại diện\n\n- **Địa chỉ:** 197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–23:00\n\n- **Đánh giá:** dia_diem_247: 4.5/5 (1 đánh giá); google_maps: 4.0/5 (3,014 đánh giá)\n\n- **Điện thoại:** 0838995737\n\n### 2. Highlands Coffee AQ - Mạc Đĩnh Chi\n\nHighlands Coffee AQ tọa lạc tại khu trung tâm, phục vụ cà phê và trà với các hoạt động uống cà phê, thưởng trà cùng không gian ngồi ngoài trời. Địa điểm này cung cấp chỗ ngồi ngoài trời, bãi đỗ xe và dịch vụ mang đi tiện lợi.\n\n- **Giá tham khảo:** 37,000 VND/món đại diện\n\n- **Địa chỉ:** 39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam\n\n- **Giờ mở cửa tham khảo:** Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật: 07:00–22:00\n\n- **Đánh giá:** google_maps: 4.1/5 (2,145 đánh giá)\n\n- **Điện thoại:** 02873000110"
+          }
+        }
+      ],
+      "judgments": {
+        "recommendation": {
+          "answer_correct": true,
+          "reason": "Final answer trả lời đúng yêu cầu, thông tin các quán khớp hoàn toàn với dữ liệu trong evidence.",
+          "claims": [
+            {
+              "quote": "Cafe Sân Vườn Thủy Trúc",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "37,500 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "197 Đinh Bộ Lĩnh, Phường Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "07:00–23:00",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "dia_diem_247: 4.5/5 (1 đánh giá); google_maps: 4.0/5 (3,014 đánh giá)",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "0838995737",
+              "supported": true,
+              "evidence_id": "4d1e046d16cfb60c96854461"
+            },
+            {
+              "quote": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "37,000 VND/món đại diện",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "39 Mạc Đĩnh Chi, Thành phố Hồ Chí Minh, Việt Nam",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "07:00–22:00",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "google_maps: 4.1/5 (2,145 đánh giá)",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            },
+            {
+              "quote": "02873000110",
+              "supported": true,
+              "evidence_id": "4e224f8e1f6effe84f7b2406"
+            }
+          ],
+          "review_id": "8c1fe38ca5103d9d12b4b75c1db5a8ae54533aa183f2e0e191a68be9a9dcd38b"
+        }
+      }
+    }
+  ],
+  "score": {
+    "case_id": "mt_031",
+    "difficulty": "medium",
+    "pattern": "switch",
+    "status": "passed",
+    "turns": [
+      {
+        "case_id": "mt_031_01",
+        "difficulty": "medium",
+        "pattern": "switch",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "precision": 1.0,
+              "requirement_coverage": 1.0,
+              "fields": {
+                "target": true,
+                "labels": true,
+                "location": true,
+                "requested_count": true
+              },
+              "passed": true,
+              "candidates": [
+                {
+                  "poi_id": "4e224f8e1f6effe84f7b2406",
+                  "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true
+                  }
+                },
+                {
+                  "poi_id": "4c6e7e1a4d24b60cb1bed8d8",
+                  "name": "343 Cafe - Cafe Văn Phòng",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true
+                  }
+                }
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 14,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          },
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 3,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": [
+              "4c6e7e1a4d24b60cb1bed8d8"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "mt_031_02",
+        "difficulty": "medium",
+        "pattern": "switch",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "tour_guide",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "exact_match": 1,
+              "passed": true,
+              "statuses": [
+                "matched"
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 3,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          }
+        ]
+      },
+      {
+        "case_id": "mt_031_03",
+        "difficulty": "medium",
+        "pattern": "switch",
+        "task_set_ok": true,
+        "status": "passed",
+        "tasks": [
+          {
+            "agent": "recommendation",
+            "status": "completed",
+            "code_pass": true,
+            "branch": {
+              "precision": 1.0,
+              "requirement_coverage": 1.0,
+              "fields": {
+                "target": true,
+                "labels": true,
+                "location": true,
+                "requested_count": true
+              },
+              "passed": true,
+              "candidates": [
+                {
+                  "poi_id": "4d1e046d16cfb60c96854461",
+                  "name": "Cafe Sân Vườn Thủy Trúc",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true
+                  }
+                },
+                {
+                  "poi_id": "4e224f8e1f6effe84f7b2406",
+                  "name": "Highlands Coffee AQ - Mạc Đĩnh Chi",
+                  "checks": {
+                    "target": true,
+                    "labels": true,
+                    "location": true
+                  }
+                }
+              ]
+            },
+            "final": {
+              "code_pass": true,
+              "judge_pass": true,
+              "answer_correctness": 1,
+              "groundedness": 1.0,
+              "claims": 12,
+              "unsupported_claims": 0
+            },
+            "resolved_ids": []
+          }
+        ]
+      }
+    ]
+  }
+}

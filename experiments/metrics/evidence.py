@@ -1,5 +1,7 @@
 """Project catalogue facts for each specialist without sending raw POI documents."""
 
+import re
+
 COMMON = ('category', 'description', 'facilities', 'activities', 'phone',
           'opening_hours', 'rating', 'star_rating', 'dish_tags', 'visit_duration')
 FIELDS = {
@@ -45,7 +47,7 @@ def facts(raw, fields, selected):
     return out
 
 
-def project(result, store, agent):
+def project(result, store, agent, *, include_sources=False):
     evidence = {}
     for task in result['task_results']:
         if task['agent'] != agent or task['status'] != 'completed':
@@ -63,4 +65,11 @@ def project(result, store, agent):
             raw = store.pois[pid].raw
             if status in FIELDS:
                 evidence[pid] = facts(raw, FIELDS[status], selected.get(pid, {}))
+            # Preserve attribution when a guide cites the source of visiting hours.
+            if include_sources and status == 'matched':
+                note = (raw.get('opening_hours') or {}).get('notes')
+                answer = (out.get('answer') or '').casefold()
+                sources = re.findall(r'\btheo (?:hướng dẫn của |thông tin từ |nguồn )?([\w-]+ [\w-]+)', answer)
+                if note and any(source in note.casefold() for source in sources):
+                    evidence[pid]['opening_hours_note'] = note
     return evidence
