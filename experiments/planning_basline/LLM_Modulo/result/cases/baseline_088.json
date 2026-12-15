@@ -1,0 +1,1167 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_088",
+    "source_case_id": "multi_056",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Lập giúp mình lịch khám phá TP.HCM 1 ngày cho 2 người lớn, bắt đầu thứ Hai. Cho mình ghé địa điểm mình vừa hỏi. Ngày 1 ghé Công viên Bến Bạch Đằng ở Công viên Bến Bạch Đằng. Giới hạn thời gian di chuyển mỗi chặng ở 45 phút. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành. Ăn tối ít nhất một lần ở Quận 1.",
+    "source": "multi_task/result/cases/multi_056.json",
+    "sha256": "fed53efdadeebf38431bd0585e4dac2b0a8e654c35e60cbb5eeac0de759791bc",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "62a6f28df8f79c5a1f29c109",
+          "name": "Chùa Pháp Hoa (Trường Sa)"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "62a6f28df8f79c5a1f29c109",
+            "start": 540,
+            "end": 630,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e16e7d562e1ccb5024844d9",
+            "start": 660,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 757,
+            "end": 907,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "58d60f29469aef70909c7211",
+            "start": 914,
+            "end": 1004,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e16e7d562e1ccb5024844d9",
+            "start": 1020,
+            "end": 1110,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 12,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên Bến Bạch Đằng"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "58d60f29469aef70909c7211",
+            "name": "Công viên Bến Bạch Đằng",
+            "type": "riverfront_park",
+            "quality": 71.18
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "area": {
+          "level": "ward",
+          "name": "Phường Bến Thành"
+        },
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91
+          },
+          {
+            "id": "b93ba34bc6ee3b9df1f0ec47",
+            "name": "Nhà thờ Huyện Sỹ – Nhà thờ Chợ Đũi",
+            "type": "catholic_church",
+            "quality": 75.94
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 1,
+        "tags": [
+          "đặc sản sài gòn"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e16e7d562e1ccb5024844d9",
+            "name": "Ốc Vân - Nguyễn An Ninh",
+            "type": "seafood_restaurant",
+            "quality": 76.06,
+            "distance_km": 0.121
+          },
+          {
+            "id": "4cbacc4890c9a143f4f590d6",
+            "name": "Bánh mì Huỳnh Hoa",
+            "type": "banh_mi_shop",
+            "quality": 87.54,
+            "distance_km": 0.628
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "62a6f28df8f79c5a1f29c109",
+          "58d60f29469aef70909c7211",
+          "4bb0afc2f964a520e6543ce3",
+          "4e16e7d562e1ccb5024844d9"
+        ]
+      },
+      "observation": [
+        {
+          "id": "62a6f28df8f79c5a1f29c109",
+          "name": "Chùa Pháp Hoa (Trường Sa)",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.7863058,
+          "lon": 106.6814598,
+          "address": "870 Trường Sa, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Pháp Hoa tọa lạc tại số 870 Trường Sa, bên kênh Nhiêu Lộc – Thị Nghè. Ngôi chùa có kiến trúc Phật giáo nhiều tầng, các điện thờ và những chi tiết trang trí giàu màu sắc. Đây là nơi Phật tử đến lễ bái và cũng là địa điểm tham quan văn hóa tâm linh giữa lòng thành phố. Vào dịp lễ Phật đản, khu vực chùa và kênh Nhiêu Lộc có hoạt động hoa đăng thu hút nhiều người tham dự. Khách có thể ghé chiêm bái, quan sát kiến trúc và ngắm khung cảnh ven kênh, đặc biệt khi chùa lên đèn vào buổi tối.\n\nKhông gian chùa hướng ra kênh Nhiêu Lộc – Thị Nghè, tạo mối liên hệ trực quan giữa kiến trúc thờ tự và cảnh quan đường thủy. Các tầng mái, lan can và ánh sáng trang trí vào những dịp lễ làm nên hình ảnh nhận diện của Pháp Hoa. Ngoài chiêm bái, khách có thể tìm hiểu cách một cơ sở tôn giáo tồn tại trong lịch sử phát triển khu phố ven kênh. Lễ hoa đăng và những trang trí đặc biệt chỉ có theo dịp tổ chức, không được hiểu là hoạt động luôn có vào mỗi tối.",
+          "facilities": [
+            "multi_storey_worship_hall"
+          ],
+          "activities": [
+            "buddhist_worship",
+            "prayer",
+            "temple_visiting",
+            "architecture_viewing",
+            "lantern_festival_viewing",
+            "buddhist_festival_attendance"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                690
+              ],
+              [
+                810,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "ngoai_troi"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  35,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "58d60f29469aef70909c7211",
+          "name": "Công viên Bến Bạch Đằng",
+          "role": "sightseeing",
+          "type": "riverfront_park",
+          "lat": 10.777711,
+          "lon": 106.70766,
+          "address": "Công viên Bến Bạch Đằng, đường Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Bến Bạch Đằng là không gian xanh ven sông Sài Gòn, nằm dọc đường Tôn Đức Thắng tại trung tâm Thành phố Hồ Chí Minh. Công viên được chỉnh trang với những thảm cỏ, lối đi lát đá, bồn hoa và hệ thống chiếu sáng, tạo không gian thoáng đãng để người dân và du khách nghỉ ngơi. Tại đây, du khách có thể dạo bộ, chụp ảnh, ngắm hoàng hôn, quan sát tàu thuyền trên sông và chiêm ngưỡng cảnh quan khu đô thị Thủ Thiêm. Khu vực còn gần bến buýt sông Bạch Đằng, thuận tiện kết hợp trải nghiệm giao thông đường thủy và khám phá các địa danh trung tâm.",
+          "facilities": [
+            "walking_paths",
+            "landscaped_green_space",
+            "benches",
+            "lighting",
+            "riverfront_view"
+          ],
+          "activities": [
+            "walking",
+            "jogging",
+            "photography",
+            "river_viewing",
+            "sunset_viewing",
+            "cityscape_viewing",
+            "relaxation",
+            "sightseeing",
+            "riverside_walking",
+            "cityscape_photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              },
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bb0afc2f964a520e6543ce3",
+          "name": "Chợ Bến Thành",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.772499,
+          "lon": 106.698033,
+          "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+          "facilities": [
+            "toilets",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "market_shopping",
+            "souvenir_shopping",
+            "local_food_dining",
+            "photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e16e7d562e1ccb5024844d9",
+          "name": "Ốc Vân - Nguyễn An Ninh",
+          "role": "food",
+          "type": "seafood_restaurant",
+          "lat": 10.7718605,
+          "lon": 106.6971314,
+          "address": "23 Nguyễn An Ninh, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Ốc Vân tại 23 Nguyễn An Ninh là quán hải sản gần chợ Bến Thành. Thực đơn có các món ốc, nghêu và sò chế biến theo kiểu xào, hấp hoặc nướng. Những lựa chọn được khách nhắc đến gồm ốc bông xào me, nghêu hấp Thái và sò điệp nướng phô mai. Quán phù hợp để ăn hải sản cùng bạn bè vào buổi tối. Khoảng giá tham khảo trên Foody là 80.000–160.000 đồng.",
+          "facilities": [
+            "takeaway",
+            "outdoor_seating",
+            "casual_seating",
+            "delivery"
+          ],
+          "activities": [
+            "seafood_dining",
+            "snail_dining",
+            "vietnamese_street_food",
+            "grilled_seafood_dining",
+            "group_dining",
+            "dinner",
+            "late_night_dining",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                1020,
+                1380
+              ]
+            ]
+          },
+          "labels": [
+            "ốc",
+            "hải sản",
+            "đặc sản sài gòn",
+            "món khô",
+            "mang_di",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 120000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 120000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": false,
+            "dinner": true
+          },
+          "dishes": [
+            "ốc",
+            "hải sản",
+            "đặc sản sài gòn",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 660,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 750,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 960,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 1080,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/4bb0afc2f964a520e6543ce3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "unique_pois": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "62a6f28df8f79c5a1f29c109",
+          "4bb0afc2f964a520e6543ce3",
+          "58d60f29469aef70909c7211",
+          "4e16e7d562e1ccb5024844d9"
+        ]
+      },
+      "observation": [
+        {
+          "from": "62a6f28df8f79c5a1f29c109",
+          "to": "4bb0afc2f964a520e6543ce3",
+          "minutes": 9,
+          "fare": 39076,
+          "distance_km": 3.08
+        },
+        {
+          "from": "4bb0afc2f964a520e6543ce3",
+          "to": "58d60f29469aef70909c7211",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.549
+        },
+        {
+          "from": "58d60f29469aef70909c7211",
+          "to": "4e16e7d562e1ccb5024844d9",
+          "minutes": 8,
+          "fare": 28571,
+          "distance_km": 2.01
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 660,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 750,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 847,
+                  "end": 937,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+            "ngày 1/Công viên Bến Bạch Đằng: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1/4bb0afc2f964a520e6543ce3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "visit_duration": [
+            "ngày 1/Công viên Bến Bạch Đằng"
+          ],
+          "unique_pois": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 660,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 757,
+                  "end": 907,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 914,
+                  "end": 1004,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "opening_hours": [
+            "ngày 1/Ốc Vân - Nguyễn An Ninh"
+          ],
+          "routing": [
+            "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+            "ngày 1/Chợ Bến Thành: thiếu thời gian di chuyển",
+            "ngày 1/Công viên Bến Bạch Đằng: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1/Ốc Vân - Nguyễn An Ninh"
+          ],
+          "visit_duration": [
+            "ngày 1/Công viên Bến Bạch Đằng"
+          ],
+          "unique_pois": [
+            "ngày 1/4e16e7d562e1ccb5024844d9: lặp POI"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 660,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 757,
+                  "end": 907,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 914,
+                  "end": 1004,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+            "ngày 1/Công viên Bến Bạch Đằng: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1/4bb0afc2f964a520e6543ce3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "visit_duration": [
+            "ngày 1/Công viên Bến Bạch Đằng"
+          ],
+          "unique_pois": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 660,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 757,
+                  "end": 907,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 914,
+                  "end": 1004,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+            "ngày 1/Công viên Bến Bạch Đằng: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1/4bb0afc2f964a520e6543ce3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "visit_duration": [
+            "ngày 1/Công viên Bến Bạch Đằng"
+          ],
+          "unique_pois": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 660,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 757,
+                  "end": 847,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e16e7d562e1ccb5024844d9",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/4bb0afc2f964a520e6543ce3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "visit_duration": [
+            "ngày 1/Công viên Bến Bạch Đằng"
+          ],
+          "costs": [
+            "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Ốc Vân - Nguyễn An Ninh"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+          "ngày 1/Chợ Bến Thành: thiếu thời gian di chuyển",
+          "ngày 1/Công viên Bến Bạch Đằng: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Ốc Vân - Nguyễn An Ninh"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Bến Bạch Đằng"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4e16e7d562e1ccb5024844d9: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Cho mình ghé địa điểm mình vừa hỏi",
+        "status": "pass",
+        "evidence": "ngày 1, 09:00–10:30"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Công viên Bến Bạch Đằng ở Công viên Bến Bạch Đằng",
+        "status": "pass",
+        "evidence": "ngày 1, 15:14–16:44"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 45 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "ward_2025_29_41",
+          "name": "Phường Bến Thành",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": [
+          "Chợ Bến Thành"
+        ]
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Ốc Vân - Nguyễn An Ninh"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

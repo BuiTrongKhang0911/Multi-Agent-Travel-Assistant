@@ -1,0 +1,1163 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_145",
+    "source_case_id": "multi_124",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "multi_task",
+    "task_id": "task_3",
+    "request": "Xếp cho nhóm mình một chuyến đi TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Tư. Ngày 1 ghé Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh ở 97 Phó Đức Chính. Mỗi chặng chỉ đi tối đa 55 phút. Ngân sách phòng nghỉ tối đa 2.400.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Phòng nghỉ phải trang bị điều hòa. Dành ít nhất một điểm tham quan cho khu vực Quận 1. Ăn tối ít nhất một lần ở Quận 1. Muốn có ít nhất một chùa trong chuyến đi.",
+    "source": "multi_task/result/cases/multi_124.json",
+    "sha256": "d8d8af0bd29f4c26a0885223e5d3462a3939d44fc8929736dd59bc0abf07d520",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4cd68842a42b236a5243f608",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "ba672532e1a149ab5366ef24",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 750,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4c0f8100336220a1e7d0cd77",
+            "start": 870,
+            "end": 960,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 1080,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "ba672532e1a149ab5366ef24",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 750,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4c0f8100336220a1e7d0cd77",
+            "start": 870,
+            "end": 960,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 1080,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 10,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 2 ngày cho 2 người lớn bắt đầu từ thứ Tư theo yêu cầu của khách.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh theo tên và địa chỉ để lấy ID.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao có điều hòa với ngân sách tối đa 2.400.000 đồng/phòng/đêm.",
+        "action": "search",
+        "role": "lodging",
+        "query": "3 sao điều hòa",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6289eed37566ca4f6f27bff4",
+            "name": "Joy Inn Hotel – Cộng Hòa",
+            "type": "hotel",
+            "quality": 67.16
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          },
+          {
+            "id": "6ef779975f3d4a7cc7dc23e8",
+            "name": "JW Marriott Hotel & Suites Saigon",
+            "type": "luxury_hotel",
+            "quality": 91.98
+          },
+          {
+            "id": "659a83769b26cd28bee507e3",
+            "name": "Saigon Authentic Hostel & Tours",
+            "type": "hostel",
+            "quality": 91.7
+          },
+          {
+            "id": "502a15e0e4b0f12a439fc060",
+            "name": "Le Méridien Saigon",
+            "type": "hotel",
+            "quality": 90.97
+          },
+          {
+            "id": "531c6d14498ed9350a89b201",
+            "name": "Tan Son Nhat Saigon Hotel",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4bcbe4130687ef3b158fdecc",
+            "name": "Park Hyatt Saigon",
+            "type": "hotel",
+            "quality": 90.6
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm khách sạn 3 sao khác vì kết quả trước toàn khách sạn 5 sao hoặc không đúng chuẩn 3 sao.",
+        "action": "search",
+        "role": "lodging",
+        "query": "Khách sạn 3 sao",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          },
+          {
+            "id": "5a640614e679bc386c5384f0",
+            "name": "Khách sạn Hiền Lâm",
+            "type": "hotel",
+            "quality": 66.12
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Khách sạn Viễn Đông để xem số sao, giá phòng và tiện nghi điều hòa.",
+        "action": "inspect",
+        "ids": [
+          "4cd68842a42b236a5243f608"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.767986415323097,
+          "lon": 106.69203662049748,
+          "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+          "facilities": [
+            "restaurant",
+            "cafe_or_bar_counter",
+            "gym",
+            "massage_service"
+          ],
+          "activities": [
+            "city_center_overnight_stay",
+            "on_site_restaurant_and_hotel_facility_use"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "phong_gym",
+            "spa",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1150329.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window",
+                "view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 4150895.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "012bdfa8a847533da510303fdb361dd3",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 3749195.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included"
+              ],
+              "area_m2": 28.0,
+              "room_id": "2e3321f9b84559d49b62c4a4b4532104",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 4284794.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "e167823de4b15c32b3ec3ec09fca2e4c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 4686494.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "14ceabc61eb25d97b8367056abe2ae84",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm chùa trong thành phố để đáp ứng yêu cầu có ít nhất một chùa trong chuyến đi.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "chua"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "c4102ca2ccf2f265c2eeedf2",
+            "name": "Chùa Vĩnh Nghiêm",
+            "type": "buddhist_temple",
+            "quality": 85.57
+          },
+          {
+            "id": "4e2114ec45dd950bb021fc70",
+            "name": "Chùa Phổ Quang - Huỳnh Lan Khanh",
+            "type": "buddhist_temple",
+            "quality": 85.38
+          },
+          {
+            "id": "4e86d208775b326975c83efe",
+            "name": "Chùa Vạn Phật",
+            "type": "buddhist_temple",
+            "quality": 84.35
+          },
+          {
+            "id": "658ef2da59df2b49ce177aa0",
+            "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+            "type": "taoist_buddhist_temple",
+            "quality": 83.13
+          },
+          {
+            "id": "4dfa0f8a8130130a73b69168",
+            "name": "Chùa Giác Lâm",
+            "type": "buddhist_temple",
+            "quality": 83.07
+          },
+          {
+            "id": "4daaf6e28154abafc2b7d1b5",
+            "name": "Việt Nam Quốc Tự",
+            "type": "buddhist_temple",
+            "quality": 82.76
+          },
+          {
+            "id": "4c0f8100336220a1e7d0cd77",
+            "name": "Chùa Phật học Xá Lợi",
+            "type": "buddhist_temple",
+            "quality": 82.71
+          },
+          {
+            "id": "62a6f28df8f79c5a1f29c109",
+            "name": "Chùa Pháp Hoa (Trường Sa)",
+            "type": "buddhist_temple",
+            "quality": 81.79
+          },
+          {
+            "id": "beaad0305b1e195180950d12",
+            "name": "Chùa Nam Thiên Nhất Trụ – Chùa Một Cột Thủ Đức",
+            "type": "buddhist_temple",
+            "quality": 81.25
+          },
+          {
+            "id": "4f3001eee4b07ca317e1574d",
+            "name": "Chùa Bửu Long – Nguyễn Xiển",
+            "type": "buddhist_temple",
+            "quality": 80.4
+          },
+          {
+            "id": "504033a9e4b00690b9b4a20e",
+            "name": "Pháp viện Minh Đăng Quang",
+            "type": "buddhist_temple",
+            "quality": 79.96
+          },
+          {
+            "id": "4dce3b56fa7664b7c6a2b79d",
+            "name": "Chùa Viên Giác - Bùi Thị Xuân",
+            "type": "buddhist_temple",
+            "quality": 79.77
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Bảo tàng Mỹ thuật, Chùa Pháp Hoa (hoặc Chùa Phật học Xá Lợi ở Quận 3 / chùa gần đó), và nhà hàng ở Quận 1.",
+        "action": "inspect",
+        "ids": [
+          "ba672532e1a149ab5366ef24",
+          "4c0f8100336220a1e7d0cd77"
+        ]
+      },
+      "observation": [
+        {
+          "id": "ba672532e1a149ab5366ef24",
+          "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "art_museum",
+          "lat": 10.7699472,
+          "lon": 106.6992162,
+          "address": "97 Phó Đức Chính, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh là thiết chế sưu tầm, bảo quản và giới thiệu mỹ thuật Việt Nam, đặt trong quần thể dinh thự gắn với gia đình thương nhân Hui Bon Hoa, thường được người Sài Gòn gọi là Nhà Chú Hỏa. Bảo tàng được thành lập năm 1987; các tòa nhà của quần thể hình thành vào đầu thế kỷ XX, thể hiện sự giao thoa giữa kiến trúc phương Tây và chi tiết trang trí phương Đông. Mặt đứng màu vàng, hành lang, cầu thang, cửa kính màu, sàn gạch bông và giếng trời là những yếu tố giúp khách tìm hiểu đời sống và thị hiếu kiến trúc Sài Gòn một thời. Không gian trưng bày giới thiệu hội họa, điêu khắc, đồ mỹ nghệ và cổ vật, với các chất liệu như sơn mài, sơn dầu, lụa, gốm và tượng. Các bộ sưu tập cho phép tiếp cận mỹ thuật truyền thống, quá trình phát triển của mỹ thuật Việt Nam hiện đại và những dấu ấn của nghệ thuật Nam Bộ. Bảo tàng còn tổ chức triển lãm chuyên đề và hoạt động giáo dục; tác phẩm được giới thiệu cụ thể phụ thuộc lịch trưng bày. Nơi đây nổi tiếng đồng thời vì giá trị của bộ sưu tập và bản thân quần thể kiến trúc, không chỉ là địa điểm chụp ảnh. Khách có thể xem tác phẩm, quan sát công trình và đăng ký thuyết minh theo dịch vụ của bảo tàng. Có khu gửi hành lý; chụp ảnh dịch vụ cần đăng ký với quầy vé và tuân thủ quy định bảo vệ hiện vật.",
+          "facilities": [
+            "luggage_storage",
+            "guided_tours"
+          ],
+          "activities": [
+            "art_exhibition_viewing",
+            "art_history_learning",
+            "guided_tour"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1020
+              ]
+            ],
+            "2": [
+              [
+                480,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 60000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  210
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 60000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  210
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4c0f8100336220a1e7d0cd77",
+          "name": "Chùa Phật học Xá Lợi",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.777947,
+          "lon": 106.686484,
+          "address": "89 Bà Huyện Thanh Quan, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Phật học Xá Lợi tại 89 Bà Huyện Thanh Quan là địa chỉ văn hóa và lịch sử của Sài Gòn. Chùa có kiến trúc trên bái đường, dưới giảng đường và tháp chuông bảy tầng. Không gian gồm thư viện, phòng đọc sách và khu phát hành kinh sách, phục vụ tìm hiểu Phật học. Du khách có thể vãn cảnh, chiêm ngưỡng kiến trúc và tìm hiểu Phật giáo.\n\nChùa được xây dựng trong thập niên 1950 để thờ xá lợi Phật và gắn với Hội Phật học Nam Việt. Trong biến cố Phật giáo năm 1963, Xá Lợi trở thành địa điểm quan trọng của phong trào, tạo nên lớp ý nghĩa lịch sử bên cạnh kiến trúc. Tháp chuông và chính điện cho thấy cách tổ chức một ngôi chùa trong khu trung tâm, kết hợp thờ phượng với giảng dạy và nghiên cứu. Hiện vật, văn tự và tư liệu lịch sử cần được giải thích trong bối cảnh riêng, không đồng nhất với hoạt động của mọi chùa cùng thời.",
+          "facilities": [
+            "library",
+            "reading_room",
+            "parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom",
+            "toilets"
+          ],
+          "activities": [
+            "temple_visiting",
+            "religious_worship",
+            "architecture_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "trong_nha",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng ăn tối ở Quận 1.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "món nước"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        },
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4cbee541a0c4f04d2cb75131",
+            "name": "Ashima Nguyễn Đình Chiểu",
+            "type": "mushroom_hotpot_restaurant",
+            "quality": 87.0
+          },
+          {
+            "id": "4c5faa9c832fa5935c26eed3",
+            "name": "Gartenstadt German Restaurant",
+            "type": "german_restaurant",
+            "quality": 81.76
+          },
+          {
+            "id": "4d1c2bb9ddc85481c63ec660",
+            "name": "SEN Vegan Restaurant",
+            "type": "vegetarian_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72
+          },
+          {
+            "id": "4cde142cdf986ea88cded916",
+            "name": "241 Restaurant",
+            "type": "vietnamese_restaurant",
+            "quality": 79.75
+          },
+          {
+            "id": "4c6e7e1a4d24b60cb1bed8d8",
+            "name": "343 Cafe - Cafe Văn Phòng",
+            "type": "cafe_restaurant",
+            "quality": 79.0
+          },
+          {
+            "id": "4c471a8b0f5aa59397bb7c76",
+            "name": "Phở Hà — Hải Triều",
+            "type": "pho_restaurant",
+            "quality": 77.82
+          },
+          {
+            "id": "4ccf83456449a0935f5ec5cf",
+            "name": "Phở Thái Sơn",
+            "type": "pho_restaurant",
+            "quality": 77.23
+          },
+          {
+            "id": "4ccd5435063a721e9a19949a",
+            "name": "Cháo Mực Phó Đức Chính (bánh canh giò heo)",
+            "type": "vietnamese_restaurant",
+            "quality": 76.95
+          },
+          {
+            "id": "4c537ec7f5f3d13a063c95f8",
+            "name": "Hủ Tiếu Mỹ Tho Thanh Xuân",
+            "type": "hu_tieu_restaurant",
+            "quality": 76.59
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Nhà hàng Ngon - 160 Pasteur để dùng cho bữa tối ở Quận 1.",
+        "action": "inspect",
+        "ids": [
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b9c9c1ff964a520a27236e3",
+          "name": "Nhà hàng Ngon - 160 Pasteur",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.7774178,
+          "lon": 106.6996655,
+          "address": "160 Pasteur, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hàng Ngon tại 160 Pasteur đặt trong một biệt thự có sân và những khoảng không gian mở, đưa nhiều món ăn Việt vào cùng một địa điểm. Cách tổ chức các khu chế biến gợi hình ảnh những quầy món trong chợ, giúp khách vừa dùng bữa vừa quan sát một phần quá trình chuẩn bị và trình bày món ăn.\n\nThực đơn tập hợp món của nhiều vùng, từ các món nước, bánh và cuốn đến những món ăn gia đình. Điểm đáng giới thiệu là sự đặt cạnh nhau của nhiều truyền thống ẩm thực, giúp khách lần đầu đến Việt Nam có cơ hội so sánh nguyên liệu, cách ăn và hương vị mà không phải di chuyển qua nhiều quán chuyên món. Không gian biệt thự, cây xanh và khu bàn ăn tạo bối cảnh khác với một hàng ăn vỉa hè, dù nhiều món có nguồn gốc từ ẩm thực đường phố. Khi thuyết minh nên gắn câu chuyện với món thực sự được phục vụ, tránh coi mọi món trong thực đơn là đặc sản riêng của Sài Gòn.",
+          "facilities": [
+            "outdoor_seating",
+            "garden",
+            "open_kitchen"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "regional_cuisine_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1350
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "bún nước",
+            "món nước",
+            "món khô",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 165000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 165000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bún nước",
+            "món nước",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4cd68842a42b236a5243f608",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "ba672532e1a149ab5366ef24",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 750,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4c0f8100336220a1e7d0cd77",
+                  "start": 870,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1080,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "ba672532e1a149ab5366ef24",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 750,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4c0f8100336220a1e7d0cd77",
+                  "start": 870,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1080,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b9c9c1ff964a520a27236e3: lặp POI",
+          "ngày 2/ba672532e1a149ab5366ef24: lặp POI",
+          "ngày 2/4b9c9c1ff964a520a27236e3: lặp POI",
+          "ngày 2/4c0f8100336220a1e7d0cd77: lặp POI",
+          "ngày 2/4b9c9c1ff964a520a27236e3: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh ở 97 Phó Đức Chính",
+        "status": "pass",
+        "evidence": "ngày 1, 10:00–12:00"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng chỉ đi tối đa 55 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "price_cap",
+        "source_text": "Ngân sách phòng nghỉ tối đa 2.400.000 đồng mỗi phòng mỗi đêm",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "hotel_star",
+        "source_text": "Chọn khách sạn đúng 3 sao",
+        "status": "pass",
+        "evidence": "3 sao (nguồn: text_mention)",
+        "confidence": "low"
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Phòng nghỉ phải trang bị điều hòa",
+        "status": "pass",
+        "evidence": "đếm được 1"
+      },
+      "g6": {
+        "id": "g6",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh"
+        ]
+      },
+      "g7": {
+        "id": "g7",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Nhà hàng Ngon - 160 Pasteur"
+        ]
+      },
+      "g8": {
+        "id": "g8",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Muốn có ít nhất một chùa trong chuyến đi",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "matched": [
+          "Chùa Phật học Xá Lợi"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

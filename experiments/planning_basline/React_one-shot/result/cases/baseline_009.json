@@ -1,0 +1,880 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_009",
+    "source_case_id": "single_079",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Hai. Sắp lịch giúp mình nhé. Khách sạn cách Chợ Bến Thành tối đa 3 km. Ghé Nhà thờ Tân Định ở 289 Hai Bà Trưng vào ngày 2.",
+    "source": "single_agent/result/cases/single_079.json",
+    "sha256": "8b2f9f483b607336dae6b33e0edbb510d7ce8b12acc9c761a40d52eac3b15511",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "6555d81d70aced171b5d8604",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 570,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 690,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 750,
+            "end": 900,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5447fa544792d93be7a5f1d1",
+            "start": 930,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "68c4365bb190fe32acfcf203",
+            "start": 1050,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4d46718d1911a093d37debd8",
+            "start": 570,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 690,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 750,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "ba672532e1a149ab5366ef24",
+            "start": 870,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "596a19277564f7435fcc10a6",
+            "start": 1050,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 8,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn bắt đầu từ thứ Hai.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn gần Chợ Bến Thành trong bán kính 3km.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chợ Bến Thành"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn gần Chợ Bến Thành trong bán kính 3km.",
+        "action": "nearby",
+        "role": "lodging",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 3
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52,
+            "distance_km": 0.103
+          },
+          {
+            "id": "6555d81d70aced171b5d8604",
+            "name": "Silverland Bến Thành",
+            "type": "hotel",
+            "quality": 86.22,
+            "distance_km": 0.128
+          },
+          {
+            "id": "655f62e7847b3304b7751704",
+            "name": "Cochin Sang Hotel",
+            "type": "hotel",
+            "quality": 81.71,
+            "distance_km": 0.133
+          },
+          {
+            "id": "5655e44d498eef2237ef5e9e",
+            "name": "Liberty Central Saigon Centre",
+            "type": "hotel",
+            "quality": 83.66,
+            "distance_km": 0.136
+          },
+          {
+            "id": "5dc66c285841d40008da70bb",
+            "name": "Winsuites Saigon Hotel",
+            "type": "hotel",
+            "quality": 81.42,
+            "distance_km": 0.147
+          },
+          {
+            "id": "4d1d9558e56f6ea88bf35c1d",
+            "name": "Lien An Saigon Hotel",
+            "type": "hotel",
+            "quality": 66.41,
+            "distance_km": 0.149
+          },
+          {
+            "id": "5de545f496092f000813b5e4",
+            "name": "Avanti Boutique Hotel",
+            "type": "hotel",
+            "quality": 73.45,
+            "distance_km": 0.151
+          },
+          {
+            "id": "699a759ef004db14c2d86b58",
+            "name": "Nicecy Hotel - 218 Le Thanh Ton Street",
+            "type": "hotel",
+            "quality": 73.29,
+            "distance_km": 0.151
+          },
+          {
+            "id": "5cc66883031320002cf8adac",
+            "name": "Edoya Hotel Bến Thành",
+            "type": "hotel",
+            "quality": 73.62,
+            "distance_km": 0.169
+          },
+          {
+            "id": "59603d8ca2c00b3de82e03e0",
+            "name": "Sunrise Central Hotel",
+            "type": "hotel",
+            "quality": 77.93,
+            "distance_km": 0.174
+          },
+          {
+            "id": "4cc16304d363721e469c59c9",
+            "name": "Sunrise Central Hotel (trước đây là Thanh Liên Hotel)",
+            "type": "hotel",
+            "quality": 77.93,
+            "distance_km": 0.175
+          },
+          {
+            "id": "5c4c85a09cadd9002cf92896",
+            "name": "Aluna Bến Thành Hotel",
+            "type": "hotel",
+            "quality": 83.01,
+            "distance_km": 0.179
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Chọn khách sạn Silverland Bến Thành và tìm các điểm tham quan nổi tiếng khác để lên lịch.",
+        "action": "inspect",
+        "ids": [
+          "6555d81d70aced171b5d8604",
+          "4bb0afc2f964a520e6543ce3",
+          "523c8545498e855575000001"
+        ]
+      },
+      "observation": {
+        "error": "một hoặc nhiều POI ID không tồn tại"
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID chính xác của Nhà thờ Tân Định và kiểm tra thông tin khách sạn Silverland Bến Thành.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Nhà thờ Tân Định"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d46718d1911a093d37debd8",
+            "name": "Nhà thờ Tân Định",
+            "type": "catholic_church",
+            "quality": 84.82
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin khách sạn Silverland Bến Thành và Nhà thờ Tân Định để chuẩn bị lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "6555d81d70aced171b5d8604",
+          "4d46718d1911a093d37debd8"
+        ]
+      },
+      "observation": [
+        {
+          "id": "6555d81d70aced171b5d8604",
+          "name": "Silverland Bến Thành",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7716221,
+          "lon": 106.6972693,
+          "address": "14–16 Lê Lai, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Silverland Bến Thành nằm gần chợ Bến Thành, có thiết kế với đường cong, cửa vòm và các lựa chọn phòng nhìn ra khu trung tâm. Khách sạn có Smith’s Kitchen & Bar, Bason Café, hồ bơi sân thượng, phòng tập, KL Spa, sauna, phòng xông hơi và Jacuzzi. Khách có thể dùng buffet sáng, trà chiều và các dịch vụ vận chuyển.",
+          "facilities": [
+            "free_wifi",
+            "restaurant",
+            "bar",
+            "cafe",
+            "rooftop_pool",
+            "gym",
+            "spa",
+            "sauna",
+            "steam_room",
+            "hot_tub",
+            "foot_bath",
+            "transport_service",
+            "breakfast_included",
+            "parking",
+            "air_conditioning",
+            "wheelchair_accessible",
+            "indoor_pool",
+            "laundry_service",
+            "room_service",
+            "business_center"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "xe_lan",
+            "xong_hoi_kho"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 4030000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_or_twin_beds",
+                "no_window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "c47a2084cbb650e3af97cb891009789d",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 4510000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_or_twin_beds",
+                "window"
+              ],
+              "area_m2": 26.0,
+              "room_id": "f2154ba361515cf099f240aa209b55ab",
+              "labels": []
+            },
+            {
+              "room_index": 2,
+              "price": 5090000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "double_bed",
+                "market_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "4f053a0f9a8a564f820ed853c23741d1",
+              "labels": []
+            },
+            {
+              "room_index": 3,
+              "price": 5670000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "city_view"
+              ],
+              "area_m2": 38.0,
+              "room_id": "e66f5d93bf5950e4a62e1a55295a307e",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 6860000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_and_single_beds",
+                "city_view"
+              ],
+              "area_m2": 42.0,
+              "room_id": "c78fc111ec2c5f6a86295d1edfaa1600",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 6290000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_or_twin_beds",
+                "bathtub",
+                "market_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "649cf75ecc0c5253baac595106c4fc90",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 6,
+              "price": 6890000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "window",
+                "square_view"
+              ],
+              "area_m2": 35.0,
+              "room_id": "79565fef19ef5d64bdaf1e58651de7f1",
+              "labels": []
+            }
+          ]
+        },
+        {
+          "id": "4d46718d1911a093d37debd8",
+          "name": "Nhà thờ Tân Định",
+          "role": "sightseeing",
+          "type": "catholic_church",
+          "lat": 10.788493931166537,
+          "lon": 106.6909837957623,
+          "address": "289 Hai Bà Trưng, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Tân Định là công trình Công giáo trên đường Hai Bà Trưng, được khánh thành năm 1876 và tiếp tục được mở rộng, tu sửa qua nhiều giai đoạn. Nhà thờ gắn với sự hình thành cộng đồng giáo dân Tân Định cùng những hoạt động giáo dục, bác ái và xuất bản của khu vực. Màu hồng bên ngoài là nét nhận diện nổi bật hiện nay, nhưng không phải màu nguyên thủy của toàn bộ lịch sử công trình.\n\nTháp chuông cao, các cửa vòm, hệ cột và những mảng trang trí sáng màu tạo nên mặt đứng dễ nhận biết giữa phố đông. Cảnh quan bên ngoài giúp quan sát tỷ lệ của tháp với thân nhà thờ; không gian thánh đường phục vụ thờ phượng và sinh hoạt giáo xứ. Công trình được Visit HCMC giới thiệu trong nhóm điểm tham quan tiêu biểu, thường được khách kết hợp với chợ Tân Định và khu phố xung quanh.\n\nGiá trị tham quan gồm kiến trúc, lịch sử Công giáo và đời sống khu phố, không chỉ là chụp ảnh mặt tiền màu hồng. Việc vào sân, vào bên trong và chụp ảnh phụ thuộc quy định của giáo xứ và lịch hành lễ; giờ lễ không đồng nghĩa với giờ tham quan tự do.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm thêm các điểm tham quan gần khách sạn và Nhà thờ Tân Định để hoàn thiện lịch trình 2 ngày.",
+        "action": "nearby",
+        "role": "sightseeing",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 2
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91,
+            "distance_km": 0.259
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71,
+            "distance_km": 0.312
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92,
+            "distance_km": 0.576
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74,
+            "distance_km": 0.634
+          },
+          {
+            "id": "4c8af9d452a98cfa521932e9",
+            "name": "Chợ Dân Sinh",
+            "type": "traditional_market",
+            "quality": 66.46,
+            "distance_km": 0.651
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71,
+            "distance_km": 0.698
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63,
+            "distance_km": 0.724
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92,
+            "distance_km": 0.735
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31,
+            "distance_km": 0.79
+          },
+          {
+            "id": "4c3c456e5418897cb2860803",
+            "name": "Thánh đường Hồi giáo Đông Du",
+            "type": "mosque",
+            "quality": 81.34,
+            "distance_km": 0.803
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74,
+            "distance_km": 0.814
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92,
+            "distance_km": 0.817
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 2 ngày với khách sạn Silverland Bến Thành, tham quan các điểm nổi tiếng và Nhà thờ Tân Định vào ngày 2.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "6555d81d70aced171b5d8604",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 570,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 690,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 750,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 930,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1050,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d46718d1911a093d37debd8",
+                  "start": 570,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 690,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 750,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "ba672532e1a149ab5366ef24",
+                  "start": 870,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "596a19277564f7435fcc10a6",
+                  "start": 1050,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+          "ngày 1/68c4365bb190fe32acfcf203: sai ID hoặc vai trò",
+          "ngày 2/f773cfecd40f4e99c5146ea3: sai ID hoặc vai trò",
+          "ngày 2/596a19277564f7435fcc10a6: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+          "ngày 1/Nhà hát Thành phố Hồ Chí Minh",
+          "ngày 1/68c4365bb190fe32acfcf203: thiếu POI hợp lệ",
+          "ngày 2/f773cfecd40f4e99c5146ea3: thiếu POI hợp lệ",
+          "ngày 2/596a19277564f7435fcc10a6: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+          "ngày 1/68c4365bb190fe32acfcf203: thiếu POI hợp lệ",
+          "ngày 2/f773cfecd40f4e99c5146ea3: thiếu POI hợp lệ",
+          "ngày 2/596a19277564f7435fcc10a6: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b653c9af964a52015ea2ae3",
+          "ngày 1/68c4365bb190fe32acfcf203",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/f773cfecd40f4e99c5146ea3",
+          "ngày 2/596a19277564f7435fcc10a6",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/Nhà thờ Tân Định",
+          "ngày 2/Nhà thờ Đức Bà Sài Gòn"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+          "ngày 2/f773cfecd40f4e99c5146ea3: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+          "ngày 1/Dinh Độc Lập: không xác định được tiền vé",
+          "ngày 1/Nhà hát Thành phố Hồ Chí Minh: không xác định được tiền vé",
+          "ngày 1/68c4365bb190fe32acfcf203: thiếu POI hợp lệ",
+          "ngày 2/f773cfecd40f4e99c5146ea3: thiếu POI hợp lệ",
+          "ngày 2/Nhà thờ Đức Bà Sài Gòn: không xác định được tiền vé",
+          "ngày 2/596a19277564f7435fcc10a6: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập",
+          "ngày 1/Nhà hát Thành phố Hồ Chí Minh",
+          "ngày 2/Nhà thờ Đức Bà Sài Gòn"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Ghé Nhà thờ Tân Định ở 289 Hai Bà Trưng vào ngày 2"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

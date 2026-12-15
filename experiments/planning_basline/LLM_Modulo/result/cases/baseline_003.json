@@ -1,0 +1,1052 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_003",
+    "source_case_id": "single_073",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Nhóm 2 người lớn đến Sài Gòn vào thứ Năm, xếp giúp mình lịch 1 ngày nhé. Ghé ít nhất một điểm ở Phường Sài Gòn.",
+    "source": "single_agent/result/cases/single_073.json",
+    "sha256": "2ec2072d639e8723e5ff044b4bbe4b669e548d03334c13dcbfd0d03badc56e42",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 547,
+            "end": 607,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4c471a8b0f5aa59397bb7c76",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5447fa544792d93be7a5f1d1",
+            "start": 753,
+            "end": 813,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cbb948743ec6dcbc2e8ab31",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 17,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "thursday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "thursday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "any",
+        "page": 1,
+        "area": {
+          "level": "ward",
+          "name": "Phường Sài Gòn"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "5447fa544792d93be7a5f1d1",
+          "f773cfecd40f4e99c5146ea3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5447fa544792d93be7a5f1d1",
+          "name": "Nhà hát Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "historic_opera_house",
+          "lat": 10.776612799999999,
+          "lon": 106.7031715,
+          "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hát Thành phố Hồ Chí Minh, còn gọi là Nhà hát Lớn Sài Gòn, tọa lạc tại Công trường Lam Sơn và được khánh thành ngày 1/1/1900. Công trình là một dấu mốc của kiến trúc nhà hát thời Pháp, với mặt tiền trang trí phù điêu, tượng, cột và cửa vòm. Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm.\n\nTrong thế kỷ XX, nhà hát từng thay đổi công năng và có giai đoạn được sử dụng làm trụ sở cơ quan lập pháp. Sau năm 1975, công trình trở lại phục vụ hoạt động nghệ thuật. Những đợt trùng tu, trong đó có đợt năm 1998, góp phần khôi phục diện mạo kiến trúc, cho thấy quá trình bảo tồn một sân khấu lịch sử giữa đô thị hiện đại.\n\nNgày nay, nơi đây tổ chức hòa nhạc, giao hưởng, opera, ballet và các chương trình sân khấu theo lịch của những đơn vị biểu diễn. Giá trị trải nghiệm gồm quan sát kiến trúc bên ngoài và thưởng thức nghệ thuật trong khán phòng. Việc vào bên trong phụ thuộc vé hoặc chương trình tham quan được tổ chức, không có một mức vé chung cho mọi sự kiện. Số điện thoại phòng vé HBSO phục vụ chương trình của đơn vị này, không đại diện cho tất cả sự kiện tại nhà hát.",
+          "facilities": [
+            "auditorium",
+            "stage",
+            "ticket_office"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "historical_learning",
+            "scheduled_classical_concert_attendance",
+            "scheduled_opera_attendance",
+            "scheduled_ballet_attendance"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                990
+              ]
+            ]
+          },
+          "labels": [
+            "bieu_dien_nghe_thuat",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "f773cfecd40f4e99c5146ea3",
+          "name": "Nhà thờ Đức Bà Sài Gòn",
+          "role": "sightseeing",
+          "type": "catholic_cathedral",
+          "lat": 10.7797855,
+          "lon": 106.6990189,
+          "address": "01 Công trường Công xã Paris, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Đức Bà Sài Gòn là nhà thờ chính tòa của Tổng Giáo phận Sài Gòn, nằm tại Công trường Công xã Paris và là một dấu mốc kiến trúc của khu trung tâm thành phố. Công trình được xây theo đồ án của kiến trúc sư Bourard, đặt viên đá đầu tiên ngày 7/10/1877 và khánh thành ngày 11/4/1880. Hai chóp tháp chuông được bổ sung năm 1895, tạo nên hình dáng hai tháp đối xứng quen thuộc. Mặt đứng gạch đỏ để trần, các cửa vòm và kính màu làm nên diện mạo nhà thờ; nhiều vật liệu xây dựng được đưa từ Pháp sang. Bên trong là không gian hành lễ với bàn thờ chính, các nhà nguyện bên và hệ thống cửa lấy sáng. Công trình trước hết là nơi thờ phượng, cử hành phụng vụ và sinh hoạt Công giáo, đồng thời được giới thiệu trong các hành trình khám phá di sản kiến trúc Sài Gòn. Quảng trường phía trước có tượng Đức Mẹ, còn Bưu điện Trung tâm và Đường sách Nguyễn Văn Bình nằm gần kề, thuận tiện nối thành tuyến đi bộ tìm hiểu lịch sử đô thị. Việc tham quan bên trong cần tuân theo lịch hành lễ và hướng dẫn của nhà thờ. Quan sát, chụp ảnh bên ngoài không đồng nghĩa được tự do vào mọi khu vực hoặc tham quan trong lúc diễn ra nghi lễ.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating",
+            "toilets",
+            "bell_towers"
+          ],
+          "activities": [
+            "architecture_viewing",
+            "church_visit",
+            "christian_worship"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  25,
+                  60
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5447fa544792d93be7a5f1d1",
+        "radius_km": 1.5,
+        "tags": [
+          "com_tam"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "error": "Unknown or wrong-role label.",
+        "valid_tags": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dat_ban",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "mang_di",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "ngoai_troi",
+          "pasta",
+          "phong_rieng",
+          "phong_rieng_cho_nhom",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "quan_an_o_khach_san",
+          "quan_ca_phe",
+          "quan_chuyen_lau_de",
+          "quan_chuyen_lau_de_tiem_chuyen_mon_lau_thit_de",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tiem_banh",
+          "trong_nha",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "wi_fi_mien_phi",
+          "wifi",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ],
+        "valid_dishes": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "pasta",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5447fa544792d93be7a5f1d1",
+        "radius_km": 1.5,
+        "dishes": [
+          "cơm tấm"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5447fa544792d93be7a5f1d1",
+        "radius_km": 2.0,
+        "dishes": [
+          "phở"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c471a8b0f5aa59397bb7c76",
+            "name": "Phở Hà — Hải Triều",
+            "type": "pho_restaurant",
+            "quality": 77.82,
+            "distance_km": 0.563
+          },
+          {
+            "id": "4e454c2362e148603b622a3d",
+            "name": "Phở Hà - Hàm Nghi",
+            "type": "pho_restaurant",
+            "quality": 71.52,
+            "distance_km": 0.683
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 1.004
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81,
+            "distance_km": 1.289
+          },
+          {
+            "id": "4c89bc3fe51e6dcb302563de",
+            "name": "Miến gà Sơn Nga",
+            "type": "vietnamese_chicken_noodle_restaurant",
+            "quality": 72.82,
+            "distance_km": 1.55
+          },
+          {
+            "id": "4ccf83456449a0935f5ec5cf",
+            "name": "Phở Thái Sơn",
+            "type": "pho_restaurant",
+            "quality": 77.23,
+            "distance_km": 1.568
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4c471a8b0f5aa59397bb7c76",
+          "4cbb948743ec6dcbc2e8ab31"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4c471a8b0f5aa59397bb7c76",
+          "name": "Phở Hà — Hải Triều",
+          "role": "food",
+          "type": "pho_restaurant",
+          "lat": 10.7719657,
+          "lon": 106.7052281,
+          "address": "17–19 Hải Triều, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phở Hà là quán món Bắc trên đường Hải Triều ở trung tâm Thành phố Hồ Chí Minh. Thực đơn giới thiệu phở gà, phở bò, bún thang và miến gà, phù hợp cho bữa chính hoặc ăn khuya.",
+          "facilities": [
+            "dine_in"
+          ],
+          "activities": [
+            "pho_dining",
+            "late_night_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "phở",
+            "bún nước",
+            "miến",
+            "gà",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 52500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 52500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "phở",
+            "bún nước",
+            "miến",
+            "gà",
+            "món nước"
+          ]
+        },
+        {
+          "id": "4cbb948743ec6dcbc2e8ab31",
+          "name": "Phở Cao Vân",
+          "role": "food",
+          "type": "pho_restaurant",
+          "lat": 10.78483510815948,
+          "lon": 106.69936546426007,
+          "address": "25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phở Cao Vân là quán phở Bắc gia đình lâu năm tại số 25 Mạc Đĩnh Chi, Quận 1 cũ. Quán được biết đến với cách nấu nước dùng bằng bếp củi và phong cách phở Hà Nội truyền thống; lịch sử địa điểm gắn với gia đình ông Trần Văn Phồn, người mang nghề phở từ Hà Nội vào Sài Gòn. Đây là một lựa chọn để khám phá di sản ẩm thực lâu đời của thành phố, thay vì một nhà hàng hiện đại.",
+          "facilities": [
+            "family_restaurant"
+          ],
+          "activities": [
+            "northern_vietnamese_pho_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "phở",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 53000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 53000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "phở",
+            "món nước"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "4c471a8b0f5aa59397bb7c76"
+        ]
+      },
+      "observation": [
+        {
+          "from": "f773cfecd40f4e99c5146ea3",
+          "to": "4c471a8b0f5aa59397bb7c76",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.488
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c471a8b0f5aa59397bb7c76",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 750,
+                  "end": 810,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c471a8b0f5aa59397bb7c76",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển"
+          ],
+          "unique_pois": [
+            "ngày 1/4c471a8b0f5aa59397bb7c76: lặp POI"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c471a8b0f5aa59397bb7c76",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 750,
+                  "end": 810,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "4c471a8b0f5aa59397bb7c76",
+          "5447fa544792d93be7a5f1d1",
+          "4cbb948743ec6dcbc2e8ab31"
+        ]
+      },
+      "observation": [
+        {
+          "from": "f773cfecd40f4e99c5146ea3",
+          "to": "4c471a8b0f5aa59397bb7c76",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.488
+        },
+        {
+          "from": "4c471a8b0f5aa59397bb7c76",
+          "to": "5447fa544792d93be7a5f1d1",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.876
+        },
+        {
+          "from": "5447fa544792d93be7a5f1d1",
+          "to": "4cbb948743ec6dcbc2e8ab31",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.541
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c471a8b0f5aa59397bb7c76",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 750,
+                  "end": 810,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 547,
+                  "end": 607,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c471a8b0f5aa59397bb7c76",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 753,
+                  "end": 813,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {},
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một điểm ở Phường Sài Gòn",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "ward_2025_29_38",
+          "name": "Phường Sài Gòn",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": [
+          "Nhà thờ Đức Bà Sài Gòn",
+          "Nhà hát Thành phố Hồ Chí Minh"
+        ]
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

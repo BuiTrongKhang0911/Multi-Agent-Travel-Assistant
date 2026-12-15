@@ -1,0 +1,763 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_066",
+    "source_case_id": "multi_028",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Bọn mình có 3 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Sáu. Sắp lịch giúp mình nhé. Ghé Bảo tàng Chứng tích Chiến tranh ở 28 Võ Văn Tần.",
+    "source": "multi_task/result/cases/multi_028.json",
+    "sha256": "75079ed4a9e3cd9df75f087b60ddfc513a7c113e55c5394be16dd1257eb95426",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite+gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 547,
+            "end": 727,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cbb948743ec6dcbc2e8ab31",
+            "start": 750,
+            "end": 810
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 840,
+            "end": 1020,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b84be9bf964a520f64231e3",
+            "start": 1050,
+            "end": 1170
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 8,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi cho 3 người lớn vào thứ Sáu và tìm ID của Bảo tàng Chứng tích Chiến tranh.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 3,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "friday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 3,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "friday"
+        },
+        "travellers": 3
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Bảo tàng Chứng tích Chiến tranh để kiểm tra giờ mở cửa và thông tin chi tiết.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bảo tàng Chứng tích Chiến tranh"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết của Bảo tàng Chứng tích Chiến tranh và tìm các địa điểm tham quan, ăn uống gần đó để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 180000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm các địa điểm tham quan và ăn uống gần Bảo tàng Chứng tích Chiến tranh để hoàn thiện lịch trình 1 ngày.",
+        "action": "nearby",
+        "role": "sightseeing",
+        "anchor_id": "5c4bb8657a0eff0032487a79",
+        "radius_km": 2,
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92,
+            "distance_km": 0.437
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92,
+            "distance_km": 0.456
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92,
+            "distance_km": 0.757
+          },
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29,
+            "distance_km": 0.854
+          },
+          {
+            "id": "4d46718d1911a093d37debd8",
+            "name": "Nhà thờ Tân Định",
+            "type": "catholic_church",
+            "quality": 84.82,
+            "distance_km": 1.006
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0,
+            "distance_km": 1.014
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63,
+            "distance_km": 1.252
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74,
+            "distance_km": 1.389
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74,
+            "distance_km": 1.415
+          },
+          {
+            "id": "658ef2da59df2b49ce177aa0",
+            "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+            "type": "taoist_buddhist_temple",
+            "quality": 83.13,
+            "distance_km": 1.497
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71,
+            "distance_km": 1.598
+          },
+          {
+            "id": "c4102ca2ccf2f265c2eeedf2",
+            "name": "Chùa Vĩnh Nghiêm",
+            "type": "buddhist_temple",
+            "quality": 85.57,
+            "distance_km": 1.613
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa và tối gần khu vực trung tâm để hoàn thiện lịch trình.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5c4bb8657a0eff0032487a79",
+        "radius_km": 1.5,
+        "tags": [
+          "cơm tấm",
+          "phở",
+          "món âu"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "65db50a52eb04135382a8d47",
+            "name": "Lalaland Hồ Con Rùa",
+            "type": "beer_garden_restaurant",
+            "quality": 51.2,
+            "distance_km": 0.548
+          },
+          {
+            "id": "4ca1e7b754c8a1cd37ceab4b",
+            "name": "Shri Lifestyle Dining",
+            "type": "rooftop_restaurant_bar",
+            "quality": 80.9,
+            "distance_km": 0.674
+          },
+          {
+            "id": "23a6033532f74adb1bbfb166",
+            "name": "Beefsteak TiTi - Nguyễn Thị Minh Khai",
+            "type": "steakhouse_restaurant",
+            "quality": 59.14,
+            "distance_km": 0.693
+          },
+          {
+            "id": "4b84be9bf964a520f64231e3",
+            "name": "48 Bistro - Lê Thị Riêng",
+            "type": "french_bistro",
+            "quality": 79.81,
+            "distance_km": 0.909
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6,
+            "distance_km": 0.976
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 0.991
+          },
+          {
+            "id": "4e0c77fb6284f2bbda59631f",
+            "name": "Al Fresco's - Nguyễn Thị Nghĩa",
+            "type": "western_restaurant",
+            "quality": 84.91,
+            "distance_km": 1.016
+          },
+          {
+            "id": "4ccf83456449a0935f5ec5cf",
+            "name": "Phở Thái Sơn",
+            "type": "pho_restaurant",
+            "quality": 77.23,
+            "distance_km": 1.192
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39,
+            "distance_km": 1.195
+          },
+          {
+            "id": "4cb71c8e64998cfac8a21aa2",
+            "name": "Opera (Park Hyatt Saigon)",
+            "type": "italian_restaurant",
+            "quality": 79.31,
+            "distance_km": 1.235
+          },
+          {
+            "id": "4c6d345946353704a25a08bc",
+            "name": "Asian Kitchen",
+            "type": "asian_restaurant",
+            "quality": 80.09,
+            "distance_km": 1.238
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81,
+            "distance_km": 1.301
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết các địa điểm để lập lịch trình tối ưu cho 3 người lớn trong 1 ngày, bao gồm Bảo tàng Chứng tích Chiến tranh, Dinh Độc Lập, ăn trưa tại Phở Cao Vân và ăn tối tại 48 Bistro.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4b653c9af964a52015ea2ae3",
+          "4cbb948743ec6dcbc2e8ab31",
+          "4b84be9bf964a520f64231e3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 180000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 240000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4cbb948743ec6dcbc2e8ab31",
+          "name": "Phở Cao Vân",
+          "role": "food",
+          "type": "pho_restaurant",
+          "lat": 10.78483510815948,
+          "lon": 106.69936546426007,
+          "address": "25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phở Cao Vân là quán phở Bắc gia đình lâu năm tại số 25 Mạc Đĩnh Chi, Quận 1 cũ. Quán được biết đến với cách nấu nước dùng bằng bếp củi và phong cách phở Hà Nội truyền thống; lịch sử địa điểm gắn với gia đình ông Trần Văn Phồn, người mang nghề phở từ Hà Nội vào Sài Gòn. Đây là một lựa chọn để khám phá di sản ẩm thực lâu đời của thành phố, thay vì một nhà hàng hiện đại.",
+          "facilities": [
+            "family_restaurant"
+          ],
+          "activities": [
+            "northern_vietnamese_pho_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "phở",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 53000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 53000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "phở",
+            "món nước"
+          ]
+        },
+        {
+          "id": "4b84be9bf964a520f64231e3",
+          "name": "48 Bistro - Lê Thị Riêng",
+          "role": "food",
+          "type": "french_bistro",
+          "lat": 10.771333391670922,
+          "lon": 106.69195759297602,
+          "address": "50–52–54 Lê Thị Riêng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "48 Bistro tại Lê Thị Riêng là nhà hàng phục vụ món Âu kết hợp cảm hứng ẩm thực Indochine. Thực đơn có bánh mì bơ tỏi, cá chẽm xông khói và thịt cua đút lò phô mai, phù hợp cho một bữa ăn ngồi lại tại khu trung tâm.",
+          "facilities": [
+            "indoor_seating",
+            "high_chairs",
+            "free_wifi"
+          ],
+          "activities": [
+            "french_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                600,
+                840
+              ],
+              [
+                1020,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "món âu",
+            "cua",
+            "hải sản",
+            "món khô"
+          ],
+          "meal_cost_per_person_vnd": 145000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 145000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "món âu",
+            "cua",
+            "hải sản",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 1 ngày cho 3 người lớn với Bảo tàng Chứng tích Chiến tranh, Dinh Độc Lập, Phở Cao Vân và 48 Bistro, đảm bảo thời gian di chuyển và khung giờ hoạt động.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 750,
+                  "end": 810
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 840,
+                  "end": 1020,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b84be9bf964a520f64231e3",
+                  "start": 1050,
+                  "end": 1170
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Bảo tàng Chứng tích Chiến tranh ở 28 Võ Văn Tần",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–12:07"
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

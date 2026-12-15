@@ -1,0 +1,1028 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_038",
+    "source_case_id": "single_108",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 2 người lớn. Ghé Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) ở 1 Nguyễn Tất Thành. Ghé Phố đi bộ Nguyễn Huệ. Đi Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) trước Phố đi bộ Nguyễn Huệ. Mỗi chặng đi xe tối đa 40 phút. Có ít nhất một bữa trưa tại Quận 1. Tránh các chợ. Ngày 1 về muộn nhất lúc 20:00.",
+    "source": "single_agent/result/cases/single_108.json",
+    "sha256": "9cf4a7e25ce9288b38f60b26bb91f392443547eabe731c7748726ea83ea69d60",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1205,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4e1117bd1495c8d31bc43585",
+            "start": 547,
+            "end": 637,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "13210df8a41345a8235857f4",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "68c4365bb190fe32acfcf203",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4c0112c19cf52d7fd19c14e7",
+            "start": 1145,
+            "end": 1205,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 15,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "thursday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "thursday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Phố đi bộ Nguyễn Huệ"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4e1117bd1495c8d31bc43585",
+          "68c4365bb190fe32acfcf203"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e1117bd1495c8d31bc43585",
+          "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+          "role": "sightseeing",
+          "type": "history_museum",
+          "lat": 10.7682488,
+          "lon": 106.7068028,
+          "address": "1 Nguyễn Tất Thành, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bến Nhà Rồng là di tích ven sông Sài Gòn, hiện là Bảo tàng Hồ Chí Minh – Chi nhánh Thành phố Hồ Chí Minh. Tòa Nhà Rồng được xây dựng năm 1863 để phục vụ hoạt động của hãng vận tải biển Pháp, gắn với quá trình phát triển thương cảng Sài Gòn. Công trình kết hợp bố cục kiến trúc phương Tây với đôi rồng trang trí trên mái, từ đó hình thành tên gọi Nhà Rồng quen thuộc. Ý nghĩa lịch sử nổi bật của địa điểm gắn với ngày 5/6/1911, khi người thanh niên Nguyễn Tất Thành rời cảng Sài Gòn trên tàu Amiral Latouche-Tréville, bắt đầu hành trình tìm đường cứu nước. Bảo tàng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời, hoạt động cách mạng của Chủ tịch Hồ Chí Minh cùng tình cảm giữa Người với đồng bào miền Nam. Tham quan kết hợp đọc tư liệu trong các phòng trưng bày, quan sát kiến trúc tòa nhà và tìm hiểu không gian cảng cũ; tượng Nguyễn Tất Thành trong khuôn viên là một hạng mục tưởng niệm riêng. Địa điểm nổi tiếng vì mối liên hệ trực tiếp với một sự kiện lịch sử quan trọng, không chỉ vì cảnh quan bờ sông.",
+          "facilities": [
+            "parking",
+            "exhibition_galleries"
+          ],
+          "activities": [
+            "museum_visit",
+            "history_learning",
+            "architecture_viewing",
+            "historical_artifact_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                690
+              ],
+              [
+                810,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 40000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  150
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "68c4365bb190fe32acfcf203",
+          "name": "Phố đi bộ Nguyễn Huệ",
+          "role": "sightseeing",
+          "type": "pedestrian_street",
+          "lat": 10.7738229,
+          "lon": 106.7036792,
+          "address": "Đường Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phố đi bộ Nguyễn Huệ là trục không gian công cộng trung tâm nối khu trụ sở chính quyền thành phố về hướng sông Sài Gòn. Tuyến phố được cải tạo và đưa vào hoạt động ngày 29/4/2015, trở thành nơi đi dạo, gặp gỡ và tổ chức các sinh hoạt cộng đồng. Không gian lát đá rộng, cây xanh, đài phun nước và cảnh quan hai bên đường tạo một trục nhìn giữa kiến trúc lịch sử với các tòa nhà thương mại hiện đại. Đầu phố phía trụ sở thành phố có quảng trường và tượng đài Chủ tịch Hồ Chí Minh; dọc phố là khách sạn, cửa hàng và những tòa nhà có quán cà phê, trong đó chung cư 42 Nguyễn Huệ được các cẩm nang du lịch nhắc đến. Sức hấp dẫn của Nguyễn Huệ nằm ở trải nghiệm không gian đô thị và đời sống công cộng hơn là một điểm tham quan có nội thất cố định. Khách có thể đi bộ, chụp ảnh kiến trúc, quan sát sinh hoạt đường phố và nối chuyến dạo bộ về Bến Bạch Đằng. Một số thời điểm có đường hoa, lễ hội, biểu diễn hoặc sự kiện của thành phố, nhưng đây là hoạt động theo lịch, không phải dịch vụ diễn ra hằng ngày. Không gian công cộng được tham quan miễn phí; quán cà phê, cửa hàng và dịch vụ trong các tòa nhà hai bên thu phí riêng. Phạm vi đi bộ và tổ chức giao thông phụ thuộc quy định tại từng thời điểm.",
+          "facilities": [
+            "free_wifi",
+            "toilets",
+            "outdoor_space",
+            "fountain"
+          ],
+          "activities": [
+            "walking",
+            "cityscape_viewing",
+            "street_photography",
+            "street_performance_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                1080,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "68c4365bb190fe32acfcf203",
+        "radius_km": 2.0,
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "505e9a66e4b012985fd24a84",
+            "name": "Buffet Gánh Palace",
+            "type": "buffet_restaurant",
+            "quality": 80.12,
+            "distance_km": 0.069
+          },
+          {
+            "id": "4c0112c19cf52d7fd19c14e7",
+            "name": "Amigo Grill Restaurant",
+            "type": "steakhouse",
+            "quality": 76.63,
+            "distance_km": 0.125
+          },
+          {
+            "id": "13210df8a41345a8235857f4",
+            "name": "Buffet Gánh 3 Miền - Khách sạn Bông Sen",
+            "type": "vietnamese_buffet_restaurant",
+            "quality": 79.18,
+            "distance_km": 0.155
+          },
+          {
+            "id": "4c5faa9c832fa5935c26eed3",
+            "name": "Gartenstadt German Restaurant",
+            "type": "german_restaurant",
+            "quality": 81.76,
+            "distance_km": 0.157
+          },
+          {
+            "id": "4c537ec7f5f3d13a063c95f8",
+            "name": "Hủ Tiếu Mỹ Tho Thanh Xuân",
+            "type": "hu_tieu_restaurant",
+            "quality": 76.59,
+            "distance_km": 0.19
+          },
+          {
+            "id": "4c471a8b0f5aa59397bb7c76",
+            "name": "Phở Hà — Hải Triều",
+            "type": "pho_restaurant",
+            "quality": 77.82,
+            "distance_km": 0.267
+          },
+          {
+            "id": "4e3e92381495bf24a5e950fb",
+            "name": "Reflections Restaurant – Caravelle Saigon",
+            "type": "fine_dining_restaurant",
+            "quality": 74.25,
+            "distance_km": 0.282
+          },
+          {
+            "id": "4c0e22efc700c9b6a755a3dd",
+            "name": "Morico — Lê Lợi",
+            "type": "japanese_restaurant_cafe",
+            "quality": 89.29,
+            "distance_km": 0.336
+          },
+          {
+            "id": "4d0ebeb13a1d236a7abc4f30",
+            "name": "Central Restaurant - Liberty Central Saigon Citypoint",
+            "type": "hotel_buffet_restaurant",
+            "quality": 59.45,
+            "distance_km": 0.337
+          },
+          {
+            "id": "4e454c2362e148603b622a3d",
+            "name": "Phở Hà - Hàm Nghi",
+            "type": "pho_restaurant",
+            "quality": 71.52,
+            "distance_km": 0.368
+          },
+          {
+            "id": "4cb71c8e64998cfac8a21aa2",
+            "name": "Opera (Park Hyatt Saigon)",
+            "type": "italian_restaurant",
+            "quality": 79.31,
+            "distance_km": 0.397
+          },
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0,
+            "distance_km": 0.593
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4c0112c19cf52d7fd19c14e7",
+          "13210df8a41345a8235857f4"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4c0112c19cf52d7fd19c14e7",
+          "name": "Amigo Grill Restaurant",
+          "role": "food",
+          "type": "steakhouse",
+          "lat": 10.772936,
+          "lon": 106.704378,
+          "address": "55–57 Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Amigo Grill Restaurant tại 55–57 Nguyễn Huệ phục vụ các món nướng theo phong cách steakhouse. Nhà hàng giới thiệu thịt bò Mỹ, Úc, Wagyu và cá hồi Na Uy, kết hợp với rượu vang quốc tế. Khách có thể dùng bữa trưa, bữa tối hoặc lựa chọn đồ uống tại quầy bar. Phòng ăn riêng trên tầng hai dành cho những buổi gặp gỡ và sự kiện. Không gian có chỗ ngồi, phục vụ tại bàn và Wi-Fi.",
+          "facilities": [
+            "private_dining_room",
+            "free_wifi",
+            "table_service",
+            "card_payment",
+            "seating"
+          ],
+          "activities": [
+            "steak_dining",
+            "lunch",
+            "dinner"
+          ],
+          "hours": {
+            "1": [
+              [
+                660,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "bít tết",
+            "đồ nướng",
+            "món âu",
+            "bò",
+            "món khô",
+            "phong_rieng",
+            "phong_rieng_cho_nhom",
+            "wi_fi_mien_phi",
+            "wifi"
+          ],
+          "meal_cost_per_person_vnd": 764000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 764000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bít tết",
+            "đồ nướng",
+            "món âu",
+            "bò",
+            "món khô"
+          ]
+        },
+        {
+          "id": "13210df8a41345a8235857f4",
+          "name": "Buffet Gánh 3 Miền - Khách sạn Bông Sen",
+          "role": "food",
+          "type": "vietnamese_buffet_restaurant",
+          "lat": 10.7752081,
+          "lon": 106.7038091,
+          "address": "Tầng trệt và tầng lửng, 117-123 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Buffet Gánh 3 Miền là nhà hàng buffet ẩm thực Việt Nam nằm tại tầng trệt và tầng lửng Khách sạn Bông Sen Sài Gòn, số 117–123 Đồng Khởi, phường Sài Gòn. Ra đời từ năm 1998, thương hiệu giới thiệu hơn 60 món ăn phục vụ hằng ngày, hướng đến trải nghiệm ẩm thực phong phú trong không gian rộng rãi. Nhà hàng còn có khu Teppanyaki, nơi đầu bếp chế biến món ăn trực tiếp trước thực khách.",
+          "facilities": [
+            "indoor_seating",
+            "buffet_counter",
+            "teppanyaki_counter",
+            "included_tea"
+          ],
+          "activities": [
+            "vietnamese_buffet_dining",
+            "lunch_buffet",
+            "dinner_buffet",
+            "teppanyaki_dining",
+            "group_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                660,
+                840
+              ],
+              [
+                1080,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "đồ nướng",
+            "món khô",
+            "quan_an_o_khach_san"
+          ],
+          "meal_cost_per_person_vnd": 379000.0,
+          "meal_cost_basis": "set_meal_per_person",
+          "dish_price_vnd": null,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "đồ nướng",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 720,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "13210df8a41345a8235857f4",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng): thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4e1117bd1495c8d31bc43585",
+          "13210df8a41345a8235857f4",
+          "68c4365bb190fe32acfcf203"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4e1117bd1495c8d31bc43585",
+          "to": "13210df8a41345a8235857f4",
+          "minutes": 8,
+          "fare": 28473,
+          "distance_km": 1.865
+        },
+        {
+          "from": "13210df8a41345a8235857f4",
+          "to": "68c4365bb190fe32acfcf203",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.712
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "13210df8a41345a8235857f4",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 747,
+                  "end": 837,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0112c19cf52d7fd19c14e7",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "opening_hours": [
+            "ngày 1/Phố đi bộ Nguyễn Huệ"
+          ],
+          "routing": [
+            "ngày 1/Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng): thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 547,
+                  "end": 637,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "13210df8a41345a8235857f4",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0112c19cf52d7fd19c14e7",
+                  "start": 1140,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Amigo Grill Restaurant: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "68c4365bb190fe32acfcf203",
+          "4c0112c19cf52d7fd19c14e7"
+        ]
+      },
+      "observation": [
+        {
+          "from": "68c4365bb190fe32acfcf203",
+          "to": "4c0112c19cf52d7fd19c14e7",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.123
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 547,
+                  "end": 637,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "13210df8a41345a8235857f4",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0112c19cf52d7fd19c14e7",
+                  "start": 1145,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "meal_service": [
+            "ngày 1/Amigo Grill Restaurant"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 547,
+                  "end": 637,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "13210df8a41345a8235857f4",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0112c19cf52d7fd19c14e7",
+                  "start": 1145,
+                  "end": 1205,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "chronology": [
+            "ngày 1/4c0112c19cf52d7fd19c14e7: trùng hoặc ngoài khung"
+          ],
+          "routing": [
+            "ngày 1: thiếu thời gian về khách sạn"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1205,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 547,
+                  "end": 637,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "13210df8a41345a8235857f4",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0112c19cf52d7fd19c14e7",
+                  "start": 1145,
+                  "end": 1205,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {},
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: giờ đi/về ngoài khung"
+        ]
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) ở 1 Nguyễn Tất Thành",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–10:37"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Phố đi bộ Nguyễn Huệ",
+        "status": "pass",
+        "evidence": "ngày 1, 18:00–19:00"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "order",
+        "source_text": "Đi Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) trước Phố đi bộ Nguyễn Huệ",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 40 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa trưa tại Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Buffet Gánh 3 Miền - Khách sạn Bông Sen"
+        ]
+      },
+      "g6": {
+        "id": "g6",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g7": {
+        "id": "g7",
+        "kind": "hard",
+        "template": "day_window",
+        "source_text": "Ngày 1 về muộn nhất lúc 20:00",
+        "status": "fail",
+        "evidence": "ngày 1 về lúc 20:05"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

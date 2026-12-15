@@ -1,0 +1,705 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_066",
+    "source_case_id": "multi_028",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Bọn mình có 3 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Sáu. Sắp lịch giúp mình nhé. Ghé Bảo tàng Chứng tích Chiến tranh ở 28 Võ Văn Tần.",
+    "source": "multi_task/result/cases/multi_028.json",
+    "sha256": "75079ed4a9e3cd9df75f087b60ddfc513a7c113e55c5394be16dd1257eb95426",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 547,
+            "end": 787,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e00856d45dd1e4999dad5d0",
+            "start": 792,
+            "end": 855,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cc41d853d7fa1cda2e0a95f",
+            "start": 1050,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 12,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 3,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "friday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 3,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "friday"
+        },
+        "travellers": 3
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bảo tàng Chứng tích Chiến tranh"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 180000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5c4bb8657a0eff0032487a79",
+        "radius_km": 1.5,
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c835b8e309aef3b296bc881",
+            "name": "Phương Châu Ký - Cơm Tay Cầm",
+            "type": "chinese_restaurant",
+            "quality": 70.81,
+            "distance_km": 0.266
+          },
+          {
+            "id": "4cc41d853d7fa1cda2e0a95f",
+            "name": "Lẩu dê Trương Định",
+            "type": "goat_hotpot_restaurant",
+            "quality": 77.62,
+            "distance_km": 0.323
+          },
+          {
+            "id": "4e00856d45dd1e4999dad5d0",
+            "name": "Hoàng Ty - Võ Văn Tần",
+            "type": "trang_bang_restaurant",
+            "quality": 82.63,
+            "distance_km": 0.388
+          },
+          {
+            "id": "4d0b438ad823b1f7b059e85c",
+            "name": "Cháo Mực Thanh Sơn",
+            "type": "squid_porridge_restaurant",
+            "quality": 51.08,
+            "distance_km": 0.428
+          },
+          {
+            "id": "4cc96b42d54fa1cd17333729",
+            "name": "Lẩu Cá Kèo Bà Huyện",
+            "type": "fish_hotpot_restaurant",
+            "quality": 64.55,
+            "distance_km": 0.489
+          },
+          {
+            "id": "65db50a52eb04135382a8d47",
+            "name": "Lalaland Hồ Con Rùa",
+            "type": "beer_garden_restaurant",
+            "quality": 51.2,
+            "distance_km": 0.548
+          },
+          {
+            "id": "4e466be862845e1d3c90a418",
+            "name": "Quán Nhậu 121 - Tim, Mề Gà Cháy Tỏi",
+            "type": "vietnamese_restaurant",
+            "quality": 62.41,
+            "distance_km": 0.557
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57,
+            "distance_km": 0.614
+          },
+          {
+            "id": "4b5e7d71f964a520b49029e3",
+            "name": "Au Parc Saigon",
+            "type": "mediterranean_restaurant",
+            "quality": 86.9,
+            "distance_km": 0.627
+          },
+          {
+            "id": "4ba61b48f964a520fe3339e3",
+            "name": "Bún Bò Thành Nội Huế - Trần Cao Vân",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 59.32,
+            "distance_km": 0.642
+          },
+          {
+            "id": "4e23b7a6d1647406321d9aa4",
+            "name": "Sông Trăng Cháo Vịt Sài Gòn - Trần Cao Vân",
+            "type": "duck_restaurant",
+            "quality": 59.03,
+            "distance_km": 0.655
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01,
+            "distance_km": 0.67
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4c835b8e309aef3b296bc881",
+          "4cc41d853d7fa1cda2e0a95f",
+          "4e00856d45dd1e4999dad5d0"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4c835b8e309aef3b296bc881",
+          "name": "Phương Châu Ký - Cơm Tay Cầm",
+          "role": "food",
+          "type": "chinese_restaurant",
+          "lat": 10.78014373952084,
+          "lon": 106.69443990605043,
+          "address": "174 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phương Châu Ký – Cơm Tay Cầm là nhà hàng mang phong cách ẩm thực Trung Hoa tại số 174 Nam Kỳ Khởi Nghĩa, Quận 3, Thành phố Hồ Chí Minh. Nhà hàng được biết đến với các món cơm tay cầm, cơm chiên, mì và hủ tiếu xào. Những món từng gồm cơm tay cầm đùi gà, mì xào Singapore, hủ tiếu xào kiểu Thái, mì xá xíu và các món bò. Không gian có tầng trệt và lầu một, được mô tả gọn gàng, có máy lạnh. Quán từng phục vụ cơm trưa văn phòng và các bữa ăn gia đình.",
+          "facilities": [
+            "ground_floor_dining_area",
+            "upper_floor_dining_area",
+            "air_conditioning",
+            "fans",
+            "previously_reported_parking_in_front"
+          ],
+          "activities": [
+            "chinese_claypot_rice_dining",
+            "fried_rice_dining",
+            "rice_dining",
+            "singaporean_fried_noodle_dining",
+            "char_siu_noodle_dining",
+            "stir_fried_noodle_dining",
+            "noodle_dining",
+            "office_lunch",
+            "family_dining",
+            "social_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1380
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "cơm chiên",
+            "mì",
+            "món hoa",
+            "món khô",
+            "trong_nha"
+          ],
+          "meal_cost_per_person_vnd": 60000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 60000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "cơm chiên",
+            "mì",
+            "món hoa",
+            "món khô"
+          ]
+        },
+        {
+          "id": "4cc41d853d7fa1cda2e0a95f",
+          "name": "Lẩu dê Trương Định",
+          "role": "food",
+          "type": "goat_hotpot_restaurant",
+          "lat": 10.77814148186598,
+          "lon": 106.68948036870043,
+          "address": "105 Trương Định, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Lẩu dê Trương Định là quán ăn chuyên các món dê và lẩu tại 105 Trương Định, Quận 3 cũ. Quán phù hợp cho bữa tối hoặc gặp mặt nhóm.",
+          "facilities": [
+            "dine_in",
+            "delivery"
+          ],
+          "activities": [
+            "goat_hotpot_dining",
+            "group_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                600,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "lẩu",
+            "dê",
+            "món nước",
+            "quan_chuyen_lau_de",
+            "quan_chuyen_lau_de_tiem_chuyen_mon_lau_thit_de"
+          ],
+          "meal_cost_per_person_vnd": 160000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 160000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "lẩu",
+            "dê",
+            "món nước"
+          ]
+        },
+        {
+          "id": "4e00856d45dd1e4999dad5d0",
+          "name": "Hoàng Ty - Võ Văn Tần",
+          "role": "food",
+          "type": "trang_bang_restaurant",
+          "lat": 10.7765967,
+          "lon": 106.6901372,
+          "address": "70-72 Võ Văn Tần, Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Hoàng Ty tại 70–72 Võ Văn Tần phục vụ đặc sản Trảng Bàng, nổi bật với bánh tráng cuốn thịt heo, rau và mắm nêm.",
+          "facilities": [
+            "free_wifi",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "rice_paper_roll_tasting"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "bánh tráng",
+            "món khô"
+          ],
+          "meal_cost_per_person_vnd": 85000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 85000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bánh tráng",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4e00856d45dd1e4999dad5d0",
+          "4cc41d853d7fa1cda2e0a95f"
+        ]
+      },
+      "observation": [
+        {
+          "from": "5c4bb8657a0eff0032487a79",
+          "to": "4e00856d45dd1e4999dad5d0",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.51
+        },
+        {
+          "from": "4e00856d45dd1e4999dad5d0",
+          "to": "4cc41d853d7fa1cda2e0a95f",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.775
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 540,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e00856d45dd1e4999dad5d0",
+                  "start": 785,
+                  "end": 850,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cc41d853d7fa1cda2e0a95f",
+                  "start": 1050,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Bảo tàng Chứng tích Chiến tranh: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4e00856d45dd1e4999dad5d0",
+          "4cc41d853d7fa1cda2e0a95f"
+        ]
+      },
+      "observation": [
+        {
+          "from": "5c4bb8657a0eff0032487a79",
+          "to": "4e00856d45dd1e4999dad5d0",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.51
+        },
+        {
+          "from": "4e00856d45dd1e4999dad5d0",
+          "to": "4cc41d853d7fa1cda2e0a95f",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.775
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 547,
+                  "end": 787,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e00856d45dd1e4999dad5d0",
+                  "start": 792,
+                  "end": 855,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cc41d853d7fa1cda2e0a95f",
+                  "start": 1050,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {},
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Bảo tàng Chứng tích Chiến tranh ở 28 Võ Văn Tần",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–13:07"
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

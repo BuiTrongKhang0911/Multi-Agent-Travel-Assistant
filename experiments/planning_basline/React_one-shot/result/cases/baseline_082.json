@@ -1,0 +1,708 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_082",
+    "source_case_id": "multi_046",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_1",
+    "request": "Làm giúp mình lịch trình ở TP.HCM 2 ngày cho 3 người lớn, bắt đầu thứ Bảy. Ngày 1 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng. Giới hạn thời gian di chuyển mỗi chặng ở 45 phút. Ngân sách phòng nghỉ tối đa 3.600.000 đồng mỗi phòng mỗi đêm. Dành ít nhất một điểm tham quan cho khu vực Quận 1. Ăn tối ít nhất một lần ở Quận 1.",
+    "source": "multi_task/result/cases/multi_046.json",
+    "sha256": "0f1ebd7f77641adf06f06d1fa987ab4312965c8034cb1104f291768b3d5701e2",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "6529ed95b522f5048042ace9",
+      "room_index": 4,
+      "rooms": 2
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "3aeb6b031f4f99c761b56193",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 780,
+            "end": 870,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 900,
+            "end": 1050,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "596a19277564f7435fcc10a6",
+            "start": 1110,
+            "end": 1200,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "7eca9635583347659215fa41",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "5447fa544792d93be7a5f1d1",
+            "start": 780,
+            "end": 870,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "8d027cb8c44e1933511db9aa",
+            "start": 900,
+            "end": 1050,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "68c4365bb190fe32acfcf203",
+            "start": 1110,
+            "end": 1200,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi cho 3 người lớn, bắt đầu thứ Bảy.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 3,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 3,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 3
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm Công viên Lê Văn Tám và các địa điểm tham quan, ăn uống tại Quận 1 để lập lịch trình.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên Lê Văn Tám"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "3aeb6b031f4f99c761b56193",
+            "name": "Công viên Lê Văn Tám",
+            "type": "park",
+            "quality": 78.15
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn phù hợp với ngân sách và các điểm tham quan, ăn uống tại Quận 1.",
+        "action": "search",
+        "role": "lodging",
+        "query": "Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "4e6e06fac65b18875f9a2f83",
+            "name": "Khách sạn Hoàng Hải – Quận 4",
+            "type": "hotel",
+            "quality": 65.99
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin khách sạn The Concept Hotel HCMC – District 1 để đảm bảo phù hợp ngân sách và tiện nghi.",
+        "action": "inspect",
+        "ids": [
+          "6529ed95b522f5048042ace9"
+        ]
+      },
+      "observation": [
+        {
+          "id": "6529ed95b522f5048042ace9",
+          "name": "The Concept Hotel HCMC – District 1",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.764161,
+          "lon": 106.697438,
+          "address": "13–15 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "The Concept Hotel HCMC cung cấp phòng nghỉ trên đường Nguyễn Thái Học, khu Cầu Ông Lãnh. Khách sạn có Wi-Fi, điều hòa, nhà hàng, giặt là và chỗ đậu xe miễn phí. Vị trí phù hợp khách muốn ở gần khu Bùi Viện và các điểm tham quan trung tâm.",
+          "facilities": [
+            "free_wifi",
+            "free_parking",
+            "parking",
+            "air_conditioning",
+            "restaurant",
+            "laundry_service"
+          ],
+          "activities": [
+            "overnight_stay",
+            "on_site_dining"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "bai_do_xe",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2295000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 17.0,
+              "room_id": "6ca18bc775405237bc6db91e45210262",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 2754000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "911ff599f13f58bd81be52a574f7a502",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 2524500.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "d5f7925ae47053efb994654b9d09f392",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 2524500.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 25.0,
+              "room_id": "bed32dc899125c72a8b5473d780c47fc",
+              "labels": []
+            },
+            {
+              "room_index": 4,
+              "price": 2754000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 30.0,
+              "room_id": "7c40b4f040245729851a88be7321b4de",
+              "labels": []
+            },
+            {
+              "room_index": 5,
+              "price": 4250000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi"
+              ],
+              "room_id": "1e20484f8c99539c8feecbbd53c803c8",
+              "labels": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan và ăn uống tại Quận 1 để hoàn thiện lịch trình.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          },
+          {
+            "id": "658ef2da59df2b49ce177aa0",
+            "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+            "type": "taoist_buddhist_temple",
+            "quality": 83.13
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 2 ngày cho 3 người lớn, ở The Concept Hotel HCMC, tham quan Công viên Lê Văn Tám, Dinh Độc Lập, Chợ Bến Thành và ăn uống tại Quận 1.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "6529ed95b522f5048042ace9",
+            "room_index": 4,
+            "rooms": 2
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "3aeb6b031f4f99c761b56193",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 780,
+                  "end": 870,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 900,
+                  "end": 1050,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "596a19277564f7435fcc10a6",
+                  "start": 1110,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "7eca9635583347659215fa41",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 780,
+                  "end": 870,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "8d027cb8c44e1933511db9aa",
+                  "start": 900,
+                  "end": 1050,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1110,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò",
+          "ngày 1/596a19277564f7435fcc10a6: sai ID hoặc vai trò",
+          "ngày 2/5447fa544792d93be7a5f1d1: sai ID hoặc vai trò",
+          "ngày 2/68c4365bb190fe32acfcf203: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 1/596a19277564f7435fcc10a6: thiếu POI hợp lệ",
+          "ngày 2/5447fa544792d93be7a5f1d1: thiếu POI hợp lệ",
+          "ngày 2/68c4365bb190fe32acfcf203: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 1/596a19277564f7435fcc10a6: thiếu POI hợp lệ",
+          "ngày 2/5447fa544792d93be7a5f1d1: thiếu POI hợp lệ",
+          "ngày 2/68c4365bb190fe32acfcf203: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3",
+          "ngày 1/596a19277564f7435fcc10a6",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/5447fa544792d93be7a5f1d1",
+          "ngày 2/68c4365bb190fe32acfcf203",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Lê Văn Tám",
+          "ngày 2/Bưu điện Trung tâm Sài Gòn",
+          "ngày 2/Bitexco Financial Tower"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Lê Văn Tám: không xác định được tiền vé",
+          "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 1/Dinh Độc Lập: không xác định được tiền vé",
+          "ngày 1/596a19277564f7435fcc10a6: thiếu POI hợp lệ",
+          "ngày 2/5447fa544792d93be7a5f1d1: thiếu POI hợp lệ",
+          "ngày 2/68c4365bb190fe32acfcf203: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Lê Văn Tám",
+          "ngày 1/Dinh Độc Lập"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 45 phút"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 3.600.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

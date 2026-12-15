@@ -1,0 +1,1994 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_147",
+    "source_case_id": "multi_126",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "multi_task",
+    "task_id": "task_1",
+    "request": "Làm giúp mình lịch trình ở TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Bảy. Ngày 1 ghé Chùa Pháp Hoa (Trường Sa) ở 870 Trường Sa. Thời gian đi xe giữa hai điểm không quá 65 phút. Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 4 sao. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành. Ăn tối ít nhất một lần ở Quận 1. Muốn có ít nhất một công viên trong chuyến đi. Mỗi ngày phải tham quan ít nhất 2 nơi.",
+    "source": "multi_task/result/cases/multi_126.json",
+    "sha256": "9aa0153f3158a677a61592873724abb9c8f876ea0f6713a47e794539c672ed0d",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "58f39b1d780eee39651472dc",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "62a6f28df8f79c5a1f29c109",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4bdfad600ee3a5933d2335b0",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 840,
+            "end": 930,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 600,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 900,
+            "end": 960,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4bdfad600ee3a5933d2335b0",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 19,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến theo tin nhắn của khách.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm Chùa Pháp Hoa và công viên để tham quan.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chùa Pháp Hoa"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "62a6f28df8f79c5a1f29c109",
+            "name": "Chùa Pháp Hoa (Trường Sa)",
+            "type": "buddhist_temple",
+            "quality": 81.79
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 4 sao thỏa điều kiện ngân sách.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "thang_may"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "6ef779975f3d4a7cc7dc23e8",
+            "name": "JW Marriott Hotel & Suites Saigon",
+            "type": "luxury_hotel",
+            "quality": 91.98
+          },
+          {
+            "id": "6e1f8355f3024ee2b57e02af",
+            "name": "Caravelle Saigon",
+            "type": "luxury_hotel",
+            "quality": 90.42
+          },
+          {
+            "id": "5bb157d33149b9002ca80ddd",
+            "name": "Renaissance Riverside Hotel Saigon",
+            "type": "hotel",
+            "quality": 90.15
+          },
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52
+          },
+          {
+            "id": "668e310faa9dfe38ce0a5ac2",
+            "name": "A-IN Hotel Del Luna",
+            "type": "hotel",
+            "quality": 88.08
+          },
+          {
+            "id": "66265a708e17327be6206535",
+            "name": "The Concept Hotel HCMC - City Center",
+            "type": "hotel",
+            "quality": 87.7
+          },
+          {
+            "id": "6a532695d6cb361bde154c91",
+            "name": "Me Saigon Boutique Hotel",
+            "type": "boutique_hotel",
+            "quality": 86.95
+          },
+          {
+            "id": "687b189735f149799a48506b",
+            "name": "Express by M Village Lê Văn Sỹ",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "667584d9d1a0267fee7905e9",
+            "name": "Express by M Village Nguyễn Du",
+            "type": "hotel",
+            "quality": 85.29
+          },
+          {
+            "id": "694d2b1c3e9d6a3cff1c77ec",
+            "name": "KAS Ancient Luxury Hotel",
+            "type": "boutique_hotel",
+            "quality": 85.21
+          },
+          {
+            "id": "678b1cfa9dd36e05ebfc740d",
+            "name": "Hotel Indigo Saigon The City",
+            "type": "boutique_hotel",
+            "quality": 84.94
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn Renaissance Riverside Hotel Saigon.",
+        "action": "inspect",
+        "ids": [
+          "5bb157d33149b9002ca80ddd"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5bb157d33149b9002ca80ddd",
+          "name": "Renaissance Riverside Hotel Saigon",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7744,
+          "lon": 106.70618,
+          "address": "8–15 Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Renaissance Riverside Hotel Saigon có phòng nhìn ra thành phố, phòng nhìn ra sông và suite. Khách có thể sử dụng hồ bơi trên sân thượng, phòng tập 24 giờ, spa, các nhà hàng Việt Nam và Quảng Đông cùng quầy bar. Một số hạng phòng có quyền sử dụng Club Lounge.",
+          "facilities": [
+            "24_hour_front_desk",
+            "rooftop_pool",
+            "club_lounge",
+            "elevator",
+            "free_wifi",
+            "parking",
+            "air_conditioning",
+            "wheelchair_accessible",
+            "outdoor_pool",
+            "restaurant",
+            "bar",
+            "spa",
+            "gym",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "business_center",
+            "family_friendly"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            5,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "thang_may",
+            "le_tan_24h",
+            "than_thien_tre_em",
+            "xe_lan"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 5035000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "city_view",
+                "air_conditioning",
+                "free_wifi",
+                "bathtub_shower_combination",
+                "seating_area",
+                "in_room_safe",
+                "mini_fridge",
+                "tea_coffee_facilities",
+                "hair_dryer",
+                "iron_and_ironing_board"
+              ],
+              "area_m2": 34.0,
+              "room_id": "1636d4db624e5285a4fc17d003e8e197",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 5035000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "city_view",
+                "air_conditioning",
+                "free_wifi",
+                "bathtub_shower_combination",
+                "seating_area",
+                "in_room_safe",
+                "mini_fridge",
+                "tea_coffee_facilities",
+                "hair_dryer",
+                "iron_and_ironing_board"
+              ],
+              "area_m2": 34.0,
+              "room_id": "f8268f078f5e53edb7a91151fa1d41c9",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 5510000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "river_view",
+                "air_conditioning",
+                "free_wifi",
+                "bathtub_shower_combination",
+                "seating_area",
+                "in_room_safe",
+                "mini_fridge",
+                "tea_coffee_facilities",
+                "hair_dryer",
+                "iron_and_ironing_board"
+              ],
+              "area_m2": 34.0,
+              "room_id": "5d15b607338d5f009e468029482dd2ae",
+              "labels": [
+                "bon_tam",
+                "view_song"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 5510000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "river_view",
+                "air_conditioning",
+                "free_wifi",
+                "bathtub_shower_combination",
+                "seating_area",
+                "in_room_safe",
+                "mini_fridge",
+                "tea_coffee_facilities",
+                "hair_dryer",
+                "iron_and_ironing_board"
+              ],
+              "area_m2": 34.0,
+              "room_id": "a3fcaa4924e15401a84bbd03aa5a214e",
+              "labels": [
+                "bon_tam",
+                "view_song"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Khách sạn 5 sao quá ngân sách, tìm khách sạn 4 sao thực sự.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "ho_boi",
+          "thang_may"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 2
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bd09cd81f89ce7234bc67ea",
+            "name": "Hotel Grand Saigon",
+            "type": "historic_hotel",
+            "quality": 88.97
+          },
+          {
+            "id": "5d4f7a9a21ade0000843e32b",
+            "name": "Vinpearl Landmark 81, Autograph Collection",
+            "type": "hotel",
+            "quality": 88.76
+          },
+          {
+            "id": "4f50b1f76d86cd803e3a5eed",
+            "name": "Novotel Saigon Centre",
+            "type": "hotel",
+            "quality": 88.65
+          },
+          {
+            "id": "63f5de068520ba1bd8e9c706",
+            "name": "Au Lac Charner Hotel",
+            "type": "hotel",
+            "quality": 88.55
+          },
+          {
+            "id": "648c5b5057209b59d93eb610",
+            "name": "La Siesta Premium Saigon",
+            "type": "hotel",
+            "quality": 88.46
+          },
+          {
+            "id": "64c63fbb43cb1a0052c340b4",
+            "name": "Sotetsu Grand Fresa Saigon",
+            "type": "hotel",
+            "quality": 88.34
+          },
+          {
+            "id": "5f1974f3daa871763b4d1cee",
+            "name": "La Vela Saigon Hotel",
+            "type": "hotel",
+            "quality": 88.33
+          },
+          {
+            "id": "5cbef1a8787dba002bc59804",
+            "name": "Holiday Inn & Suites Saigon Airport",
+            "type": "hotel",
+            "quality": 88.3
+          },
+          {
+            "id": "58f39b1d780eee39651472dc",
+            "name": "Silverland Yen Hotel",
+            "type": "hotel",
+            "quality": 88.17
+          },
+          {
+            "id": "668e310faa9dfe38ce0a5ac2",
+            "name": "A-IN Hotel Del Luna",
+            "type": "hotel",
+            "quality": 88.08
+          },
+          {
+            "id": "66265a708e17327be6206535",
+            "name": "The Concept Hotel HCMC - City Center",
+            "type": "hotel",
+            "quality": 87.7
+          },
+          {
+            "id": "52297d32498e848be0376868",
+            "name": "Liberty Central Saigon Riverside",
+            "type": "hotel",
+            "quality": 87.54
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn La Siesta Premium Saigon.",
+        "action": "inspect",
+        "ids": [
+          "648c5b5057209b59d93eb610"
+        ]
+      },
+      "observation": [
+        {
+          "id": "648c5b5057209b59d93eb610",
+          "name": "La Siesta Premium Saigon",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7730741,
+          "lon": 106.695755,
+          "address": "180–188 Lý Tự Trọng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "La Siesta Premium Saigon có phòng nghỉ tại khu Lý Tự Trọng, với dịch vụ chăm sóc sức khỏe và thư giãn. Khách có thể sử dụng phòng tập với máy chạy, xe đạp, máy chèo và khu tạ; khách sạn còn có hồ bơi, La Spa và rooftop bar.",
+          "facilities": [
+            "free_wifi",
+            "swimming_pool",
+            "gym",
+            "spa",
+            "rooftop_bar",
+            "breakfast_included",
+            "parking",
+            "air_conditioning",
+            "laundry_service"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "fitness_training",
+            "spa_treatment"
+          ],
+          "star": [
+            5,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "bai_do_xe",
+            "quay_bar"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 5850000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 25.0,
+              "room_id": "0a27e92cb7db521d84e8099231caf04a",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 6750000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 22.0,
+              "room_id": "de8d98586e9a52cfaa20c78240547b4c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 8280000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 22.0,
+              "room_id": "1278b6aea8795a7ead3f727d2577f2a6",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 8550000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "a180b992d49e5ec98d84625480d20d3b",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 18000000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 50.0,
+              "room_id": "88e691e2adb65be4921090a88f20de1f",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 29700000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 75.0,
+              "room_id": "e7c3c9358888577aa84e21767d68ef19",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 6,
+              "price": 17100000.0,
+              "capacity_adults": 4,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 45.0,
+              "room_id": "9c4404d65f295bc6b2ae3c4dd1ab2210",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 7,
+              "price": 18000000.0,
+              "capacity_adults": 4,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 50.0,
+              "room_id": "a878ed7876295f3181b9390f3cf0525c",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn Silverland Yen Hotel.",
+        "action": "inspect",
+        "ids": [
+          "58f39b1d780eee39651472dc"
+        ]
+      },
+      "observation": [
+        {
+          "id": "58f39b1d780eee39651472dc",
+          "name": "Silverland Yen Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.774717,
+          "lon": 106.6962374,
+          "address": "73–75 Thủ Khoa Huân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn gần chợ Bến Thành có phòng nghỉ với Wi-Fi, tủ lạnh nhỏ, két an toàn và dụng cụ pha trà, cà phê. Khách có thể dùng bữa tại nhà hàng, thưởng thức trà chiều, thư giãn ở bể sục trên sân thượng hoặc sử dụng phòng gym và dịch vụ spa.",
+          "facilities": [
+            "mini_fridge",
+            "in_room_safe",
+            "tea_coffee_facilities",
+            "free_wifi",
+            "breakfast_included",
+            "free_parking",
+            "parking",
+            "air_conditioning",
+            "swimming_pool",
+            "restaurant",
+            "bar",
+            "spa",
+            "gym",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "hot_tub",
+            "family_friendly"
+          ],
+          "activities": [
+            "overnight_stay",
+            "afternoon_tea",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "than_thien_tre_em"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 3240000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed"
+              ],
+              "area_m2": 25.0,
+              "room_id": "0841915752ce5265b09251c8540d1dc8",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 3490000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "double_or_twin_beds"
+              ],
+              "area_m2": 30.0,
+              "room_id": "6f492b4ad66e5649abb382b370477796",
+              "labels": []
+            },
+            {
+              "room_index": 2,
+              "price": 3690000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "park_view"
+              ],
+              "area_m2": 32.0,
+              "room_id": "930bb5862702549f88a691e40a74f569",
+              "labels": []
+            },
+            {
+              "room_index": 3,
+              "price": 5190000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "sofa",
+                "spa_bathtub"
+              ],
+              "area_m2": 50.0,
+              "room_id": "ae33e652c09251b4a2e99e375304799e",
+              "labels": [
+                "bon_tam"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn Silverland Yen Hotel room index 0.",
+        "action": "inspect",
+        "ids": [
+          "58f39b1d780eee39651472dc"
+        ]
+      },
+      "observation": [
+        {
+          "id": "58f39b1d780eee39651472dc",
+          "name": "Silverland Yen Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.774717,
+          "lon": 106.6962374,
+          "address": "73–75 Thủ Khoa Huân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn gần chợ Bến Thành có phòng nghỉ với Wi-Fi, tủ lạnh nhỏ, két an toàn và dụng cụ pha trà, cà phê. Khách có thể dùng bữa tại nhà hàng, thưởng thức trà chiều, thư giãn ở bể sục trên sân thượng hoặc sử dụng phòng gym và dịch vụ spa.",
+          "facilities": [
+            "mini_fridge",
+            "in_room_safe",
+            "tea_coffee_facilities",
+            "free_wifi",
+            "breakfast_included",
+            "free_parking",
+            "parking",
+            "air_conditioning",
+            "swimming_pool",
+            "restaurant",
+            "bar",
+            "spa",
+            "gym",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "hot_tub",
+            "family_friendly"
+          ],
+          "activities": [
+            "overnight_stay",
+            "afternoon_tea",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "than_thien_tre_em"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 3240000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed"
+              ],
+              "area_m2": 25.0,
+              "room_id": "0841915752ce5265b09251c8540d1dc8",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 3490000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "double_or_twin_beds"
+              ],
+              "area_m2": 30.0,
+              "room_id": "6f492b4ad66e5649abb382b370477796",
+              "labels": []
+            },
+            {
+              "room_index": 2,
+              "price": 3690000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "park_view"
+              ],
+              "area_m2": 32.0,
+              "room_id": "930bb5862702549f88a691e40a74f569",
+              "labels": []
+            },
+            {
+              "room_index": 3,
+              "price": 5190000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "sofa",
+                "spa_bathtub"
+              ],
+              "area_m2": 50.0,
+              "room_id": "ae33e652c09251b4a2e99e375304799e",
+              "labels": [
+                "bon_tam"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Chùa Pháp Hoa.",
+        "action": "inspect",
+        "ids": [
+          "62a6f28df8f79c5a1f29c109"
+        ]
+      },
+      "observation": [
+        {
+          "id": "62a6f28df8f79c5a1f29c109",
+          "name": "Chùa Pháp Hoa (Trường Sa)",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.7863058,
+          "lon": 106.6814598,
+          "address": "870 Trường Sa, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Pháp Hoa tọa lạc tại số 870 Trường Sa, bên kênh Nhiêu Lộc – Thị Nghè. Ngôi chùa có kiến trúc Phật giáo nhiều tầng, các điện thờ và những chi tiết trang trí giàu màu sắc. Đây là nơi Phật tử đến lễ bái và cũng là địa điểm tham quan văn hóa tâm linh giữa lòng thành phố. Vào dịp lễ Phật đản, khu vực chùa và kênh Nhiêu Lộc có hoạt động hoa đăng thu hút nhiều người tham dự. Khách có thể ghé chiêm bái, quan sát kiến trúc và ngắm khung cảnh ven kênh, đặc biệt khi chùa lên đèn vào buổi tối.\n\nKhông gian chùa hướng ra kênh Nhiêu Lộc – Thị Nghè, tạo mối liên hệ trực quan giữa kiến trúc thờ tự và cảnh quan đường thủy. Các tầng mái, lan can và ánh sáng trang trí vào những dịp lễ làm nên hình ảnh nhận diện của Pháp Hoa. Ngoài chiêm bái, khách có thể tìm hiểu cách một cơ sở tôn giáo tồn tại trong lịch sử phát triển khu phố ven kênh. Lễ hoa đăng và những trang trí đặc biệt chỉ có theo dịp tổ chức, không được hiểu là hoạt động luôn có vào mỗi tối.",
+          "facilities": [
+            "multi_storey_worship_hall"
+          ],
+          "activities": [
+            "buddhist_worship",
+            "prayer",
+            "temple_visiting",
+            "architecture_viewing",
+            "lantern_festival_viewing",
+            "buddhist_festival_attendance"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                690
+              ],
+              [
+                810,
+                1260
+              ]
+            ],
+            "2": [
+              [
+                360,
+                690
+              ],
+              [
+                810,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "ngoai_troi"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  35,
+                  90
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  35,
+                  90
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm một công viên gần Phường Bến Thành hoặc Quận 1.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "cong_vien"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "39e93ae3027973eb76b6fc71",
+            "name": "Công viên Vinhomes Central Park",
+            "type": "park",
+            "quality": 87.15
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31
+          },
+          {
+            "id": "5be7b4b5c0af57002c512e4a",
+            "name": "Công viên Làng Hoa Gò Vấp",
+            "type": "urban_park",
+            "quality": 84.82
+          },
+          {
+            "id": "5f847b57b70817260ceabcc3",
+            "name": "Công viên Sala",
+            "type": "public_park",
+            "quality": 83.78
+          },
+          {
+            "id": "5bfe59f6c36588003997c391",
+            "name": "Công viên Gia Định",
+            "type": "public_park",
+            "quality": 82.96
+          },
+          {
+            "id": "4d0cd85e7d28721e364ff520",
+            "name": "Công viên Hoàng Văn Thụ",
+            "type": "urban_park",
+            "quality": 79.25
+          },
+          {
+            "id": "69baa45109b02a65c9e590c8",
+            "name": "Công viên số 1 Lý Thái Tổ",
+            "type": "memorial_park",
+            "quality": 78.69
+          },
+          {
+            "id": "3aeb6b031f4f99c761b56193",
+            "name": "Công viên Lê Văn Tám",
+            "type": "park",
+            "quality": 78.15
+          },
+          {
+            "id": "65e86c17ea74fd7332859b24",
+            "name": "Công viên bờ sông Sài Gòn – Thủ Thiêm",
+            "type": "riverside_park",
+            "quality": 77.41
+          },
+          {
+            "id": "680297ad792b0b310d842062",
+            "name": "Công viên Sáng Tạo – Creative Park Thủ Thiêm",
+            "type": "creative_park",
+            "quality": 76.5
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Công viên Tao Đàn.",
+        "action": "inspect",
+        "ids": [
+          "752413b5d8cd43263ca52dbf"
+        ]
+      },
+      "observation": [
+        {
+          "id": "752413b5d8cd43263ca52dbf",
+          "name": "Công viên Tao Đàn",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.7755796,
+          "lon": 106.6920797,
+          "address": "Trương Định, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Tao Đàn là khoảng xanh lâu đời của trung tâm Sài Gòn, có lịch sử gắn với khu vườn quanh dinh thời Pháp. Năm 1869, việc mở đường đã tách khu vườn khỏi khuôn viên dinh. Qua các thời kỳ, nơi này được người dân gọi bằng những tên như Vườn Ông Thượng, Vườn Bờ Rô và từng mang tên Maurice Long, trước khi được biết đến rộng rãi với tên Tao Đàn.\n\nKhông gian công viên có những hàng cây lớn, lối đi, bãi cỏ và các khu sinh hoạt cộng đồng. Người dân đến đi bộ, tập thể dục, gặp gỡ; các tác phẩm điêu khắc và dấu tích mộ cổ tạo thêm lớp nội dung văn hóa giữa cảnh quan cây xanh. Tao Đàn còn gắn với Hội Hoa Xuân được tổ chức theo dịp, khi hoa, cây cảnh và hoạt động trưng bày làm thay đổi diện mạo công viên. Giá trị thuyết minh nằm ở sự chuyển đổi từ khu vườn gắn với quyền lực hành chính sang không gian công cộng, phản ánh đời sống thường nhật của thành phố.",
+          "facilities": [
+            "walking_paths",
+            "shade_trees",
+            "garden",
+            "outdoor_recreation_area"
+          ],
+          "activities": [
+            "walking",
+            "jogging",
+            "outdoor_relaxation",
+            "nature_observation",
+            "photography",
+            "city_exploration"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1320
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng ăn tối ở Quận 1.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "trong_nha"
+        ],
+        "dishes": [
+          "cơm tấm"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        },
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bdfad600ee3a5933d2335b0",
+            "name": "Cục Gạch Quán",
+            "type": "vietnamese_restaurant",
+            "quality": 86.17
+          },
+          {
+            "id": "505e9a66e4b012985fd24a84",
+            "name": "Buffet Gánh Palace",
+            "type": "buffet_restaurant",
+            "quality": 80.12
+          },
+          {
+            "id": "4c6e7e1a4d24b60cb1bed8d8",
+            "name": "343 Cafe - Cafe Văn Phòng",
+            "type": "cafe_restaurant",
+            "quality": 79.0
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          },
+          {
+            "id": "4b86748ef964a520d28a31e3",
+            "name": "BROS Cafe",
+            "type": "cafe_restaurant",
+            "quality": 56.76
+          },
+          {
+            "id": "4e4514317d8bee2823a4bd29",
+            "name": "July Bistro Lounge",
+            "type": "fusion_restaurant",
+            "quality": 51.08
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Cục Gạch Quán.",
+        "action": "inspect",
+        "ids": [
+          "4bdfad600ee3a5933d2335b0"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4bdfad600ee3a5933d2335b0",
+          "name": "Cục Gạch Quán",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.792957067150258,
+          "lon": 106.68902047646318,
+          "address": "10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cục Gạch Quán tại 10 Đặng Tất phục vụ món Việt trong không gian nhà cổ được phục hồi bằng nhiều vật liệu tái sử dụng. Thực đơn giới thiệu rau, đậu hũ tự làm, canh và món thịt theo cách nấu truyền thống. Michelin mô tả khu vườn, hồ cá cùng hai khu ăn đối diện nhau; địa điểm có máy lạnh và nhận thẻ tín dụng.",
+          "facilities": [
+            "air_conditioning",
+            "card_payment",
+            "garden",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "group_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1410
+              ]
+            ],
+            "2": [
+              [
+                540,
+                1410
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "món khô",
+            "ngoai_troi",
+            "trong_nha"
+          ],
+          "meal_cost_per_person_vnd": 195000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 195000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm thêm các địa điểm ăn trưa và tham quan bổ sung để hoàn thiện lịch trình 2 ngày.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "bao_tang"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "e71280da1e9f8e6d6cad1540",
+            "name": "Bảo tàng Áo Dài",
+            "type": "heritage_museum",
+            "quality": 78.23
+          },
+          {
+            "id": "649fc692969b3f67ff1de085",
+            "name": "Bảo tàng Nghệ thuật Quang San",
+            "type": "art_museum",
+            "quality": 77.37
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Bảo tàng Chứng tích Chiến tranh.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ],
+            "2": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm một quán ăn trưa ở Quận 1 để có đủ bữa trưa cho cả 2 ngày và hoàn thiện các chặng đường đi.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "trong_nha"
+        ],
+        "dishes": [
+          "cơm tấm"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        },
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bdfad600ee3a5933d2335b0",
+            "name": "Cục Gạch Quán",
+            "type": "vietnamese_restaurant",
+            "quality": 86.17
+          },
+          {
+            "id": "505e9a66e4b012985fd24a84",
+            "name": "Buffet Gánh Palace",
+            "type": "buffet_restaurant",
+            "quality": 80.12
+          },
+          {
+            "id": "4c6e7e1a4d24b60cb1bed8d8",
+            "name": "343 Cafe - Cafe Văn Phòng",
+            "type": "cafe_restaurant",
+            "quality": 79.0
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          },
+          {
+            "id": "4b86748ef964a520d28a31e3",
+            "name": "BROS Cafe",
+            "type": "cafe_restaurant",
+            "quality": 56.76
+          },
+          {
+            "id": "4e4514317d8bee2823a4bd29",
+            "name": "July Bistro Lounge",
+            "type": "fusion_restaurant",
+            "quality": 51.08
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Cơm Tấm Thuận Kiều - Tôn Thất Tùng để dùng làm quán ăn trưa thứ hai.",
+        "action": "inspect",
+        "ids": [
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e4764efb0fb93df27176c3a",
+          "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.769110795314006,
+          "lon": 106.68933758124601,
+          "address": "26 Tôn Thất Tùng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm Thuận Kiều – Tôn Thất Tùng là chi nhánh của hệ thống cơm tấm Việt tại số 26 Tôn Thất Tùng, gần Nhà thờ Huyện Sĩ ở trung tâm Thành phố Hồ Chí Minh. Quán phục vụ cơm tấm với các lựa chọn sườn nướng, sườn ram mặn, bì, chả và thịt heo, cùng nhiều món cơm gà, cá kho, hải sản và canh. Thực khách có thể chọn cơm ba rọi nướng, cơm gà đùi nướng, cơm mực dồn thịt hoặc gọi thêm canh chua, rau và đồ ăn kèm. Quán phục vụ bữa trưa, bữa tối và có dịch vụ mua mang về.",
+          "facilities": [
+            "free_wifi",
+            "takeaway"
+          ],
+          "activities": [
+            "com_tam_dining",
+            "vietnamese_dining",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1260
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 77000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 77000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "58f39b1d780eee39651472dc",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 840,
+                  "end": 930,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 600,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 900,
+                  "end": 960,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Tao Đàn"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/4e4764efb0fb93df27176c3a: lặp POI",
+          "ngày 2/752413b5d8cd43263ca52dbf: lặp POI",
+          "ngày 2/4bdfad600ee3a5933d2335b0: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Chùa Pháp Hoa (Trường Sa) ở 870 Trường Sa",
+        "status": "pass",
+        "evidence": "ngày 1, 10:00–11:00"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Thời gian đi xe giữa hai điểm không quá 65 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "price_cap",
+        "source_text": "Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "hotel_star",
+        "source_text": "Chọn khách sạn đúng 4 sao",
+        "status": "pass",
+        "evidence": "4 sao (nguồn: text_mention)",
+        "confidence": "low"
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "ward_2025_29_41",
+          "name": "Phường Bến Thành",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": [
+          "Công viên Tao Đàn"
+        ]
+      },
+      "g6": {
+        "id": "g6",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "Cục Gạch Quán"
+        ]
+      },
+      "g7": {
+        "id": "g7",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Muốn có ít nhất một công viên trong chuyến đi",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "matched": [
+          "Công viên Tao Đàn"
+        ]
+      },
+      "g8": {
+        "id": "g8",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Mỗi ngày phải tham quan ít nhất 2 nơi",
+        "status": "pass",
+        "evidence": "đếm được [2, 2]",
+        "matched": [
+          "Chùa Pháp Hoa (Trường Sa)",
+          "Công viên Tao Đàn",
+          "Bảo tàng Chứng tích Chiến tranh"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

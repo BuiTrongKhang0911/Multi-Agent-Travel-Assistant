@@ -1,0 +1,1004 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_060",
+    "source_case_id": "multi_022",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Tư. Sắp lịch giúp mình nhé. Ăn một bữa ở Quận 5.",
+    "source": "multi_task/result/cases/multi_022.json",
+    "sha256": "34766fa425808dd76d8ffef3129200bc304b5dfc0559006c8c1ccdfc750a46e8",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 540,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cb870284c60a09339f138ca",
+            "start": 690,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "229323e5aafb02328b383df3",
+            "start": 780,
+            "end": 900,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e4fb955ae6051db8dcf6a9d",
+            "start": 1020,
+            "end": 1080,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 13,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "địa điểm nổi tiếng Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bc13e4af8219c74c52eb310",
+            "name": "Địa đạo Củ Chi - Bến Đình",
+            "type": "historic_tunnel_site",
+            "quality": 82.66
+          },
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "591ea615364d975479be98c8",
+            "name": "Địa đạo Phú Thọ Hòa",
+            "type": "historical_tunnel_site",
+            "quality": 70.35
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "địa điểm tham quan Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "39106c545339c434c95abaa3",
+            "name": "Khu du lịch Đại Nam",
+            "type": "theme_park",
+            "quality": 87.18
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "4d1ea29470ca60fc63c62b5e",
+            "name": "Hội Quán Ôn Lăng (Miếu Quan Âm)",
+            "type": "chinese_assembly_hall",
+            "quality": 83.61
+          },
+          {
+            "id": "4bc13e4af8219c74c52eb310",
+            "name": "Địa đạo Củ Chi - Bến Đình",
+            "type": "historic_tunnel_site",
+            "quality": 82.66
+          },
+          {
+            "id": "229323e5aafb02328b383df3",
+            "name": "Hội quán Nghĩa An – Chùa Ông",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 81.04
+          },
+          {
+            "id": "4d4a3f12183f224ba87ee6a8",
+            "name": "Lăng Ông Bà Chiểu – Lăng Tả quân Lê Văn Duyệt",
+            "type": "historic_mausoleum",
+            "quality": 78.21
+          },
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91
+          },
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "333c772611c14142fca15add",
+            "name": "Phước An Hội Quán - Chùa Minh Hương",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 72.48
+          },
+          {
+            "id": "5121fbcbe4b03cb4cfbb41c7",
+            "name": "Đình Bình Đông",
+            "type": "historic_communal_house",
+            "quality": 70.83
+          },
+          {
+            "id": "6eca3c26d80ad3aa9301d627",
+            "name": "Lăng Ông Thủy Tướng Cần Thạnh",
+            "type": "folk_religion_temple",
+            "quality": 70.78
+          },
+          {
+            "id": "626d90d883e04b32f4b7b0ce",
+            "name": "Miếu Nhị Phủ (Chùa Ông Bổn)",
+            "type": "chinese_folk_temple",
+            "quality": 70.44
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng món Hoa Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "3fd84648ab8422937f698160",
+            "name": "Nhà hàng Hoa Đước – Dần Xây",
+            "type": "restaurant",
+            "quality": 64.57
+          },
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "0fce503774c34efd99fe1c72",
+            "name": "Nhà hàng chay Khai Ngộ - Nguyễn Thị Nhỏ",
+            "type": "vegetarian_restaurant",
+            "quality": 73.58
+          },
+          {
+            "id": "dd8b7e53c214eefca96acdf6",
+            "name": "Nhà Hàng Khu Du Lịch Đại Nam",
+            "type": "restaurant",
+            "quality": 64.22
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "món hoa"
+        ],
+        "area": {
+          "level": "district",
+          "name": "Quận 5"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4cb870284c60a09339f138ca",
+            "name": "Thiêm Huy Mì Gia",
+            "type": "chinese_noodle_restaurant",
+            "quality": 83.06
+          },
+          {
+            "id": "4e5325e0ae606f57379be153",
+            "name": "Hủ tiếu - Bánh bao Cả Cần",
+            "type": "hu_tieu_restaurant",
+            "quality": 79.91
+          },
+          {
+            "id": "4e4fb955ae6051db8dcf6a9d",
+            "name": "Quán Sâm - Mì Vịt Tiềm Sủi Cảo",
+            "type": "chinese_noodle_restaurant",
+            "quality": 78.62
+          },
+          {
+            "id": "4e170a14ae60de5d28f7ea0f",
+            "name": "Tiệm cơm Vị Hương - Vạn Kiếp",
+            "type": "chinese_vietnamese_restaurant",
+            "quality": 59.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 690,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "229323e5aafb02328b383df3",
+                  "start": 780,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4fb955ae6051db8dcf6a9d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4fb4ddffe282aad0e44b5313",
+          "4cb870284c60a09339f138ca",
+          "229323e5aafb02328b383df3",
+          "4e4fb955ae6051db8dcf6a9d"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4fb4ddffe282aad0e44b5313",
+          "to": "4cb870284c60a09339f138ca",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.295
+        },
+        {
+          "from": "4cb870284c60a09339f138ca",
+          "to": "229323e5aafb02328b383df3",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.607
+        },
+        {
+          "from": "229323e5aafb02328b383df3",
+          "to": "4e4fb955ae6051db8dcf6a9d",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.346
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 547,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 667,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "229323e5aafb02328b383df3",
+                  "start": 734,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4fb955ae6051db8dcf6a9d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 547,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 667,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "229323e5aafb02328b383df3",
+                  "start": 734,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4fb955ae6051db8dcf6a9d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 547,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 667,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "229323e5aafb02328b383df3",
+                  "start": 734,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4fb955ae6051db8dcf6a9d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 547,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 667,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "229323e5aafb02328b383df3",
+                  "start": 734,
+                  "end": 850,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4fb955ae6051db8dcf6a9d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 547,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 667,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "229323e5aafb02328b383df3",
+                  "start": 734,
+                  "end": 850,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e4fb955ae6051db8dcf6a9d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "ngày 1/Hội quán Nghĩa An – Chùa Ông"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn một bữa ở Quận 5",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_5",
+          "name": "Quận 5",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Thiêm Huy Mì Gia",
+          "Quán Sâm - Mì Vịt Tiềm Sủi Cảo"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

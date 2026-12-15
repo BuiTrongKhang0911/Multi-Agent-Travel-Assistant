@@ -1,0 +1,788 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_080",
+    "source_case_id": "multi_044",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Làm giúp mình lịch trình ở TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Tư. Trong lịch phải có địa điểm vừa tra cứu. Ngày 1 ghé Công viên Tao Đàn ở Trương Định. Giới hạn thời gian di chuyển mỗi chặng ở 65 phút. Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành.",
+    "source": "multi_task/result/cases/multi_044.json",
+    "sha256": "cb791ecba33a66bef39734ac897b177d11105f54770057d33c36d6e87495264b",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "4fb4ddffe282aad0e44b5313",
+          "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4cd68842a42b236a5243f608",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 600,
+            "end": 675,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 600,
+            "end": 675,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn, bắt đầu thứ Tư.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm khách sạn phù hợp với ngân sách và các điểm tham quan yêu cầu.",
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e6e06fac65b18875f9a2f83",
+            "name": "Khách sạn Hoàng Hải – Quận 4",
+            "type": "hotel",
+            "quality": 65.99
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin khách sạn Viễn Đông và các điểm tham quan yêu cầu.",
+        "action": "inspect",
+        "ids": [
+          "4cd68842a42b236a5243f608",
+          "4fb4ddffe282aad0e44b5313",
+          "4b9e5555f964a520003e37e3"
+        ]
+      },
+      "observation": {
+        "error": "một hoặc nhiều POI ID không tồn tại"
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm lại ID chính xác cho Công viên Tao Đàn và Chùa Bà Thiên Hậu, đồng thời kiểm tra khách sạn Viễn Đông.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên Tao Đàn"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID cho Chùa Bà Thiên Hậu và khách sạn Viễn Đông để kiểm tra thông tin.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chùa Bà Thiên Hậu"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn Viễn Đông và kiểm tra thông tin các điểm tham quan để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "4cd68842a42b236a5243f608",
+          "752413b5d8cd43263ca52dbf",
+          "4fb4ddffe282aad0e44b5313"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.767986415323097,
+          "lon": 106.69203662049748,
+          "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+          "facilities": [
+            "restaurant",
+            "cafe_or_bar_counter",
+            "gym",
+            "massage_service"
+          ],
+          "activities": [
+            "city_center_overnight_stay",
+            "on_site_restaurant_and_hotel_facility_use"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "phong_gym",
+            "spa",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1150329.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window",
+                "view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 4150895.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "012bdfa8a847533da510303fdb361dd3",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 3749195.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included"
+              ],
+              "area_m2": 28.0,
+              "room_id": "2e3321f9b84559d49b62c4a4b4532104",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 4284794.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "e167823de4b15c32b3ec3ec09fca2e4c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 4686494.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "14ceabc61eb25d97b8367056abe2ae84",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "752413b5d8cd43263ca52dbf",
+          "name": "Công viên Tao Đàn",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.7755796,
+          "lon": 106.6920797,
+          "address": "Trương Định, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Tao Đàn là khoảng xanh lâu đời của trung tâm Sài Gòn, có lịch sử gắn với khu vườn quanh dinh thời Pháp. Năm 1869, việc mở đường đã tách khu vườn khỏi khuôn viên dinh. Qua các thời kỳ, nơi này được người dân gọi bằng những tên như Vườn Ông Thượng, Vườn Bờ Rô và từng mang tên Maurice Long, trước khi được biết đến rộng rãi với tên Tao Đàn.\n\nKhông gian công viên có những hàng cây lớn, lối đi, bãi cỏ và các khu sinh hoạt cộng đồng. Người dân đến đi bộ, tập thể dục, gặp gỡ; các tác phẩm điêu khắc và dấu tích mộ cổ tạo thêm lớp nội dung văn hóa giữa cảnh quan cây xanh. Tao Đàn còn gắn với Hội Hoa Xuân được tổ chức theo dịp, khi hoa, cây cảnh và hoạt động trưng bày làm thay đổi diện mạo công viên. Giá trị thuyết minh nằm ở sự chuyển đổi từ khu vườn gắn với quyền lực hành chính sang không gian công cộng, phản ánh đời sống thường nhật của thành phố.",
+          "facilities": [
+            "walking_paths",
+            "shade_trees",
+            "garden",
+            "outdoor_recreation_area"
+          ],
+          "activities": [
+            "walking",
+            "jogging",
+            "outdoor_relaxation",
+            "nature_observation",
+            "photography",
+            "city_exploration"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1320
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4fb4ddffe282aad0e44b5313",
+          "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "role": "sightseeing",
+          "type": "chinese_assembly_hall_temple",
+          "lat": 10.7529111,
+          "lon": 106.6611722,
+          "address": "710 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Bà Thiên Hậu, tên chính thức là Hội quán Tuệ Thành, là cơ sở tín ngưỡng của cộng đồng người Hoa gốc Quảng Đông trên đường Nguyễn Trãi ở Chợ Lớn. Hội quán thờ Thiên Hậu Thánh Mẫu, vị thần được người đi biển và thương nhân tôn kính. Tên Tuệ Thành gắn với quê quán Quảng Châu, thể hiện cách cộng đồng di dân duy trì liên hệ văn hóa và tương trợ nơi đất mới.\n\nCác dãy điện thờ, hành lang và khoảng sân trời tổ chức thành quần thể nhiều lớp. Trên mái có những cụm tiểu tượng gốm tái hiện nhân vật, điển tích và sinh hoạt; bên trong có hoành phi, liễn đối và các bàn thờ. Tượng gốm và bố cục kiến trúc là những nội dung nổi bật để tìm hiểu mỹ thuật hội quán, bên cạnh các vòng hương treo trong không gian thờ tự.\n\nLễ vía Thiên Hậu vào ngày 23 tháng Ba âm lịch là một hoạt động theo mùa lễ, không diễn ra hằng ngày. Cần phân biệt nơi này với Hội quán Quảng Triệu trên đường Võ Văn Kiệt: cùng thờ Thiên Hậu nhưng là hai cơ sở riêng.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                690
+              ],
+              [
+                780,
+                990
+              ]
+            ],
+            "2": [
+              [
+                360,
+                690
+              ],
+              [
+                780,
+                990
+              ]
+            ]
+          },
+          "labels": [
+            "den_mieu_hoi_quan",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  75
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4cd68842a42b236a5243f608",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 600,
+                  "end": 675,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 600,
+                  "end": 675,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Trong lịch phải có địa điểm vừa tra cứu"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé Công viên Tao Đàn ở Trương Định"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 65 phút"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

@@ -1,0 +1,1115 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_045",
+    "source_case_id": "single_115",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 3 ngày từ thứ Năm. Sắp lịch giúp mình nhé. Mỗi ngày tham quan ít nhất hai điểm. Trưa ngày 2 ăn món khô. Ở khách sạn 3 sao. Giá mỗi phòng mỗi đêm tối đa 2.000.000 đồng. Ngày 1 ghé ít nhất một điểm ở Quận 1. Ngày 2 ghé ít nhất một điểm tại Quận 5. Mỗi chặng đi xe tối đa 50 phút. Tổng chi phí cả nhóm tối đa 12 triệu đồng. Tránh các chợ. Gói phòng có bữa sáng.",
+    "source": "single_agent/result/cases/single_115.json",
+    "sha256": "1ebd6fbcd84e5d469e975289ef03199c9309c00c1636f72f022b3a1fef575602",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4bc6baecbf29c9b6ab47fa2a",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fffd610e4b064f07dc51961",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4fffd610e4b064f07dc51961",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 840,
+            "end": 915,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4d1ea29470ca60fc63c62b5e",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4d1ea29470ca60fc63c62b5e",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 840,
+            "end": 915,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4d1ea29470ca60fc63c62b5e",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fffd610e4b064f07dc51961",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4fffd610e4b064f07dc51961",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4d1ea29470ca60fc63c62b5e",
+            "start": 840,
+            "end": 915,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4d1ea29470ca60fc63c62b5e",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi cho 2 người lớn, 3 ngày, bắt đầu từ thứ Năm.",
+        "action": "set_trip",
+        "days": 3,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "thursday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 3,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 3,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "thursday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao tại TP.HCM với giá dưới 2 triệu/đêm và có bữa sáng.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "bua_sang"
+        ],
+        "match": "all"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          },
+          {
+            "id": "6ef779975f3d4a7cc7dc23e8",
+            "name": "JW Marriott Hotel & Suites Saigon",
+            "type": "luxury_hotel",
+            "quality": 91.98
+          },
+          {
+            "id": "659a83769b26cd28bee507e3",
+            "name": "Saigon Authentic Hostel & Tours",
+            "type": "hostel",
+            "quality": 91.7
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "531c6d14498ed9350a89b201",
+            "name": "Tan Son Nhat Saigon Hotel",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "6e1f8355f3024ee2b57e02af",
+            "name": "Caravelle Saigon",
+            "type": "luxury_hotel",
+            "quality": 90.42
+          },
+          {
+            "id": "659040889e34553825c1ba07",
+            "name": "Saigon Chill Hostel",
+            "type": "hostel",
+            "quality": 89.69
+          },
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52
+          },
+          {
+            "id": "4bd09cd81f89ce7234bc67ea",
+            "name": "Hotel Grand Saigon",
+            "type": "historic_hotel",
+            "quality": 88.97
+          },
+          {
+            "id": "63f5de068520ba1bd8e9c706",
+            "name": "Au Lac Charner Hotel",
+            "type": "hotel",
+            "quality": 88.55
+          },
+          {
+            "id": "648c5b5057209b59d93eb610",
+            "name": "La Siesta Premium Saigon",
+            "type": "hotel",
+            "quality": 88.46
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao cụ thể hơn vì danh sách trước toàn khách sạn cao cấp.",
+        "action": "search",
+        "role": "lodging",
+        "query": "3 star hotel",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "575bf8d9498eeb3ab5ad29f8",
+            "name": "Eden Star Saigon Hotel",
+            "type": "hotel",
+            "quality": 83.04
+          },
+          {
+            "id": "4bc6baecbf29c9b6ab47fa2a",
+            "name": "Saigon Star Hotel",
+            "type": "hotel",
+            "quality": 70.56
+          },
+          {
+            "id": "640b5846eb1ea73642d5ce4c",
+            "name": "New Star Inn Boutique Hotel",
+            "type": "hotel",
+            "quality": 59.99
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          },
+          {
+            "id": "6ef779975f3d4a7cc7dc23e8",
+            "name": "JW Marriott Hotel & Suites Saigon",
+            "type": "luxury_hotel",
+            "quality": 91.98
+          },
+          {
+            "id": "502a15e0e4b0f12a439fc060",
+            "name": "Le Méridien Saigon",
+            "type": "hotel",
+            "quality": 90.97
+          },
+          {
+            "id": "531c6d14498ed9350a89b201",
+            "name": "Tan Son Nhat Saigon Hotel",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết của Saigon Star Hotel để xác nhận hạng sao và giá phòng.",
+        "action": "inspect",
+        "ids": [
+          "4bc6baecbf29c9b6ab47fa2a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4bc6baecbf29c9b6ab47fa2a",
+          "name": "Saigon Star Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.775068902434805,
+          "lon": 106.69046813150952,
+          "address": "204 Nguyễn Thị Minh Khai, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Saigon Star Hotel nằm tại 204 Nguyễn Thị Minh Khai, đối diện khu vực Công viên Tao Đàn. Booking giới thiệu lễ tân 24 giờ, Wi-Fi miễn phí, thang máy, giặt ủi và dọn phòng hằng ngày; khách cũng có thể sử dụng dịch vụ massage và sauna. Đây là lựa chọn lưu trú để tiếp cận các điểm tham quan trung tâm.",
+          "facilities": [
+            "free_wifi",
+            "24_hour_front_desk",
+            "elevator",
+            "laundry_service",
+            "daily_housekeeping",
+            "sauna",
+            "massage_service"
+          ],
+          "activities": [
+            "hotel_stay"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "spa",
+            "thang_may",
+            "le_tan_24h",
+            "dich_vu_giat_do",
+            "xong_hoi_kho"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 731503.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "df398d5c45655796b46ed6f118fa9eba",
+              "labels": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Khách sạn Saigon Star Hotel phù hợp với yêu cầu. Tiếp theo, tìm các điểm tham quan tại Quận 1 và Quận 5 (tránh chợ) để lên lịch.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "điểm tham quan Quận 1 Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "39106c545339c434c95abaa3",
+            "name": "Khu du lịch Đại Nam",
+            "type": "theme_park",
+            "quality": 87.18
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "4d1ea29470ca60fc63c62b5e",
+            "name": "Hội Quán Ôn Lăng (Miếu Quan Âm)",
+            "type": "chinese_assembly_hall",
+            "quality": 83.61
+          },
+          {
+            "id": "229323e5aafb02328b383df3",
+            "name": "Hội quán Nghĩa An – Chùa Ông",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 81.04
+          },
+          {
+            "id": "69baa45109b02a65c9e590c8",
+            "name": "Công viên số 1 Lý Thái Tổ",
+            "type": "memorial_park",
+            "quality": 78.69
+          },
+          {
+            "id": "4d4a3f12183f224ba87ee6a8",
+            "name": "Lăng Ông Bà Chiểu – Lăng Tả quân Lê Văn Duyệt",
+            "type": "historic_mausoleum",
+            "quality": 78.21
+          },
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91
+          },
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "333c772611c14142fca15add",
+            "name": "Phước An Hội Quán - Chùa Minh Hương",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 72.48
+          },
+          {
+            "id": "4cef9f6c821254811d786aa1",
+            "name": "Khu du lịch Bình Quới 1",
+            "type": "resort",
+            "quality": 71.84
+          },
+          {
+            "id": "5121fbcbe4b03cb4cfbb41c7",
+            "name": "Đình Bình Đông",
+            "type": "historic_communal_house",
+            "quality": 70.83
+          },
+          {
+            "id": "6eca3c26d80ad3aa9301d627",
+            "name": "Lăng Ông Thủy Tướng Cần Thạnh",
+            "type": "folk_religion_temple",
+            "quality": 70.78
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin các điểm tham quan và quán ăn để lên lịch chi tiết cho 3 ngày.",
+        "action": "inspect",
+        "ids": [
+          "4fb4ddffe282aad0e44b5313",
+          "4d1ea29470ca60fc63c62b5e",
+          "4fffd610e4b064f07dc51961",
+          "4bc6baecbf29c9b6ab47fa2a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4fb4ddffe282aad0e44b5313",
+          "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "role": "sightseeing",
+          "type": "chinese_assembly_hall_temple",
+          "lat": 10.7529111,
+          "lon": 106.6611722,
+          "address": "710 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Bà Thiên Hậu, tên chính thức là Hội quán Tuệ Thành, là cơ sở tín ngưỡng của cộng đồng người Hoa gốc Quảng Đông trên đường Nguyễn Trãi ở Chợ Lớn. Hội quán thờ Thiên Hậu Thánh Mẫu, vị thần được người đi biển và thương nhân tôn kính. Tên Tuệ Thành gắn với quê quán Quảng Châu, thể hiện cách cộng đồng di dân duy trì liên hệ văn hóa và tương trợ nơi đất mới.\n\nCác dãy điện thờ, hành lang và khoảng sân trời tổ chức thành quần thể nhiều lớp. Trên mái có những cụm tiểu tượng gốm tái hiện nhân vật, điển tích và sinh hoạt; bên trong có hoành phi, liễn đối và các bàn thờ. Tượng gốm và bố cục kiến trúc là những nội dung nổi bật để tìm hiểu mỹ thuật hội quán, bên cạnh các vòng hương treo trong không gian thờ tự.\n\nLễ vía Thiên Hậu vào ngày 23 tháng Ba âm lịch là một hoạt động theo mùa lễ, không diễn ra hằng ngày. Cần phân biệt nơi này với Hội quán Quảng Triệu trên đường Võ Văn Kiệt: cùng thờ Thiên Hậu nhưng là hai cơ sở riêng.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                690
+              ],
+              [
+                780,
+                990
+              ]
+            ],
+            "2": [
+              [
+                360,
+                690
+              ],
+              [
+                780,
+                990
+              ]
+            ],
+            "3": [
+              [
+                360,
+                690
+              ],
+              [
+                780,
+                990
+              ]
+            ]
+          },
+          "labels": [
+            "den_mieu_hoi_quan",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  75
+                ]
+              }
+            ],
+            "3": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4d1ea29470ca60fc63c62b5e",
+          "name": "Hội Quán Ôn Lăng (Miếu Quan Âm)",
+          "role": "sightseeing",
+          "type": "chinese_assembly_hall",
+          "lat": 10.754132,
+          "lon": 106.65961,
+          "address": "12 Lão Tử, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Hội Quán Ôn Lăng (Miếu Quan Âm) nằm tại 12 Lão Tử. Hội quán có lịch sử lâu đời, nổi bật với mái ngói trang trí phù điêu gốm, tượng đá ở cổng và nhiều mảng chạm gỗ bên trong. Đây là điểm tham quan văn hóa phù hợp khi khám phá khu phố người Hoa; khách nên ăn mặc kín đáo và giữ yên tĩnh trong khu thờ tự.\n\nTên Ôn Lăng gắn với quê quán của cộng đồng người Hoa Phúc Kiến. Hội quán vừa là nơi thực hành tín ngưỡng vừa giúp duy trì liên hệ giữa những người cùng nguồn gốc; các lớp điện thờ nhiều vị phản ánh tính đa dạng của đời sống tâm linh. Người xem có thể quan sát mái, chi tiết gỗ và các văn tự để tìm hiểu nghệ thuật hội quán. Tên Miếu Quan Âm không có nghĩa chỉ có một đối tượng thờ tự, và cũng không đồng nhất cơ sở này với Hội quán Tuệ Thành thờ Thiên Hậu.",
+          "facilities": [],
+          "activities": [
+            "chinese_assembly_hall_and_architecture_visiting",
+            "guanyin_faith_and_fujian_community_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                375,
+                1020
+              ]
+            ],
+            "2": [
+              [
+                375,
+                1020
+              ]
+            ],
+            "3": [
+              [
+                375,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "den_mieu_hoi_quan",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  40,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  40,
+                  75
+                ]
+              }
+            ],
+            "3": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  40,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4fffd610e4b064f07dc51961",
+          "name": "Đền Bà Mariamman",
+          "role": "sightseeing",
+          "type": "hindu_temple",
+          "lat": 10.7724025,
+          "lon": 106.6956618,
+          "address": "45 Trương Định, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Đền Bà Mariamman nằm trên đường Trương Định, gần khu vực chợ Bến Thành, là một điểm tín ngưỡng Hindu trong trung tâm thành phố. Công trình nổi bật với những tượng thần và chi tiết trang trí nhiều màu sắc, giúp khách tìm hiểu nghệ thuật tôn giáo và đời sống của cộng đồng gốc Ấn. Du khách có thể ghé tham quan hoặc cầu nguyện, giữ yên lặng và ăn mặc kín đáo. Việc vào khu vực thờ tự và chụp ảnh cần theo hướng dẫn tại đền.\n\nMariamman là nữ thần được tôn kính trong truyền thống Hindu của cộng đồng Tamil. Tháp cổng với các tầng tượng nhiều màu sắc giúp nhận diện ngôn ngữ kiến trúc đền Nam Ấn, trong khi không gian thờ bên trong phản ánh nghi lễ và quan niệm bảo hộ cộng đồng. Những hình tượng cần được giải thích theo tín ngưỡng của người thực hành, không biến lời cầu nguyện thành cam kết hiệu nghiệm. Vị trí giữa khu trung tâm tạo cơ hội tìm hiểu một lớp di sản di dân khác với các chùa Phật giáo và hội quán người Hoa.",
+          "facilities": [
+            "toilets"
+          ],
+          "activities": [
+            "religious_cultural_visit",
+            "hindu_art_viewing",
+            "architecture_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1260
+              ]
+            ],
+            "2": [
+              [
+                450,
+                1260
+              ]
+            ],
+            "3": [
+              [
+                450,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "den_mieu_hoi_quan",
+            "ngoai_troi",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ],
+            "3": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bc6baecbf29c9b6ab47fa2a",
+          "name": "Saigon Star Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.775068902434805,
+          "lon": 106.69046813150952,
+          "address": "204 Nguyễn Thị Minh Khai, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Saigon Star Hotel nằm tại 204 Nguyễn Thị Minh Khai, đối diện khu vực Công viên Tao Đàn. Booking giới thiệu lễ tân 24 giờ, Wi-Fi miễn phí, thang máy, giặt ủi và dọn phòng hằng ngày; khách cũng có thể sử dụng dịch vụ massage và sauna. Đây là lựa chọn lưu trú để tiếp cận các điểm tham quan trung tâm.",
+          "facilities": [
+            "free_wifi",
+            "24_hour_front_desk",
+            "elevator",
+            "laundry_service",
+            "daily_housekeeping",
+            "sauna",
+            "massage_service"
+          ],
+          "activities": [
+            "hotel_stay"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "spa",
+            "thang_may",
+            "le_tan_24h",
+            "dich_vu_giat_do",
+            "xong_hoi_kho"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 731503.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "df398d5c45655796b46ed6f118fa9eba",
+              "labels": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4bc6baecbf29c9b6ab47fa2a",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fffd610e4b064f07dc51961",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4fffd610e4b064f07dc51961",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 840,
+                  "end": 915,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d1ea29470ca60fc63c62b5e",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d1ea29470ca60fc63c62b5e",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 840,
+                  "end": 915,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4d1ea29470ca60fc63c62b5e",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fffd610e4b064f07dc51961",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4fffd610e4b064f07dc51961",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4d1ea29470ca60fc63c62b5e",
+                  "start": 840,
+                  "end": 915,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4d1ea29470ca60fc63c62b5e",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4fffd610e4b064f07dc51961: sai ID hoặc vai trò",
+          "ngày 1/4fb4ddffe282aad0e44b5313: sai ID hoặc vai trò",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: sai ID hoặc vai trò",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: sai ID hoặc vai trò",
+          "ngày 3/4fffd610e4b064f07dc51961: sai ID hoặc vai trò",
+          "ngày 3/4d1ea29470ca60fc63c62b5e: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4fffd610e4b064f07dc51961: thiếu POI hợp lệ",
+          "ngày 1/4fb4ddffe282aad0e44b5313: thiếu POI hợp lệ",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ",
+          "ngày 3/4fffd610e4b064f07dc51961: thiếu POI hợp lệ",
+          "ngày 3/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4fffd610e4b064f07dc51961: thiếu POI hợp lệ",
+          "ngày 1/4fb4ddffe282aad0e44b5313: thiếu POI hợp lệ",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ",
+          "ngày 3/4fffd610e4b064f07dc51961: thiếu POI hợp lệ",
+          "ngày 3/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4fffd610e4b064f07dc51961",
+          "ngày 1/4fb4ddffe282aad0e44b5313",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4d1ea29470ca60fc63c62b5e",
+          "ngày 2/4d1ea29470ca60fc63c62b5e",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 3/4fffd610e4b064f07dc51961",
+          "ngày 3/4d1ea29470ca60fc63c62b5e",
+          "ngày 3: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4fffd610e4b064f07dc51961: lặp POI",
+          "ngày 1/4fb4ddffe282aad0e44b5313: lặp POI",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: lặp POI",
+          "ngày 2/4fb4ddffe282aad0e44b5313: lặp POI",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: lặp POI",
+          "ngày 3/4fffd610e4b064f07dc51961: lặp POI",
+          "ngày 3/4fffd610e4b064f07dc51961: lặp POI",
+          "ngày 3/4d1ea29470ca60fc63c62b5e: lặp POI",
+          "ngày 3/4d1ea29470ca60fc63c62b5e: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4fffd610e4b064f07dc51961: thiếu POI hợp lệ",
+          "ngày 1/4fb4ddffe282aad0e44b5313: thiếu POI hợp lệ",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ",
+          "ngày 2/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ",
+          "ngày 3/4fffd610e4b064f07dc51961: thiếu POI hợp lệ",
+          "ngày 3/4d1ea29470ca60fc63c62b5e: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Mỗi ngày tham quan ít nhất hai điểm"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Trưa ngày 2 ăn món khô"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ở khách sạn 3 sao"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Giá mỗi phòng mỗi đêm tối đa 2.000.000 đồng"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé ít nhất một điểm ở Quận 1"
+      },
+      "g6": {
+        "status": "unverified",
+        "source_text": "Ngày 2 ghé ít nhất một điểm tại Quận 5"
+      },
+      "g7": {
+        "status": "unverified",
+        "source_text": "Mỗi chặng đi xe tối đa 50 phút"
+      },
+      "g8": {
+        "status": "unverified",
+        "source_text": "Tổng chi phí cả nhóm tối đa 12 triệu đồng"
+      },
+      "g9": {
+        "status": "unverified",
+        "source_text": "Tránh các chợ"
+      },
+      "g10": {
+        "status": "unverified",
+        "source_text": "Gói phòng có bữa sáng"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

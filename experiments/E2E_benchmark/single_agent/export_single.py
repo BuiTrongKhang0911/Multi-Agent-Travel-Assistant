@@ -1,42 +1,31 @@
-"""Publish the parallel single-agent results or verify them offline without cache."""
+"""Export sequential single-agent results or verify them offline without cache."""
 import argparse
 import asyncio
 import json
+from pathlib import Path
 
 import run
 from metrics import single
 
-ROOT = run.HERE / 'result'
-OUT = ROOT
 
 
-def extract(case):
-    folder = ROOT / 'cache' / 'parallel' / case['agent'] / 'cache' / 'single' / case['case_id']
+def extract(root, case):
+    folder = root / 'cache' / 'single' / case['case_id']
     record = run.read(folder / 'result.json')
     row = run.read(folder / 'score.json')
     if record['status'] != 'completed' or row['status'] not in ('passed', 'failed'):
         raise ValueError(case['case_id'])
-    result = record['result']
-    artifacts = {}
-    for task in result['task_results']:
-        path = folder / 'tasks' / task['id']
-        artifacts[task['id']] = {name: run.read(path / name) for name in (
-            'agent1_output.json', 'place_lookup_input.json', 'place_lookup_output.json',
-            'spec.json', 'grounding.json', 'candidates.json', 'check.json', 'feasibility.json'
-        ) if (path / name).exists()}
-    return dict(case=case, routing=result['routing'], task_results=result['task_results'],
-                artifacts=artifacts, judgment=run.read(folder / 'judgment.json')
-                if case['agent'] in run.JUDGE_KEYS else None, score=row)
+    return run.case_record(folder, case, record['result'], row, single_case=True)
 
 
-async def main(verify):
+async def main(verify, root):
     manifest, cases, refs = run.dataset('single')
     store = run.recommendation.catalogue()
     rows = []
     for case in cases:
         cid, agent = case['case_id'], case['agent']
-        path = OUT / 'cases' / (cid + '.json')
-        data = run.read(path) if verify else extract(case)
+        path = root / 'cases' / (cid + '.json')
+        data = run.read(path) if verify else extract(root, case)
         if case != data['case']:
             raise ValueError(cid)
         ref = refs[cid]
@@ -72,7 +61,7 @@ async def main(verify):
         rows.append(row)
     summary = dict(run.summarize(rows), total_cases=len(cases), manifest=manifest,
                    model=run.execution.AGENT_GEMINI_MODEL, results=rows)
-    path = OUT / 'summary.json'
+    path = root / 'summary.json'
     if verify:
         if run.read(path) != json.loads(json.dumps(summary)):
             raise ValueError('Summary mismatch')
@@ -84,4 +73,9 @@ async def main(verify):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify', action='store_true', help='Use only published files and snapshots')
-    asyncio.run(main(parser.parse_args().verify))
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args()
+    root = args.out or run.HERE / ('result' if args.verify else 'runs')
+    if not args.verify:
+        root = run.output_path(root)
+    asyncio.run(main(args.verify, root))

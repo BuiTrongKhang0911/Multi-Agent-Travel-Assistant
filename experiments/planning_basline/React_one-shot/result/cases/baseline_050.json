@@ -1,0 +1,613 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_050",
+    "source_case_id": "multi_012",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Tư. Sắp lịch giúp mình nhé. Ăn một bữa ở Quận 5.",
+    "source": "multi_task/result/cases/multi_012.json",
+    "sha256": "d43aca3d07d904dc3c434527c88a90c51cff1958bd3f2003df33022b4d802a95",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1050,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "7eca9635583347659215fa41",
+            "start": 547,
+            "end": 607,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cb870284c60a09339f138ca",
+            "start": 630,
+            "end": 710
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 727,
+            "end": 967,
+            "ticket_variant": "gioi_han"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn vào thứ Tư.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm điểm tham quan biểu tượng ở TP.HCM.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Bưu điện trung tâm Sài Gòn",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "d650333723838606616fe348",
+            "name": "Saigon WaterGo – Du ngoạn sông Sài Gòn từ Bạch Đằng",
+            "type": "river_sightseeing_cruise",
+            "quality": 82.23
+          },
+          {
+            "id": "65e86c17ea74fd7332859b24",
+            "name": "Công viên bờ sông Sài Gòn – Thủ Thiêm",
+            "type": "riverside_park",
+            "quality": 77.41
+          },
+          {
+            "id": "5c7d0c708194fc002ca7f1f6",
+            "name": "Làng Cá Sấu Sài Gòn",
+            "type": "crocodile_farm_attraction",
+            "quality": 70.26
+          },
+          {
+            "id": "658e99bec7ab2b558e5d8efe",
+            "name": "Hầm Vũ Khí Bí Mật Biệt động Sài Gòn",
+            "type": "historical_bunker",
+            "quality": 69.59
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn ở Quận 5 theo yêu cầu.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 5"
+        },
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0f7609336220a1fcc0cd77",
+            "name": "KFC — Nguyễn Văn Cừ",
+            "type": "fried_chicken_restaurant",
+            "quality": 87.88
+          },
+          {
+            "id": "4cb870284c60a09339f138ca",
+            "name": "Thiêm Huy Mì Gia",
+            "type": "chinese_noodle_restaurant",
+            "quality": 83.06
+          },
+          {
+            "id": "4e5325e0ae606f57379be153",
+            "name": "Hủ tiếu - Bánh bao Cả Cần",
+            "type": "hu_tieu_restaurant",
+            "quality": 79.91
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e4fb955ae6051db8dcf6a9d",
+            "name": "Quán Sâm - Mì Vịt Tiềm Sủi Cảo",
+            "type": "chinese_noodle_restaurant",
+            "quality": 78.62
+          },
+          {
+            "id": "4e21a0a8628469a5741746af",
+            "name": "Quán Cây Dừa - Võ Văn Kiệt",
+            "type": "hot_pot_restaurant",
+            "quality": 72.63
+          },
+          {
+            "id": "4cd248080f5a8cfa52c125f6",
+            "name": "Cơm Tấm An Dương Vương",
+            "type": "vietnamese_restaurant",
+            "quality": 70.52
+          },
+          {
+            "id": "4cf4959e6195721ef91253c1",
+            "name": "Jollibee Trần Hưng Đạo",
+            "type": "fast_food_restaurant",
+            "quality": 64.4
+          },
+          {
+            "id": "4e0db2d145ddc2c6d16fc70c",
+            "name": "Gà Nướng Phi Long - Nguyễn Biểu",
+            "type": "grilled_chicken_restaurant",
+            "quality": 64.16
+          },
+          {
+            "id": "4d206daadd6a236ab6633738",
+            "name": "Phá Lấu Xiên Que Nướng & Gà Nướng Vỉa Hè",
+            "type": "street_food_restaurant",
+            "quality": 61.22
+          },
+          {
+            "id": "4e170a14ae60de5d28f7ea0f",
+            "name": "Tiệm cơm Vị Hương - Vạn Kiếp",
+            "type": "chinese_vietnamese_restaurant",
+            "quality": 59.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect các điểm tham quan Bưu điện Trung tâm Sài Gòn, Dinh Độc Lập và quán ăn Thiêm Huy Mì Gia ở Quận 5.",
+        "action": "inspect",
+        "ids": [
+          "7eca9635583347659215fa41",
+          "4b653c9af964a52015ea2ae3",
+          "4cb870284c60a09339f138ca"
+        ]
+      },
+      "observation": [
+        {
+          "id": "7eca9635583347659215fa41",
+          "name": "Bưu điện Trung tâm Sài Gòn",
+          "role": "sightseeing",
+          "type": "historic_post_office",
+          "lat": 10.7799129,
+          "lon": 106.699902,
+          "address": "2 Công trường Công xã Paris, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bưu điện Trung tâm Sài Gòn tại số 2 Công trường Công xã Paris là công trình bưu chính lịch sử nằm đối diện Nhà thờ Đức Bà. Tòa nhà hiện nay được xây dựng từ năm 1886 đến năm 1891, thuộc giai đoạn Sài Gòn phát triển các thiết chế và hạ tầng đô thị thời Pháp. Mặt tiền có bố cục cân xứng, đồng hồ lớn phía trên lối vào và những dãy cửa vòm; đại sảnh bên trong gây ấn tượng bởi mái vòm cao, kết cấu kim loại, sàn lát và các quầy phục vụ chạy dọc hai bên. Các bản đồ lịch sử trên tường và những buồng điện thoại gỗ gợi lại thời kỳ liên lạc bằng thư tín, điện báo và điện thoại đường dài. Bưu điện không chỉ là một công trình để ngắm kiến trúc mà vẫn có chức năng phục vụ bưu chính: khách có thể mua bưu thiếp, tem, gửi thư hoặc bưu phẩm tại các quầy đang hoạt động. Những gian hàng lưu niệm là dịch vụ riêng trong khu vực đón khách. Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX và tiếp tục duy trì công năng giữa trung tâm thành phố hiện đại. Du khách có thể quan sát không gian công cộng, tìm hiểu lịch sử thông tin liên lạc, chụp ảnh và kết hợp Nhà thờ Đức Bà, Đường sách trong cùng hành trình. Cần tôn trọng khu làm việc, khách đang giao dịch và những vị trí hạn chế tiếp cận.",
+          "facilities": [
+            "postal_service_counters",
+            "souvenir_stalls",
+            "indoor_visitor_area"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "heritage_exploration",
+            "photography",
+            "postcard_mailing",
+            "souvenir_shopping"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "kien_truc_co",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4cb870284c60a09339f138ca",
+          "name": "Thiêm Huy Mì Gia",
+          "role": "food",
+          "type": "chinese_noodle_restaurant",
+          "lat": 10.755237476701293,
+          "lon": 106.67279312327103,
+          "address": "455 Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Thiêm Huy Mì Gia tại 455 Nguyễn Trãi, Quận 5 là quán mì gia người Hoa lâu năm, phục vụ mì vịt tiềm, mì hoành thánh, mì gà quay và các món mì, súp kiểu Hoa.",
+          "facilities": [
+            "restaurant"
+          ],
+          "activities": [
+            "braised_duck_noodle_dining",
+            "chinese_noodle_dining",
+            "cho_lon_cuisine_exploration",
+            "dim_sum_dining",
+            "roast_chicken_noodle_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                60
+              ],
+              [
+                450,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "mì",
+            "vịt",
+            "món hoa",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 132500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 132500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "mì",
+            "vịt",
+            "món hoa",
+            "món nước"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng xe giữa Bưu điện Trung tâm Sài Gòn, Thiêm Huy Mì Gia ở Quận 5 và Dinh Độc Lập.",
+        "action": "route",
+        "ids": [
+          "7eca9635583347659215fa41",
+          "4cb870284c60a09339f138ca",
+          "4b653c9af964a52015ea2ae3"
+        ]
+      },
+      "observation": [
+        {
+          "from": "7eca9635583347659215fa41",
+          "to": "4cb870284c60a09339f138ca",
+          "minutes": 12,
+          "fare": 55139,
+          "distance_km": 4.716
+        },
+        {
+          "from": "4cb870284c60a09339f138ca",
+          "to": "4b653c9af964a52015ea2ae3",
+          "minutes": 10,
+          "fare": 45743,
+          "distance_km": 3.759
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình cho 1 ngày với Bưu điện Trung tâm Sài Gòn, ăn trưa tại Thiêm Huy Mì Gia ở Quận 5 và tham quan Dinh Độc Lập vào buổi chiều.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1050,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "7eca9635583347659215fa41",
+                  "start": 547,
+                  "end": 607,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 630,
+                  "end": 710
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 727,
+                  "end": 967,
+                  "ticket_variant": "gioi_han"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Thiêm Huy Mì Gia",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn một bữa ở Quận 5",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_5",
+          "name": "Quận 5",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Thiêm Huy Mì Gia"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

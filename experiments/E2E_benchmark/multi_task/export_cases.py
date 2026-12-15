@@ -7,42 +7,31 @@ from tempfile import TemporaryDirectory
 
 import run
 
-ROOT = Path(__file__).resolve().parent / 'result'
-FILES = ('agent1_output.json', 'place_lookup_input.json', 'place_lookup_output.json',
-         'spec.json', 'grounding.json', 'candidates.json', 'check.json', 'feasibility.json')
 read = run.core.read
 save = run.core.save_report
 
 
-def extract(case, row):
-    folder = ROOT / 'cache' / case['case_id']
+def extract(root, case, row):
+    folder = root / 'cache' / case['case_id']
     record = read(folder / 'result.json')
     if record['status'] != 'completed' or read(folder / 'score.json') != row:
         raise ValueError(case['case_id'])
-    result = record['result']
-    artifacts = {}
-    for task in result['task_results']:
-        path = folder / 'tasks' / task['id']
-        artifacts[task['id']] = {f: read(path / f) for f in FILES if (path / f).exists()}
-    judgments = {a: read(folder / f'{a}_judgment.json') for a in (run.R, run.G)
-                 if (folder / f'{a}_judgment.json').exists()}
-    return dict(case=case, routing=result['routing'], task_results=result['task_results'],
-                artifacts=artifacts, judgment=judgments, score=row)
+    return run.core.case_record(folder, case, record['result'], row)
 
 
-async def main(verify):
+async def main(verify, root):
     manifest, cases, refs = run.dataset()
     lookup = {c['case_id']: c for c in cases}
-    report = read(ROOT / 'summary.json')
+    report = read(root / 'summary.json')
     store = run.core.recommendation.catalogue() if verify else None
     rows = []
     for row in report['results']:
         cid = row['case_id']
         case = lookup[cid]
-        target = ROOT / 'cases' / f'{cid}.json'
+        target = root / 'cases' / f'{cid}.json'
         if not verify:
             target.parent.mkdir(exist_ok=True)
-            save(target, extract(case, row))
+            save(target, extract(root, case, row))
         data = read(target)
         if data['case'] != case or data['score'] != row:
             raise ValueError(cid)
@@ -64,4 +53,9 @@ async def main(verify):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify', action='store_true')
-    asyncio.run(main(parser.parse_args().verify))
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args()
+    root = args.out or run.HERE / ('result' if args.verify else 'runs')
+    if not args.verify:
+        root = run.core.output_path(root)
+    asyncio.run(main(args.verify, root))

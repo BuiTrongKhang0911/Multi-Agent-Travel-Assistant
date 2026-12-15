@@ -1,0 +1,926 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_088",
+    "source_case_id": "multi_056",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Lập giúp mình lịch khám phá TP.HCM 1 ngày cho 2 người lớn, bắt đầu thứ Hai. Cho mình ghé địa điểm mình vừa hỏi. Ngày 1 ghé Công viên Bến Bạch Đằng ở Công viên Bến Bạch Đằng. Giới hạn thời gian di chuyển mỗi chặng ở 45 phút. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành. Ăn tối ít nhất một lần ở Quận 1.",
+    "source": "multi_task/result/cases/multi_056.json",
+    "sha256": "fed53efdadeebf38431bd0585e4dac2b0a8e654c35e60cbb5eeac0de759791bc",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "62a6f28df8f79c5a1f29c109",
+          "name": "Chùa Pháp Hoa (Trường Sa)"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "62a6f28df8f79c5a1f29c109",
+            "start": 540,
+            "end": 630,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "58d60f29469aef70909c7211",
+            "start": 640,
+            "end": 710,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e13076645dde6c62de13b02",
+            "start": 740,
+            "end": 810
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 1080,
+            "end": 1150
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 10,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến 1 ngày cho 2 người lớn bắt đầu thứ Hai.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Công viên Bến Bạch Đằng và các điểm tham quan ở Phường Bến Thành.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên Bến Bạch Đằng"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "58d60f29469aef70909c7211",
+            "name": "Công viên Bến Bạch Đằng",
+            "type": "riverfront_park",
+            "quality": 71.18
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect các địa điểm liên quan gồm Chùa Pháp Hoa, Công viên Bến Bạch Đằng và một điểm tham quan ở Phường Bến Thành.",
+        "action": "inspect",
+        "ids": [
+          "62a6f28df8f79c5a1f29c109",
+          "58d60f29469aef70909c7211",
+          "58d60f38469aef70909c73ef"
+        ]
+      },
+      "observation": {
+        "error": "một hoặc nhiều POI ID không tồn tại"
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của một điểm tham quan ở Phường Bến Thành.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Bến Thành",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4bc13e4af8219c74c52eb310",
+            "name": "Địa đạo Củ Chi - Bến Đình",
+            "type": "historic_tunnel_site",
+            "quality": 82.66
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "58d60f29469aef70909c7211",
+            "name": "Công viên Bến Bạch Đằng",
+            "type": "riverfront_park",
+            "quality": 71.18
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect các địa điểm Chùa Pháp Hoa, Công viên Bến Bạch Đằng và Chợ Bến Thành.",
+        "action": "inspect",
+        "ids": [
+          "62a6f28df8f79c5a1f29c109",
+          "58d60f29469aef70909c7211",
+          "4bb0afc2f964a520e6543ce3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "62a6f28df8f79c5a1f29c109",
+          "name": "Chùa Pháp Hoa (Trường Sa)",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.7863058,
+          "lon": 106.6814598,
+          "address": "870 Trường Sa, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Pháp Hoa tọa lạc tại số 870 Trường Sa, bên kênh Nhiêu Lộc – Thị Nghè. Ngôi chùa có kiến trúc Phật giáo nhiều tầng, các điện thờ và những chi tiết trang trí giàu màu sắc. Đây là nơi Phật tử đến lễ bái và cũng là địa điểm tham quan văn hóa tâm linh giữa lòng thành phố. Vào dịp lễ Phật đản, khu vực chùa và kênh Nhiêu Lộc có hoạt động hoa đăng thu hút nhiều người tham dự. Khách có thể ghé chiêm bái, quan sát kiến trúc và ngắm khung cảnh ven kênh, đặc biệt khi chùa lên đèn vào buổi tối.\n\nKhông gian chùa hướng ra kênh Nhiêu Lộc – Thị Nghè, tạo mối liên hệ trực quan giữa kiến trúc thờ tự và cảnh quan đường thủy. Các tầng mái, lan can và ánh sáng trang trí vào những dịp lễ làm nên hình ảnh nhận diện của Pháp Hoa. Ngoài chiêm bái, khách có thể tìm hiểu cách một cơ sở tôn giáo tồn tại trong lịch sử phát triển khu phố ven kênh. Lễ hoa đăng và những trang trí đặc biệt chỉ có theo dịp tổ chức, không được hiểu là hoạt động luôn có vào mỗi tối.",
+          "facilities": [
+            "multi_storey_worship_hall"
+          ],
+          "activities": [
+            "buddhist_worship",
+            "prayer",
+            "temple_visiting",
+            "architecture_viewing",
+            "lantern_festival_viewing",
+            "buddhist_festival_attendance"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                690
+              ],
+              [
+                810,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "ngoai_troi"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  35,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "58d60f29469aef70909c7211",
+          "name": "Công viên Bến Bạch Đằng",
+          "role": "sightseeing",
+          "type": "riverfront_park",
+          "lat": 10.777711,
+          "lon": 106.70766,
+          "address": "Công viên Bến Bạch Đằng, đường Tôn Đức Thắng, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Bến Bạch Đằng là không gian xanh ven sông Sài Gòn, nằm dọc đường Tôn Đức Thắng tại trung tâm Thành phố Hồ Chí Minh. Công viên được chỉnh trang với những thảm cỏ, lối đi lát đá, bồn hoa và hệ thống chiếu sáng, tạo không gian thoáng đãng để người dân và du khách nghỉ ngơi. Tại đây, du khách có thể dạo bộ, chụp ảnh, ngắm hoàng hôn, quan sát tàu thuyền trên sông và chiêm ngưỡng cảnh quan khu đô thị Thủ Thiêm. Khu vực còn gần bến buýt sông Bạch Đằng, thuận tiện kết hợp trải nghiệm giao thông đường thủy và khám phá các địa danh trung tâm.",
+          "facilities": [
+            "walking_paths",
+            "landscaped_green_space",
+            "benches",
+            "lighting",
+            "riverfront_view"
+          ],
+          "activities": [
+            "walking",
+            "jogging",
+            "photography",
+            "river_viewing",
+            "sunset_viewing",
+            "cityscape_viewing",
+            "relaxation",
+            "sightseeing",
+            "riverside_walking",
+            "cityscape_photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              },
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bb0afc2f964a520e6543ce3",
+          "name": "Chợ Bến Thành",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.772499,
+          "lon": 106.698033,
+          "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+          "facilities": [
+            "toilets",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "market_shopping",
+            "souvenir_shopping",
+            "local_food_dining",
+            "photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng ăn tối ở Quận 1.",
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng ăn trưa.",
+        "action": "search",
+        "role": "food",
+        "query": "Cơm tấm",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e13076645dde6c62de13b02",
+            "name": "Cơm Tấm 321",
+            "type": "com_tam_restaurant",
+            "quality": 77.37
+          },
+          {
+            "id": "4bcc513fcc8cd13a0ba8c0cf",
+            "name": "Cơm Tấm Cali - Nguyễn Văn Trỗi",
+            "type": "broken_rice_restaurant",
+            "quality": 76.39
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4e2d63a1b0fbc2edac3562c8",
+            "name": "Cơm Tấm Tú Mập - Đồng Đen",
+            "type": "broken_rice_restaurant",
+            "quality": 73.03
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4e0bceb462e1dc3ed78a103f",
+            "name": "Cơm Tấm Phương",
+            "type": "com_tam_restaurant",
+            "quality": 72.02
+          },
+          {
+            "id": "4cd248080f5a8cfa52c125f6",
+            "name": "Cơm Tấm An Dương Vương",
+            "type": "vietnamese_restaurant",
+            "quality": 70.52
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          },
+          {
+            "id": "4e2f61ba45ddcf0f5c82a3fe",
+            "name": "Cơm Tấm Liên - Tự Cường",
+            "type": "broken_rice_restaurant",
+            "quality": 62.55
+          },
+          {
+            "id": "192c35215ee9f19a9d84d83a",
+            "name": "Cơm Tấm Sánh Kos 3",
+            "type": "restaurant",
+            "quality": 59.18
+          },
+          {
+            "id": "badbda2baf96141298470db8",
+            "name": "Cơm Tấm Thuận Kiều - Suối Tiên",
+            "type": "restaurant",
+            "quality": 55.5
+          },
+          {
+            "id": "d9eadced4872ed428e5f3db0",
+            "name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+            "type": "restaurant",
+            "quality": 83.45
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect thông tin nhà hàng 160 Pasteur và Cơm Tấm 321.",
+        "action": "inspect",
+        "ids": [
+          "4b9c9c1ff964a520a27236e3",
+          "4e13076645dde6c62de13b02"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b9c9c1ff964a520a27236e3",
+          "name": "Nhà hàng Ngon - 160 Pasteur",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.7774178,
+          "lon": 106.6996655,
+          "address": "160 Pasteur, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hàng Ngon tại 160 Pasteur đặt trong một biệt thự có sân và những khoảng không gian mở, đưa nhiều món ăn Việt vào cùng một địa điểm. Cách tổ chức các khu chế biến gợi hình ảnh những quầy món trong chợ, giúp khách vừa dùng bữa vừa quan sát một phần quá trình chuẩn bị và trình bày món ăn.\n\nThực đơn tập hợp món của nhiều vùng, từ các món nước, bánh và cuốn đến những món ăn gia đình. Điểm đáng giới thiệu là sự đặt cạnh nhau của nhiều truyền thống ẩm thực, giúp khách lần đầu đến Việt Nam có cơ hội so sánh nguyên liệu, cách ăn và hương vị mà không phải di chuyển qua nhiều quán chuyên món. Không gian biệt thự, cây xanh và khu bàn ăn tạo bối cảnh khác với một hàng ăn vỉa hè, dù nhiều món có nguồn gốc từ ẩm thực đường phố. Khi thuyết minh nên gắn câu chuyện với món thực sự được phục vụ, tránh coi mọi món trong thực đơn là đặc sản riêng của Sài Gòn.",
+          "facilities": [
+            "outdoor_seating",
+            "garden",
+            "open_kitchen"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "regional_cuisine_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "bún nước",
+            "món nước",
+            "món khô",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 165000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 165000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bún nước",
+            "món nước",
+            "món khô"
+          ]
+        },
+        {
+          "id": "4e13076645dde6c62de13b02",
+          "name": "Cơm Tấm 321",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.8117619,
+          "lon": 106.6905497,
+          "address": "333–335 Lê Quang Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm 321 tại 333–335 Lê Quang Định phục vụ cơm tấm với sườn nướng, bì, chả và trứng. Quán có các món canh dùng kèm, phù hợp cho bữa trưa hoặc bữa tối theo kiểu ăn uống địa phương. Khách có thể ăn tại chỗ hoặc đặt giao hàng. Khoảng giá tham khảo trên Foody là 25.000–55.000 đồng.",
+          "facilities": [
+            "free_wifi",
+            "delivery"
+          ],
+          "activities": [
+            "com_tam_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                600,
+                840
+              ],
+              [
+                960,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn"
+          ],
+          "meal_cost_per_person_vnd": 40000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 40000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm tuyến đường giữa Chùa Pháp Hoa, Công viên Bến Bạch Đằng và Nhà hàng Ngon 160 Pasteur để kiểm tra thời gian di chuyển.",
+        "action": "route",
+        "ids": [
+          "62a6f28df8f79c5a1f29c109",
+          "58d60f29469aef70909c7211",
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "from": "62a6f28df8f79c5a1f29c109",
+          "to": "58d60f29469aef70909c7211",
+          "minutes": 10,
+          "fare": 49700,
+          "distance_km": 4.162
+        },
+        {
+          "from": "58d60f29469aef70909c7211",
+          "to": "4b9c9c1ff964a520a27236e3",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.558
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 1 ngày đầy đủ, đúng giờ hoạt động và thời gian di chuyển, bao gồm Chùa Pháp Hoa, Công viên Bến Bạch Đằng và bữa tối tại Quận 1.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "62a6f28df8f79c5a1f29c109",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58d60f29469aef70909c7211",
+                  "start": 640,
+                  "end": 710,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e13076645dde6c62de13b02",
+                  "start": 740,
+                  "end": 810
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1080,
+                  "end": 1150
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Chùa Pháp Hoa (Trường Sa): thiếu thời gian di chuyển",
+          "ngày 1/Công viên Bến Bạch Đằng: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Bến Bạch Đằng"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Cho mình ghé địa điểm mình vừa hỏi",
+        "status": "pass",
+        "evidence": "ngày 1, 09:00–10:30"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Công viên Bến Bạch Đằng ở Công viên Bến Bạch Đằng",
+        "status": "pass",
+        "evidence": "ngày 1, 10:40–11:50"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 45 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+        "status": "fail",
+        "evidence": "có 0, cần >= 1",
+        "area": {
+          "area_id": "ward_2025_29_41",
+          "name": "Phường Bến Thành",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": []
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Nhà hàng Ngon - 160 Pasteur"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

@@ -1,0 +1,1047 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_027",
+    "source_case_id": "single_097",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Nhóm 2 người lớn đến Sài Gòn vào thứ Bảy, xếp giúp mình lịch 1 ngày nhé. Có ít nhất một bữa tối ăn món Nhật. Ghé Phố đi bộ Nguyễn Huệ. Tránh các chợ. Ghé ít nhất một điểm tham quan ở Quận 1. Mỗi chặng đi xe tối đa 45 phút.",
+    "source": "single_agent/result/cases/single_097.json",
+    "sha256": "88a85d872f6101aaf752c8993b42da128460a781d881545b076cd5527aed54aa",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1260,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5447fa544792d93be7a5f1d1",
+            "start": 547,
+            "end": 667,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4c0e22efc700c9b6a755a3dd",
+            "start": 674,
+            "end": 734,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "68c4365bb190fe32acfcf203",
+            "start": 1080,
+            "end": 1162,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e48e360814d84e76a9bb25c",
+            "start": 1170,
+            "end": 1230,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 12,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Phố đi bộ Nguyễn Huệ",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4f3001eee4b07ca317e1574d",
+            "name": "Chùa Bửu Long – Nguyễn Xiển",
+            "type": "buddhist_temple",
+            "quality": 80.4
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          },
+          {
+            "id": "5c2049f20802d4003932e1e5",
+            "name": "Phố lồng đèn Lương Nhữ Học",
+            "type": "cultural_shopping_street",
+            "quality": 72.57
+          },
+          {
+            "id": "5901a90c286fda74de193886",
+            "name": "Chùa Sắc Tứ Huệ Lâm – Tùng Thiện Vương",
+            "type": "buddhist_temple",
+            "quality": 58.46
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "món nhật"
+        ],
+        "match": "all",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0e22efc700c9b6a755a3dd",
+            "name": "Morico — Lê Lợi",
+            "type": "japanese_restaurant_cafe",
+            "quality": 89.29
+          },
+          {
+            "id": "4c7268d88efc370411c6127d",
+            "name": "Curry Shika",
+            "type": "japanese_curry_restaurant",
+            "quality": 77.47
+          },
+          {
+            "id": "4e48e360814d84e76a9bb25c",
+            "name": "Ebisu Restaurant - Mạc Đĩnh Chi",
+            "type": "japanese_restaurant",
+            "quality": 65.45
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "68c4365bb190fe32acfcf203",
+          "5447fa544792d93be7a5f1d1",
+          "4c0e22efc700c9b6a755a3dd"
+        ]
+      },
+      "observation": [
+        {
+          "id": "68c4365bb190fe32acfcf203",
+          "name": "Phố đi bộ Nguyễn Huệ",
+          "role": "sightseeing",
+          "type": "pedestrian_street",
+          "lat": 10.7738229,
+          "lon": 106.7036792,
+          "address": "Đường Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phố đi bộ Nguyễn Huệ là trục không gian công cộng trung tâm nối khu trụ sở chính quyền thành phố về hướng sông Sài Gòn. Tuyến phố được cải tạo và đưa vào hoạt động ngày 29/4/2015, trở thành nơi đi dạo, gặp gỡ và tổ chức các sinh hoạt cộng đồng. Không gian lát đá rộng, cây xanh, đài phun nước và cảnh quan hai bên đường tạo một trục nhìn giữa kiến trúc lịch sử với các tòa nhà thương mại hiện đại. Đầu phố phía trụ sở thành phố có quảng trường và tượng đài Chủ tịch Hồ Chí Minh; dọc phố là khách sạn, cửa hàng và những tòa nhà có quán cà phê, trong đó chung cư 42 Nguyễn Huệ được các cẩm nang du lịch nhắc đến. Sức hấp dẫn của Nguyễn Huệ nằm ở trải nghiệm không gian đô thị và đời sống công cộng hơn là một điểm tham quan có nội thất cố định. Khách có thể đi bộ, chụp ảnh kiến trúc, quan sát sinh hoạt đường phố và nối chuyến dạo bộ về Bến Bạch Đằng. Một số thời điểm có đường hoa, lễ hội, biểu diễn hoặc sự kiện của thành phố, nhưng đây là hoạt động theo lịch, không phải dịch vụ diễn ra hằng ngày. Không gian công cộng được tham quan miễn phí; quán cà phê, cửa hàng và dịch vụ trong các tòa nhà hai bên thu phí riêng. Phạm vi đi bộ và tổ chức giao thông phụ thuộc quy định tại từng thời điểm.",
+          "facilities": [
+            "free_wifi",
+            "toilets",
+            "outdoor_space",
+            "fountain"
+          ],
+          "activities": [
+            "walking",
+            "cityscape_viewing",
+            "street_photography",
+            "street_performance_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                1080,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "5447fa544792d93be7a5f1d1",
+          "name": "Nhà hát Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "historic_opera_house",
+          "lat": 10.776612799999999,
+          "lon": 106.7031715,
+          "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hát Thành phố Hồ Chí Minh, còn gọi là Nhà hát Lớn Sài Gòn, tọa lạc tại Công trường Lam Sơn và được khánh thành ngày 1/1/1900. Công trình là một dấu mốc của kiến trúc nhà hát thời Pháp, với mặt tiền trang trí phù điêu, tượng, cột và cửa vòm. Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm.\n\nTrong thế kỷ XX, nhà hát từng thay đổi công năng và có giai đoạn được sử dụng làm trụ sở cơ quan lập pháp. Sau năm 1975, công trình trở lại phục vụ hoạt động nghệ thuật. Những đợt trùng tu, trong đó có đợt năm 1998, góp phần khôi phục diện mạo kiến trúc, cho thấy quá trình bảo tồn một sân khấu lịch sử giữa đô thị hiện đại.\n\nNgày nay, nơi đây tổ chức hòa nhạc, giao hưởng, opera, ballet và các chương trình sân khấu theo lịch của những đơn vị biểu diễn. Giá trị trải nghiệm gồm quan sát kiến trúc bên ngoài và thưởng thức nghệ thuật trong khán phòng. Việc vào bên trong phụ thuộc vé hoặc chương trình tham quan được tổ chức, không có một mức vé chung cho mọi sự kiện. Số điện thoại phòng vé HBSO phục vụ chương trình của đơn vị này, không đại diện cho tất cả sự kiện tại nhà hát.",
+          "facilities": [
+            "auditorium",
+            "stage",
+            "ticket_office"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "historical_learning",
+            "scheduled_classical_concert_attendance",
+            "scheduled_opera_attendance",
+            "scheduled_ballet_attendance"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                720
+              ]
+            ]
+          },
+          "labels": [
+            "bieu_dien_nghe_thuat",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4c0e22efc700c9b6a755a3dd",
+          "name": "Morico — Lê Lợi",
+          "role": "food",
+          "type": "japanese_restaurant_cafe",
+          "lat": 10.7743207,
+          "lon": 106.7006484,
+          "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này.",
+          "facilities": [
+            "free_wifi",
+            "seating",
+            "delivery"
+          ],
+          "activities": [
+            "japanese_dining",
+            "dessert_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "món nhật",
+            "tráng miệng"
+          ],
+          "meal_cost_per_person_vnd": 117500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 117500.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "món nhật",
+            "tráng miệng"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 667,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1170,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 1177,
+                  "end": 1237,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "chronology": [
+            "ngày 1/4c0e22efc700c9b6a755a3dd: trùng hoặc ngoài khung"
+          ],
+          "routing": [
+            "ngày 1/Nhà hát Thành phố Hồ Chí Minh: thiếu thời gian di chuyển",
+            "ngày 1: thiếu thời gian về khách sạn"
+          ],
+          "meal_service": [
+            "ngày 1/Morico — Lê Lợi"
+          ],
+          "unique_pois": [
+            "ngày 1/4c0e22efc700c9b6a755a3dd: lặp POI"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1260,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 674,
+                  "end": 734,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1170,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 1177,
+                  "end": 1237,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "meal_service": [
+            "ngày 1/Morico — Lê Lợi"
+          ],
+          "unique_pois": [
+            "ngày 1/4c0e22efc700c9b6a755a3dd: lặp POI"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Nhật Bản Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "món nhật"
+        ],
+        "match": "all",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0e22efc700c9b6a755a3dd",
+            "name": "Morico — Lê Lợi",
+            "type": "japanese_restaurant_cafe",
+            "quality": 89.29
+          },
+          {
+            "id": "4c7268d88efc370411c6127d",
+            "name": "Curry Shika",
+            "type": "japanese_curry_restaurant",
+            "quality": 77.47
+          },
+          {
+            "id": "4e48e360814d84e76a9bb25c",
+            "name": "Ebisu Restaurant - Mạc Đĩnh Chi",
+            "type": "japanese_restaurant",
+            "quality": 65.45
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4c7268d88efc370411c6127d",
+          "4e48e360814d84e76a9bb25c"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4c7268d88efc370411c6127d",
+          "name": "Curry Shika",
+          "role": "food",
+          "type": "japanese_curry_restaurant",
+          "lat": 10.76976196267224,
+          "lon": 106.69219753464095,
+          "address": "1/4 Nguyễn Văn Tráng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Curry Shika là nhà hàng chuyên cơm cà ri Nhật Bản nằm trong một con hẻm nhỏ trên đường Nguyễn Văn Tráng, Quận 1. Quán do đầu bếp người Nhật tên Shika cùng gia đình xây dựng, nổi bật với không gian gỗ ấm cúng, ánh đèn vàng và những món đồ trang trí mang dấu ấn gia đình. Nước sốt cà ri được chế biến thủ công qua nhiều công đoạn, sử dụng hỗn hợp gia vị rang và có thể mất ba ngày để hoàn thiện. Khách có thể thưởng thức cơm cà ri cùng thịt bò, thịt heo, trứng hoặc hamburger kiểu Nhật và khám phá những món tráng miệng Nhật Bản.",
+          "facilities": [
+            "indoor_dining_room",
+            "wooden_furniture",
+            "free_wifi",
+            "table_service",
+            "delivery"
+          ],
+          "activities": [
+            "japanese_curry_dining",
+            "beef_curry_dining",
+            "pork_curry_dining",
+            "egg_curry_dining",
+            "japanese_hamburger_curry_dining",
+            "japanese_dessert_tasting",
+            "japanese_themed_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                660,
+                900
+              ],
+              [
+                1080,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cà ri nhật",
+            "món nhật",
+            "món khô",
+            "tráng miệng"
+          ],
+          "meal_cost_per_person_vnd": 173500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 173500.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cà ri nhật",
+            "món nhật",
+            "món khô",
+            "tráng miệng"
+          ]
+        },
+        {
+          "id": "4e48e360814d84e76a9bb25c",
+          "name": "Ebisu Restaurant - Mạc Đĩnh Chi",
+          "role": "food",
+          "type": "japanese_restaurant",
+          "lat": 10.785075862176932,
+          "lon": 106.69903713103172,
+          "address": "35 Bis Mạc Đĩnh Chi, Phường Đa Kao, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Ebisu Restaurant là nhà hàng Nhật Bản tại 35 Bis Mạc Đĩnh Chi, khu Đa Kao, Quận 1. Nhà hàng chuyên mì udon làm thủ công cùng các món nướng than, sushi, sashimi và cơm kiểu Nhật. Thực đơn có nhiều lựa chọn như mì udon nóng, mì udon lạnh, hải sản, thịt nướng và các món ăn truyền thống Nhật Bản. Không gian mang phong cách ẩm thực Nhật, phù hợp cho bữa trưa, bữa tối hoặc gặp gỡ bạn bè. Nhà hàng có khu vực phòng riêng dành cho những nhóm khách muốn dùng bữa trong không gian riêng tư. Khoảng chi tiêu tham khảo 100.000–200.000 VND/người theo PasGo.",
+          "facilities": [
+            "private_room",
+            "free_wifi",
+            "card_payment",
+            "reservations"
+          ],
+          "activities": [
+            "japanese_dining",
+            "udon_dining",
+            "sushi_dining",
+            "lunch",
+            "dinner",
+            "group_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                690,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "món nhật",
+            "mì",
+            "sushi",
+            "đồ nướng",
+            "món khô",
+            "món nước",
+            "hải sản",
+            "phong_rieng",
+            "phong_rieng_cho_nhom"
+          ],
+          "meal_cost_per_person_vnd": 150000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 150000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "món nhật",
+            "mì",
+            "sushi",
+            "đồ nướng",
+            "món khô",
+            "món nước",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1260,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 674,
+                  "end": 734,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1170,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e48e360814d84e76a9bb25c",
+                  "start": 1177,
+                  "end": 1237,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Ebisu Restaurant - Mạc Đĩnh Chi: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1/Ebisu Restaurant - Mạc Đĩnh Chi"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "68c4365bb190fe32acfcf203",
+          "4e48e360814d84e76a9bb25c"
+        ]
+      },
+      "observation": [
+        {
+          "from": "68c4365bb190fe32acfcf203",
+          "to": "4e48e360814d84e76a9bb25c",
+          "minutes": 8,
+          "fare": 34550,
+          "distance_km": 2.619
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1260,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 674,
+                  "end": 734,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 1080,
+                  "end": 1162,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e48e360814d84e76a9bb25c",
+                  "start": 1170,
+                  "end": 1230,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {},
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa tối ăn món Nhật",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Ebisu Restaurant - Mạc Đĩnh Chi"
+        ]
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Phố đi bộ Nguyễn Huệ",
+        "status": "pass",
+        "evidence": "ngày 1, 18:00–19:22"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một điểm tham quan ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Nhà hát Thành phố Hồ Chí Minh",
+          "Phố đi bộ Nguyễn Huệ"
+        ]
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 45 phút",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

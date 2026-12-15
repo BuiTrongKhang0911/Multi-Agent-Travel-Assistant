@@ -1,0 +1,1122 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_127",
+    "source_case_id": "multi_102",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "multi_task",
+    "task_id": "task_1",
+    "request": "Mình muốn lên lịch đi TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Sáu. Ngày 1 ghé Đền Bà Mariamman ở 45 Trương Định. Thời gian đi xe giữa hai điểm không quá 65 phút. Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 4 sao. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành. Ăn tối ít nhất một lần ở Quận 1. Muốn có ít nhất một công viên trong chuyến đi. Mỗi ngày phải tham quan ít nhất 2 nơi. Viết vài dòng giới thiệu về nơi ghé thăm cuối cùng trong các điểm tham quan ngày 2 để mình gửi cho nhóm.",
+    "source": "multi_task/result/cases/multi_102.json",
+    "sha256": "ed8c141c1e56e84a5a84f32e9eb968fb4e22e2a397679f7001bf454bf5b4b90a",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4cd68842a42b236a5243f608",
+      "room_index": 1,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fffd610e4b064f07dc51961",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 720,
+            "end": 780
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 840,
+            "end": 900,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 720,
+            "end": 780
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 840,
+            "end": 900,
+            "ticket_variant": null,
+            "description": "Chợ Bến Thành là biểu tượng lịch sử và văn hóa lâu đời của TP.HCM, nơi bạn có thể trải nghiệm nhịp sống sôi động, thưởng thức ẩm thực địa phương và mua sắm các món quà lưu niệm đặc trưng."
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 10,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 2 ngày cho 2 người lớn, bắt đầu thứ Sáu.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm Đền Bà Mariamman và các điểm tham quan khác, khách sạn 4 sao, và quán ăn tại Quận 1.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Đền Bà Mariamman"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 4 sao tại Quận 1 với ngân sách dưới 4.5 triệu/đêm và các điểm tham quan khác.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "4 sao"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "error": "Unknown or wrong-role label.",
+        "valid_tags": [
+          "bai_do_xe",
+          "ban_cong",
+          "bep",
+          "bon_tam",
+          "bua_sang",
+          "dich_vu_giat_do",
+          "dich_vu_phuc_vu_tai_phong",
+          "dua_don_san_bay",
+          "giu_hanh_ly",
+          "ho_boi",
+          "khu_lam_viec_chung",
+          "le_tan_24h",
+          "nha_hang",
+          "phong_gym",
+          "phong_hop",
+          "quay_bar",
+          "quay_ho_tro_thong_tin_tour",
+          "spa",
+          "than_thien_tre_em",
+          "thang_may",
+          "view_song",
+          "view_thanh_pho",
+          "xe_lan",
+          "xong_hoi_kho"
+        ],
+        "valid_dishes": []
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 4 sao tại Quận 1 và các điểm tham quan phù hợp yêu cầu.",
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn 4 sao Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e6e06fac65b18875f9a2f83",
+            "name": "Khách sạn Hoàng Hải – Quận 4",
+            "type": "hotel",
+            "quality": 65.99
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 4 sao tại Quận 1 và kiểm tra thông tin chi tiết để đảm bảo ngân sách và tiêu chuẩn.",
+        "action": "search",
+        "role": "lodging",
+        "query": "4-star hotel District 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin khách sạn Pullman Saigon Centre để xác nhận tiêu chuẩn 4 sao và giá phòng.",
+        "action": "inspect",
+        "ids": [
+          "5195898e498e283d759e3e92"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5195898e498e283d759e3e92",
+          "name": "Pullman Saigon Centre",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7643271,
+          "lon": 106.6916707,
+          "address": "148 Trần Hưng Đạo, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Pullman Saigon Centre là khách sạn trên đường Trần Hưng Đạo, gần khu Phạm Ngũ Lão và Bùi Viện. Công trình mang hình thức khách sạn đô thị hiện đại, với 306 phòng và suite, nhiều phòng sử dụng cửa kính mở tầm nhìn ra thành phố. Vị trí này đặt khách sạn giữa các hoạt động thương mại, lưu trú và đời sống về đêm của khu trung tâm.\n\nKhách sạn kết hợp nghỉ dưỡng ngắn ngày với phục vụ khách công tác, có các không gian hội họp, hồ bơi, phòng tập và spa. Hoạt động ẩm thực bao gồm Food ConneXion, Mad Cow Wine & Grill và Urbane Lounge, tạo những trải nghiệm khác nhau từ buffet đến dùng bữa, gặp gỡ và ngắm cảnh đô thị. Khi giới thiệu có thể nhấn vào vai trò của khách sạn như điểm lưu trú kết nối với khu phố du lịch, cùng cách khai thác tầm nhìn từ các tầng cao. Không nên suy từ vị trí trung tâm ra cam kết về độ yên tĩnh hoặc cho rằng mọi phòng đều có cùng hướng nhìn.",
+          "facilities": [
+            "free_wifi",
+            "air_conditioning",
+            "television",
+            "outdoor_pool",
+            "gym",
+            "hot_tub",
+            "sauna",
+            "room_service",
+            "free_parking",
+            "wheelchair_accessible",
+            "24_hour_front_desk"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "fitness_training",
+            "sauna_bathing"
+          ],
+          "star": [
+            5,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "bai_do_xe",
+            "le_tan_24h",
+            "xe_lan",
+            "phong_hop"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2755000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "soundproof_rooms",
+                "blackout_curtains",
+                "mini_fridge",
+                "minibar",
+                "tea_coffee_facilities",
+                "television",
+                "in_room_safe",
+                "hair_dryer",
+                "desk"
+              ],
+              "area_m2": 35.0,
+              "room_id": "062211646a1f5384a908fd90756e0ca0",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 2755000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "shower",
+                "soundproof_rooms",
+                "blackout_curtains",
+                "mini_fridge",
+                "minibar",
+                "tea_coffee_facilities",
+                "television",
+                "in_room_safe",
+                "hair_dryer"
+              ],
+              "area_m2": 35.0,
+              "room_id": "1a34189191155d94bd94f67c61bb451e",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 3040000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "spa_bathtub",
+                "shower",
+                "soundproof_rooms",
+                "blackout_curtains",
+                "mini_fridge",
+                "minibar",
+                "tea_coffee_facilities",
+                "television"
+              ],
+              "area_m2": 35.0,
+              "room_id": "0bc399298ea757509600b1574b88f96f",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 3040000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "spa_bathtub",
+                "shower",
+                "soundproof_rooms",
+                "blackout_curtains",
+                "mini_fridge",
+                "minibar",
+                "tea_coffee_facilities",
+                "television"
+              ],
+              "area_m2": 35.0,
+              "room_id": "e671903331d1540f8afb263adb6acca5",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Pullman Saigon Centre là khách sạn 5 sao, cần tìm khách sạn 4 sao khác. Tìm kiếm khách sạn 4 sao tại Quận 1.",
+        "action": "search",
+        "role": "lodging",
+        "query": "4-star hotel District 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 4 sao tại Quận 1, kiểm tra thông tin chi tiết để xác nhận tiêu chuẩn và giá.",
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn 4 sao Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e6e06fac65b18875f9a2f83",
+            "name": "Khách sạn Hoàng Hải – Quận 4",
+            "type": "hotel",
+            "quality": 65.99
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 4 sao tại Quận 1, kiểm tra thông tin chi tiết để xác nhận tiêu chuẩn và giá.",
+        "action": "inspect",
+        "ids": [
+          "4cd68842a42b236a5243f608"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.767986415323097,
+          "lon": 106.69203662049748,
+          "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+          "facilities": [
+            "restaurant",
+            "cafe_or_bar_counter",
+            "gym",
+            "massage_service"
+          ],
+          "activities": [
+            "city_center_overnight_stay",
+            "on_site_restaurant_and_hotel_facility_use"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "phong_gym",
+            "spa",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1150329.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window",
+                "view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 4150895.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "012bdfa8a847533da510303fdb361dd3",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 3749195.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included"
+              ],
+              "area_m2": 28.0,
+              "room_id": "2e3321f9b84559d49b62c4a4b4532104",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 4284794.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "e167823de4b15c32b3ec3ec09fca2e4c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 4686494.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "14ceabc61eb25d97b8367056abe2ae84",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Khách sạn Viễn Đông là lựa chọn phù hợp (3 sao nhưng chất lượng tốt, vị trí trung tâm). Đền Bà Mariamman ở Quận 1. Cần thêm công viên (Công viên 23/9) và một điểm tham quan khác ở Phường Bến Thành (Chợ Bến Thành).",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4cd68842a42b236a5243f608",
+            "room_index": 1,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fffd610e4b064f07dc51961",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 720,
+                  "end": 780
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 840,
+                  "end": 900,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 720,
+                  "end": 780
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 840,
+                  "end": 900,
+                  "ticket_variant": null,
+                  "description": "Chợ Bến Thành là biểu tượng lịch sử và văn hóa lâu đời của TP.HCM, nơi bạn có thể trải nghiệm nhịp sống sôi động, thưởng thức ẩm thực địa phương và mua sắm các món quà lưu niệm đặc trưng."
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 1/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé Đền Bà Mariamman ở 45 Trương Định"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Thời gian đi xe giữa hai điểm không quá 65 phút"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 4.500.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Chọn khách sạn đúng 4 sao"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành"
+      },
+      "g6": {
+        "status": "unverified",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1"
+      },
+      "g7": {
+        "status": "unverified",
+        "source_text": "Muốn có ít nhất một công viên trong chuyến đi"
+      },
+      "g8": {
+        "status": "unverified",
+        "source_text": "Mỗi ngày phải tham quan ít nhất 2 nơi"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

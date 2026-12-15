@@ -1,0 +1,816 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_005",
+    "source_case_id": "single_075",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Tư. Sắp lịch giúp mình nhé. Ăn một bữa ở Quận 5.",
+    "source": "single_agent/result/cases/single_075.json",
+    "sha256": "b1e7a03c7aa746d5d640f202095eddcf50f608cc879822424b24f7ebbe74c364",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 600,
+            "end": 675,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cb870284c60a09339f138ca",
+            "start": 720,
+            "end": 780
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4e86d208775b326975c83efe",
+            "start": 840,
+            "end": 920,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e5325e0ae606f57379be153",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn vào thứ Tư.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan nổi tiếng và quán ăn tại Quận 5 để lên lịch.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "aae40b2e3bbdc90b54f577e8",
+            "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "type": "amusement_park",
+            "quality": 88.46
+          },
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan và quán ăn tại Quận 5 để đáp ứng yêu cầu.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Quận 5",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "aae40b2e3bbdc90b54f577e8",
+            "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "type": "amusement_park",
+            "quality": 88.46
+          },
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm các địa điểm tham quan và quán ăn cụ thể tại Quận 5 bằng cách lọc theo khu vực.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "area": {
+          "level": "district",
+          "name": "Quận 5"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e86d208775b326975c83efe",
+            "name": "Chùa Vạn Phật",
+            "type": "buddhist_temple",
+            "quality": 84.35
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "4d1ea29470ca60fc63c62b5e",
+            "name": "Hội Quán Ôn Lăng (Miếu Quan Âm)",
+            "type": "chinese_assembly_hall",
+            "quality": 83.61
+          },
+          {
+            "id": "229323e5aafb02328b383df3",
+            "name": "Hội quán Nghĩa An – Chùa Ông",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 81.04
+          },
+          {
+            "id": "4f805385e4b06d09f90d6b55",
+            "name": "Nhà thờ Cha Tam – Thánh Phanxicô Xaviê",
+            "type": "catholic_church",
+            "quality": 80.51
+          },
+          {
+            "id": "4e2be94445dd3272c817dfa0",
+            "name": "Nhà thờ Giáo xứ Chợ Quán",
+            "type": "catholic_church",
+            "quality": 78.51
+          },
+          {
+            "id": "c0fc3f28c9fe74a7c23e3392",
+            "name": "Chợ vải Soái Kình Lâm (Thương xá Đồng Khánh)",
+            "type": "fabric_market",
+            "quality": 76.51
+          },
+          {
+            "id": "4e842b5af790d5a6f97ee778",
+            "name": "Thương xá Đại Quang Minh",
+            "type": "craft_supplies_market",
+            "quality": 75.04
+          },
+          {
+            "id": "5c2049f20802d4003932e1e5",
+            "name": "Phố lồng đèn Lương Nhữ Học",
+            "type": "cultural_shopping_street",
+            "quality": 72.57
+          },
+          {
+            "id": "333c772611c14142fca15add",
+            "name": "Phước An Hội Quán - Chùa Minh Hương",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 72.48
+          },
+          {
+            "id": "57907ee4498e9e09403d8805",
+            "name": "Hào Sỹ Phường",
+            "type": "historic_residential_alley",
+            "quality": 71.97
+          },
+          {
+            "id": "626d90d883e04b32f4b7b0ce",
+            "name": "Miếu Nhị Phủ (Chùa Ông Bổn)",
+            "type": "chinese_folk_temple",
+            "quality": 70.44
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn tại Quận 5 để lên lịch bữa trưa hoặc tối.",
+        "action": "filter_labels",
+        "role": "food",
+        "area": {
+          "level": "district",
+          "name": "Quận 5"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0f7609336220a1fcc0cd77",
+            "name": "KFC — Nguyễn Văn Cừ",
+            "type": "fried_chicken_restaurant",
+            "quality": 87.88
+          },
+          {
+            "id": "4cb870284c60a09339f138ca",
+            "name": "Thiêm Huy Mì Gia",
+            "type": "chinese_noodle_restaurant",
+            "quality": 83.06
+          },
+          {
+            "id": "4e5325e0ae606f57379be153",
+            "name": "Hủ tiếu - Bánh bao Cả Cần",
+            "type": "hu_tieu_restaurant",
+            "quality": 79.91
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e4fb955ae6051db8dcf6a9d",
+            "name": "Quán Sâm - Mì Vịt Tiềm Sủi Cảo",
+            "type": "chinese_noodle_restaurant",
+            "quality": 78.62
+          },
+          {
+            "id": "4e21a0a8628469a5741746af",
+            "name": "Quán Cây Dừa - Võ Văn Kiệt",
+            "type": "hot_pot_restaurant",
+            "quality": 72.63
+          },
+          {
+            "id": "4cd248080f5a8cfa52c125f6",
+            "name": "Cơm Tấm An Dương Vương",
+            "type": "vietnamese_restaurant",
+            "quality": 70.52
+          },
+          {
+            "id": "4cf4959e6195721ef91253c1",
+            "name": "Jollibee Trần Hưng Đạo",
+            "type": "fast_food_restaurant",
+            "quality": 64.4
+          },
+          {
+            "id": "4e0db2d145ddc2c6d16fc70c",
+            "name": "Gà Nướng Phi Long - Nguyễn Biểu",
+            "type": "grilled_chicken_restaurant",
+            "quality": 64.16
+          },
+          {
+            "id": "4d206daadd6a236ab6633738",
+            "name": "Phá Lấu Xiên Que Nướng & Gà Nướng Vỉa Hè",
+            "type": "street_food_restaurant",
+            "quality": 61.22
+          },
+          {
+            "id": "4e170a14ae60de5d28f7ea0f",
+            "name": "Tiệm cơm Vị Hương - Vạn Kiếp",
+            "type": "chinese_vietnamese_restaurant",
+            "quality": 59.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết các điểm tham quan và quán ăn để lập lịch trình 1 ngày tại Quận 5.",
+        "action": "inspect",
+        "ids": [
+          "4fb4ddffe282aad0e44b5313",
+          "4e86d208775b326975c83efe",
+          "4cb870284c60a09339f138ca",
+          "4e5325e0ae606f57379be153"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4fb4ddffe282aad0e44b5313",
+          "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "role": "sightseeing",
+          "type": "chinese_assembly_hall_temple",
+          "lat": 10.7529111,
+          "lon": 106.6611722,
+          "address": "710 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Bà Thiên Hậu, tên chính thức là Hội quán Tuệ Thành, là cơ sở tín ngưỡng của cộng đồng người Hoa gốc Quảng Đông trên đường Nguyễn Trãi ở Chợ Lớn. Hội quán thờ Thiên Hậu Thánh Mẫu, vị thần được người đi biển và thương nhân tôn kính. Tên Tuệ Thành gắn với quê quán Quảng Châu, thể hiện cách cộng đồng di dân duy trì liên hệ văn hóa và tương trợ nơi đất mới.\n\nCác dãy điện thờ, hành lang và khoảng sân trời tổ chức thành quần thể nhiều lớp. Trên mái có những cụm tiểu tượng gốm tái hiện nhân vật, điển tích và sinh hoạt; bên trong có hoành phi, liễn đối và các bàn thờ. Tượng gốm và bố cục kiến trúc là những nội dung nổi bật để tìm hiểu mỹ thuật hội quán, bên cạnh các vòng hương treo trong không gian thờ tự.\n\nLễ vía Thiên Hậu vào ngày 23 tháng Ba âm lịch là một hoạt động theo mùa lễ, không diễn ra hằng ngày. Cần phân biệt nơi này với Hội quán Quảng Triệu trên đường Võ Văn Kiệt: cùng thờ Thiên Hậu nhưng là hai cơ sở riêng.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                690
+              ],
+              [
+                780,
+                990
+              ]
+            ]
+          },
+          "labels": [
+            "den_mieu_hoi_quan",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e86d208775b326975c83efe",
+          "name": "Chùa Vạn Phật",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.7533702,
+          "lon": 106.6752996,
+          "address": "66/14 Nghĩa Thục, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Vạn Phật nằm trong hẻm Nghĩa Thục, gần chợ Hòa Bình, là một công trình Phật giáo gắn với cộng đồng người Hoa tại Chợ Lớn. Điểm nổi bật là các gian thờ bố trí nhiều tượng Phật lớn nhỏ, tạo nên không gian khác biệt trong ngôi chùa nhiều tầng. Du khách có thể chiêm bái và tìm hiểu nghệ thuật tạo tượng, cách trang trí điện thờ. Việc đi lại giữa các tầng có cầu thang; cần giữ yên lặng và xin phép trước khi chụp ảnh tại khu vực thờ tự.\n\nChùa được hình thành năm 1959 làm nơi tu học và lễ bái cho cộng đồng Phật tử người Hoa. Điểm riêng là mật độ các tượng lớn nhỏ trong điện thờ: hình tượng được lặp lại thành hệ thống, tạo một không gian thị giác nhiều lớp. Người xem có thể tìm hiểu ý nghĩa tên Vạn Phật và cách tổ chức bàn thờ, tượng và ánh sáng trong một ngôi chùa đô thị theo chiều cao. Số lượng tượng được giới thiệu ở các nguồn có thể khác nhau, nên không cần khẳng định một tổng số tuyệt đối khi thuyết minh.",
+          "facilities": [
+            "wheelchair_accessible_restroom",
+            "toilets",
+            "fortune_stick_machine",
+            "parking_nearby"
+          ],
+          "activities": [
+            "buddhist_worship",
+            "religious_art_viewing",
+            "architecture_viewing",
+            "fortune_stick_drawing"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1140
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "trong_nha",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  40,
+                  80
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4cb870284c60a09339f138ca",
+          "name": "Thiêm Huy Mì Gia",
+          "role": "food",
+          "type": "chinese_noodle_restaurant",
+          "lat": 10.755237476701293,
+          "lon": 106.67279312327103,
+          "address": "455 Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Thiêm Huy Mì Gia tại 455 Nguyễn Trãi, Quận 5 là quán mì gia người Hoa lâu năm, phục vụ mì vịt tiềm, mì hoành thánh, mì gà quay và các món mì, súp kiểu Hoa.",
+          "facilities": [
+            "restaurant"
+          ],
+          "activities": [
+            "braised_duck_noodle_dining",
+            "chinese_noodle_dining",
+            "cho_lon_cuisine_exploration",
+            "dim_sum_dining",
+            "roast_chicken_noodle_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                60
+              ],
+              [
+                450,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "mì",
+            "vịt",
+            "món hoa",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 132500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 132500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "mì",
+            "vịt",
+            "món hoa",
+            "món nước"
+          ]
+        },
+        {
+          "id": "4e5325e0ae606f57379be153",
+          "name": "Hủ tiếu - Bánh bao Cả Cần",
+          "role": "food",
+          "type": "hu_tieu_restaurant",
+          "lat": 10.757299927471315,
+          "lon": 106.66918003436885,
+          "address": "110 Hùng Vương, Phường 9, Quận 5, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Hủ tiếu – Bánh bao Cả Cần là quán ăn lâu đời tại góc đường Nguyễn Tri Phương và Hùng Vương, Quận 5, gắn với ẩm thực Sài Gòn từ thập niên 1970. Quán nổi tiếng với hủ tiếu Mỹ Tho nước và khô, kết hợp sườn non, tôm, thịt bằm, xá xíu và nước sốt chua ngọt đặc trưng. Bánh bao Cả Cần cũng là món được nhiều thực khách biết đến, với các loại nhân thịt, trứng muối, nấm đông cô và xá xíu. Ngoài ra, quán còn phục vụ xôi lá sen, há cảo, xíu mại và các món ăn nhẹ. Đây là điểm dừng chân để khám phá hương vị ẩm thực truyền thống của Sài Gòn – Chợ Lớn.",
+          "facilities": [
+            "indoor_seating",
+            "takeaway",
+            "motorbike_parking"
+          ],
+          "activities": [
+            "hu_tieu_dining",
+            "vietnamese_dining",
+            "steamed_bun_tasting",
+            "breakfast",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                300,
+                1440
+              ]
+            ]
+          },
+          "labels": [
+            "hủ tiếu",
+            "hủ tiếu khô",
+            "dimsum",
+            "món hoa",
+            "món nước",
+            "món khô",
+            "đặc sản sài gòn",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 61500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 61500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "hủ tiếu",
+            "hủ tiếu khô",
+            "dimsum",
+            "món hoa",
+            "món nước",
+            "món khô",
+            "đặc sản sài gòn"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 1 ngày tại Quận 5 với các điểm tham quan và quán ăn đã chọn, đảm bảo thời gian di chuyển và khung giờ ăn uống.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 600,
+                  "end": 675,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 720,
+                  "end": 780
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e86d208775b326975c83efe",
+                  "start": 840,
+                  "end": 920,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e5325e0ae606f57379be153",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn một bữa ở Quận 5",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_5",
+          "name": "Quận 5",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Thiêm Huy Mì Gia",
+          "Hủ tiếu - Bánh bao Cả Cần"
+        ]
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

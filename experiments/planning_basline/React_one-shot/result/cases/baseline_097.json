@@ -1,0 +1,1073 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_097",
+    "source_case_id": "multi_069",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_1",
+    "request": "Sắp lịch tham quan TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Năm. Ngày 2 ghé Chợ hoa Hồ Thị Kỷ ở Hẻm 52 Hồ Thị Kỷ. Giới hạn thời gian di chuyển mỗi chặng ở 60 phút. Ngân sách phòng nghỉ tối đa 3.300.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao. Dành ít nhất một điểm tham quan cho khu vực Quận 3.",
+    "source": "multi_task/result/cases/multi_069.json",
+    "sha256": "95e0a0a50468463ebe0a44b2148d540d4893b4331872e991d31e901cb1caf727",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4cd68842a42b236a5243f608",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 547,
+            "end": 727,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 750,
+            "end": 810
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 840,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1110,
+            "end": 1170
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5690fd49498ee87ddde54d30",
+            "start": 547,
+            "end": 637,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 690,
+            "end": 750
+          },
+          {
+            "kind": "sight",
+            "poi_id": "251853307634d7d0bd48c74e",
+            "start": 810,
+            "end": 930,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1110,
+            "end": 1170
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 8,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn, bắt đầu thứ Năm.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "thursday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "thursday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao với ngân sách tối đa 3.300.000 VND/đêm.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "3 sao"
+        ],
+        "match": "all"
+      },
+      "observation": {
+        "error": "Unknown or wrong-role label.",
+        "valid_tags": [
+          "bai_do_xe",
+          "ban_cong",
+          "bep",
+          "bon_tam",
+          "bua_sang",
+          "dich_vu_giat_do",
+          "dich_vu_phuc_vu_tai_phong",
+          "dua_don_san_bay",
+          "giu_hanh_ly",
+          "ho_boi",
+          "khu_lam_viec_chung",
+          "le_tan_24h",
+          "nha_hang",
+          "phong_gym",
+          "phong_hop",
+          "quay_bar",
+          "quay_ho_tro_thong_tin_tour",
+          "spa",
+          "than_thien_tre_em",
+          "thang_may",
+          "view_song",
+          "view_thanh_pho",
+          "xe_lan",
+          "xong_hoi_kho"
+        ],
+        "valid_dishes": []
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao bằng cách tìm kiếm từ khóa và kiểm tra thông tin chi tiết.",
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn 3 sao",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          },
+          {
+            "id": "5a640614e679bc386c5384f0",
+            "name": "Khách sạn Hiền Lâm",
+            "type": "hotel",
+            "quality": 66.12
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin khách sạn Viễn Đông để xác nhận tiêu chuẩn 3 sao và giá phòng.",
+        "action": "inspect",
+        "ids": [
+          "4cd68842a42b236a5243f608"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.767986415323097,
+          "lon": 106.69203662049748,
+          "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+          "facilities": [
+            "restaurant",
+            "cafe_or_bar_counter",
+            "gym",
+            "massage_service"
+          ],
+          "activities": [
+            "city_center_overnight_stay",
+            "on_site_restaurant_and_hotel_facility_use"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "phong_gym",
+            "spa",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1150329.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window",
+                "view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 4150895.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "012bdfa8a847533da510303fdb361dd3",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 3749195.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included"
+              ],
+              "area_m2": 28.0,
+              "room_id": "2e3321f9b84559d49b62c4a4b4532104",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 4284794.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "e167823de4b15c32b3ec3ec09fca2e4c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 4686494.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "14ceabc61eb25d97b8367056abe2ae84",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan ở Quận 3 và Chợ hoa Hồ Thị Kỷ để lên lịch.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Quận 3",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "aae40b2e3bbdc90b54f577e8",
+            "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "type": "amusement_park",
+            "quality": 88.46
+          },
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Chợ hoa Hồ Thị Kỷ và kiểm tra thông tin các điểm tham quan.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chợ hoa Hồ Thị Kỷ"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "251853307634d7d0bd48c74e",
+            "name": "Chợ hoa Hồ Thị Kỷ",
+            "type": "flower_market",
+            "quality": 84.54
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết các điểm tham quan và quán ăn để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "4b653c9af964a52015ea2ae3",
+          "5c4bb8657a0eff0032487a79",
+          "251853307634d7d0bd48c74e",
+          "5690fd49498ee87ddde54d30"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ],
+            "2": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "251853307634d7d0bd48c74e",
+          "name": "Chợ hoa Hồ Thị Kỷ",
+          "role": "sightseeing",
+          "type": "flower_market",
+          "lat": 10.7653897,
+          "lon": 106.67700509999999,
+          "address": "Hẻm 52 Hồ Thị Kỷ, Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ hoa Hồ Thị Kỷ nằm trong mạng hẻm quanh đường Hồ Thị Kỷ, gần Lê Hồng Phong, thuộc Quận 10 cũ. Đây là nơi tập trung hoạt động bán hoa với nhiều nhóm sản phẩm như hoa hồng, cẩm tú cầu, hoa trang trí và nguyên liệu cắm hoa. Những bó hoa được phân loại, đóng gói và chuyển đi tạo nên cảnh quan thương mại có màu sắc và nhịp hoạt động riêng.\n\nBên cạnh hoa, khu vực còn được biết đến qua các hàng ăn trong hẻm, với món Việt và một số món mang ảnh hưởng ẩm thực Campuchia, như bún num bò chóc hoặc bò nướng sả. Hai lớp trải nghiệm này cần được phân biệt: chợ hoa phục vụ hoạt động mua bán hoa, còn khu ăn uống là các hàng quán xung quanh. Khi thuyết minh có thể kể về sự kết hợp giữa thương mại chuyên ngành và đời sống ẩm thực trong không gian hẻm Sài Gòn. Hoạt động của hoa và hàng ăn không cùng một lịch; không suy từ chợ hoa giao thương về đêm rằng mọi quán ăn mở suốt ngày.",
+          "facilities": [
+            "flower_stalls",
+            "street_food_stalls"
+          ],
+          "activities": [
+            "flower_shopping",
+            "market_exploration",
+            "street_food_tasting",
+            "market_photography",
+            "local_culture_exploration"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ],
+            "2": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "ngoai_troi"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "5690fd49498ee87ddde54d30",
+          "name": "Đường sách Nguyễn Văn Bình",
+          "role": "sightseeing",
+          "type": "cultural_shopping_street",
+          "lat": 10.7805644,
+          "lon": 106.6998246,
+          "address": "Đường Nguyễn Văn Bình, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Đường sách Nguyễn Văn Bình là không gian đi bộ và văn hóa đọc cạnh Bưu điện Trung tâm, gần Nhà thờ Đức Bà, nối khu Công xã Paris với đường Hai Bà Trưng. Đường sách khai trương ngày 9/1/2016 nhằm tạo nơi gặp gỡ giữa nhà xuất bản, đơn vị phát hành, tác giả và bạn đọc. Tuyến đường dài khoảng 144 m được tổ chức thành các gian hàng sách, khu cà phê và không gian trưng bày, giao lưu. Ý nghĩa của địa điểm không chỉ là mua bán sách: các chương trình giới thiệu tác phẩm, trò chuyện với tác giả, ký tặng, triển lãm sách báo và trao đổi sách cũ góp phần đưa văn hóa đọc vào sinh hoạt công cộng. Khách có thể tìm sách mới, xem những ấn phẩm cũ hoặc tư liệu trưng bày theo chủ đề, dạo bộ, chụp ảnh và nghỉ tại các quán cà phê trong khu vực. Nội dung hoạt động thay đổi theo lịch của ban điều hành và từng đơn vị; không mặc định luôn có giao lưu tác giả, triển lãm đặc biệt hay sự kiện thiếu nhi khi đến. Đường sách được biết đến như một điểm văn hóa giữa khu di sản kiến trúc trung tâm, có thể kết hợp với Bưu điện và Nhà thờ Đức Bà trong cùng tuyến tham quan. Không gian đường phố không thu vé vào chung, nhưng sách, đồ lưu niệm, đồ uống và những dịch vụ riêng được thanh toán tại từng nơi. Việc chụp ảnh hoặc tham dự sự kiện cần tuân theo hướng dẫn tổ chức tại chỗ.",
+          "facilities": [
+            "pedestrian_walkway",
+            "book_stalls",
+            "cafes",
+            "event_space",
+            "souvenir_stalls"
+          ],
+          "activities": [
+            "walking",
+            "book_shopping",
+            "book_browsing",
+            "photography",
+            "scheduled_book_events",
+            "author_talk_attendance",
+            "exhibition_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1260
+              ]
+            ],
+            "2": [
+              [
+                480,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch 2 ngày cho 2 người lớn, khách sạn Viễn Đông (3 sao), các điểm tham quan Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh (Quận 3), Đường sách Nguyễn Văn Bình và Chợ hoa Hồ Thị Kỷ.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4cd68842a42b236a5243f608",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 750,
+                  "end": 810
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 840,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1110,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 547,
+                  "end": 637,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 690,
+                  "end": 750
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "251853307634d7d0bd48c74e",
+                  "start": 810,
+                  "end": 930,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1110,
+                  "end": 1170
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập: thiếu thời gian di chuyển",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Ngày 2 ghé Chợ hoa Hồ Thị Kỷ ở Hẻm 52 Hồ Thị Kỷ"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 60 phút"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 3.300.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Chọn khách sạn đúng 3 sao"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 3"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

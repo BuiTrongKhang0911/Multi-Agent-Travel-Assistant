@@ -1,0 +1,1034 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_092",
+    "source_case_id": "multi_062",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Mình muốn lên lịch đi TP.HCM 2 ngày cho 2 người lớn, bắt đầu Chủ nhật. Mình nhất định muốn ghé địa điểm mình vừa hỏi. Ngày 1 ghé Công viên Tao Đàn ở Trương Định. Mỗi chặng chỉ đi tối đa 65 phút. Ngân sách phòng nghỉ tối đa 5.700.000 đồng mỗi phòng mỗi đêm. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành.",
+    "source": "multi_task/result/cases/multi_062.json",
+    "sha256": "ef87870b92d099568b7357f2e9b24eeb4a96ff01fd104289d205336682a08b26",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "658ef2da59df2b49ce177aa0",
+          "name": "Chùa Ngọc Hoàng – Phước Hải Tự"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4b5d410df964a520d55729e3",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 600,
+            "end": 675,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 840,
+            "end": 1080,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e427cde45dd4a1e043a809a",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "658ef2da59df2b49ce177aa0",
+            "start": 600,
+            "end": 690,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e159f37b61c42e7c54c7b01",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 840,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4c5d66b02815c928279eb467",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn, bắt đầu Chủ nhật.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "sunday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "sunday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm Công viên Tao Đàn và các điểm tham quan tại Phường Bến Thành để lập lịch.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên Tao Đàn"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan tại Phường Bến Thành và khách sạn phù hợp ngân sách.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "area": {
+          "level": "ward",
+          "name": "Phường Bến Thành"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91
+          },
+          {
+            "id": "b93ba34bc6ee3b9df1f0ec47",
+            "name": "Nhà thờ Huyện Sỹ – Nhà thờ Chợ Đũi",
+            "type": "catholic_church",
+            "quality": 75.94
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn phù hợp ngân sách và kiểm tra thông tin các điểm tham quan đã chọn.",
+        "action": "search",
+        "role": "lodging",
+        "query": "hotel district 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn và các điểm tham quan để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "4b5d410df964a520d55729e3",
+          "658ef2da59df2b49ce177aa0",
+          "752413b5d8cd43263ca52dbf",
+          "4b653c9af964a52015ea2ae3",
+          "4bb0afc2f964a520e6543ce3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b5d410df964a520d55729e3",
+          "name": "Sheraton Saigon Grand Opera Hotel",
+          "role": "lodging",
+          "type": "five_star_hotel",
+          "lat": 10.77544606087542,
+          "lon": 106.70387790536552,
+          "address": "88 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Sheraton Saigon Grand Opera Hotel nằm trên đường Đồng Khởi, trong khu phố tập trung nhà hát, khách sạn và hoạt động thương mại của trung tâm thành phố. Khách sạn có 500 phòng và suite; khu Grand Opera Tower được giới thiệu với thiết kế lấy cảm hứng từ nghệ thuật opera và di sản Việt Nam. Tên gọi Grand Opera nhấn mạnh mối liên hệ về vị trí và ngôn ngữ thiết kế với không gian văn hóa quanh Nhà hát Thành phố.\n\nCác nhà hàng và lounge, trong đó có Saigon Café và Li Bai, phục vụ những phong cách ẩm thực khác nhau. Khách sạn còn có không gian hội họp, tiệc, hồ bơi, phòng tập và dịch vụ spa. Nơi đây có thể được giới thiệu như một khách sạn quốc tế trong cấu trúc phố thương mại lâu đời, nơi du khách kết hợp lưu trú với đi bộ khám phá trung tâm. Tầm nhìn và quyền sử dụng lounge tùy loại phòng; các khu nghỉ, tiện ích và nhà hàng không đồng nghĩa với một tuyến tham quan tự do toàn bộ công trình.",
+          "facilities": [
+            "24_hour_front_desk",
+            "free_wifi",
+            "outdoor_pool",
+            "heated_saltwater_pool",
+            "gym",
+            "spa",
+            "restaurant",
+            "rooftop_bar",
+            "club_lounge",
+            "room_service",
+            "meeting_rooms",
+            "conference_facilities",
+            "business_center",
+            "concierge",
+            "daily_housekeeping",
+            "laundry_service",
+            "dry_cleaning",
+            "airport_shuttle_paid",
+            "parking",
+            "elevator",
+            "accessible_facilities"
+          ],
+          "activities": [
+            "luxury_hotel_stay",
+            "hotel_dining",
+            "swimming",
+            "fitness_training",
+            "spa_relaxation",
+            "rooftop_bar_visit",
+            "business_meetings",
+            "event_attendance"
+          ],
+          "star": [
+            5,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "thang_may",
+            "le_tan_24h",
+            "phong_hop"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 71000000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "non_smoking",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 210.0,
+              "room_id": "5d122638092159fb9f7e3b7929ea5fdc",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "658ef2da59df2b49ce177aa0",
+          "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+          "role": "sightseeing",
+          "type": "taoist_buddhist_temple",
+          "lat": 10.7917111,
+          "lon": 106.6978889,
+          "address": "73 Mai Thị Lựu, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Ngọc Hoàng, còn gọi là Điện Ngọc Hoàng hoặc Phước Hải Tự, nằm trên đường Mai Thị Lựu. Công trình do ông Lưu Minh khởi dựng, mang dấu ấn tín ngưỡng của cộng đồng người Hoa và sự giao thoa giữa Đạo giáo, Phật giáo cùng tín ngưỡng dân gian. Các nguồn ghi khác nhau về mốc hoàn thành, nên lịch sử hình thành được đặt trong giai đoạn cuối thế kỷ XIX – đầu thế kỷ XX. Chùa được công nhận di tích kiến trúc nghệ thuật quốc gia năm 1994 và được Tổng thống Hoa Kỳ Barack Obama ghé thăm năm 2016.\n\nMái ngói, trang trí gốm và hệ thống tượng thờ tạo nên những lớp nội dung để tìm hiểu nghệ thuật tôn giáo. Điện thờ Ngọc Hoàng, các tượng thần và không gian thờ Kim Hoa Thánh Mẫu cùng các Bà Mụ phản ánh những quan niệm về vũ trụ, gia đình và đời sống. Tục cầu con, cầu duyên được hiểu là thực hành tín ngưỡng, không phải sự bảo đảm về kết quả.\n\nKhách có thể quan sát kiến trúc và tìm hiểu ý nghĩa tượng thờ trong phạm vi được phép. Khi hành lễ hoặc chụp ảnh trong điện cần theo hướng dẫn của chùa.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "752413b5d8cd43263ca52dbf",
+          "name": "Công viên Tao Đàn",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.7755796,
+          "lon": 106.6920797,
+          "address": "Trương Định, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Tao Đàn là khoảng xanh lâu đời của trung tâm Sài Gòn, có lịch sử gắn với khu vườn quanh dinh thời Pháp. Năm 1869, việc mở đường đã tách khu vườn khỏi khuôn viên dinh. Qua các thời kỳ, nơi này được người dân gọi bằng những tên như Vườn Ông Thượng, Vườn Bờ Rô và từng mang tên Maurice Long, trước khi được biết đến rộng rãi với tên Tao Đàn.\n\nKhông gian công viên có những hàng cây lớn, lối đi, bãi cỏ và các khu sinh hoạt cộng đồng. Người dân đến đi bộ, tập thể dục, gặp gỡ; các tác phẩm điêu khắc và dấu tích mộ cổ tạo thêm lớp nội dung văn hóa giữa cảnh quan cây xanh. Tao Đàn còn gắn với Hội Hoa Xuân được tổ chức theo dịp, khi hoa, cây cảnh và hoạt động trưng bày làm thay đổi diện mạo công viên. Giá trị thuyết minh nằm ở sự chuyển đổi từ khu vườn gắn với quyền lực hành chính sang không gian công cộng, phản ánh đời sống thường nhật của thành phố.",
+          "facilities": [
+            "walking_paths",
+            "shade_trees",
+            "garden",
+            "outdoor_recreation_area"
+          ],
+          "activities": [
+            "walking",
+            "jogging",
+            "outdoor_relaxation",
+            "nature_observation",
+            "photography",
+            "city_exploration"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1320
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bb0afc2f964a520e6543ce3",
+          "name": "Chợ Bến Thành",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.772499,
+          "lon": 106.698033,
+          "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+          "facilities": [
+            "toilets",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "market_shopping",
+            "souvenir_shopping",
+            "local_food_dining",
+            "photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn phù hợp cho bữa trưa và tối, sau đó lập lịch trình chi tiết.",
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 2 ngày tại TP.HCM với các điểm tham quan đã chọn và khách sạn Sheraton Saigon Grand Opera Hotel.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4b5d410df964a520d55729e3",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 600,
+                  "end": 675,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 840,
+                  "end": 1080,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e427cde45dd4a1e043a809a",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "658ef2da59df2b49ce177aa0",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e159f37b61c42e7c54c7b01",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 840,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c5d66b02815c928279eb467",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Mình nhất định muốn ghé địa điểm mình vừa hỏi",
+        "status": "pass",
+        "evidence": "ngày 2, 10:00–11:30"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Công viên Tao Đàn ở Trương Định",
+        "status": "pass",
+        "evidence": "ngày 1, 10:00–11:15"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng chỉ đi tối đa 65 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "price_cap",
+        "source_text": "Ngân sách phòng nghỉ tối đa 5.700.000 đồng mỗi phòng mỗi đêm",
+        "status": "fail",
+        "evidence": "vượt trần: Sheraton Saigon Grand Opera Hotel 71.000.000đ"
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành",
+        "status": "pass",
+        "evidence": "đếm được 3",
+        "area": {
+          "area_id": "ward_2025_29_41",
+          "name": "Phường Bến Thành",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": [
+          "Công viên Tao Đàn",
+          "Dinh Độc Lập",
+          "Chợ Bến Thành"
+        ]
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

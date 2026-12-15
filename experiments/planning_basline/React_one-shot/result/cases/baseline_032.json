@@ -1,0 +1,912 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_032",
+    "source_case_id": "single_102",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Gợi ý lịch trình 3 ngày ở Sài Gòn từ Chủ nhật cho nhóm 2 người lớn. Ngày 1 ghé ít nhất một điểm ở Quận 1. Ngày 2 ghé ít nhất một điểm tại Quận 5. Ghé Bảo tàng Phụ nữ Nam Bộ ở 200–202 Võ Thị Sáu vào ngày 3. Mỗi chặng đi xe tối đa 50 phút. Ở khách sạn 3 sao. Gói phòng có bữa sáng. Trưa ngày 2 ăn món khô. Tổng chi phí cả nhóm tối đa 12 triệu đồng.",
+    "source": "single_agent/result/cases/single_102.json",
+    "sha256": "c638f6dce5b94745be4c6f3d767c176ef1d15e734a12c12a1f4487a2e5282a73",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4cd68842a42b236a5243f608",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 750,
+            "end": 810
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 840,
+            "end": 960,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 750,
+            "end": 810
+          },
+          {
+            "kind": "sight",
+            "poi_id": "596a19277564f7435fcc10a6",
+            "start": 840,
+            "end": 960,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "3f4c29c18234d6211757dbf2",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 750,
+            "end": 810
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5447fa544792d93be7a5f1d1",
+            "start": 840,
+            "end": 960,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cd68842a42b236a5243f608",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 3 ngày cho 2 người lớn bắt đầu từ Chủ nhật.",
+        "action": "set_trip",
+        "days": 3,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "sunday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 3,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 3,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "sunday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao có bữa sáng và các điểm tham quan theo yêu cầu.",
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn 3 sao",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          },
+          {
+            "id": "5a640614e679bc386c5384f0",
+            "name": "Khách sạn Hiền Lâm",
+            "type": "hotel",
+            "quality": 66.12
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin khách sạn Viễn Đông để xác nhận tiêu chuẩn 3 sao và gói bữa sáng.",
+        "action": "inspect",
+        "ids": [
+          "4cd68842a42b236a5243f608"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4cd68842a42b236a5243f608",
+          "name": "Khách sạn Viễn Đông",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.767986415323097,
+          "lon": 106.69203662049748,
+          "address": "275A Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn Viễn Đông nằm tại 275A Phạm Ngũ Lão, đối diện Công viên 23 tháng 9 và gần khu Bùi Viện, Chợ Bến Thành. Khách sạn có phòng nghỉ, nhà hàng phục vụ bữa sáng, quầy cà phê hoặc bar, phòng tập và dịch vụ massage. Đây là cơ sở lưu trú do hệ thống Bến Thành Tourist vận hành; khách có thể kiểm tra phòng trống và đặt qua các kênh đặt phòng. Các tiện ích và giờ nhận trả phòng có thể thay đổi theo loại phòng và thời điểm.",
+          "facilities": [
+            "restaurant",
+            "cafe_or_bar_counter",
+            "gym",
+            "massage_service"
+          ],
+          "activities": [
+            "city_center_overnight_stay",
+            "on_site_restaurant_and_hotel_facility_use"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "phong_gym",
+            "spa",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1150329.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window",
+                "view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "dcd8b163684b53dab35a39b186f9d73b",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 4150895.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "012bdfa8a847533da510303fdb361dd3",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 3749195.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included"
+              ],
+              "area_m2": 28.0,
+              "room_id": "2e3321f9b84559d49b62c4a4b4532104",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 4284794.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "e167823de4b15c32b3ec3ec09fca2e4c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 4686494.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "television",
+                "minibar",
+                "free_wifi",
+                "breakfast_included",
+                "balcony",
+                "city_view",
+                "patio",
+                "soundproof_rooms"
+              ],
+              "area_m2": 30.0,
+              "room_id": "14ceabc61eb25d97b8367056abe2ae84",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan tại Quận 1, Quận 5 và Bảo tàng Phụ nữ Nam Bộ để lập lịch trình.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Bảo tàng Phụ nữ Nam Bộ",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "e71280da1e9f8e6d6cad1540",
+            "name": "Bảo tàng Áo Dài",
+            "type": "heritage_museum",
+            "quality": 78.23
+          },
+          {
+            "id": "649fc692969b3f67ff1de085",
+            "name": "Bảo tàng Nghệ thuật Quang San",
+            "type": "art_museum",
+            "quality": 77.37
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "39106c545339c434c95abaa3",
+            "name": "Khu du lịch Đại Nam",
+            "type": "theme_park",
+            "quality": 87.18
+          },
+          {
+            "id": "4daaf6e28154abafc2b7d1b5",
+            "name": "Việt Nam Quốc Tự",
+            "type": "buddhist_temple",
+            "quality": 82.76
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan tại Quận 1 và Quận 5 để hoàn thiện lịch trình.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          },
+          {
+            "id": "658ef2da59df2b49ce177aa0",
+            "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+            "type": "taoist_buddhist_temple",
+            "quality": 83.13
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm điểm tham quan tại Quận 5 để hoàn thiện yêu cầu ngày 2.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 5"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 3 ngày với khách sạn Viễn Đông, các điểm tham quan tại Quận 1, Quận 5 và Bảo tàng Phụ nữ Nam Bộ, đảm bảo các yêu cầu về bữa ăn và di chuyển.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4cd68842a42b236a5243f608",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 750,
+                  "end": 810
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 840,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 750,
+                  "end": 810
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "596a19277564f7435fcc10a6",
+                  "start": 840,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "3f4c29c18234d6211757dbf2",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 750,
+                  "end": 810
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 840,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cd68842a42b236a5243f608",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 1/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 2/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 3/4cd68842a42b236a5243f608: sai ID hoặc vai trò",
+          "ngày 3/4cd68842a42b236a5243f608: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/Phố đi bộ Bùi Viện",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 3/Bảo tàng Phụ nữ Nam Bộ",
+          "ngày 3/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 3/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 3/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 3/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1/4cd68842a42b236a5243f608",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2/4cd68842a42b236a5243f608",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 3/4cd68842a42b236a5243f608",
+          "ngày 3/4cd68842a42b236a5243f608",
+          "ngày 3: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập",
+          "ngày 2/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "ngày 2/Phố đi bộ Bùi Viện"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 2/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 3/4cd68842a42b236a5243f608: lặp POI",
+          "ngày 3/4cd68842a42b236a5243f608: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập: không xác định được tiền vé",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 1/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 2/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 3/4cd68842a42b236a5243f608: thiếu POI hợp lệ",
+          "ngày 3/Nhà hát Thành phố Hồ Chí Minh: không xác định được tiền vé",
+          "ngày 3/4cd68842a42b236a5243f608: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập",
+          "ngày 3/Nhà hát Thành phố Hồ Chí Minh"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé ít nhất một điểm ở Quận 1"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Ngày 2 ghé ít nhất một điểm tại Quận 5"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ghé Bảo tàng Phụ nữ Nam Bộ ở 200–202 Võ Thị Sáu vào ngày 3"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Mỗi chặng đi xe tối đa 50 phút"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Ở khách sạn 3 sao"
+      },
+      "g6": {
+        "status": "unverified",
+        "source_text": "Gói phòng có bữa sáng"
+      },
+      "g7": {
+        "status": "unverified",
+        "source_text": "Trưa ngày 2 ăn món khô"
+      },
+      "g8": {
+        "status": "unverified",
+        "source_text": "Tổng chi phí cả nhóm tối đa 12 triệu đồng"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

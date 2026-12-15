@@ -1,0 +1,692 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_063",
+    "source_case_id": "multi_025",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "gợi ý lịch trình 1 ngày ở Sài Gòn vào thứ Sáu cho nhóm 2 người lớn. Ghé Chùa Giác Lâm ở 565 Lạc Long Quân.",
+    "source": "multi_task/result/cases/multi_025.json",
+    "sha256": "053328251ce4d30250e4c44da0c0f520f71a727a3fcca2e5aa866c750c7662e6",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1130,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4dfa0f8a8130130a73b69168",
+            "start": 547,
+            "end": 652,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "d9eadced4872ed428e5f3db0",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e04a87852b1ec89863b6f4d",
+            "start": 1020,
+            "end": 1080,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 11,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "friday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "friday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chùa Giác Lâm"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4dfa0f8a8130130a73b69168",
+            "name": "Chùa Giác Lâm",
+            "type": "buddhist_temple",
+            "quality": 83.07
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4dfa0f8a8130130a73b69168"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4dfa0f8a8130130a73b69168",
+          "name": "Chùa Giác Lâm",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.7787071,
+          "lon": 106.6491914,
+          "address": "565 Lạc Long Quân, Phường Bảy Hiền, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Giác Lâm được xây dựng năm 1744 và là một di tích Phật giáo lâu đời tại Thành phố Hồ Chí Minh. Quần thể có chính điện, giảng đường, nhà trai, khu tháp tổ và bảo tháp nhiều tầng. Kiến trúc chữ Tam, các tượng thờ và chi tiết chạm khắc gỗ là những điểm đáng tìm hiểu trong chuyến tham quan. Chùa được công nhận di tích lịch sử – văn hóa quốc gia năm 1988. Du khách có thể chiêm bái và ngắm kiến trúc, lưu ý lịch nghỉ trưa và xin phép trước khi chụp ảnh trong điện thờ.\n\nVới niên đại từ thế kỷ XVIII, Giác Lâm giúp giải thích sự hình thành các tổ đình Phật giáo ở vùng Gia Định. Hệ thống tượng, hoành phi, câu đối và kết cấu gỗ cung cấp tư liệu về mỹ thuật thờ tự, trong khi các khu tháp tổ ghi nhớ những thế hệ trụ trì. Cách bố trí các nếp nhà nối tiếp nhau khác với mô hình chùa cao tầng hiện đại, làm rõ đặc điểm kiến trúc chùa Nam Bộ. Giá trị của nơi này nằm ở cả dòng truyền thừa, hiện vật và không gian kiến trúc.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "toilets",
+            "main_worship_hall",
+            "dhamma_hall"
+          ],
+          "activities": [
+            "buddhist_worship",
+            "heritage_visit",
+            "architecture_viewing",
+            "buddhist_art_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                390,
+                720
+              ],
+              [
+                810,
+                1200
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "ngoai_troi",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  150
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "4dfa0f8a8130130a73b69168",
+        "radius_km": 2,
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "168027a50c2602852bc8fda6",
+            "name": "Ẩm Thực 309 - Âu Cơ",
+            "type": "restaurant",
+            "quality": 59.71,
+            "distance_km": 0.414
+          },
+          {
+            "id": "4e04a87852b1ec89863b6f4d",
+            "name": "Hủ tiếu bò viên Lâm Ký - Âu Cơ",
+            "type": "beef_noodle_soup_restaurant",
+            "quality": 71.78,
+            "distance_km": 0.522
+          },
+          {
+            "id": "4e28f2e3c65ba11f4c622d02",
+            "name": "Phở Quỳnh - Nguyễn Thị Nhỏ",
+            "type": "pho_restaurant",
+            "quality": 59.71,
+            "distance_km": 0.717
+          },
+          {
+            "id": "d9eadced4872ed428e5f3db0",
+            "name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+            "type": "restaurant",
+            "quality": 83.45,
+            "distance_km": 0.839
+          },
+          {
+            "id": "0fce503774c34efd99fe1c72",
+            "name": "Nhà hàng chay Khai Ngộ - Nguyễn Thị Nhỏ",
+            "type": "vegetarian_restaurant",
+            "quality": 73.58,
+            "distance_km": 0.84
+          },
+          {
+            "id": "4b9f6ef1f964a5205b2237e3",
+            "name": "Quán Trang - Mì Quảng & Bánh Bèo - Lữ Gia",
+            "type": "vietnamese_restaurant",
+            "quality": 75.88,
+            "distance_km": 0.916
+          },
+          {
+            "id": "9816612f39ee9232fa9c9cd8",
+            "name": "Cô Thu - Bún Riêu & Canh Bún",
+            "type": "restaurant",
+            "quality": 63.09,
+            "distance_km": 1.021
+          },
+          {
+            "id": "4ca5c78144a8224b6e89fc3f",
+            "name": "Ốc Tre Một - Ốc & Hải Sản",
+            "type": "seafood_snail_restaurant",
+            "quality": 70.72,
+            "distance_km": 1.26
+          },
+          {
+            "id": "4d1c17486cf9721e903f2367",
+            "name": "Mì Quảng Hội An",
+            "type": "vietnamese_restaurant",
+            "quality": 72.08,
+            "distance_km": 1.33
+          },
+          {
+            "id": "4e06b211d4c03ae0b9c5d269",
+            "name": "Không Gian Café - Thất Sơn",
+            "type": "coffee_shop",
+            "quality": 55.17,
+            "distance_km": 1.399
+          },
+          {
+            "id": "4e2789378877f9158a6c9b6a",
+            "name": "Phở Cẩm - Bế Văn Đàn",
+            "type": "pho_restaurant",
+            "quality": 64.85,
+            "distance_km": 1.424
+          },
+          {
+            "id": "4c9eacc2e9125881012d69a1",
+            "name": "Trình Ký - Cơm Gà Xối Mỡ",
+            "type": "restaurant",
+            "quality": 66.73,
+            "distance_km": 1.462
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4e04a87852b1ec89863b6f4d",
+          "d9eadced4872ed428e5f3db0"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e04a87852b1ec89863b6f4d",
+          "name": "Hủ tiếu bò viên Lâm Ký - Âu Cơ",
+          "role": "food",
+          "type": "beef_noodle_soup_restaurant",
+          "lat": 10.7741123,
+          "lon": 106.6482321,
+          "address": "243 Âu Cơ, Phường Hòa Bình, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Lâm Ký tại 243 Âu Cơ, Quận 11 còn có tên Phở Lâm. Quán phục vụ phở và hủ tiếu bò viên theo phong cách người Hoa, dùng kèm tương đen. Quán có Wi-Fi, giao hàng và mua mang về. Giờ phục vụ thứ Sáu là 06:00–22:30, các ngày còn lại 06:00–23:30.",
+          "facilities": [
+            "free_wifi",
+            "delivery",
+            "takeaway"
+          ],
+          "activities": [
+            "beef_noodle_soup_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "hủ tiếu",
+            "phở",
+            "món hoa",
+            "món nước",
+            "mang_di",
+            "wi_fi_mien_phi",
+            "wifi"
+          ],
+          "meal_cost_per_person_vnd": 55500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 55500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "hủ tiếu",
+            "phở",
+            "món hoa",
+            "món nước"
+          ]
+        },
+        {
+          "id": "d9eadced4872ed428e5f3db0",
+          "name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+          "role": "food",
+          "type": "restaurant",
+          "lat": 10.771201,
+          "lon": 106.650006,
+          "address": "113 Âu Cơ, Hòa Bình, Hồ Chí Minh, Việt Nam",
+          "description": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn là cơ sở ăn uống tại 111 - 113  Âu Cơ, P. 14 , Quận 11 , TP. HCM. Phong cách ẩm thực được giới thiệu gồm Món Việt. Các món phục vụ gồm Thịt Gà , Cơm Tấm , Thịt Heo , Thịt Bò , Bún , Hủ tiếu , Chè , Hải sản , Bánh bao , Mì , Súp , Nghêu - Sò - Ốc , Mực , Món chay , Ăn vặt - Ăn nhẹ , Cơm , Thức uống , Bia , Nước ngọt. Quán có Wi-Fi, giao hàng, mua mang về, chỗ đậu ô tô, nhận đặt bàn, phòng ăn riêng, giữ xe máy miễn phí.",
+          "facilities": [
+            "free_wifi",
+            "delivery",
+            "takeaway",
+            "car_parking",
+            "reservations",
+            "private_dining_room",
+            "free_motorbike_parking"
+          ],
+          "activities": [
+            "dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1290
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "món chay",
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "ăn vặt",
+            "hải sản",
+            "tráng miệng",
+            "món nước",
+            "dat_ban",
+            "mang_di",
+            "phong_rieng",
+            "wi_fi_mien_phi",
+            "wifi"
+          ],
+          "meal_cost_per_person_vnd": 40000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 40000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "món chay",
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "ăn vặt",
+            "hải sản",
+            "tráng miệng",
+            "món nước"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4dfa0f8a8130130a73b69168",
+          "d9eadced4872ed428e5f3db0"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4dfa0f8a8130130a73b69168",
+          "to": "d9eadced4872ed428e5f3db0",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 1.069
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 847,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 540,
+                  "end": 645,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "d9eadced4872ed428e5f3db0",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Chùa Giác Lâm: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "d9eadced4872ed428e5f3db0",
+          "4e04a87852b1ec89863b6f4d"
+        ]
+      },
+      "observation": [
+        {
+          "from": "d9eadced4872ed428e5f3db0",
+          "to": "4e04a87852b1ec89863b6f4d",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.498
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1130,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 540,
+                  "end": 645,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "d9eadced4872ed428e5f3db0",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e04a87852b1ec89863b6f4d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Chùa Giác Lâm: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1130,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 547,
+                  "end": 652,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "d9eadced4872ed428e5f3db0",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e04a87852b1ec89863b6f4d",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {},
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Chùa Giác Lâm ở 565 Lạc Long Quân",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–10:52"
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

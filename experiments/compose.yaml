@@ -1,0 +1,30 @@
+name: travel-e2e-benchmark
+
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27019:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  typesense:
+    image: typesense/typesense:29.0
+    environment:
+      # Public, local-only benchmark key. Never reuse on a deployed service.
+      TYPESENSE_API_KEY: travel-e2e-local-only
+      TYPESENSE_DATA_DIR: /data
+    ports:
+      - "127.0.0.1:18108:8108"
+    volumes:
+      - typesense_data:/data
+
+volumes:
+  mongo_data:
+  typesense_data:

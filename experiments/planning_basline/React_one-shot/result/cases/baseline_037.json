@@ -1,0 +1,923 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_037",
+    "source_case_id": "single_107",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Hai. Sắp lịch giúp mình nhé. Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn. Đi Dinh Độc Lập trước Chợ Bến Thành. Khách sạn cách Chợ Bến Thành tối đa 3 km. Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng. Khách sạn phải có máy lạnh trong phòng.",
+    "source": "single_agent/result/cases/single_107.json",
+    "sha256": "5def6d43baa4984e524470c1b7c3c499c1bcbf3e1352206afe9738e3705001b2",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "6555d81d70aced171b5d8604",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 600,
+            "end": 750,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "6555d81d70aced171b5d8604",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 870,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "6555d81d70aced171b5d8604",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "7eca9635583347659215fa41",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "6555d81d70aced171b5d8604",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "6555d81d70aced171b5d8604",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn bắt đầu từ thứ Hai.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm các địa điểm tham quan đã yêu cầu để lấy ID.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Dinh Độc Lập"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID cho các địa điểm còn lại và khách sạn phù hợp.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chợ Bến Thành"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID cho Bưu điện Trung tâm Sài Gòn và tìm khách sạn gần Chợ Bến Thành.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bưu điện Trung tâm Sài Gòn"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn gần Chợ Bến Thành với ngân sách 3.000.000 VND/đêm và có máy lạnh.",
+        "action": "nearby",
+        "role": "lodging",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 3
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52,
+            "distance_km": 0.103
+          },
+          {
+            "id": "6555d81d70aced171b5d8604",
+            "name": "Silverland Bến Thành",
+            "type": "hotel",
+            "quality": 86.22,
+            "distance_km": 0.128
+          },
+          {
+            "id": "655f62e7847b3304b7751704",
+            "name": "Cochin Sang Hotel",
+            "type": "hotel",
+            "quality": 81.71,
+            "distance_km": 0.133
+          },
+          {
+            "id": "5655e44d498eef2237ef5e9e",
+            "name": "Liberty Central Saigon Centre",
+            "type": "hotel",
+            "quality": 83.66,
+            "distance_km": 0.136
+          },
+          {
+            "id": "5dc66c285841d40008da70bb",
+            "name": "Winsuites Saigon Hotel",
+            "type": "hotel",
+            "quality": 81.42,
+            "distance_km": 0.147
+          },
+          {
+            "id": "4d1d9558e56f6ea88bf35c1d",
+            "name": "Lien An Saigon Hotel",
+            "type": "hotel",
+            "quality": 66.41,
+            "distance_km": 0.149
+          },
+          {
+            "id": "5de545f496092f000813b5e4",
+            "name": "Avanti Boutique Hotel",
+            "type": "hotel",
+            "quality": 73.45,
+            "distance_km": 0.151
+          },
+          {
+            "id": "699a759ef004db14c2d86b58",
+            "name": "Nicecy Hotel - 218 Le Thanh Ton Street",
+            "type": "hotel",
+            "quality": 73.29,
+            "distance_km": 0.151
+          },
+          {
+            "id": "5cc66883031320002cf8adac",
+            "name": "Edoya Hotel Bến Thành",
+            "type": "hotel",
+            "quality": 73.62,
+            "distance_km": 0.169
+          },
+          {
+            "id": "59603d8ca2c00b3de82e03e0",
+            "name": "Sunrise Central Hotel",
+            "type": "hotel",
+            "quality": 77.93,
+            "distance_km": 0.174
+          },
+          {
+            "id": "4cc16304d363721e469c59c9",
+            "name": "Sunrise Central Hotel (trước đây là Thanh Liên Hotel)",
+            "type": "hotel",
+            "quality": 77.93,
+            "distance_km": 0.175
+          },
+          {
+            "id": "5c4c85a09cadd9002cf92896",
+            "name": "Aluna Bến Thành Hotel",
+            "type": "hotel",
+            "quality": 83.01,
+            "distance_km": 0.179
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn và các điểm tham quan để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "6555d81d70aced171b5d8604",
+          "4b653c9af964a52015ea2ae3",
+          "4bb0afc2f964a520e6543ce3",
+          "7eca9635583347659215fa41"
+        ]
+      },
+      "observation": [
+        {
+          "id": "6555d81d70aced171b5d8604",
+          "name": "Silverland Bến Thành",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7716221,
+          "lon": 106.6972693,
+          "address": "14–16 Lê Lai, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Silverland Bến Thành nằm gần chợ Bến Thành, có thiết kế với đường cong, cửa vòm và các lựa chọn phòng nhìn ra khu trung tâm. Khách sạn có Smith’s Kitchen & Bar, Bason Café, hồ bơi sân thượng, phòng tập, KL Spa, sauna, phòng xông hơi và Jacuzzi. Khách có thể dùng buffet sáng, trà chiều và các dịch vụ vận chuyển.",
+          "facilities": [
+            "free_wifi",
+            "restaurant",
+            "bar",
+            "cafe",
+            "rooftop_pool",
+            "gym",
+            "spa",
+            "sauna",
+            "steam_room",
+            "hot_tub",
+            "foot_bath",
+            "transport_service",
+            "breakfast_included",
+            "parking",
+            "air_conditioning",
+            "wheelchair_accessible",
+            "indoor_pool",
+            "laundry_service",
+            "room_service",
+            "business_center"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "xe_lan",
+            "xong_hoi_kho"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 4030000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_or_twin_beds",
+                "no_window"
+              ],
+              "area_m2": 28.0,
+              "room_id": "c47a2084cbb650e3af97cb891009789d",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 4510000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_or_twin_beds",
+                "window"
+              ],
+              "area_m2": 26.0,
+              "room_id": "f2154ba361515cf099f240aa209b55ab",
+              "labels": []
+            },
+            {
+              "room_index": 2,
+              "price": 5090000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "double_bed",
+                "market_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "4f053a0f9a8a564f820ed853c23741d1",
+              "labels": []
+            },
+            {
+              "room_index": 3,
+              "price": 5670000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "city_view"
+              ],
+              "area_m2": 38.0,
+              "room_id": "e66f5d93bf5950e4a62e1a55295a307e",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 6860000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_and_single_beds",
+                "city_view"
+              ],
+              "area_m2": 42.0,
+              "room_id": "c78fc111ec2c5f6a86295d1edfaa1600",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 6290000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_or_twin_beds",
+                "bathtub",
+                "market_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "649cf75ecc0c5253baac595106c4fc90",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 6,
+              "price": 6890000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "window",
+                "square_view"
+              ],
+              "area_m2": 35.0,
+              "room_id": "79565fef19ef5d64bdaf1e58651de7f1",
+              "labels": []
+            }
+          ]
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bb0afc2f964a520e6543ce3",
+          "name": "Chợ Bến Thành",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.772499,
+          "lon": 106.698033,
+          "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+          "facilities": [
+            "toilets",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "market_shopping",
+            "souvenir_shopping",
+            "local_food_dining",
+            "photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "7eca9635583347659215fa41",
+          "name": "Bưu điện Trung tâm Sài Gòn",
+          "role": "sightseeing",
+          "type": "historic_post_office",
+          "lat": 10.7799129,
+          "lon": 106.699902,
+          "address": "2 Công trường Công xã Paris, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bưu điện Trung tâm Sài Gòn tại số 2 Công trường Công xã Paris là công trình bưu chính lịch sử nằm đối diện Nhà thờ Đức Bà. Tòa nhà hiện nay được xây dựng từ năm 1886 đến năm 1891, thuộc giai đoạn Sài Gòn phát triển các thiết chế và hạ tầng đô thị thời Pháp. Mặt tiền có bố cục cân xứng, đồng hồ lớn phía trên lối vào và những dãy cửa vòm; đại sảnh bên trong gây ấn tượng bởi mái vòm cao, kết cấu kim loại, sàn lát và các quầy phục vụ chạy dọc hai bên. Các bản đồ lịch sử trên tường và những buồng điện thoại gỗ gợi lại thời kỳ liên lạc bằng thư tín, điện báo và điện thoại đường dài. Bưu điện không chỉ là một công trình để ngắm kiến trúc mà vẫn có chức năng phục vụ bưu chính: khách có thể mua bưu thiếp, tem, gửi thư hoặc bưu phẩm tại các quầy đang hoạt động. Những gian hàng lưu niệm là dịch vụ riêng trong khu vực đón khách. Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX và tiếp tục duy trì công năng giữa trung tâm thành phố hiện đại. Du khách có thể quan sát không gian công cộng, tìm hiểu lịch sử thông tin liên lạc, chụp ảnh và kết hợp Nhà thờ Đức Bà, Đường sách trong cùng hành trình. Cần tôn trọng khu làm việc, khách đang giao dịch và những vị trí hạn chế tiếp cận.",
+          "facilities": [
+            "postal_service_counters",
+            "souvenir_stalls",
+            "indoor_visitor_area"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "heritage_exploration",
+            "photography",
+            "postcard_mailing",
+            "souvenir_shopping"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                450,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "kien_truc_co",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Đã có đủ thông tin về các điểm tham quan và khách sạn. Lập lịch trình 2 ngày với Dinh Độc Lập trước Chợ Bến Thành, đảm bảo các bữa ăn và thời gian di chuyển.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "6555d81d70aced171b5d8604",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 600,
+                  "end": 750,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "6555d81d70aced171b5d8604",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 870,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "6555d81d70aced171b5d8604",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "7eca9635583347659215fa41",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "6555d81d70aced171b5d8604",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "6555d81d70aced171b5d8604",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/6555d81d70aced171b5d8604: sai ID hoặc vai trò",
+          "ngày 1/6555d81d70aced171b5d8604: sai ID hoặc vai trò",
+          "ngày 2/6555d81d70aced171b5d8604: sai ID hoặc vai trò",
+          "ngày 2/6555d81d70aced171b5d8604: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 1/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 2/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 2/6555d81d70aced171b5d8604: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 1/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 2/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 2/6555d81d70aced171b5d8604: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/6555d81d70aced171b5d8604",
+          "ngày 1/6555d81d70aced171b5d8604",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/6555d81d70aced171b5d8604",
+          "ngày 2/6555d81d70aced171b5d8604",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/6555d81d70aced171b5d8604: lặp POI",
+          "ngày 2/6555d81d70aced171b5d8604: lặp POI",
+          "ngày 2/6555d81d70aced171b5d8604: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 1/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 2/6555d81d70aced171b5d8604: thiếu POI hợp lệ",
+          "ngày 2/6555d81d70aced171b5d8604: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Chỉ tham quan Dinh Độc Lập, Chợ Bến Thành và Bưu điện Trung tâm Sài Gòn"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Đi Dinh Độc Lập trước Chợ Bến Thành"
+      },
+      "g6": {
+        "status": "unverified",
+        "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km"
+      },
+      "g7": {
+        "status": "unverified",
+        "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng"
+      },
+      "g8": {
+        "status": "unverified",
+        "source_text": "Khách sạn phải có máy lạnh trong phòng"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

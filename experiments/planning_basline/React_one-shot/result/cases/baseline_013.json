@@ -1,0 +1,974 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_013",
+    "source_case_id": "single_083",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Bảy. Sắp lịch giúp mình nhé. Tham quan một bảo tàng ở Quận 3. Mỗi chặng đi xe tối đa 45 phút. Ở khách sạn thuộc Quận 1. Giá mỗi phòng mỗi đêm tối đa 2.000.000 đồng. Mỗi ngày ghé ít nhất hai điểm. Tránh các chợ.",
+    "source": "single_agent/result/cases/single_083.json",
+    "sha256": "f1bf7fdc9e141765b4caf6c3db8b8d4071b04162a537a547b633899885e64c8c",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "5a1d0de2ca18ea49535d1802",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 600,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "5a1d0de2ca18ea49535d1802",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 900,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "5a1d0de2ca18ea49535d1802",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "ba672532e1a149ab5366ef24",
+            "start": 600,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "5a1d0de2ca18ea49535d1802",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bf20c0b3506ef3bc878bd22",
+            "start": 900,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "5a1d0de2ca18ea49535d1802",
+            "start": 1110,
+            "end": 1170,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn bắt đầu từ thứ Bảy.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn ở Quận 1 với ngân sách dưới 2.000.000 VND/đêm và bảo tàng ở Quận 3.",
+        "action": "search",
+        "role": "lodging",
+        "query": "Quận 1"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "4e6e06fac65b18875f9a2f83",
+            "name": "Khách sạn Hoàng Hải – Quận 4",
+            "type": "hotel",
+            "quality": 65.99
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra giá phòng khách sạn DDA Hotel District 1 và tìm bảo tàng ở Quận 3.",
+        "action": "inspect",
+        "ids": [
+          "5a1d0de2ca18ea49535d1802",
+          "6529ed95b522f5048042ace9"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5a1d0de2ca18ea49535d1802",
+          "name": "DDA Hotel District 1",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.767146,
+          "lon": 106.693882,
+          "address": "183 Đề Thám, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "DDA Hotel có phòng tiêu chuẩn, Superior và phòng gia đình, trang bị Wi-Fi, điều hòa và minibar. Khách có thể dùng bữa tại nhà hàng, nhờ hỗ trợ tour, giặt là và đưa đón sân bay. Cơ sở có lễ tân 24 giờ.",
+          "facilities": [
+            "24_hour_front_desk",
+            "minibar",
+            "tour_desk",
+            "free_wifi",
+            "breakfast_included",
+            "air_conditioning",
+            "restaurant",
+            "laundry_service",
+            "airport_shuttle"
+          ],
+          "activities": [
+            "overnight_stay",
+            "on_site_dining"
+          ],
+          "star": [
+            3,
+            "platform_listed"
+          ],
+          "labels": [
+            "dua_don_san_bay",
+            "nha_hang",
+            "le_tan_24h",
+            "dich_vu_giat_do",
+            "quay_ho_tro_thong_tin_tour"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 529101.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "non_smoking",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 15.0,
+              "room_id": "410dc1f1e5d45151aacec55f1092cd4e",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 595238.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "shared_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "non_smoking",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 18.0,
+              "room_id": "df60b73ea5ff5c74a75843859470a67c",
+              "labels": [
+                "bon_tam"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6529ed95b522f5048042ace9",
+          "name": "The Concept Hotel HCMC – District 1",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.764161,
+          "lon": 106.697438,
+          "address": "13–15 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "The Concept Hotel HCMC cung cấp phòng nghỉ trên đường Nguyễn Thái Học, khu Cầu Ông Lãnh. Khách sạn có Wi-Fi, điều hòa, nhà hàng, giặt là và chỗ đậu xe miễn phí. Vị trí phù hợp khách muốn ở gần khu Bùi Viện và các điểm tham quan trung tâm.",
+          "facilities": [
+            "free_wifi",
+            "free_parking",
+            "parking",
+            "air_conditioning",
+            "restaurant",
+            "laundry_service"
+          ],
+          "activities": [
+            "overnight_stay",
+            "on_site_dining"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "bai_do_xe",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2295000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 17.0,
+              "room_id": "6ca18bc775405237bc6db91e45210262",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 2754000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "911ff599f13f58bd81be52a574f7a502",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 2524500.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "d5f7925ae47053efb994654b9d09f392",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 2524500.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 25.0,
+              "room_id": "bed32dc899125c72a8b5473d780c47fc",
+              "labels": []
+            },
+            {
+              "room_index": 4,
+              "price": 2754000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 30.0,
+              "room_id": "7c40b4f040245729851a88be7321b4de",
+              "labels": []
+            },
+            {
+              "room_index": 5,
+              "price": 4250000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi"
+              ],
+              "room_id": "1e20484f8c99539c8feecbbd53c803c8",
+              "labels": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm bảo tàng ở Quận 3 và các điểm tham quan khác để hoàn thiện lịch trình.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "bao_tang"
+        ],
+        "match": "all",
+        "area": {
+          "level": "district",
+          "name": "Quận 3"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Chọn DDA Hotel District 1 vì giá phù hợp, Bảo tàng Chứng tích Chiến tranh ở Quận 3, và các điểm tham quan khác để hoàn thiện lịch trình 2 ngày.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "3f4c29c18234d6211757dbf2"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ],
+            "2": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "3f4c29c18234d6211757dbf2",
+          "name": "Bảo tàng Phụ nữ Nam Bộ",
+          "role": "sightseeing",
+          "type": "history_museum",
+          "lat": 10.7836813,
+          "lon": 106.6876327,
+          "address": "200–202 Võ Thị Sáu, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Phụ nữ Nam Bộ tại đường Võ Thị Sáu lưu giữ và giới thiệu những đóng góp của phụ nữ trong lịch sử, đời sống và văn hóa Nam Bộ. Tiền thân là Nhà truyền thống Phụ nữ Nam Bộ, khánh thành ngày 29/4/1985. Các phòng trưng bày có tư liệu, ảnh, đồ dùng và trang phục, giúp tìm hiểu vai trò của phụ nữ trong sinh hoạt, lao động và các phong trào đấu tranh.\n\nĐây là bảo tàng có nội dung trưng bày thường xuyên, bên cạnh những triển lãm chuyên đề thay đổi theo chương trình. Khách có thể xem hiện vật và tìm hiểu câu chuyện lịch sử, không cần tham gia một sự kiện riêng mới có nội dung để tham quan. Bảo tàng miễn phí vào cửa và có giờ nghỉ trưa.",
+          "facilities": [],
+          "activities": [
+            "museum_visit",
+            "history_learning",
+            "exhibition_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                690
+              ],
+              [
+                810,
+                1020
+              ]
+            ],
+            "2": [
+              [
+                450,
+                690
+              ],
+              [
+                810,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  150
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  150
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm thêm các điểm tham quan không phải chợ và quán ăn gần khách sạn DDA Hotel District 1 để hoàn thiện lịch trình 2 ngày.",
+        "action": "nearby",
+        "role": "sightseeing",
+        "anchor_id": "5a1d0de2ca18ea49535d1802",
+        "radius_km": 3
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74,
+            "distance_km": 0.091
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31,
+            "distance_km": 0.282
+          },
+          {
+            "id": "4c8af9d452a98cfa521932e9",
+            "name": "Chợ Dân Sinh",
+            "type": "traditional_market",
+            "quality": 66.46,
+            "distance_km": 0.483
+          },
+          {
+            "id": "4e351968d22d86185a68a8a3",
+            "name": "Sân khấu Thế Giới Trẻ",
+            "type": "drama_theater",
+            "quality": 76.54,
+            "distance_km": 0.503
+          },
+          {
+            "id": "b93ba34bc6ee3b9df1f0ec47",
+            "name": "Nhà thờ Huyện Sỹ – Nhà thờ Chợ Đũi",
+            "type": "catholic_church",
+            "quality": 75.94,
+            "distance_km": 0.544
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91,
+            "distance_km": 0.547
+          },
+          {
+            "id": "58d6044051666a07434c552f",
+            "name": "Hội quán Quảng Triệu – Miếu Thiên Hậu",
+            "type": "chinese_assembly_hall",
+            "quality": 66.79,
+            "distance_km": 0.61
+          },
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91,
+            "distance_km": 0.616
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71,
+            "distance_km": 0.661
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0,
+            "distance_km": 0.748
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92,
+            "distance_km": 0.958
+          },
+          {
+            "id": "658e99bec7ab2b558e5d8efe",
+            "name": "Hầm Vũ Khí Bí Mật Biệt động Sài Gòn",
+            "type": "historical_bunker",
+            "quality": 69.59,
+            "distance_km": 1.032
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 2 ngày với khách sạn DDA Hotel, tham quan Bảo tàng Chứng tích Chiến tranh (Quận 3), Công viên Tao Đàn, Bảo tàng Mỹ thuật và các điểm ăn uống phù hợp.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "5a1d0de2ca18ea49535d1802",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 600,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5a1d0de2ca18ea49535d1802",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 900,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "5a1d0de2ca18ea49535d1802",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "ba672532e1a149ab5366ef24",
+                  "start": 600,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5a1d0de2ca18ea49535d1802",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bf20c0b3506ef3bc878bd22",
+                  "start": 900,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "5a1d0de2ca18ea49535d1802",
+                  "start": 1110,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5a1d0de2ca18ea49535d1802: sai ID hoặc vai trò",
+          "ngày 1/5a1d0de2ca18ea49535d1802: sai ID hoặc vai trò",
+          "ngày 2/5a1d0de2ca18ea49535d1802: sai ID hoặc vai trò",
+          "ngày 2/5a1d0de2ca18ea49535d1802: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 1/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 2/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 2/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 1/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 2/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 2/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5a1d0de2ca18ea49535d1802",
+          "ngày 1/5a1d0de2ca18ea49535d1802",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/5a1d0de2ca18ea49535d1802",
+          "ngày 2/5a1d0de2ca18ea49535d1802",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Tao Đàn",
+          "ngày 2/Công viên 23 Tháng 9"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5a1d0de2ca18ea49535d1802: lặp POI",
+          "ngày 2/5a1d0de2ca18ea49535d1802: lặp POI",
+          "ngày 2/5a1d0de2ca18ea49535d1802: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 1/Công viên Tao Đàn: không xác định được tiền vé",
+          "ngày 1/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 2/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ",
+          "ngày 2/5a1d0de2ca18ea49535d1802: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Tao Đàn"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Tham quan một bảo tàng ở Quận 3"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Mỗi chặng đi xe tối đa 45 phút"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ở khách sạn thuộc Quận 1"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Giá mỗi phòng mỗi đêm tối đa 2.000.000 đồng"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Mỗi ngày ghé ít nhất hai điểm"
+      },
+      "g6": {
+        "status": "unverified",
+        "source_text": "Tránh các chợ"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

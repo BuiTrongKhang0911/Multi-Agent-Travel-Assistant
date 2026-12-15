@@ -10,6 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'backend'))
 sys.path.insert(0, str(ROOT / 'experiments'))
+from benchmark_runtime import bind_snapshot, input_path
+bind_snapshot(Path(__file__).resolve().parents[1] / ".env")
 from metrics import planning, recommendation, tour_guide
 from travel_agent.planning.candidates import select
 from travel_agent.planning.kb.store import Store
@@ -51,7 +53,7 @@ def check_level(case, gold):
 async def validate(solve):
     manifest = json.loads((DATASET / 'manifest.json').read_bytes())
     for name, digest in manifest['sha256'].items():
-        raw = (ROOT / name).read_bytes().replace(b'\r\n', b'\n')
+        raw = input_path(name).read_bytes().replace(b'\r\n', b'\n')
         if hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError(f'Snapshot mismatch: {name}')
     cases, answers = read('cases.jsonl'), read('gold.jsonl')

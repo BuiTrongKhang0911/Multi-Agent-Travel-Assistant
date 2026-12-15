@@ -1,0 +1,1530 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_046",
+    "source_case_id": "single_116",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 2 ngày từ Chủ nhật cho 2 người lớn. Khách sạn cách Dinh Độc Lập tối đa 4 km. Ghé Nhà hát Thành phố Hồ Chí Minh ở 7 Công trường Lam Sơn vào ngày 2. Mỗi chặng đi xe tối đa 40 phút. Tránh các chùa. Phòng ở có bồn tắm. Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng. Ngày 1 ghé một điểm tại Phường Bến Thành. Trưa ngày 2 ăn món khô.",
+    "source": "single_agent/result/cases/single_116.json",
+    "sha256": "587b36b217fde4ea4bda6f82f7b826f8463f07ec67a7ba04a31515bcb07d8c16",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "5f1974f3daa871763b4d1cee",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "58493862ef787f06f1b62c13",
+            "start": 750,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "58f39b1d780eee39651472dc",
+            "start": 870,
+            "end": 990,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "5b5af083f1936e002c657a13",
+            "start": 1050,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4bd09cd81f89ce7234bc67ea",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "6967db34b6b9b4455272f98b",
+            "start": 750,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5195898e498e283d759e3e92",
+            "start": 870,
+            "end": 990,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "502a15e0e4b0f12a439fc060",
+            "start": 1050,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn bắt đầu từ Chủ nhật.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "sunday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "sunday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn gần Dinh Độc Lập có bồn tắm và giá dưới 3 triệu.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Dinh Độc Lập"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn gần Dinh Độc Lập có bồn tắm và giá dưới 3 triệu.",
+        "action": "nearby",
+        "role": "lodging",
+        "anchor_id": "4b653c9af964a52015ea2ae3",
+        "radius_km": 4
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "58493862ef787f06f1b62c13",
+            "name": "Central Palace Hotel",
+            "type": "hotel",
+            "quality": 81.47,
+            "distance_km": 0.251
+          },
+          {
+            "id": "58f39b1d780eee39651472dc",
+            "name": "Silverland Yen Hotel",
+            "type": "hotel",
+            "quality": 88.17,
+            "distance_km": 0.268
+          },
+          {
+            "id": "5b5af083f1936e002c657a13",
+            "name": "Cochin Zen Hotel",
+            "type": "hotel",
+            "quality": 81.7,
+            "distance_km": 0.308
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2,
+            "distance_km": 0.316
+          },
+          {
+            "id": "59e54b1f0fe7a053f3b66b70",
+            "name": "Vy Da Backpackers Hostel",
+            "type": "hostel",
+            "quality": 78.9,
+            "distance_km": 0.328
+          },
+          {
+            "id": "4c67721a4e429c74f16a94b6",
+            "name": "A&EM Saigon Hotel",
+            "type": "hotel",
+            "quality": 77.98,
+            "distance_km": 0.346
+          },
+          {
+            "id": "64046f4e38a067226e708c03",
+            "name": "Nesta Saigon Hotel",
+            "type": "hotel",
+            "quality": 76.27,
+            "distance_km": 0.346
+          },
+          {
+            "id": "694c8eb1f989993145124595",
+            "name": "La Passion Sai Gon Hotel",
+            "type": "boutique_hotel",
+            "quality": 84.26,
+            "distance_km": 0.35
+          },
+          {
+            "id": "669cf614bcc9326ff632f40f",
+            "name": "RosaMay Thủ Khoa Huân",
+            "type": "hotel",
+            "quality": 68.07,
+            "distance_km": 0.352
+          },
+          {
+            "id": "6344289a3c86d8081bcf3093",
+            "name": "CityHouse VIBE Abora – Ariosa",
+            "type": "serviced_apartment",
+            "quality": 76.4,
+            "distance_km": 0.362
+          },
+          {
+            "id": "537f5530498e89c92fcfe119",
+            "name": "GK Central Hotel",
+            "type": "hotel",
+            "quality": 78.82,
+            "distance_km": 0.372
+          },
+          {
+            "id": "59d99b10c0cacb193aa01441",
+            "name": "Jovia Hotel",
+            "type": "hotel",
+            "quality": 72.15,
+            "distance_km": 0.378
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra tiện nghi bồn tắm và giá của các khách sạn gần Dinh Độc Lập.",
+        "action": "inspect",
+        "ids": [
+          "58493862ef787f06f1b62c13",
+          "58f39b1d780eee39651472dc",
+          "5b5af083f1936e002c657a13"
+        ]
+      },
+      "observation": [
+        {
+          "id": "58493862ef787f06f1b62c13",
+          "name": "Central Palace Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7754452,
+          "lon": 106.697069,
+          "address": "39–39A Nguyễn Trung Trực, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Central Palace Hotel nằm đối diện khu công viên quanh Dinh Độc Lập. Phòng nghỉ có điều hòa, Wi-Fi, minibar và dụng cụ pha trà, cà phê; một số phòng hướng thành phố hoặc công viên. Khách có thể bơi ở hồ trên sân thượng, tập luyện tại phòng thể dục và uống nước ở rooftop bar. Khách sạn có nhà hàng, dịch vụ giặt là, phục vụ phòng và đổi ngoại tệ. Các suite bổ sung không gian tiếp khách riêng, phù hợp cho khách cần phòng rộng hơn.",
+          "facilities": [
+            "rooftop_pool",
+            "rooftop_bar",
+            "currency_exchange",
+            "minibar",
+            "tea_coffee_facilities",
+            "free_wifi",
+            "breakfast_included",
+            "free_parking",
+            "air_conditioning",
+            "outdoor_pool",
+            "restaurant",
+            "bar",
+            "gym",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "hot_tub",
+            "family_friendly"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "than_thien_tre_em",
+            "dich_vu_giat_do",
+            "dich_vu_phuc_vu_tai_phong"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 7540000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "free_wifi",
+                "soundproof_rooms",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 36.0,
+              "room_id": "1827f2b2828a5a2fa65b2c93b61f7a4b",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 6240000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "private_bathroom",
+                "free_wifi",
+                "soundproof_rooms",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 36.0,
+              "room_id": "ba5c31dffcb551d3aadba734ed3077f5",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "58f39b1d780eee39651472dc",
+          "name": "Silverland Yen Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.774717,
+          "lon": 106.6962374,
+          "address": "73–75 Thủ Khoa Huân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn gần chợ Bến Thành có phòng nghỉ với Wi-Fi, tủ lạnh nhỏ, két an toàn và dụng cụ pha trà, cà phê. Khách có thể dùng bữa tại nhà hàng, thưởng thức trà chiều, thư giãn ở bể sục trên sân thượng hoặc sử dụng phòng gym và dịch vụ spa.",
+          "facilities": [
+            "mini_fridge",
+            "in_room_safe",
+            "tea_coffee_facilities",
+            "free_wifi",
+            "breakfast_included",
+            "free_parking",
+            "parking",
+            "air_conditioning",
+            "swimming_pool",
+            "restaurant",
+            "bar",
+            "spa",
+            "gym",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "hot_tub",
+            "family_friendly"
+          ],
+          "activities": [
+            "overnight_stay",
+            "afternoon_tea",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "than_thien_tre_em"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 3240000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed"
+              ],
+              "area_m2": 25.0,
+              "room_id": "0841915752ce5265b09251c8540d1dc8",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 3490000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "double_or_twin_beds"
+              ],
+              "area_m2": 30.0,
+              "room_id": "6f492b4ad66e5649abb382b370477796",
+              "labels": []
+            },
+            {
+              "room_index": 2,
+              "price": 3690000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "park_view"
+              ],
+              "area_m2": 32.0,
+              "room_id": "930bb5862702549f88a691e40a74f569",
+              "labels": []
+            },
+            {
+              "room_index": 3,
+              "price": 5190000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "king_bed",
+                "sofa",
+                "spa_bathtub"
+              ],
+              "area_m2": 50.0,
+              "room_id": "ae33e652c09251b4a2e99e375304799e",
+              "labels": [
+                "bon_tam"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5b5af083f1936e002c657a13",
+          "name": "Cochin Zen Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7745232,
+          "lon": 106.6966916,
+          "address": "46–46Bis Thủ Khoa Huân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cochin Zen Hotel có phòng giường đôi, hai giường đơn, phòng gia đình và suite theo phong cách tối giản. Cơ sở có hồ bơi Jacuzzi trên sân thượng, quầy bar, nhà hàng, spa và phòng tập. Phòng có Wi-Fi, điều hòa, két an toàn; các suite có thêm khu tiếp khách và bồn tắm.",
+          "facilities": [
+            "in_room_safe",
+            "rooftop_pool",
+            "free_wifi",
+            "breakfast_included",
+            "parking",
+            "air_conditioning",
+            "outdoor_pool",
+            "restaurant",
+            "bar",
+            "spa",
+            "gym",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "hot_tub",
+            "family_friendly"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            4,
+            "platform_listed"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "than_thien_tre_em"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1358431.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 25.0,
+              "room_id": "a07bee132b9a5c488175880a6df362ec",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 1358431.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 25.0,
+              "room_id": "7cb3895fdbee5209844c243ed38f75aa",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 4535685.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 27.0,
+              "room_id": "b1eb6f3d89dd520f80bdd7c366b5705c",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 4535685.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 27.0,
+              "room_id": "8b552a8a68865ec7bf317ca462e483cd",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 6942375.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 50.0,
+              "room_id": "651e44fa69b75bae861e84e5055ef7fd",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 5461335.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 32.0,
+              "room_id": "ec5f0eb917fb51288b94403021222d81",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Các khách sạn gần Dinh Độc Lập có bồn tắm đều vượt quá ngân sách 3.000.000 VND/đêm. Cần tìm khách sạn khác trong bán kính 4km có bồn tắm và giá phù hợp hơn.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "bon_tam"
+        ],
+        "match": "all"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "6ef779975f3d4a7cc7dc23e8",
+            "name": "JW Marriott Hotel & Suites Saigon",
+            "type": "luxury_hotel",
+            "quality": 91.98
+          },
+          {
+            "id": "502a15e0e4b0f12a439fc060",
+            "name": "Le Méridien Saigon",
+            "type": "hotel",
+            "quality": 90.97
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4bcbe4130687ef3b158fdecc",
+            "name": "Park Hyatt Saigon",
+            "type": "hotel",
+            "quality": 90.6
+          },
+          {
+            "id": "5bb157d33149b9002ca80ddd",
+            "name": "Renaissance Riverside Hotel Saigon",
+            "type": "hotel",
+            "quality": 90.15
+          },
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52
+          },
+          {
+            "id": "4bd09cd81f89ce7234bc67ea",
+            "name": "Hotel Grand Saigon",
+            "type": "historic_hotel",
+            "quality": 88.97
+          },
+          {
+            "id": "5f1974f3daa871763b4d1cee",
+            "name": "La Vela Saigon Hotel",
+            "type": "hotel",
+            "quality": 88.33
+          },
+          {
+            "id": "58f39b1d780eee39651472dc",
+            "name": "Silverland Yen Hotel",
+            "type": "hotel",
+            "quality": 88.17
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn có bồn tắm với giá dưới 3 triệu đồng/đêm trong bán kính 4km từ Dinh Độc Lập.",
+        "action": "inspect",
+        "ids": [
+          "6967db34b6b9b4455272f98b",
+          "4bd09cd81f89ce7234bc67ea",
+          "5f1974f3daa871763b4d1cee"
+        ]
+      },
+      "observation": [
+        {
+          "id": "6967db34b6b9b4455272f98b",
+          "name": "GRAND HOTEL du LAC Boutique Saigon",
+          "role": "lodging",
+          "type": "boutique_hotel",
+          "lat": 10.7732734,
+          "lon": 106.6985523,
+          "address": "40–42 Phan Bội Châu, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "GRAND HOTEL du LAC Boutique Saigon là khách sạn boutique tại số 40–42 Phan Bội Châu, ngay gần Chợ Bến Thành. Khách sạn có 80 phòng và suite, được thiết kế theo cảm hứng nghệ thuật Ý, kết hợp nội thất hiện đại với các bộ sưu tập đồng hồ cổ và tác phẩm nghệ thuật. Du khách có thể lựa chọn phòng Classic, Deluxe, Executive hoặc các hạng suite có ban công và tầm nhìn thành phố. Khách sạn có hồ bơi vô cực trên sân thượng, Ozone Sky Lounge, nhà hàng Ding Doong, quán cà phê, spa và phòng gym. Nơi đây cung cấp Wi-Fi, dịch vụ ăn uống, bữa sáng và lễ tân 24 giờ.",
+          "facilities": [
+            "24_hour_front_desk",
+            "free_wifi",
+            "air_conditioning",
+            "rooftop_infinity_pool",
+            "rooftop_bar",
+            "restaurant",
+            "cafe",
+            "spa",
+            "gym",
+            "breakfast_service",
+            "room_service",
+            "elevator",
+            "daily_housekeeping",
+            "laundry_service",
+            "luggage_storage",
+            "airport_shuttle",
+            "family_rooms",
+            "concierge"
+          ],
+          "activities": [
+            "overnight_stay",
+            "hotel_accommodation",
+            "rooftop_pool_relaxation",
+            "rooftop_dining",
+            "spa_relaxation",
+            "fitness_training",
+            "city_exploration"
+          ],
+          "star": [
+            5,
+            "platform_listed"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "nha_hang",
+            "quay_bar",
+            "thang_may",
+            "le_tan_24h",
+            "than_thien_tre_em"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 13500000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 20.0,
+              "room_id": "301d523500ce509ead928fe56104e7e2",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 13950000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "a99e020cf7db56279d23dddb8ee468cf",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 14400000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "473332b97a3058eb93229acee5f1ae5c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 15300000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "28cfa414ae7d57f3955129fb857c3208",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 16200000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "f9128ed7dd7856fa9fc480d214576913",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 18000000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 25.0,
+              "room_id": "b352bf7e1ec95c2b8f5a9c588a4c13a8",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 6,
+              "price": 21600000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 30.0,
+              "room_id": "b9ca72fa44bd5abea3844ed7553c0b45",
+              "labels": [
+                "ban_cong",
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 7,
+              "price": 34200000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 60.0,
+              "room_id": "2200009fa99f581ca4467eb08c2f1f41",
+              "labels": [
+                "ban_cong",
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 8,
+              "price": 36000000.0,
+              "capacity_adults": 4,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 50.0,
+              "room_id": "c646d8c3e6f85fedb55354201572b86b",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4bd09cd81f89ce7234bc67ea",
+          "name": "Hotel Grand Saigon",
+          "role": "lodging",
+          "type": "historic_hotel",
+          "lat": 10.7742233,
+          "lon": 106.70534509999999,
+          "address": "8 Đồng Khởi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Hotel Grand Saigon tại số 8 Đồng Khởi có lịch sử hoạt động từ năm 1930. Khu phòng nghỉ kết hợp kiến trúc cổ và các khu vực được phát triển sau này. Phòng Premium Deluxe có Wi-Fi, điều hòa, minibar và két an toàn. Khách sạn có hồ bơi, phòng tập, spa, các nhà hàng và lễ tân phục vụ suốt ngày.\n\nCông trình cho thấy cách một khách sạn lâu đời tiếp tục hoạt động bằng việc kết hợp khu kiến trúc cũ với phần phát triển sau này. Trải nghiệm văn hóa có thể bắt đầu từ mặt đứng và vị trí trên đường Đồng Khởi, một trục thương mại lâu năm nối khu trung tâm với bến sông. Niên đại khách sạn không có nghĩa mọi phòng hay tiện ích hiện tại đều tồn tại từ thời khánh lập. Các hạng phòng và dịch vụ là thông tin vận hành, cần phân biệt với câu chuyện kiến trúc lịch sử.",
+          "facilities": [
+            "free_wifi",
+            "air_conditioning",
+            "minibar",
+            "in_room_safe",
+            "swimming_pool",
+            "gym",
+            "spa",
+            "restaurant",
+            "24_hour_front_desk"
+          ],
+          "activities": [
+            "hotel_stay",
+            "historic_architecture_viewing"
+          ],
+          "star": [
+            5,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "nha_hang",
+            "le_tan_24h"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 7565000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 32.0,
+              "room_id": "ffcb894701875a87a022daa3a89dfd68",
+              "labels": [
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 8099000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "view_subject_to_availability",
+                "private_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 35.0,
+              "room_id": "63c055106a3551119e3b9f83a4cee2ce",
+              "labels": [
+                "bon_tam",
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 8099000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "view_subject_to_availability",
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 35.0,
+              "room_id": "770a4d58931c5a4784210db6179dafee",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 11036000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "view_subject_to_availability",
+                "private_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 55.0,
+              "room_id": "a7f12b68025056efb728041f46fd480f",
+              "labels": [
+                "ban_cong",
+                "bon_tam",
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 11036000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "view_subject_to_availability",
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 60.0,
+              "room_id": "44dbdd1e13285d01ae5dabc777755ea1",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 11036000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "view_subject_to_availability",
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 55.0,
+              "room_id": "5000db3eed255ccbafe8dd554a66cc80",
+              "labels": [
+                "ban_cong",
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 6,
+              "price": 18156000.0,
+              "capacity_adults": 4,
+              "capacity_basis": "stated",
+              "facilities": [
+                "view_subject_to_availability",
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar"
+              ],
+              "area_m2": 100.0,
+              "room_id": "a57c4c8a4eaf58499d05d8edad796902",
+              "labels": [
+                "ban_cong",
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 7,
+              "price": 18156000.0,
+              "capacity_adults": 4,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 100.0,
+              "room_id": "1e3658b6dff95c46b6cc581880d0fc6c",
+              "labels": [
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5f1974f3daa871763b4d1cee",
+          "name": "La Vela Saigon Hotel",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7886593,
+          "lon": 106.6854837,
+          "address": "280 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "La Vela Saigon có phòng nghỉ và suite với minibar, dụng cụ pha trà cà phê và phòng tắm có bồn tắm. Khách sạn có hồ bơi vô cực trên sân thượng, Terra Gym, spa, Club Lounge, nhà hàng và quầy bar. Cơ sở có dịch vụ đưa đón, phục vụ phòng và chỗ đậu xe.",
+          "facilities": [
+            "infinity_pool",
+            "gym",
+            "spa",
+            "restaurant",
+            "bar",
+            "minibar",
+            "bathtub",
+            "club_lounge",
+            "free_wifi",
+            "breakfast_included",
+            "free_parking",
+            "air_conditioning",
+            "wheelchair_accessible",
+            "outdoor_pool",
+            "laundry_service",
+            "airport_shuttle",
+            "room_service",
+            "business_center"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "on_site_dining",
+            "fitness_training",
+            "spa_treatment",
+            "bar_drinking"
+          ],
+          "star": [
+            5,
+            "text_mention"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "bai_do_xe",
+            "nha_hang",
+            "quay_bar",
+            "xe_lan",
+            "dich_vu_phuc_vu_tai_phong"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2673000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "ea857dd02e5958499e7e585264a0fd7e",
+              "labels": [
+                "bon_tam",
+                "bua_sang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Đã tìm thấy khách sạn La Vela Saigon Hotel có bồn tắm và giá dưới 3 triệu đồng/đêm. Tiếp theo, tìm các điểm tham quan và quán ăn phù hợp cho lịch trình 2 ngày.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "5f1974f3daa871763b4d1cee",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "58493862ef787f06f1b62c13",
+                  "start": 750,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "58f39b1d780eee39651472dc",
+                  "start": 870,
+                  "end": 990,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "5b5af083f1936e002c657a13",
+                  "start": 1050,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4bd09cd81f89ce7234bc67ea",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "6967db34b6b9b4455272f98b",
+                  "start": 750,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5195898e498e283d759e3e92",
+                  "start": 870,
+                  "end": 990,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "502a15e0e4b0f12a439fc060",
+                  "start": 1050,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/58493862ef787f06f1b62c13: sai ID hoặc vai trò",
+          "ngày 1/58f39b1d780eee39651472dc: sai ID hoặc vai trò",
+          "ngày 1/5b5af083f1936e002c657a13: sai ID hoặc vai trò",
+          "ngày 2/4bd09cd81f89ce7234bc67ea: sai ID hoặc vai trò",
+          "ngày 2/6967db34b6b9b4455272f98b: sai ID hoặc vai trò",
+          "ngày 2/5195898e498e283d759e3e92: sai ID hoặc vai trò",
+          "ngày 2/502a15e0e4b0f12a439fc060: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/58493862ef787f06f1b62c13: thiếu POI hợp lệ",
+          "ngày 1/58f39b1d780eee39651472dc: thiếu POI hợp lệ",
+          "ngày 1/5b5af083f1936e002c657a13: thiếu POI hợp lệ",
+          "ngày 2/4bd09cd81f89ce7234bc67ea: thiếu POI hợp lệ",
+          "ngày 2/6967db34b6b9b4455272f98b: thiếu POI hợp lệ",
+          "ngày 2/5195898e498e283d759e3e92: thiếu POI hợp lệ",
+          "ngày 2/502a15e0e4b0f12a439fc060: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/58493862ef787f06f1b62c13: thiếu POI hợp lệ",
+          "ngày 1/58f39b1d780eee39651472dc: thiếu POI hợp lệ",
+          "ngày 1/5b5af083f1936e002c657a13: thiếu POI hợp lệ",
+          "ngày 2/4bd09cd81f89ce7234bc67ea: thiếu POI hợp lệ",
+          "ngày 2/6967db34b6b9b4455272f98b: thiếu POI hợp lệ",
+          "ngày 2/5195898e498e283d759e3e92: thiếu POI hợp lệ",
+          "ngày 2/502a15e0e4b0f12a439fc060: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/58493862ef787f06f1b62c13",
+          "ngày 1/5b5af083f1936e002c657a13",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/6967db34b6b9b4455272f98b",
+          "ngày 2/502a15e0e4b0f12a439fc060",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập",
+          "ngày 1/58f39b1d780eee39651472dc",
+          "ngày 2/4bd09cd81f89ce7234bc67ea",
+          "ngày 2/5195898e498e283d759e3e92"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập: không xác định được tiền vé",
+          "ngày 1/58493862ef787f06f1b62c13: thiếu POI hợp lệ",
+          "ngày 1/58f39b1d780eee39651472dc: thiếu POI hợp lệ",
+          "ngày 1/5b5af083f1936e002c657a13: thiếu POI hợp lệ",
+          "ngày 2/4bd09cd81f89ce7234bc67ea: thiếu POI hợp lệ",
+          "ngày 2/6967db34b6b9b4455272f98b: thiếu POI hợp lệ",
+          "ngày 2/5195898e498e283d759e3e92: thiếu POI hợp lệ",
+          "ngày 2/502a15e0e4b0f12a439fc060: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập",
+          "ngày 1/58f39b1d780eee39651472dc",
+          "ngày 2/4bd09cd81f89ce7234bc67ea",
+          "ngày 2/5195898e498e283d759e3e92"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Khách sạn cách Dinh Độc Lập tối đa 4 km"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Ghé Nhà hát Thành phố Hồ Chí Minh ở 7 Công trường Lam Sơn vào ngày 2"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Mỗi chặng đi xe tối đa 40 phút"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Tránh các chùa"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Phòng ở có bồn tắm"
+      },
+      "g6": {
+        "status": "unverified",
+        "source_text": "Giá mỗi phòng mỗi đêm tối đa 3.000.000 đồng"
+      },
+      "g7": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé một điểm tại Phường Bến Thành"
+      },
+      "g8": {
+        "status": "unverified",
+        "source_text": "Trưa ngày 2 ăn món khô"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

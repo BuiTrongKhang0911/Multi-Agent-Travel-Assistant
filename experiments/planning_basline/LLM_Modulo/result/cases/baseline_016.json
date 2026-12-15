@@ -1,0 +1,637 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_016",
+    "source_case_id": "single_086",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Gợi ý lịch trình 1 ngày ở Sài Gòn vào thứ Hai cho nhóm 2 người lớn. Chỉ tham quan Dinh Độc Lập và Bưu điện Trung tâm Sài Gòn. Ngày 1 về muộn nhất lúc 20:00. Có ít nhất một bữa trưa tại Quận 1. Mỗi chặng đi xe tối đa 45 phút.",
+    "source": "single_agent/result/cases/single_086.json",
+    "sha256": "12c3a1722bb77f48383bcdee70968476d65ef3bdc97ad5cd50930324f0a96802",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 547,
+            "end": 727,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4c835b8e309aef3b296bc881",
+            "start": 735,
+            "end": 795,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "7eca9635583347659215fa41",
+            "start": 810,
+            "end": 870,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4bdfad600ee3a5933d2335b0",
+            "start": 1020,
+            "end": 1080,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Dinh Độc Lập"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bưu điện Trung tâm Sài Gòn"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "4b653c9af964a52015ea2ae3",
+        "radius_km": 2,
+        "tags": [
+          "trong_nha"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c835b8e309aef3b296bc881",
+            "name": "Phương Châu Ký - Cơm Tay Cầm",
+            "type": "chinese_restaurant",
+            "quality": 70.81,
+            "distance_km": 0.367
+          },
+          {
+            "id": "4e23b7a6d1647406321d9aa4",
+            "name": "Sông Trăng Cháo Vịt Sài Gòn - Trần Cao Vân",
+            "type": "duck_restaurant",
+            "quality": 59.03,
+            "distance_km": 0.724
+          },
+          {
+            "id": "505e9a66e4b012985fd24a84",
+            "name": "Buffet Gánh Palace",
+            "type": "buffet_restaurant",
+            "quality": 80.12,
+            "distance_km": 0.949
+          },
+          {
+            "id": "4b86748ef964a520d28a31e3",
+            "name": "BROS Cafe",
+            "type": "cafe_restaurant",
+            "quality": 56.76,
+            "distance_km": 1.032
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57,
+            "distance_km": 1.068
+          },
+          {
+            "id": "4e4514317d8bee2823a4bd29",
+            "name": "July Bistro Lounge",
+            "type": "fusion_restaurant",
+            "quality": 51.08,
+            "distance_km": 1.393
+          },
+          {
+            "id": "6291bae8932ab55cf608fa16",
+            "name": "Papaxốt Garden – Nam Kỳ Khởi Nghĩa",
+            "type": "sizzling_plate_restaurant",
+            "quality": 72.74,
+            "distance_km": 1.595
+          },
+          {
+            "id": "4bdfad600ee3a5933d2335b0",
+            "name": "Cục Gạch Quán",
+            "type": "vietnamese_restaurant",
+            "quality": 86.17,
+            "distance_km": 1.908
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4b653c9af964a52015ea2ae3",
+          "7eca9635583347659215fa41",
+          "4bdfad600ee3a5933d2335b0",
+          "4c835b8e309aef3b296bc881"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "7eca9635583347659215fa41",
+          "name": "Bưu điện Trung tâm Sài Gòn",
+          "role": "sightseeing",
+          "type": "historic_post_office",
+          "lat": 10.7799129,
+          "lon": 106.699902,
+          "address": "2 Công trường Công xã Paris, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bưu điện Trung tâm Sài Gòn tại số 2 Công trường Công xã Paris là công trình bưu chính lịch sử nằm đối diện Nhà thờ Đức Bà. Tòa nhà hiện nay được xây dựng từ năm 1886 đến năm 1891, thuộc giai đoạn Sài Gòn phát triển các thiết chế và hạ tầng đô thị thời Pháp. Mặt tiền có bố cục cân xứng, đồng hồ lớn phía trên lối vào và những dãy cửa vòm; đại sảnh bên trong gây ấn tượng bởi mái vòm cao, kết cấu kim loại, sàn lát và các quầy phục vụ chạy dọc hai bên. Các bản đồ lịch sử trên tường và những buồng điện thoại gỗ gợi lại thời kỳ liên lạc bằng thư tín, điện báo và điện thoại đường dài. Bưu điện không chỉ là một công trình để ngắm kiến trúc mà vẫn có chức năng phục vụ bưu chính: khách có thể mua bưu thiếp, tem, gửi thư hoặc bưu phẩm tại các quầy đang hoạt động. Những gian hàng lưu niệm là dịch vụ riêng trong khu vực đón khách. Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX và tiếp tục duy trì công năng giữa trung tâm thành phố hiện đại. Du khách có thể quan sát không gian công cộng, tìm hiểu lịch sử thông tin liên lạc, chụp ảnh và kết hợp Nhà thờ Đức Bà, Đường sách trong cùng hành trình. Cần tôn trọng khu làm việc, khách đang giao dịch và những vị trí hạn chế tiếp cận.",
+          "facilities": [
+            "postal_service_counters",
+            "souvenir_stalls",
+            "indoor_visitor_area"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "heritage_exploration",
+            "photography",
+            "postcard_mailing",
+            "souvenir_shopping"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "kien_truc_co",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bdfad600ee3a5933d2335b0",
+          "name": "Cục Gạch Quán",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.792957067150258,
+          "lon": 106.68902047646318,
+          "address": "10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cục Gạch Quán tại 10 Đặng Tất phục vụ món Việt trong không gian nhà cổ được phục hồi bằng nhiều vật liệu tái sử dụng. Thực đơn giới thiệu rau, đậu hũ tự làm, canh và món thịt theo cách nấu truyền thống. Michelin mô tả khu vườn, hồ cá cùng hai khu ăn đối diện nhau; địa điểm có máy lạnh và nhận thẻ tín dụng.",
+          "facilities": [
+            "air_conditioning",
+            "card_payment",
+            "garden",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "group_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1410
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "món khô",
+            "ngoai_troi",
+            "trong_nha"
+          ],
+          "meal_cost_per_person_vnd": 195000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 195000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "món khô"
+          ]
+        },
+        {
+          "id": "4c835b8e309aef3b296bc881",
+          "name": "Phương Châu Ký - Cơm Tay Cầm",
+          "role": "food",
+          "type": "chinese_restaurant",
+          "lat": 10.78014373952084,
+          "lon": 106.69443990605043,
+          "address": "174 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phương Châu Ký – Cơm Tay Cầm là nhà hàng mang phong cách ẩm thực Trung Hoa tại số 174 Nam Kỳ Khởi Nghĩa, Quận 3, Thành phố Hồ Chí Minh. Nhà hàng được biết đến với các món cơm tay cầm, cơm chiên, mì và hủ tiếu xào. Những món từng gồm cơm tay cầm đùi gà, mì xào Singapore, hủ tiếu xào kiểu Thái, mì xá xíu và các món bò. Không gian có tầng trệt và lầu một, được mô tả gọn gàng, có máy lạnh. Quán từng phục vụ cơm trưa văn phòng và các bữa ăn gia đình.",
+          "facilities": [
+            "ground_floor_dining_area",
+            "upper_floor_dining_area",
+            "air_conditioning",
+            "fans",
+            "previously_reported_parking_in_front"
+          ],
+          "activities": [
+            "chinese_claypot_rice_dining",
+            "fried_rice_dining",
+            "rice_dining",
+            "singaporean_fried_noodle_dining",
+            "char_siu_noodle_dining",
+            "stir_fried_noodle_dining",
+            "noodle_dining",
+            "office_lunch",
+            "family_dining",
+            "social_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1380
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "cơm chiên",
+            "mì",
+            "món hoa",
+            "món khô",
+            "trong_nha"
+          ],
+          "meal_cost_per_person_vnd": 60000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 60000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "cơm chiên",
+            "mì",
+            "món hoa",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 735,
+                  "end": 795,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "7eca9635583347659215fa41",
+                  "start": 810,
+                  "end": 870,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {},
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Chỉ tham quan Dinh Độc Lập và Bưu điện Trung tâm Sài Gòn",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–12:07"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Chỉ tham quan Dinh Độc Lập và Bưu điện Trung tâm Sài Gòn",
+        "status": "pass",
+        "evidence": "ngày 1, 13:30–14:30"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "only",
+        "source_text": "Chỉ tham quan Dinh Độc Lập và Bưu điện Trung tâm Sài Gòn",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "day_window",
+        "source_text": "Ngày 1 về muộn nhất lúc 20:00",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa trưa tại Quận 1",
+        "status": "fail",
+        "evidence": "có 0, cần >= 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": []
+      },
+      "g6": {
+        "id": "g6",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 45 phút",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

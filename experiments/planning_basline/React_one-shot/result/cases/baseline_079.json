@@ -1,0 +1,670 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_079",
+    "source_case_id": "multi_042",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Sắp lịch tham quan TP.HCM 1 ngày cho 2 người lớn, bắt đầu thứ Sáu. Đừng bỏ qua nơi đầu tiên trong danh sách đề xuất. Ngày 1 ghé Công viên 23 Tháng 9 ở Đường Lê Lai. Giới hạn thời gian di chuyển mỗi chặng ở 60 phút. Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn. Ăn trưa ít nhất một lần ở Quận 1.",
+    "source": "multi_task/result/cases/multi_042.json",
+    "sha256": "b16d3b3006d2a74582d85d33be3c678c5529c4980534055e3dacda3774bfa1f2",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "752413b5d8cd43263ca52dbf",
+          "name": "Công viên Tao Đàn"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4bf20c0b3506ef3bc878bd22",
+            "start": 540,
+            "end": 615,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 630,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 760,
+            "end": 820,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 840,
+            "end": 1080,
+            "ticket_variant": "toan_bo"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn bắt đầu vào thứ Sáu.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "friday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "friday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Công viên 23 Tháng 9 và các điểm tham quan tại Phường Sài Gòn, Quận 1 để lập lịch.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên 23 Tháng 9"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan tại Phường Sài Gòn (Quận 1) và quán ăn trưa tại Quận 1 để hoàn thiện lịch trình.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "area": {
+          "level": "ward",
+          "name": "Phường Bến Nghé"
+        },
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "error": "Unresolved boundary",
+        "suggestions": [
+          "Phường Bến Cát",
+          "Phường Bến Thành"
+        ]
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan biểu tượng tại Phường Bến Thành (Quận 1) để đáp ứng yêu cầu khu vực và tìm quán ăn trưa tại Quận 1.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "area": {
+          "level": "ward",
+          "name": "Phường Bến Thành"
+        },
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa tại Quận 1 và kiểm tra thông tin các điểm tham quan để lập lịch.",
+        "action": "filter_labels",
+        "role": "food",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        },
+        "tags": [
+          "cơm tấm"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết các điểm tham quan và quán ăn để lập lịch trình.",
+        "action": "inspect",
+        "ids": [
+          "4bf20c0b3506ef3bc878bd22",
+          "4b653c9af964a52015ea2ae3",
+          "4bb0afc2f964a520e6543ce3",
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4bf20c0b3506ef3bc878bd22",
+          "name": "Công viên 23 Tháng 9",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.768756,
+          "lon": 106.691886,
+          "address": "Đường Lê Lai, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên 23 Tháng 9 là dải không gian xanh nằm giữa đường Lê Lai và khu Phạm Ngũ Lão, gần chợ Bến Thành và khu phố du lịch Bùi Viện. Khu vực này gắn với vị trí nhà ga Sài Gòn cũ, vì vậy câu chuyện về công viên cũng liên hệ với quá trình thay đổi giao thông và sử dụng đất ở trung tâm thành phố.\n\nNhững lối đi, hàng cây và khoảng sân tạo nơi nghỉ chân, tập thể dục và gặp gỡ cho cư dân lẫn khách du lịch. Vị trí gần các tuyến xe buýt, khu lưu trú và ga Metro Bến Thành khiến công viên còn đóng vai trò không gian chuyển tiếp giữa nhiều hành trình trong đô thị. Một phần mặt bằng từng phục vụ thi công Metro đã được bàn giao lại để tái lập cảnh quan. Khi thuyết minh có thể đối chiếu ký ức đường sắt với giao thông hiện đại, đồng thời quan sát cách công viên được sử dụng trong đời sống thường ngày. Hội chợ hoặc biểu diễn tại đây là hoạt động theo lịch tổ chức.",
+          "facilities": [
+            "toilets",
+            "benches",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking"
+          ],
+          "activities": [
+            "walking",
+            "outdoor_relaxation"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "loi_di_bo",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              },
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bb0afc2f964a520e6543ce3",
+          "name": "Chợ Bến Thành",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.772499,
+          "lon": 106.698033,
+          "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+          "facilities": [
+            "toilets",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "market_shopping",
+            "souvenir_shopping",
+            "local_food_dining",
+            "photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e4764efb0fb93df27176c3a",
+          "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.769110795314006,
+          "lon": 106.68933758124601,
+          "address": "26 Tôn Thất Tùng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm Thuận Kiều – Tôn Thất Tùng là chi nhánh của hệ thống cơm tấm Việt tại số 26 Tôn Thất Tùng, gần Nhà thờ Huyện Sĩ ở trung tâm Thành phố Hồ Chí Minh. Quán phục vụ cơm tấm với các lựa chọn sườn nướng, sườn ram mặn, bì, chả và thịt heo, cùng nhiều món cơm gà, cá kho, hải sản và canh. Thực khách có thể chọn cơm ba rọi nướng, cơm gà đùi nướng, cơm mực dồn thịt hoặc gọi thêm canh chua, rau và đồ ăn kèm. Quán phục vụ bữa trưa, bữa tối và có dịch vụ mua mang về.",
+          "facilities": [
+            "free_wifi",
+            "takeaway"
+          ],
+          "activities": [
+            "com_tam_dining",
+            "vietnamese_dining",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 77000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 77000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4bf20c0b3506ef3bc878bd22",
+                  "start": 540,
+                  "end": 615,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 630,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 760,
+                  "end": 820,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 840,
+                  "end": 1080,
+                  "ticket_variant": "toan_bo"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên 23 Tháng 9: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Đừng bỏ qua nơi đầu tiên trong danh sách đề xuất",
+        "status": "fail",
+        "evidence": "không có trong lịch"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Công viên 23 Tháng 9 ở Đường Lê Lai",
+        "status": "pass",
+        "evidence": "ngày 1, 09:00–10:15"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 60 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Sài Gòn",
+        "status": "fail",
+        "evidence": "có 0, cần >= 1",
+        "area": {
+          "area_id": "ward_2025_29_38",
+          "name": "Phường Sài Gòn",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": []
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Cơm Tấm Thuận Kiều - Tôn Thất Tùng"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

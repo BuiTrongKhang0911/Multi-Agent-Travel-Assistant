@@ -1,0 +1,642 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_038",
+    "source_case_id": "single_108",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Năm cho 2 người lớn. Ghé Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) ở 1 Nguyễn Tất Thành. Ghé Phố đi bộ Nguyễn Huệ. Đi Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) trước Phố đi bộ Nguyễn Huệ. Mỗi chặng đi xe tối đa 40 phút. Có ít nhất một bữa trưa tại Quận 1. Tránh các chợ. Ngày 1 về muộn nhất lúc 20:00.",
+    "source": "single_agent/result/cases/single_108.json",
+    "sha256": "9cf4a7e25ce9288b38f60b26bb91f392443547eabe731c7748726ea83ea69d60",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4e1117bd1495c8d31bc43585",
+            "start": 547,
+            "end": 697,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 706,
+            "end": 766,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "68c4365bb190fe32acfcf203",
+            "start": 773,
+            "end": 863,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 10,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn vào thứ Năm, bắt đầu tìm kiếm các địa điểm đã nêu.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "thursday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "thursday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Bảo tàng Hồ Chí Minh (Bến Nhà Rồng) và Phố đi bộ Nguyễn Huệ để kiểm tra thông tin.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Phố đi bộ Nguyễn Huệ và tìm quán ăn trưa tại Quận 1.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Phố đi bộ Nguyễn Huệ"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa tại Quận 1 và kiểm tra thông tin các địa điểm.",
+        "action": "inspect",
+        "ids": [
+          "4e1117bd1495c8d31bc43585",
+          "68c4365bb190fe32acfcf203"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e1117bd1495c8d31bc43585",
+          "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+          "role": "sightseeing",
+          "type": "history_museum",
+          "lat": 10.7682488,
+          "lon": 106.7068028,
+          "address": "1 Nguyễn Tất Thành, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bến Nhà Rồng là di tích ven sông Sài Gòn, hiện là Bảo tàng Hồ Chí Minh – Chi nhánh Thành phố Hồ Chí Minh. Tòa Nhà Rồng được xây dựng năm 1863 để phục vụ hoạt động của hãng vận tải biển Pháp, gắn với quá trình phát triển thương cảng Sài Gòn. Công trình kết hợp bố cục kiến trúc phương Tây với đôi rồng trang trí trên mái, từ đó hình thành tên gọi Nhà Rồng quen thuộc. Ý nghĩa lịch sử nổi bật của địa điểm gắn với ngày 5/6/1911, khi người thanh niên Nguyễn Tất Thành rời cảng Sài Gòn trên tàu Amiral Latouche-Tréville, bắt đầu hành trình tìm đường cứu nước. Bảo tàng giới thiệu tư liệu, hình ảnh và hiện vật về cuộc đời, hoạt động cách mạng của Chủ tịch Hồ Chí Minh cùng tình cảm giữa Người với đồng bào miền Nam. Tham quan kết hợp đọc tư liệu trong các phòng trưng bày, quan sát kiến trúc tòa nhà và tìm hiểu không gian cảng cũ; tượng Nguyễn Tất Thành trong khuôn viên là một hạng mục tưởng niệm riêng. Địa điểm nổi tiếng vì mối liên hệ trực tiếp với một sự kiện lịch sử quan trọng, không chỉ vì cảnh quan bờ sông.",
+          "facilities": [
+            "parking",
+            "exhibition_galleries"
+          ],
+          "activities": [
+            "museum_visit",
+            "history_learning",
+            "architecture_viewing",
+            "historical_artifact_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                690
+              ],
+              [
+                810,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 40000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  150
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "68c4365bb190fe32acfcf203",
+          "name": "Phố đi bộ Nguyễn Huệ",
+          "role": "sightseeing",
+          "type": "pedestrian_street",
+          "lat": 10.7738229,
+          "lon": 106.7036792,
+          "address": "Đường Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phố đi bộ Nguyễn Huệ là trục không gian công cộng trung tâm nối khu trụ sở chính quyền thành phố về hướng sông Sài Gòn. Tuyến phố được cải tạo và đưa vào hoạt động ngày 29/4/2015, trở thành nơi đi dạo, gặp gỡ và tổ chức các sinh hoạt cộng đồng. Không gian lát đá rộng, cây xanh, đài phun nước và cảnh quan hai bên đường tạo một trục nhìn giữa kiến trúc lịch sử với các tòa nhà thương mại hiện đại. Đầu phố phía trụ sở thành phố có quảng trường và tượng đài Chủ tịch Hồ Chí Minh; dọc phố là khách sạn, cửa hàng và những tòa nhà có quán cà phê, trong đó chung cư 42 Nguyễn Huệ được các cẩm nang du lịch nhắc đến. Sức hấp dẫn của Nguyễn Huệ nằm ở trải nghiệm không gian đô thị và đời sống công cộng hơn là một điểm tham quan có nội thất cố định. Khách có thể đi bộ, chụp ảnh kiến trúc, quan sát sinh hoạt đường phố và nối chuyến dạo bộ về Bến Bạch Đằng. Một số thời điểm có đường hoa, lễ hội, biểu diễn hoặc sự kiện của thành phố, nhưng đây là hoạt động theo lịch, không phải dịch vụ diễn ra hằng ngày. Không gian công cộng được tham quan miễn phí; quán cà phê, cửa hàng và dịch vụ trong các tòa nhà hai bên thu phí riêng. Phạm vi đi bộ và tổ chức giao thông phụ thuộc quy định tại từng thời điểm.",
+          "facilities": [
+            "free_wifi",
+            "toilets",
+            "outdoor_space",
+            "fountain"
+          ],
+          "activities": [
+            "walking",
+            "cityscape_viewing",
+            "street_photography",
+            "street_performance_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                1080,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa tại Quận 1 và kiểm tra chặng xe giữa các điểm.",
+        "action": "filter_labels",
+        "role": "food",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        },
+        "tags": [
+          "món nước",
+          "món khô"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "116dba49d9ec475461647a33",
+            "name": "Texas Chicken - Nguyễn Thái Học",
+            "type": "fried_chicken_restaurant",
+            "quality": 94.29
+          },
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4cbacc4890c9a143f4f590d6",
+            "name": "Bánh mì Huỳnh Hoa",
+            "type": "banh_mi_shop",
+            "quality": 87.54
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4cbee541a0c4f04d2cb75131",
+            "name": "Ashima Nguyễn Đình Chiểu",
+            "type": "mushroom_hotpot_restaurant",
+            "quality": 87.0
+          },
+          {
+            "id": "4b5e7d71f964a520b49029e3",
+            "name": "Au Parc Saigon",
+            "type": "mediterranean_restaurant",
+            "quality": 86.9
+          },
+          {
+            "id": "4bdfad600ee3a5933d2335b0",
+            "name": "Cục Gạch Quán",
+            "type": "vietnamese_restaurant",
+            "quality": 86.17
+          },
+          {
+            "id": "4e0c77fb6284f2bbda59631f",
+            "name": "Al Fresco's - Nguyễn Thị Nghĩa",
+            "type": "western_restaurant",
+            "quality": 84.91
+          },
+          {
+            "id": "4c5faa9c832fa5935c26eed3",
+            "name": "Gartenstadt German Restaurant",
+            "type": "german_restaurant",
+            "quality": 81.76
+          },
+          {
+            "id": "4c3aa885def90f4782cdfc2d",
+            "name": "Bún Chả Hà Nội26 — Thái Văn Lung",
+            "type": "bun_cha_restaurant",
+            "quality": 81.73
+          },
+          {
+            "id": "4c07896042d4b71372aef445",
+            "name": "Mandarine Restaurant",
+            "type": "vietnamese_restaurant",
+            "quality": 80.88
+          },
+          {
+            "id": "4d1c2bb9ddc85481c63ec660",
+            "name": "SEN Vegan Restaurant",
+            "type": "vegetarian_restaurant",
+            "quality": 80.81
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin nhà hàng Ngon để làm bữa trưa và tính toán lộ trình di chuyển giữa các điểm.",
+        "action": "inspect",
+        "ids": [
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b9c9c1ff964a520a27236e3",
+          "name": "Nhà hàng Ngon - 160 Pasteur",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.7774178,
+          "lon": 106.6996655,
+          "address": "160 Pasteur, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hàng Ngon tại 160 Pasteur đặt trong một biệt thự có sân và những khoảng không gian mở, đưa nhiều món ăn Việt vào cùng một địa điểm. Cách tổ chức các khu chế biến gợi hình ảnh những quầy món trong chợ, giúp khách vừa dùng bữa vừa quan sát một phần quá trình chuẩn bị và trình bày món ăn.\n\nThực đơn tập hợp món của nhiều vùng, từ các món nước, bánh và cuốn đến những món ăn gia đình. Điểm đáng giới thiệu là sự đặt cạnh nhau của nhiều truyền thống ẩm thực, giúp khách lần đầu đến Việt Nam có cơ hội so sánh nguyên liệu, cách ăn và hương vị mà không phải di chuyển qua nhiều quán chuyên món. Không gian biệt thự, cây xanh và khu bàn ăn tạo bối cảnh khác với một hàng ăn vỉa hè, dù nhiều món có nguồn gốc từ ẩm thực đường phố. Khi thuyết minh nên gắn câu chuyện với món thực sự được phục vụ, tránh coi mọi món trong thực đơn là đặc sản riêng của Sài Gòn.",
+          "facilities": [
+            "outdoor_seating",
+            "garden",
+            "open_kitchen"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "regional_cuisine_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "bún nước",
+            "món nước",
+            "món khô",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 165000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 165000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bún nước",
+            "món nước",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tính toán lộ trình giữa Bảo tàng Hồ Chí Minh, Nhà hàng Ngon và Phố đi bộ Nguyễn Huệ để hoàn thiện lịch trình.",
+        "action": "route",
+        "ids": [
+          "4e1117bd1495c8d31bc43585",
+          "4b9c9c1ff964a520a27236e3",
+          "68c4365bb190fe32acfcf203"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4e1117bd1495c8d31bc43585",
+          "to": "4b9c9c1ff964a520a27236e3",
+          "minutes": 9,
+          "fare": 33470,
+          "distance_km": 2.509
+        },
+        {
+          "from": "4b9c9c1ff964a520a27236e3",
+          "to": "68c4365bb190fe32acfcf203",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.256
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1117bd1495c8d31bc43585",
+                  "start": 547,
+                  "end": 697,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 706,
+                  "end": 766,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 773,
+                  "end": 863,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+          "ngày 1/Phố đi bộ Nguyễn Huệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Phố đi bộ Nguyễn Huệ: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) ở 1 Nguyễn Tất Thành",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–11:37"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Phố đi bộ Nguyễn Huệ",
+        "status": "pass",
+        "evidence": "ngày 1, 12:53–14:23"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "order",
+        "source_text": "Đi Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng) trước Phố đi bộ Nguyễn Huệ",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 40 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa trưa tại Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Nhà hàng Ngon - 160 Pasteur"
+        ]
+      },
+      "g6": {
+        "id": "g6",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g7": {
+        "id": "g7",
+        "kind": "hard",
+        "template": "day_window",
+        "source_text": "Ngày 1 về muộn nhất lúc 20:00",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

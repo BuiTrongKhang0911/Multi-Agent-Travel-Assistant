@@ -1,0 +1,371 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_006",
+    "source_case_id": "single_076",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Bảy cho 2 người lớn. Ghé Đường sách Nguyễn Văn Bình. Có ít nhất một bữa ăn phở.",
+    "source": "single_agent/result/cases/single_076.json",
+    "sha256": "5f24065020ca8b8ec89646a3de16c9531763db58a3fb5d6c8550238b0d0f63c7",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5690fd49498ee87ddde54d30",
+            "start": 600,
+            "end": 690,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cbb948743ec6dcbc2e8ab31",
+            "start": 720,
+            "end": 780
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 5,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn vào thứ Bảy.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Đường sách Nguyễn Văn Bình và các quán phở gần đó.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Đường sách Nguyễn Văn Bình"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các quán phở gần Đường sách Nguyễn Văn Bình để chọn bữa ăn.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5690fd49498ee87ddde54d30",
+        "radius_km": 1,
+        "tags": [
+          "phở"
+        ],
+        "dishes": [
+          "phở"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 0.478
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết của Đường sách Nguyễn Văn Bình và Phở Cao Vân để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "5690fd49498ee87ddde54d30",
+          "4cbb948743ec6dcbc2e8ab31"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5690fd49498ee87ddde54d30",
+          "name": "Đường sách Nguyễn Văn Bình",
+          "role": "sightseeing",
+          "type": "cultural_shopping_street",
+          "lat": 10.7805644,
+          "lon": 106.6998246,
+          "address": "Đường Nguyễn Văn Bình, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Đường sách Nguyễn Văn Bình là không gian đi bộ và văn hóa đọc cạnh Bưu điện Trung tâm, gần Nhà thờ Đức Bà, nối khu Công xã Paris với đường Hai Bà Trưng. Đường sách khai trương ngày 9/1/2016 nhằm tạo nơi gặp gỡ giữa nhà xuất bản, đơn vị phát hành, tác giả và bạn đọc. Tuyến đường dài khoảng 144 m được tổ chức thành các gian hàng sách, khu cà phê và không gian trưng bày, giao lưu. Ý nghĩa của địa điểm không chỉ là mua bán sách: các chương trình giới thiệu tác phẩm, trò chuyện với tác giả, ký tặng, triển lãm sách báo và trao đổi sách cũ góp phần đưa văn hóa đọc vào sinh hoạt công cộng. Khách có thể tìm sách mới, xem những ấn phẩm cũ hoặc tư liệu trưng bày theo chủ đề, dạo bộ, chụp ảnh và nghỉ tại các quán cà phê trong khu vực. Nội dung hoạt động thay đổi theo lịch của ban điều hành và từng đơn vị; không mặc định luôn có giao lưu tác giả, triển lãm đặc biệt hay sự kiện thiếu nhi khi đến. Đường sách được biết đến như một điểm văn hóa giữa khu di sản kiến trúc trung tâm, có thể kết hợp với Bưu điện và Nhà thờ Đức Bà trong cùng tuyến tham quan. Không gian đường phố không thu vé vào chung, nhưng sách, đồ lưu niệm, đồ uống và những dịch vụ riêng được thanh toán tại từng nơi. Việc chụp ảnh hoặc tham dự sự kiện cần tuân theo hướng dẫn tổ chức tại chỗ.",
+          "facilities": [
+            "pedestrian_walkway",
+            "book_stalls",
+            "cafes",
+            "event_space",
+            "souvenir_stalls"
+          ],
+          "activities": [
+            "walking",
+            "book_shopping",
+            "book_browsing",
+            "photography",
+            "scheduled_book_events",
+            "author_talk_attendance",
+            "exhibition_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4cbb948743ec6dcbc2e8ab31",
+          "name": "Phở Cao Vân",
+          "role": "food",
+          "type": "pho_restaurant",
+          "lat": 10.78483510815948,
+          "lon": 106.69936546426007,
+          "address": "25 Mạc Đĩnh Chi, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phở Cao Vân là quán phở Bắc gia đình lâu năm tại số 25 Mạc Đĩnh Chi, Quận 1 cũ. Quán được biết đến với cách nấu nước dùng bằng bếp củi và phong cách phở Hà Nội truyền thống; lịch sử địa điểm gắn với gia đình ông Trần Văn Phồn, người mang nghề phở từ Hà Nội vào Sài Gòn. Đây là một lựa chọn để khám phá di sản ẩm thực lâu đời của thành phố, thay vì một nhà hàng hiện đại.",
+          "facilities": [
+            "family_restaurant"
+          ],
+          "activities": [
+            "northern_vietnamese_pho_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "phở",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 53000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 53000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "phở",
+            "món nước"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch tham quan Đường sách Nguyễn Văn Bình và ăn trưa tại Phở Cao Vân, đảm bảo thời gian di chuyển và khung giờ ăn uống.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 720,
+                  "end": 780
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Đường sách Nguyễn Văn Bình",
+        "status": "pass",
+        "evidence": "ngày 1, 10:00–11:30"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa ăn phở",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Phở Cao Vân"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

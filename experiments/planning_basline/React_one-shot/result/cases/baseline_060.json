@@ -1,0 +1,542 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_060",
+    "source_case_id": "multi_022",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Tư. Sắp lịch giúp mình nhé. Ăn một bữa ở Quận 5.",
+    "source": "multi_task/result/cases/multi_022.json",
+    "sha256": "34766fa425808dd76d8ffef3129200bc304b5dfc0559006c8c1ccdfc750a46e8",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 547,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cb870284c60a09339f138ca",
+            "start": 730,
+            "end": 790
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4cb870284c60a09339f138ca",
+            "start": 1110,
+            "end": 1170
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 1 ngày cho 2 người lớn vào thứ Tư.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm một số địa điểm tham quan nổi tiếng ở TP.HCM để xếp lịch cho chuyến đi 1 ngày.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "bảo tàng",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "e71280da1e9f8e6d6cad1540",
+            "name": "Bảo tàng Áo Dài",
+            "type": "heritage_museum",
+            "quality": 78.23
+          },
+          {
+            "id": "649fc692969b3f67ff1de085",
+            "name": "Bảo tàng Nghệ thuật Quang San",
+            "type": "art_museum",
+            "quality": 77.37
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm một số nhà hàng ở Quận 5 để đáp ứng yêu cầu ăn một bữa ở Quận 5.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 5"
+        },
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0f7609336220a1fcc0cd77",
+            "name": "KFC — Nguyễn Văn Cừ",
+            "type": "fried_chicken_restaurant",
+            "quality": 87.88
+          },
+          {
+            "id": "4cb870284c60a09339f138ca",
+            "name": "Thiêm Huy Mì Gia",
+            "type": "chinese_noodle_restaurant",
+            "quality": 83.06
+          },
+          {
+            "id": "4e5325e0ae606f57379be153",
+            "name": "Hủ tiếu - Bánh bao Cả Cần",
+            "type": "hu_tieu_restaurant",
+            "quality": 79.91
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e4fb955ae6051db8dcf6a9d",
+            "name": "Quán Sâm - Mì Vịt Tiềm Sủi Cảo",
+            "type": "chinese_noodle_restaurant",
+            "quality": 78.62
+          },
+          {
+            "id": "4e21a0a8628469a5741746af",
+            "name": "Quán Cây Dừa - Võ Văn Kiệt",
+            "type": "hot_pot_restaurant",
+            "quality": 72.63
+          },
+          {
+            "id": "4cd248080f5a8cfa52c125f6",
+            "name": "Cơm Tấm An Dương Vương",
+            "type": "vietnamese_restaurant",
+            "quality": 70.52
+          },
+          {
+            "id": "4cf4959e6195721ef91253c1",
+            "name": "Jollibee Trần Hưng Đạo",
+            "type": "fast_food_restaurant",
+            "quality": 64.4
+          },
+          {
+            "id": "4e0db2d145ddc2c6d16fc70c",
+            "name": "Gà Nướng Phi Long - Nguyễn Biểu",
+            "type": "grilled_chicken_restaurant",
+            "quality": 64.16
+          },
+          {
+            "id": "4d206daadd6a236ab6633738",
+            "name": "Phá Lấu Xiên Que Nướng & Gà Nướng Vỉa Hè",
+            "type": "street_food_restaurant",
+            "quality": 61.22
+          },
+          {
+            "id": "4e170a14ae60de5d28f7ea0f",
+            "name": "Tiệm cơm Vị Hương - Vạn Kiếp",
+            "type": "chinese_vietnamese_restaurant",
+            "quality": 59.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Bảo tàng Chứng tích Chiến tranh và Thiêm Huy Mì Gia ở Quận 5.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4cb870284c60a09339f138ca"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4cb870284c60a09339f138ca",
+          "name": "Thiêm Huy Mì Gia",
+          "role": "food",
+          "type": "chinese_noodle_restaurant",
+          "lat": 10.755237476701293,
+          "lon": 106.67279312327103,
+          "address": "455 Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Thiêm Huy Mì Gia tại 455 Nguyễn Trãi, Quận 5 là quán mì gia người Hoa lâu năm, phục vụ mì vịt tiềm, mì hoành thánh, mì gà quay và các món mì, súp kiểu Hoa.",
+          "facilities": [
+            "restaurant"
+          ],
+          "activities": [
+            "braised_duck_noodle_dining",
+            "chinese_noodle_dining",
+            "cho_lon_cuisine_exploration",
+            "dim_sum_dining",
+            "roast_chicken_noodle_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                60
+              ],
+              [
+                450,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "mì",
+            "vịt",
+            "món hoa",
+            "món nước"
+          ],
+          "meal_cost_per_person_vnd": 132500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 132500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "mì",
+            "vịt",
+            "món hoa",
+            "món nước"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng đường đi và thời gian giữa Bảo tàng Chứng tích Chiến tranh và Thiêm Huy Mì Gia.",
+        "action": "route",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4cb870284c60a09339f138ca"
+        ]
+      },
+      "observation": [
+        {
+          "from": "5c4bb8657a0eff0032487a79",
+          "to": "4cb870284c60a09339f138ca",
+          "minutes": 10,
+          "fare": 48246,
+          "distance_km": 4.014
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình cho 1 ngày tham quan Bảo tàng Chứng tích Chiến tranh, ăn trưa tại Thiêm Huy Mì Gia ở Quận 5 và bữa tối đúng giờ.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 547,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 730,
+                  "end": 790
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4cb870284c60a09339f138ca",
+                  "start": 1110,
+                  "end": 1170
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4cb870284c60a09339f138ca: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn một bữa ở Quận 5",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_5",
+          "name": "Quận 5",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Thiêm Huy Mì Gia"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

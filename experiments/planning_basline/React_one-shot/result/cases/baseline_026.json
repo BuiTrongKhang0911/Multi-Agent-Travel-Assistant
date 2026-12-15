@@ -1,0 +1,601 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_026",
+    "source_case_id": "single_096",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Tư cho 2 người lớn. Ghé ít nhất một chùa hoặc nhà thờ. Tránh bảo tàng. Ghé Đường sách Nguyễn Văn Bình. Có ít nhất một bữa trưa tại Quận 1. Mỗi chặng đi xe tối đa 40 phút.",
+    "source": "single_agent/result/cases/single_096.json",
+    "sha256": "fceb59ba842075252a8434a5118edbe450168473a5fe81a97292149cf4701f00",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 810,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 547,
+            "end": 607,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5690fd49498ee87ddde54d30",
+            "start": 612,
+            "end": 672,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 680,
+            "end": 740
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 7,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 1 ngày cho 2 người lớn vào thứ Tư.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tra cứu địa điểm Đường sách Nguyễn Văn Bình để làm mốc.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Đường sách Nguyễn Văn Bình"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các chùa hoặc nhà thờ quanh Quận 1 hoặc gần Đường sách để ghé thăm.",
+        "action": "nearby",
+        "role": "sightseeing",
+        "anchor_id": "5690fd49498ee87ddde54d30",
+        "radius_km": 3,
+        "tags": [
+          "chua",
+          "nha_tho"
+        ],
+        "match": "any"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92,
+            "distance_km": 0.123
+          },
+          {
+            "id": "658ef2da59df2b49ce177aa0",
+            "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+            "type": "taoist_buddhist_temple",
+            "quality": 83.13,
+            "distance_km": 1.257
+          },
+          {
+            "id": "4d46718d1911a093d37debd8",
+            "name": "Nhà thờ Tân Định",
+            "type": "catholic_church",
+            "quality": 84.82,
+            "distance_km": 1.308
+          },
+          {
+            "id": "4c0f8100336220a1e7d0cd77",
+            "name": "Chùa Phật học Xá Lợi",
+            "type": "buddhist_temple",
+            "quality": 82.71,
+            "distance_km": 1.486
+          },
+          {
+            "id": "b93ba34bc6ee3b9df1f0ec47",
+            "name": "Nhà thờ Huyện Sỹ – Nhà thờ Chợ Đũi",
+            "type": "catholic_church",
+            "quality": 75.94,
+            "distance_km": 1.749
+          },
+          {
+            "id": "62a6f28df8f79c5a1f29c109",
+            "name": "Chùa Pháp Hoa (Trường Sa)",
+            "type": "buddhist_temple",
+            "quality": 81.79,
+            "distance_km": 2.105
+          },
+          {
+            "id": "c4102ca2ccf2f265c2eeedf2",
+            "name": "Chùa Vĩnh Nghiêm",
+            "type": "buddhist_temple",
+            "quality": 85.57,
+            "distance_km": 2.203
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng ăn trưa ở Quận 1 gần Đường sách Nguyễn Văn Bình.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [],
+        "dishes": [
+          "cơm tấm"
+        ],
+        "match": "any",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect các địa điểm đã chọn để kiểm tra giờ mở cửa, chi tiết và thời lượng.",
+        "action": "inspect",
+        "ids": [
+          "5690fd49498ee87ddde54d30",
+          "f773cfecd40f4e99c5146ea3",
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5690fd49498ee87ddde54d30",
+          "name": "Đường sách Nguyễn Văn Bình",
+          "role": "sightseeing",
+          "type": "cultural_shopping_street",
+          "lat": 10.7805644,
+          "lon": 106.6998246,
+          "address": "Đường Nguyễn Văn Bình, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Đường sách Nguyễn Văn Bình là không gian đi bộ và văn hóa đọc cạnh Bưu điện Trung tâm, gần Nhà thờ Đức Bà, nối khu Công xã Paris với đường Hai Bà Trưng. Đường sách khai trương ngày 9/1/2016 nhằm tạo nơi gặp gỡ giữa nhà xuất bản, đơn vị phát hành, tác giả và bạn đọc. Tuyến đường dài khoảng 144 m được tổ chức thành các gian hàng sách, khu cà phê và không gian trưng bày, giao lưu. Ý nghĩa của địa điểm không chỉ là mua bán sách: các chương trình giới thiệu tác phẩm, trò chuyện với tác giả, ký tặng, triển lãm sách báo và trao đổi sách cũ góp phần đưa văn hóa đọc vào sinh hoạt công cộng. Khách có thể tìm sách mới, xem những ấn phẩm cũ hoặc tư liệu trưng bày theo chủ đề, dạo bộ, chụp ảnh và nghỉ tại các quán cà phê trong khu vực. Nội dung hoạt động thay đổi theo lịch của ban điều hành và từng đơn vị; không mặc định luôn có giao lưu tác giả, triển lãm đặc biệt hay sự kiện thiếu nhi khi đến. Đường sách được biết đến như một điểm văn hóa giữa khu di sản kiến trúc trung tâm, có thể kết hợp với Bưu điện và Nhà thờ Đức Bà trong cùng tuyến tham quan. Không gian đường phố không thu vé vào chung, nhưng sách, đồ lưu niệm, đồ uống và những dịch vụ riêng được thanh toán tại từng nơi. Việc chụp ảnh hoặc tham dự sự kiện cần tuân theo hướng dẫn tổ chức tại chỗ.",
+          "facilities": [
+            "pedestrian_walkway",
+            "book_stalls",
+            "cafes",
+            "event_space",
+            "souvenir_stalls"
+          ],
+          "activities": [
+            "walking",
+            "book_shopping",
+            "book_browsing",
+            "photography",
+            "scheduled_book_events",
+            "author_talk_attendance",
+            "exhibition_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "f773cfecd40f4e99c5146ea3",
+          "name": "Nhà thờ Đức Bà Sài Gòn",
+          "role": "sightseeing",
+          "type": "catholic_cathedral",
+          "lat": 10.7797855,
+          "lon": 106.6990189,
+          "address": "01 Công trường Công xã Paris, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Đức Bà Sài Gòn là nhà thờ chính tòa của Tổng Giáo phận Sài Gòn, nằm tại Công trường Công xã Paris và là một dấu mốc kiến trúc của khu trung tâm thành phố. Công trình được xây theo đồ án của kiến trúc sư Bourard, đặt viên đá đầu tiên ngày 7/10/1877 và khánh thành ngày 11/4/1880. Hai chóp tháp chuông được bổ sung năm 1895, tạo nên hình dáng hai tháp đối xứng quen thuộc. Mặt đứng gạch đỏ để trần, các cửa vòm và kính màu làm nên diện mạo nhà thờ; nhiều vật liệu xây dựng được đưa từ Pháp sang. Bên trong là không gian hành lễ với bàn thờ chính, các nhà nguyện bên và hệ thống cửa lấy sáng. Công trình trước hết là nơi thờ phượng, cử hành phụng vụ và sinh hoạt Công giáo, đồng thời được giới thiệu trong các hành trình khám phá di sản kiến trúc Sài Gòn. Quảng trường phía trước có tượng Đức Mẹ, còn Bưu điện Trung tâm và Đường sách Nguyễn Văn Bình nằm gần kề, thuận tiện nối thành tuyến đi bộ tìm hiểu lịch sử đô thị. Việc tham quan bên trong cần tuân theo lịch hành lễ và hướng dẫn của nhà thờ. Quan sát, chụp ảnh bên ngoài không đồng nghĩa được tự do vào mọi khu vực hoặc tham quan trong lúc diễn ra nghi lễ.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating",
+            "toilets",
+            "bell_towers"
+          ],
+          "activities": [
+            "architecture_viewing",
+            "church_visit",
+            "christian_worship"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  25,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e4764efb0fb93df27176c3a",
+          "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.769110795314006,
+          "lon": 106.68933758124601,
+          "address": "26 Tôn Thất Tùng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm Thuận Kiều – Tôn Thất Tùng là chi nhánh của hệ thống cơm tấm Việt tại số 26 Tôn Thất Tùng, gần Nhà thờ Huyện Sĩ ở trung tâm Thành phố Hồ Chí Minh. Quán phục vụ cơm tấm với các lựa chọn sườn nướng, sườn ram mặn, bì, chả và thịt heo, cùng nhiều món cơm gà, cá kho, hải sản và canh. Thực khách có thể chọn cơm ba rọi nướng, cơm gà đùi nướng, cơm mực dồn thịt hoặc gọi thêm canh chua, rau và đồ ăn kèm. Quán phục vụ bữa trưa, bữa tối và có dịch vụ mua mang về.",
+          "facilities": [
+            "free_wifi",
+            "takeaway"
+          ],
+          "activities": [
+            "com_tam_dining",
+            "vietnamese_dining",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 77000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 77000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thời gian đường bộ giữa các điểm và khách sạn để hoàn thiện lịch trình.",
+        "action": "route",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "5690fd49498ee87ddde54d30",
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "from": "f773cfecd40f4e99c5146ea3",
+          "to": "5690fd49498ee87ddde54d30",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.387
+        },
+        {
+          "from": "5690fd49498ee87ddde54d30",
+          "to": "4e4764efb0fb93df27176c3a",
+          "minutes": 8,
+          "fare": 29779,
+          "distance_km": 2.133
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 1 ngày đầy đủ, đúng giờ mở cửa và các ràng buộc.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 810,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 547,
+                  "end": 607,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 612,
+                  "end": 672,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 680,
+                  "end": 740
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một chùa hoặc nhà thờ",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Nhà thờ Đức Bà Sài Gòn"
+        ]
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh bảo tàng",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Đường sách Nguyễn Văn Bình",
+        "status": "pass",
+        "evidence": "ngày 1, 10:12–11:12"
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa trưa tại Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Cơm Tấm Thuận Kiều - Tôn Thất Tùng"
+        ]
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 40 phút",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

@@ -1,0 +1,766 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_043",
+    "source_case_id": "single_113",
+    "agent": "planning",
+    "difficulty": "hard",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Nhóm 2 người lớn đến Sài Gòn vào thứ Sáu, xếp giúp mình lịch 1 ngày nhé. Ghé một bảo tàng ở Quận 1. Ghé Bưu điện Trung tâm Sài Gòn ở 2 Công trường Công xã Paris. Ngày 1 về muộn nhất lúc 19:00. Mỗi chặng đi xe tối đa 35 phút. Có ít nhất một bữa trưa tại Quận 1. Tránh các chợ. Tránh các chùa.",
+    "source": "single_agent/result/cases/single_113.json",
+    "sha256": "3bdbb2c7c9e3c37602a71e8ddda48469324a8c3cad525d8448a5ed340aa8061e",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1140,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 600,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 788,
+            "end": 848
+          },
+          {
+            "kind": "sight",
+            "poi_id": "7eca9635583347659215fa41",
+            "start": 856,
+            "end": 916
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 8,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn bắt đầu vào thứ Sáu.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "friday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "friday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm bảo tàng ở Quận 1 và Bưu điện Trung tâm Sài Gòn để lên lịch.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "bảo tàng Quận 1"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "e71280da1e9f8e6d6cad1540",
+            "name": "Bảo tàng Áo Dài",
+            "type": "heritage_museum",
+            "quality": 78.23
+          },
+          {
+            "id": "649fc692969b3f67ff1de085",
+            "name": "Bảo tàng Nghệ thuật Quang San",
+            "type": "art_museum",
+            "quality": 77.37
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46
+          },
+          {
+            "id": "69baa45109b02a65c9e590c8",
+            "name": "Công viên số 1 Lý Thái Tổ",
+            "type": "memorial_park",
+            "quality": 78.69
+          },
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "4cef9f6c821254811d786aa1",
+            "name": "Khu du lịch Bình Quới 1",
+            "type": "resort",
+            "quality": 71.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm Bưu điện Trung tâm Sài Gòn và kiểm tra thông tin các điểm tham quan, nhà hàng để lập lịch.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bưu điện Trung tâm Sài Gòn"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết các điểm tham quan và tìm nhà hàng tại Quận 1 để hoàn thiện lịch trình.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "7eca9635583347659215fa41"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "7eca9635583347659215fa41",
+          "name": "Bưu điện Trung tâm Sài Gòn",
+          "role": "sightseeing",
+          "type": "historic_post_office",
+          "lat": 10.7799129,
+          "lon": 106.699902,
+          "address": "2 Công trường Công xã Paris, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bưu điện Trung tâm Sài Gòn tại số 2 Công trường Công xã Paris là công trình bưu chính lịch sử nằm đối diện Nhà thờ Đức Bà. Tòa nhà hiện nay được xây dựng từ năm 1886 đến năm 1891, thuộc giai đoạn Sài Gòn phát triển các thiết chế và hạ tầng đô thị thời Pháp. Mặt tiền có bố cục cân xứng, đồng hồ lớn phía trên lối vào và những dãy cửa vòm; đại sảnh bên trong gây ấn tượng bởi mái vòm cao, kết cấu kim loại, sàn lát và các quầy phục vụ chạy dọc hai bên. Các bản đồ lịch sử trên tường và những buồng điện thoại gỗ gợi lại thời kỳ liên lạc bằng thư tín, điện báo và điện thoại đường dài. Bưu điện không chỉ là một công trình để ngắm kiến trúc mà vẫn có chức năng phục vụ bưu chính: khách có thể mua bưu thiếp, tem, gửi thư hoặc bưu phẩm tại các quầy đang hoạt động. Những gian hàng lưu niệm là dịch vụ riêng trong khu vực đón khách. Công trình nổi tiếng nhờ bảo tồn diện mạo cuối thế kỷ XIX và tiếp tục duy trì công năng giữa trung tâm thành phố hiện đại. Du khách có thể quan sát không gian công cộng, tìm hiểu lịch sử thông tin liên lạc, chụp ảnh và kết hợp Nhà thờ Đức Bà, Đường sách trong cùng hành trình. Cần tôn trọng khu làm việc, khách đang giao dịch và những vị trí hạn chế tiếp cận.",
+          "facilities": [
+            "postal_service_counters",
+            "souvenir_stalls",
+            "indoor_visitor_area"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "heritage_exploration",
+            "photography",
+            "postcard_mailing",
+            "souvenir_shopping"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "kien_truc_co",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng tại Quận 1 để ăn trưa và kiểm tra thời gian di chuyển giữa các điểm.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "7eca9635583347659215fa41",
+        "radius_km": 2,
+        "tags": [
+          "món việt"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "error": "Unknown or wrong-role label.",
+        "valid_tags": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dat_ban",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "mang_di",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "ngoai_troi",
+          "pasta",
+          "phong_rieng",
+          "phong_rieng_cho_nhom",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "quan_an_o_khach_san",
+          "quan_ca_phe",
+          "quan_chuyen_lau_de",
+          "quan_chuyen_lau_de_tiem_chuyen_mon_lau_thit_de",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tiem_banh",
+          "trong_nha",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "wi_fi_mien_phi",
+          "wifi",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ],
+        "valid_dishes": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "pasta",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ]
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng cơm tấm tại Quận 1 để ăn trưa, sau đó kiểm tra thời gian di chuyển giữa các điểm để hoàn thiện lịch trình.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "cơm tấm"
+        ],
+        "match": "all",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin nhà hàng và tính toán thời gian di chuyển giữa các điểm để hoàn thiện lịch trình.",
+        "action": "route",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4e4764efb0fb93df27176c3a",
+          "7eca9635583347659215fa41"
+        ]
+      },
+      "observation": [
+        {
+          "from": "5c4bb8657a0eff0032487a79",
+          "to": "4e4764efb0fb93df27176c3a",
+          "minutes": 8,
+          "fare": 34256,
+          "distance_km": 2.589
+        },
+        {
+          "from": "4e4764efb0fb93df27176c3a",
+          "to": "7eca9635583347659215fa41",
+          "minutes": 8,
+          "fare": 34148,
+          "distance_km": 2.578
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1140,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 600,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 788,
+                  "end": 848
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "7eca9635583347659215fa41",
+                  "start": 856,
+                  "end": 916
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Bưu điện Trung tâm Sài Gòn: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé một bảo tàng ở Quận 1",
+        "status": "fail",
+        "evidence": "có 0, cần >= 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": []
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Bưu điện Trung tâm Sài Gòn ở 2 Công trường Công xã Paris",
+        "status": "pass",
+        "evidence": "ngày 1, 14:16–15:16"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "day_window",
+        "source_text": "Ngày 1 về muộn nhất lúc 19:00",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 35 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa trưa tại Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Cơm Tấm Thuận Kiều - Tôn Thất Tùng"
+        ]
+      },
+      "g6": {
+        "id": "g6",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g7": {
+        "id": "g7",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chùa",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

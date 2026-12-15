@@ -1,0 +1,603 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_073",
+    "source_case_id": "multi_035",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_3",
+    "request": "Sắp lịch tham quan TP.HCM 1 ngày cho 2 người lớn, bắt đầu thứ Tư. Ngày 1 ghé Chùa Vĩnh Nghiêm ở 339 Nam Kỳ Khởi Nghĩa. Thời gian đi xe giữa hai điểm không quá 60 phút. Dành ít nhất một điểm tham quan cho khu vực Quận 3. Ăn trưa ít nhất một lần ở Quận 1. Muốn có ít nhất một bảo tàng trong chuyến đi.",
+    "source": "multi_task/result/cases/multi_035.json",
+    "sha256": "957c0d87be2a7d467150ef781dd8102bf6de002c68babf9b56df6273afa013f4",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "c4102ca2ccf2f265c2eeedf2",
+            "start": 540,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 720,
+            "end": 780
+          },
+          {
+            "kind": "sight",
+            "poi_id": "0b1757f59a1b9a010628f093",
+            "start": 840,
+            "end": 1020,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn, bắt đầu thứ Tư.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Chùa Vĩnh Nghiêm và các bảo tàng ở Quận 3 hoặc Quận 1.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Chùa Vĩnh Nghiêm",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "c4102ca2ccf2f265c2eeedf2",
+            "name": "Chùa Vĩnh Nghiêm",
+            "type": "buddhist_temple",
+            "quality": 85.57
+          },
+          {
+            "id": "4e2114ec45dd950bb021fc70",
+            "name": "Chùa Phổ Quang - Huỳnh Lan Khanh",
+            "type": "buddhist_temple",
+            "quality": 85.38
+          },
+          {
+            "id": "4e86d208775b326975c83efe",
+            "name": "Chùa Vạn Phật",
+            "type": "buddhist_temple",
+            "quality": 84.35
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "658ef2da59df2b49ce177aa0",
+            "name": "Chùa Ngọc Hoàng – Phước Hải Tự",
+            "type": "taoist_buddhist_temple",
+            "quality": 83.13
+          },
+          {
+            "id": "4dfa0f8a8130130a73b69168",
+            "name": "Chùa Giác Lâm",
+            "type": "buddhist_temple",
+            "quality": 83.07
+          },
+          {
+            "id": "4c0f8100336220a1e7d0cd77",
+            "name": "Chùa Phật học Xá Lợi",
+            "type": "buddhist_temple",
+            "quality": 82.71
+          },
+          {
+            "id": "62a6f28df8f79c5a1f29c109",
+            "name": "Chùa Pháp Hoa (Trường Sa)",
+            "type": "buddhist_temple",
+            "quality": 81.79
+          },
+          {
+            "id": "beaad0305b1e195180950d12",
+            "name": "Chùa Nam Thiên Nhất Trụ – Chùa Một Cột Thủ Đức",
+            "type": "buddhist_temple",
+            "quality": 81.25
+          },
+          {
+            "id": "229323e5aafb02328b383df3",
+            "name": "Hội quán Nghĩa An – Chùa Ông",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 81.04
+          },
+          {
+            "id": "4f3001eee4b07ca317e1574d",
+            "name": "Chùa Bửu Long – Nguyễn Xiển",
+            "type": "buddhist_temple",
+            "quality": 80.4
+          },
+          {
+            "id": "4dce3b56fa7664b7c6a2b79d",
+            "name": "Chùa Viên Giác - Bùi Thị Xuân",
+            "type": "buddhist_temple",
+            "quality": 79.77
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm bảo tàng ở Quận 1 và quán ăn trưa ở Quận 1.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "bao_tang"
+        ],
+        "match": "all",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa ở Quận 1 và kiểm tra thông tin các điểm đã chọn để lập lịch.",
+        "action": "filter_labels",
+        "role": "food",
+        "tags": [
+          "cơm tấm"
+        ],
+        "match": "all",
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết các điểm đã chọn để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "c4102ca2ccf2f265c2eeedf2",
+          "0b1757f59a1b9a010628f093",
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "c4102ca2ccf2f265c2eeedf2",
+          "name": "Chùa Vĩnh Nghiêm",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.79036,
+          "lon": 106.68229,
+          "address": "339 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Vĩnh Nghiêm trên đường Nam Kỳ Khởi Nghĩa là công trình Phật giáo tiêu biểu của Sài Gòn thế kỷ XX, hoàn thành năm 1971. Hình thức kiến trúc kế thừa đường nét chùa truyền thống miền Bắc nhưng sử dụng kết cấu bê tông trong một quần thể quy mô lớn. Tên chùa gợi mối liên hệ với truyền thống Vĩnh Nghiêm ở Bắc Giang; hai cơ sở ở hai địa phương cần được phân biệt.\n\nCác hạng mục chính gồm cổng tam quan, sân, chính điện và tháp Quan Thế Âm bảy tầng. Mái cong, hệ cột và các chi tiết trang trí giúp quan sát sự tiếp nối giữa ngôn ngữ kiến trúc truyền thống và kỹ thuật xây dựng hiện đại. Gác chuông có đại hồng chung do Phật tử Nhật Bản tặng với ý nghĩa cầu nguyện hòa bình; trong khuôn viên còn có tháp đá tưởng niệm Hòa thượng Thích Thanh Kiểm.\n\nChùa vừa là nơi thờ phượng, tu học, vừa là điểm tìm hiểu lịch sử Phật giáo và kiến trúc thành phố. Các khu sinh hoạt của tăng đoàn không phải toàn bộ đều mở cho tham quan; khách cần giữ trang nghiêm khi vào điện thờ.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  120
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "0b1757f59a1b9a010628f093",
+          "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "history_museum",
+          "lat": 10.788075,
+          "lon": 106.7047291,
+          "address": "2 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh tại số 2 Nguyễn Bỉnh Khiêm giới thiệu lịch sử và văn hóa qua hệ thống hiện vật khảo cổ, mỹ thuật và tư liệu. Nội dung trưng bày giúp tìm hiểu thời tiền sử, các thời kỳ lịch sử Việt Nam cùng văn hóa Óc Eo và Champa. Công trình bảo tàng hình thành từ năm 1929, nằm cạnh Thảo Cầm Viên nhưng là một điểm tham quan riêng, không gộp vé của hai nơi.\n\nKhách có thể xem các phòng trưng bày, quan sát hiện vật và tìm hiểu sự giao lưu văn hóa ở Nam Bộ. Bảo tàng nghỉ thứ Hai và nghỉ giữa buổi trưa; nên bố trí lượt tham quan trong một khung mở cửa. Thuyết minh cần liên hệ đăng ký riêng.",
+          "facilities": [],
+          "activities": [
+            "museum_visit",
+            "history_learning",
+            "exhibition_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                690
+              ],
+              [
+                780,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  120,
+                  180
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e4764efb0fb93df27176c3a",
+          "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.769110795314006,
+          "lon": 106.68933758124601,
+          "address": "26 Tôn Thất Tùng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm Thuận Kiều – Tôn Thất Tùng là chi nhánh của hệ thống cơm tấm Việt tại số 26 Tôn Thất Tùng, gần Nhà thờ Huyện Sĩ ở trung tâm Thành phố Hồ Chí Minh. Quán phục vụ cơm tấm với các lựa chọn sườn nướng, sườn ram mặn, bì, chả và thịt heo, cùng nhiều món cơm gà, cá kho, hải sản và canh. Thực khách có thể chọn cơm ba rọi nướng, cơm gà đùi nướng, cơm mực dồn thịt hoặc gọi thêm canh chua, rau và đồ ăn kèm. Quán phục vụ bữa trưa, bữa tối và có dịch vụ mua mang về.",
+          "facilities": [
+            "free_wifi",
+            "takeaway"
+          ],
+          "activities": [
+            "com_tam_dining",
+            "vietnamese_dining",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 77000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 77000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch tham quan 1 ngày với Chùa Vĩnh Nghiêm, Bảo tàng Lịch sử và ăn trưa tại Cơm Tấm Thuận Kiều, đảm bảo thời gian di chuyển và khung giờ hoạt động.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "c4102ca2ccf2f265c2eeedf2",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 720,
+                  "end": 780
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "0b1757f59a1b9a010628f093",
+                  "start": 840,
+                  "end": 1020,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Chùa Vĩnh Nghiêm: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ngày 1 ghé Chùa Vĩnh Nghiêm ở 339 Nam Kỳ Khởi Nghĩa",
+        "status": "pass",
+        "evidence": "ngày 1, 09:00–11:00"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Thời gian đi xe giữa hai điểm không quá 60 phút",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 3",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_3",
+          "name": "Quận 3",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Chùa Vĩnh Nghiêm"
+        ]
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ăn trưa ít nhất một lần ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Cơm Tấm Thuận Kiều - Tôn Thất Tùng"
+        ]
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Muốn có ít nhất một bảo tàng trong chuyến đi",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Bảo tàng Lịch sử Thành phố Hồ Chí Minh"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

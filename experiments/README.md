@@ -1,8 +1,12 @@
-# End-to-end evaluation
+# Travel Assistant benchmarks
+
+Two experiments answer different questions. The **E2E evaluation** measures how often the backend handles a complete request or conversation correctly. The **[Planning comparison](#planning-comparison)** measures itinerary quality on 150 tasks drawn from those same runs. The comparison reuses cases and does not increase the E2E sample size.
+
+[Dataset design](#dataset-design) ? [Metrics](#metrics) ? [Run the benchmarks](#run-the-benchmarks) ? [Verify saved scores](#inspect-and-reproduce-a-score)
 
 These benchmarks run the backend pipeline directly. Each case starts a fresh conversation. Single-agent cases test one specialist through the router. Multi-task cases also test routing and place handoffs within the same turn. The [multi-turn suite](E2E_benchmark/multi_turn/README.md) adds 50 conversations with 155 messages to test context across turns. None of these suites tests the Android UI.
 
-## Published results
+## Published E2E results
 
 | Suite | Designed | Scored | Passed | Failed | Pass rate among scored cases |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -13,7 +17,18 @@ These benchmarks run the backend pipeline directly. Each case starts a fresh con
 
 Each case has equal weight. A multi-turn case passes only if all turns pass. The 300 cases contain 405 user messages. The [multi-turn report](E2E_benchmark/multi_turn/README.md) documents the corrected question, the four remaining failures and two disputed judge decisions.
 
-The complete multi-task run has 30/30 easy passes, 44/46 medium passes and 40/54 hard passes. After reviewing the initial run, we updated the scorer to accept equivalent split Tour Guide answers. This changed two cases from failed to passed (112 to 114) using the same outputs and judgments.
+### Cases passed by difficulty
+
+| Suite | Easy | Medium | Hard |
+| --- | ---: | ---: | ---: |
+| Single agent | 30/30 | 44/45 | 42/45 |
+| Multi-task | 30/30 | 44/46 | 40/54 |
+| Multi-turn | 15/15 | 18/20 | 13/15 |
+| **All cases** | **75/75 (100%)** | **106/111 (95.50%)** | **95/114 (83.33%)** |
+
+The hard multi-task group accounts for 14 of the 24 failed cases. Across all conversations, 144 of 155 individual turns passed. A failure early in a conversation can affect later references, so the headline rate counts each conversation once.
+
+After reviewing the initial run, we updated the scorer to accept equivalent split Tour Guide answers. This changed two cases from failed to passed (112 to 114) using the same outputs and judgments.
 
 A pass is determined by code. Answer Correctness and Groundedness are separate measures of the text shown to users. A case can pass the structured checks and still receive a low answer score.
 
@@ -32,6 +47,16 @@ A pass is determined by code. Answer Correctness and Groundedness are separate m
 - **Runtime labels** with independent reference sets appear in hard cases. Two recommendation cases cover delivery and air conditioning. Eight planning cases check air conditioning at room level. A run may reuse labels created earlier.
 
 The [multi-task suite](E2E_benchmark/multi_task/README.md) combines these difficulty levels with dependency structures. Easy cases have two independent tasks. Medium cases have three independent tasks or two linked tasks. Hard cases connect three specialists through chains, branches or joins.
+
+### Multi-turn difficulty
+
+| Level | Conversations | Turns per conversation | Total turns |
+| --- | ---: | ---: | ---: |
+| Easy | 15 | 2 | 30 |
+| Medium | 20 | 3 | 60 |
+| Hard | 15 | 4 or 5 | 65 |
+
+Each new request follows the specialist or multi-task criteria for its level. A follow-up can be brief even in a hard case. For example, selecting the second branch requires the assistant to recover the pending lookup and retain the earlier search constraints. The [conversation set](E2E_benchmark/multi_turn/cases.jsonl) also tests corrections after failed lookups, itinerary edits, topic switches and references across agents.
 
 ## Metrics
 
@@ -71,12 +96,49 @@ Two expected Tour Guide tasks were missing in the multi-turn run. Their turns fa
 
 Answer Correctness (AC) is 1 only when both the code checks and the answer review pass. Groundedness measures the fraction of supported claims per answer. A valid empty claim list scores zero. Planning uses programmatic checks only.
 
-## Run the suites
+## Planning comparison
 
-Follow the [backend setup](../backend/README.md). Run from the repository root with the backend Python environment active. Live runs require MongoDB, Typesense and Gemini keys. The runner builds isolated benchmark data from the snapshot and manifest. Keep the volumes to reuse runtime labels.
+The [comparison cohort](planning_basline/README.md) contains **150 delivered Planning tasks** from the E2E reports, with 48 from Single and 102 from Multi-task. Six intentional conflicts and two upstream skips were excluded. There are 133 distinct request strings. The reference system's delivery rate is therefore conditional on selection.
+
+| Method | Easy | Medium | Hard | Passed | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [ReAct one-shot](planning_basline/React_one-shot/result/summary.json) | 11/30 | 2/54 | 0/66 | 13/150 | 8.67% |
+| [LLM-Modulo](planning_basline/LLM_Modulo/result/summary.json) | 13/30 | 3/54 | 0/66 | 16/150 | 10.67% |
+| [Planning with DSL and CP-SAT](planning_basline/manifest.json) | 30/30 | 53/54 | 58/66 | 141/150 | 94.00% |
+
+ReAct submits its first finished itinerary. LLM-Modulo can revise a proposal using feasibility feedback. The reference pipeline translates the request into a constraint specification and solves it with CP-SAT. All three methods use the same Planning metrics. The [full comparison](planning_basline/README.md#published-results) reports feasibility and request satisfaction for each method. The scores measure each planning method as a whole.
+
+## Run the benchmarks
+
+### First-time setup
+
+Use Python 3.12 and PowerShell from the repository root. The following setup installs the backend packages and verifies the five frozen input files. Offline checks and Planning baselines read the files directly. Live E2E runs also require Docker Compose.
 
 ```powershell
+python -m venv backend/.venv
 .\backend\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+python -B experiments/data/verify.py
+```
+
+### E2E
+
+The runner uses Gemini 3.5 Flash Lite and a fixed benchmark clock of 2026-11-25 09:00 UTC+7. The mobile app, API server and PostgreSQL are unnecessary for these tests.
+
+Start Docker, copy the template once and fill in the Gemini keys. All three E2E runners use `experiments/E2E_benchmark/.env`. Label keys 1 and 2 also handle Recommendation and Tour Guide judgments. Keys 3 to 5 are optional.
+
+```powershell
+if (!(Test-Path experiments/E2E_benchmark/.env)) {
+    Copy-Item experiments/E2E_benchmark/.env.example experiments/E2E_benchmark/.env
+}
+docker compose -f experiments/compose.yaml up -d --wait
+```
+
+[Benchmark Compose](compose.yaml) hosts MongoDB on localhost port 27019 and Typesense on port 18108 with dedicated volumes. The runners read the published ports and local Typesense key directly from Compose. The key is public and intended only for local experiments. Each suite seeds a private database and search index from [the frozen snapshot](data/README.md). To stop the services, run `docker compose -f experiments/compose.yaml down`. Keep the volumes for resume.
+
+Each E2E runner processes one case at a time. Multi-turn conversations also run one turn at a time. Within a case, the backend schedules independent tasks and label workers concurrently, waits for dependencies and runs at most one Planning task at a time. Published single-agent scores came from the earlier parallel runner. Each suite keeps the authors' results in `result/` and writes local comparisons to `runs/summary.json`, `runs/cases/` and `runs/cache/`. Git ignores these local runs.
+
+```powershell
 python -B -X utf8 experiments/E2E_benchmark/single_agent/run.py --resume
 python -B -X utf8 experiments/E2E_benchmark/multi_task/run.py --resume
 python -B -X utf8 experiments/E2E_benchmark/multi_turn/run.py --resume
@@ -84,13 +146,20 @@ python -B -X utf8 experiments/E2E_benchmark/multi_turn/run.py --resume
 
 Use `--dry-run` to validate inputs without model calls, `--limit 3` for a small run or `--case single_001` to select a case. With `--no-judge`, the pipeline still calls Gemini. Resume reuses compatible answers and judgments, including completed failures. Use a fresh output directory with `--out` for an independent run.
 
-For faster single-agent evaluation, use this alternative to the sequential single-agent command.
+### Planning baselines
+
+Copy the separate template once and fill in the five Gemini keys before launching either method. Each command runs five parallel batches of 30 cases. Run the two commands in sequence to avoid competing for the same keys.
 
 ```powershell
-python -B -X utf8 experiments/E2E_benchmark/single_agent/run_parallel.py --resume
+if (!(Test-Path experiments/planning_basline/.env)) {
+    Copy-Item experiments/planning_basline/.env.example experiments/planning_basline/.env
+}
+# Fill in the keys before continuing.
+python -B -X utf8 experiments/planning_basline/React_one-shot/run.py --resume
+python -B -X utf8 experiments/planning_basline/LLM_Modulo/run.py --resume
 ```
 
-Each specialist has a separate worker, cache and search index. The workers share the router key. Recommendation and Tour Guide judges use labeling keys 1 and 2. Parallel runtime labeling uses keys 4 and 5. Sequential and parallel caches are separate.
+For a smoke test, append `--batch 1 --limit 1`. Each method keeps its own `runs/cases/` checkpoints and writes `runs/summary.json` once all 150 cases finish. The baseline directory is spelled `planning_basline` in this repository.
 
 ## Inspect and reproduce a score
 
@@ -99,6 +168,7 @@ Open a [single-agent case](E2E_benchmark/single_agent/result/cases/single_001.js
 ```powershell
 python -B -X utf8 experiments/E2E_benchmark/single_agent/export_single.py --verify
 python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py --verify
+python -B -X utf8 experiments/planning_basline/build.py --verify
 ```
 
-Verification recomputes scores using saved judgments without requesting new answers. Omit `--verify` to publish results from local caches. The single-agent exporter expects the parallel cache. The multi-task exporter follows the scored rows in its summary.
+The two E2E exporters recompute scores using saved judgments without requesting new answers. The Planning build check verifies the cohort and regrades the 150 reference plans. It does not generate baseline predictions. By default, the E2E exporters read the published results in verification mode. To check a completed local E2E run, also supply `--out` with its `runs/` path. Exporting from cache without `--verify` targets local runs only.

@@ -1,0 +1,1258 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_026",
+    "source_case_id": "single_096",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Tư cho 2 người lớn. Ghé ít nhất một chùa hoặc nhà thờ. Tránh bảo tàng. Ghé Đường sách Nguyễn Văn Bình. Có ít nhất một bữa trưa tại Quận 1. Mỗi chặng đi xe tối đa 40 phút.",
+    "source": "single_agent/result/cases/single_096.json",
+    "sha256": "fceb59ba842075252a8434a5118edbe450168473a5fe81a97292149cf4701f00",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 540,
+            "end": 600,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5690fd49498ee87ddde54d30",
+            "start": 607,
+            "end": 697,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 704,
+            "end": 824,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e427cde45dd4a1e043a809a",
+            "start": 1080,
+            "end": 1200,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 15,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Đường sách Nguyễn Văn Bình",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          },
+          {
+            "id": "aae40b2e3bbdc90b54f577e8",
+            "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "type": "amusement_park",
+            "quality": 88.46
+          },
+          {
+            "id": "79a024f439317230416ec841",
+            "name": "Khu du lịch Văn hóa Suối Tiên",
+            "type": "theme_park",
+            "quality": 86.87
+          },
+          {
+            "id": "4c5e7c5085a1e21e316e5c11",
+            "name": "Chợ Bình Tây",
+            "type": "traditional_market",
+            "quality": 83.58
+          },
+          {
+            "id": "e66f8358872bf529f2892f88",
+            "name": "Chợ Tân Bình",
+            "type": "wholesale_market",
+            "quality": 82.21
+          },
+          {
+            "id": "4da12364bf22a1433a9495f8",
+            "name": "Khu du lịch Văn Thánh",
+            "type": "tourist_village",
+            "quality": 81.68
+          },
+          {
+            "id": "4c3c456e5418897cb2860803",
+            "name": "Thánh đường Hồi giáo Đông Du",
+            "type": "mosque",
+            "quality": 81.34
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          },
+          {
+            "id": "4f3001eee4b07ca317e1574d",
+            "name": "Chùa Bửu Long – Nguyễn Xiển",
+            "type": "buddhist_temple",
+            "quality": 80.4
+          },
+          {
+            "id": "4d0cd85e7d28721e364ff520",
+            "name": "Công viên Hoàng Văn Thụ",
+            "type": "urban_park",
+            "quality": 79.25
+          },
+          {
+            "id": "4cd9efab34bb8cfa3c7abbbf",
+            "name": "Nhà hát Hòa Bình",
+            "type": "performing_arts_theater",
+            "quality": 78.97
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Nhà thờ Đức Bà Sài Gòn"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "5690fd49498ee87ddde54d30",
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "from": "f773cfecd40f4e99c5146ea3",
+          "to": "5690fd49498ee87ddde54d30",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.387
+        },
+        {
+          "from": "5690fd49498ee87ddde54d30",
+          "to": "4b9c9c1ff964a520a27236e3",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.118
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 630,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 637,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 734,
+                  "end": 824,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+          ],
+          "visit_duration": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn"
+          ],
+          "costs": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: không xác định được tiền vé"
+          ],
+          "tickets": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 1",
+        "page": 2
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "0fce503774c34efd99fe1c72",
+            "name": "Nhà hàng chay Khai Ngộ - Nguyễn Thị Nhỏ",
+            "type": "vegetarian_restaurant",
+            "quality": 73.58
+          },
+          {
+            "id": "845e0d1e01feb06e9a51ae20",
+            "name": "Nhà Hàng Tư Nhớ 7 - Nhà Hàng Hải Sản",
+            "type": "restaurant",
+            "quality": 70.43
+          },
+          {
+            "id": "53b3668dc6a8bb01ac0b70a4",
+            "name": "Nhà Hàng Ẩm Thực Làng Chài",
+            "type": "restaurant",
+            "quality": 65.85
+          },
+          {
+            "id": "186a5e7429a5c990be17668e",
+            "name": "Nhà hàng Duyên Hải - Cần Giờ",
+            "type": "restaurant",
+            "quality": 65.28
+          },
+          {
+            "id": "3fd84648ab8422937f698160",
+            "name": "Nhà hàng Hoa Đước – Dần Xây",
+            "type": "restaurant",
+            "quality": 64.57
+          },
+          {
+            "id": "dd8b7e53c214eefca96acdf6",
+            "name": "Nhà Hàng Khu Du Lịch Đại Nam",
+            "type": "restaurant",
+            "quality": 64.22
+          },
+          {
+            "id": "84698964fd5b34305ec17638",
+            "name": "Nhà hàng Carrot (Saigontourist Group)",
+            "type": "restaurant",
+            "quality": 62.68
+          },
+          {
+            "id": "39270493d2b40023c0b2298f",
+            "name": "Nhà hàng Bến Đình",
+            "type": "restaurant",
+            "quality": 59.71
+          },
+          {
+            "id": "e8b30e738672a009e99a1ee4",
+            "name": "Nhà hàng Rừng Sác - Cần Giờ",
+            "type": "restaurant",
+            "quality": 58.22
+          },
+          {
+            "id": "4d12d58effa36ea89e06fcda",
+            "name": "Tre Vàng - Nhà hàng tiệc cưới",
+            "type": "vietnamese_restaurant_and_event_venue",
+            "quality": 54.9
+          },
+          {
+            "id": "4e426afd1838ada3db5c82b5",
+            "name": "Nhà hàng Khế Vàng",
+            "type": "vietnamese_restaurant",
+            "quality": 51.08
+          },
+          {
+            "id": "4c0e47e2d64c0f4765e1275d",
+            "name": "Út Liên 1 — Ốc & Hải sản",
+            "type": "seafood_restaurant",
+            "quality": 61.39
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "5690fd49498ee87ddde54d30",
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "f773cfecd40f4e99c5146ea3",
+          "name": "Nhà thờ Đức Bà Sài Gòn",
+          "role": "sightseeing",
+          "type": "catholic_cathedral",
+          "lat": 10.7797855,
+          "lon": 106.6990189,
+          "address": "01 Công trường Công xã Paris, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Đức Bà Sài Gòn là nhà thờ chính tòa của Tổng Giáo phận Sài Gòn, nằm tại Công trường Công xã Paris và là một dấu mốc kiến trúc của khu trung tâm thành phố. Công trình được xây theo đồ án của kiến trúc sư Bourard, đặt viên đá đầu tiên ngày 7/10/1877 và khánh thành ngày 11/4/1880. Hai chóp tháp chuông được bổ sung năm 1895, tạo nên hình dáng hai tháp đối xứng quen thuộc. Mặt đứng gạch đỏ để trần, các cửa vòm và kính màu làm nên diện mạo nhà thờ; nhiều vật liệu xây dựng được đưa từ Pháp sang. Bên trong là không gian hành lễ với bàn thờ chính, các nhà nguyện bên và hệ thống cửa lấy sáng. Công trình trước hết là nơi thờ phượng, cử hành phụng vụ và sinh hoạt Công giáo, đồng thời được giới thiệu trong các hành trình khám phá di sản kiến trúc Sài Gòn. Quảng trường phía trước có tượng Đức Mẹ, còn Bưu điện Trung tâm và Đường sách Nguyễn Văn Bình nằm gần kề, thuận tiện nối thành tuyến đi bộ tìm hiểu lịch sử đô thị. Việc tham quan bên trong cần tuân theo lịch hành lễ và hướng dẫn của nhà thờ. Quan sát, chụp ảnh bên ngoài không đồng nghĩa được tự do vào mọi khu vực hoặc tham quan trong lúc diễn ra nghi lễ.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating",
+            "toilets",
+            "bell_towers"
+          ],
+          "activities": [
+            "architecture_viewing",
+            "church_visit",
+            "christian_worship"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  25,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "5690fd49498ee87ddde54d30",
+          "name": "Đường sách Nguyễn Văn Bình",
+          "role": "sightseeing",
+          "type": "cultural_shopping_street",
+          "lat": 10.7805644,
+          "lon": 106.6998246,
+          "address": "Đường Nguyễn Văn Bình, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Đường sách Nguyễn Văn Bình là không gian đi bộ và văn hóa đọc cạnh Bưu điện Trung tâm, gần Nhà thờ Đức Bà, nối khu Công xã Paris với đường Hai Bà Trưng. Đường sách khai trương ngày 9/1/2016 nhằm tạo nơi gặp gỡ giữa nhà xuất bản, đơn vị phát hành, tác giả và bạn đọc. Tuyến đường dài khoảng 144 m được tổ chức thành các gian hàng sách, khu cà phê và không gian trưng bày, giao lưu. Ý nghĩa của địa điểm không chỉ là mua bán sách: các chương trình giới thiệu tác phẩm, trò chuyện với tác giả, ký tặng, triển lãm sách báo và trao đổi sách cũ góp phần đưa văn hóa đọc vào sinh hoạt công cộng. Khách có thể tìm sách mới, xem những ấn phẩm cũ hoặc tư liệu trưng bày theo chủ đề, dạo bộ, chụp ảnh và nghỉ tại các quán cà phê trong khu vực. Nội dung hoạt động thay đổi theo lịch của ban điều hành và từng đơn vị; không mặc định luôn có giao lưu tác giả, triển lãm đặc biệt hay sự kiện thiếu nhi khi đến. Đường sách được biết đến như một điểm văn hóa giữa khu di sản kiến trúc trung tâm, có thể kết hợp với Bưu điện và Nhà thờ Đức Bà trong cùng tuyến tham quan. Không gian đường phố không thu vé vào chung, nhưng sách, đồ lưu niệm, đồ uống và những dịch vụ riêng được thanh toán tại từng nơi. Việc chụp ảnh hoặc tham dự sự kiện cần tuân theo hướng dẫn tổ chức tại chỗ.",
+          "facilities": [
+            "pedestrian_walkway",
+            "book_stalls",
+            "cafes",
+            "event_space",
+            "souvenir_stalls"
+          ],
+          "activities": [
+            "walking",
+            "book_shopping",
+            "book_browsing",
+            "photography",
+            "scheduled_book_events",
+            "author_talk_attendance",
+            "exhibition_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b9c9c1ff964a520a27236e3",
+          "name": "Nhà hàng Ngon - 160 Pasteur",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.7774178,
+          "lon": 106.6996655,
+          "address": "160 Pasteur, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hàng Ngon tại 160 Pasteur đặt trong một biệt thự có sân và những khoảng không gian mở, đưa nhiều món ăn Việt vào cùng một địa điểm. Cách tổ chức các khu chế biến gợi hình ảnh những quầy món trong chợ, giúp khách vừa dùng bữa vừa quan sát một phần quá trình chuẩn bị và trình bày món ăn.\n\nThực đơn tập hợp món của nhiều vùng, từ các món nước, bánh và cuốn đến những món ăn gia đình. Điểm đáng giới thiệu là sự đặt cạnh nhau của nhiều truyền thống ẩm thực, giúp khách lần đầu đến Việt Nam có cơ hội so sánh nguyên liệu, cách ăn và hương vị mà không phải di chuyển qua nhiều quán chuyên món. Không gian biệt thự, cây xanh và khu bàn ăn tạo bối cảnh khác với một hàng ăn vỉa hè, dù nhiều món có nguồn gốc từ ẩm thực đường phố. Khi thuyết minh nên gắn câu chuyện với món thực sự được phục vụ, tránh coi mọi món trong thực đơn là đặc sản riêng của Sài Gòn.",
+          "facilities": [
+            "outdoor_seating",
+            "garden",
+            "open_kitchen"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "regional_cuisine_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "bún nước",
+            "món nước",
+            "món khô",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 165000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 165000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bún nước",
+            "món nước",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 607,
+                  "end": 697,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 704,
+                  "end": 824,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1080,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ],
+          "unique_pois": [
+            "ngày 1/4b9c9c1ff964a520a27236e3: lặp POI"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 607,
+                  "end": 697,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 704,
+                  "end": 824,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e427cde45dd4a1e043a809a",
+                  "start": 1080,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 607,
+                  "end": 697,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 704,
+                  "end": 824,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e427cde45dd4a1e043a809a",
+                  "start": 1080,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 607,
+                  "end": 697,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 704,
+                  "end": 824,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e427cde45dd4a1e043a809a",
+                  "start": 1080,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 540,
+                  "end": 600,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 607,
+                  "end": 697,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 704,
+                  "end": 824,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e427cde45dd4a1e043a809a",
+                  "start": 1080,
+                  "end": 1200,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Nhà thờ Đức Bà Sài Gòn: thiếu thời gian di chuyển",
+          "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một chùa hoặc nhà thờ",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Nhà thờ Đức Bà Sài Gòn"
+        ]
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh bảo tàng",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Đường sách Nguyễn Văn Bình",
+        "status": "pass",
+        "evidence": "ngày 1, 10:07–11:37"
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa trưa tại Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Nhà hàng Ngon - 160 Pasteur"
+        ]
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 40 phút",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

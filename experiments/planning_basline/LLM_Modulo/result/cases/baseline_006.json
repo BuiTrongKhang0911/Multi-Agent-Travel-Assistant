@@ -1,0 +1,937 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_006",
+    "source_case_id": "single_076",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Bảy cho 2 người lớn. Ghé Đường sách Nguyễn Văn Bình. Có ít nhất một bữa ăn phở.",
+    "source": "single_agent/result/cases/single_076.json",
+    "sha256": "5f24065020ca8b8ec89646a3de16c9531763db58a3fb5d6c8550238b0d0f63c7",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite+gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 429,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1140,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5690fd49498ee87ddde54d30",
+            "start": 547,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4cbb948743ec6dcbc2e8ab31",
+            "start": 666,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e13076645dde6c62de13b02",
+            "start": 1020,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 25,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Đường sách Nguyễn Văn Bình"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "phở",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72
+          },
+          {
+            "id": "4d1f147a2eb1f04d0dafe5c1",
+            "name": "Phở Chua Lạng Sơn Thành",
+            "type": "vietnamese_restaurant",
+            "quality": 78.99
+          },
+          {
+            "id": "4c471a8b0f5aa59397bb7c76",
+            "name": "Phở Hà — Hải Triều",
+            "type": "pho_restaurant",
+            "quality": 77.82
+          },
+          {
+            "id": "4ccf83456449a0935f5ec5cf",
+            "name": "Phở Thái Sơn",
+            "type": "pho_restaurant",
+            "quality": 77.23
+          },
+          {
+            "id": "4e2b8db052b1b8f198636912",
+            "name": "Phở Nam Hương",
+            "type": "pho_restaurant",
+            "quality": 75.08
+          },
+          {
+            "id": "4e0fdf5222711665f62346f0",
+            "name": "Sơn Nga Phở Gà - Hoa Lan",
+            "type": "chicken_noodle_restaurant",
+            "quality": 71.59
+          },
+          {
+            "id": "4e454c2362e148603b622a3d",
+            "name": "Phở Hà - Hàm Nghi",
+            "type": "pho_restaurant",
+            "quality": 71.52
+          },
+          {
+            "id": "4ce47165637c6ea874755842",
+            "name": "Phở 24 – The Manor",
+            "type": "vietnamese_restaurant",
+            "quality": 71.24
+          },
+          {
+            "id": "4e2789378877f9158a6c9b6a",
+            "name": "Phở Cẩm - Bế Văn Đàn",
+            "type": "pho_restaurant",
+            "quality": 64.85
+          },
+          {
+            "id": "4e28f2e3c65ba11f4c622d02",
+            "name": "Phở Quỳnh - Nguyễn Thị Nhỏ",
+            "type": "pho_restaurant",
+            "quality": 59.71
+          },
+          {
+            "id": "1971a82339e23b1515477f32",
+            "name": "Quán Diễm - Phở Bò & Bún Bò",
+            "type": "restaurant",
+            "quality": 57.86
+          },
+          {
+            "id": "6b2417322620c349fdb724f7",
+            "name": "Phở Hồng - Đại Lộ Bình Dương",
+            "type": "restaurant",
+            "quality": 55.2
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "5690fd49498ee87ddde54d30",
+          "4cbb948743ec6dcbc2e8ab31"
+        ]
+      },
+      "observation": [
+        {
+          "from": "5690fd49498ee87ddde54d30",
+          "to": "4cbb948743ec6dcbc2e8ab31",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.907
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4cbb948743ec6dcbc2e8ab31",
+          "5690fd49498ee87ddde54d30"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4cbb948743ec6dcbc2e8ab31",
+          "to": "5690fd49498ee87ddde54d30",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.701
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 780,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 660,
+                  "end": 780,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển",
+            "ngày 1/Phở Cao Vân: thiếu thời gian di chuyển"
+          ],
+          "meal_service": [
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'lunch': 1}"
+          ],
+          "visit_duration": [
+            "ngày 1/Đường sách Nguyễn Văn Bình"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "Cơm tấm",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e13076645dde6c62de13b02",
+            "name": "Cơm Tấm 321",
+            "type": "com_tam_restaurant",
+            "quality": 77.37
+          },
+          {
+            "id": "4bcc513fcc8cd13a0ba8c0cf",
+            "name": "Cơm Tấm Cali - Nguyễn Văn Trỗi",
+            "type": "broken_rice_restaurant",
+            "quality": 76.39
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4e2d63a1b0fbc2edac3562c8",
+            "name": "Cơm Tấm Tú Mập - Đồng Đen",
+            "type": "broken_rice_restaurant",
+            "quality": 73.03
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4e0bceb462e1dc3ed78a103f",
+            "name": "Cơm Tấm Phương",
+            "type": "com_tam_restaurant",
+            "quality": 72.02
+          },
+          {
+            "id": "4cd248080f5a8cfa52c125f6",
+            "name": "Cơm Tấm An Dương Vương",
+            "type": "vietnamese_restaurant",
+            "quality": 70.52
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          },
+          {
+            "id": "4e2f61ba45ddcf0f5c82a3fe",
+            "name": "Cơm Tấm Liên - Tự Cường",
+            "type": "broken_rice_restaurant",
+            "quality": 62.55
+          },
+          {
+            "id": "192c35215ee9f19a9d84d83a",
+            "name": "Cơm Tấm Sánh Kos 3",
+            "type": "restaurant",
+            "quality": 59.18
+          },
+          {
+            "id": "badbda2baf96141298470db8",
+            "name": "Cơm Tấm Thuận Kiều - Suối Tiên",
+            "type": "restaurant",
+            "quality": 55.5
+          },
+          {
+            "id": "d9eadced4872ed428e5f3db0",
+            "name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+            "type": "restaurant",
+            "quality": 83.45
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4e13076645dde6c62de13b02",
+          "4cbb948743ec6dcbc2e8ab31"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4e13076645dde6c62de13b02",
+          "to": "4cbb948743ec6dcbc2e8ab31",
+          "minutes": 10,
+          "fare": 51663,
+          "distance_km": 4.362
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1140,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 666,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e13076645dde6c62de13b02",
+                  "start": 1020,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Đường sách Nguyễn Văn Bình: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Đường sách Nguyễn Văn Bình"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1140,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 547,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 666,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e13076645dde6c62de13b02",
+                  "start": 1020,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "visit_duration": [
+            "ngày 1/Đường sách Nguyễn Văn Bình"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1140,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 547,
+                  "end": 666,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 672,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e13076645dde6c62de13b02",
+                  "start": 1020,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "visit_duration": [
+            "ngày 1/Đường sách Nguyễn Văn Bình"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "5690fd49498ee87ddde54d30",
+          "4cbb948743ec6dcbc2e8ab31",
+          "4e13076645dde6c62de13b02",
+          "5690fd49498ee87ddde54d30"
+        ]
+      },
+      "observation": [
+        {
+          "from": "5690fd49498ee87ddde54d30",
+          "to": "4cbb948743ec6dcbc2e8ab31",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.907
+        },
+        {
+          "from": "4cbb948743ec6dcbc2e8ab31",
+          "to": "4e13076645dde6c62de13b02",
+          "minutes": 9,
+          "fare": 46509,
+          "distance_km": 3.837
+        },
+        {
+          "from": "4e13076645dde6c62de13b02",
+          "to": "5690fd49498ee87ddde54d30",
+          "minutes": 10,
+          "fare": 53234,
+          "distance_km": 4.522
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1140,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 547,
+                  "end": 666,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 672,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e13076645dde6c62de13b02",
+                  "start": 1020,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "visit_duration": [
+            "ngày 1/Đường sách Nguyễn Văn Bình"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1140,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5690fd49498ee87ddde54d30",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4cbb948743ec6dcbc2e8ab31",
+                  "start": 673,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e13076645dde6c62de13b02",
+                  "start": 1020,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "visit_duration": [
+            "ngày 1/Đường sách Nguyễn Văn Bình"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Đường sách Nguyễn Văn Bình"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Đường sách Nguyễn Văn Bình",
+        "status": "pass",
+        "evidence": "ngày 1, 09:07–11:00"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa ăn phở",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Phở Cao Vân"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

@@ -1,0 +1,1186 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_058",
+    "source_case_id": "multi_020",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Nhóm 2 người lớn đến Sài Gòn vào thứ Năm, xếp giúp mình lịch 1 ngày nhé. Ghé ít nhất một điểm ở Phường Sài Gòn.",
+    "source": "multi_task/result/cases/multi_020.json",
+    "sha256": "9a4e86f8ba82b7484502b70e08c6533d04f3936a5391ba4e71e5421473c43a70",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1170,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 547,
+            "end": 607,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 660,
+            "end": 720
+          },
+          {
+            "kind": "sight",
+            "poi_id": "5447fa544792d93be7a5f1d1",
+            "start": 751,
+            "end": 811,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b5e7d71f964a520b49029e3",
+            "start": 1080,
+            "end": 1140
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 12,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 1 ngày cho 2 người lớn vào thứ Năm.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "thursday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "thursday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm kiếm các điểm tham quan ở Phường Sài Gòn.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "dia_diem_bieu_tuong"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1,
+        "area": {
+          "level": "ward",
+          "name": "Phường Sài Gòn"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "7eca9635583347659215fa41",
+            "name": "Bưu điện Trung tâm Sài Gòn",
+            "type": "historic_post_office",
+            "quality": 83.29
+          },
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Nhà thờ Đức Bà Sài Gòn và Nhà hát Thành phố Hồ Chí Minh để lên lịch.",
+        "action": "inspect",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "5447fa544792d93be7a5f1d1"
+        ]
+      },
+      "observation": [
+        {
+          "id": "f773cfecd40f4e99c5146ea3",
+          "name": "Nhà thờ Đức Bà Sài Gòn",
+          "role": "sightseeing",
+          "type": "catholic_cathedral",
+          "lat": 10.7797855,
+          "lon": 106.6990189,
+          "address": "01 Công trường Công xã Paris, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Đức Bà Sài Gòn là nhà thờ chính tòa của Tổng Giáo phận Sài Gòn, nằm tại Công trường Công xã Paris và là một dấu mốc kiến trúc của khu trung tâm thành phố. Công trình được xây theo đồ án của kiến trúc sư Bourard, đặt viên đá đầu tiên ngày 7/10/1877 và khánh thành ngày 11/4/1880. Hai chóp tháp chuông được bổ sung năm 1895, tạo nên hình dáng hai tháp đối xứng quen thuộc. Mặt đứng gạch đỏ để trần, các cửa vòm và kính màu làm nên diện mạo nhà thờ; nhiều vật liệu xây dựng được đưa từ Pháp sang. Bên trong là không gian hành lễ với bàn thờ chính, các nhà nguyện bên và hệ thống cửa lấy sáng. Công trình trước hết là nơi thờ phượng, cử hành phụng vụ và sinh hoạt Công giáo, đồng thời được giới thiệu trong các hành trình khám phá di sản kiến trúc Sài Gòn. Quảng trường phía trước có tượng Đức Mẹ, còn Bưu điện Trung tâm và Đường sách Nguyễn Văn Bình nằm gần kề, thuận tiện nối thành tuyến đi bộ tìm hiểu lịch sử đô thị. Việc tham quan bên trong cần tuân theo lịch hành lễ và hướng dẫn của nhà thờ. Quan sát, chụp ảnh bên ngoài không đồng nghĩa được tự do vào mọi khu vực hoặc tham quan trong lúc diễn ra nghi lễ.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating",
+            "toilets",
+            "bell_towers"
+          ],
+          "activities": [
+            "architecture_viewing",
+            "church_visit",
+            "christian_worship"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  25,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "5447fa544792d93be7a5f1d1",
+          "name": "Nhà hát Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "historic_opera_house",
+          "lat": 10.776612799999999,
+          "lon": 106.7031715,
+          "address": "7 Công trường Lam Sơn, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hát Thành phố Hồ Chí Minh, còn gọi là Nhà hát Lớn Sài Gòn, tọa lạc tại Công trường Lam Sơn và được khánh thành ngày 1/1/1900. Công trình là một dấu mốc của kiến trúc nhà hát thời Pháp, với mặt tiền trang trí phù điêu, tượng, cột và cửa vòm. Bậc thềm cùng khoảng sân phía trước tạo nên góc nhìn quen thuộc trên trục Đồng Khởi, nơi nhà hát hiện diện giữa những công trình khách sạn và thương mại của trung tâm.\n\nTrong thế kỷ XX, nhà hát từng thay đổi công năng và có giai đoạn được sử dụng làm trụ sở cơ quan lập pháp. Sau năm 1975, công trình trở lại phục vụ hoạt động nghệ thuật. Những đợt trùng tu, trong đó có đợt năm 1998, góp phần khôi phục diện mạo kiến trúc, cho thấy quá trình bảo tồn một sân khấu lịch sử giữa đô thị hiện đại.\n\nNgày nay, nơi đây tổ chức hòa nhạc, giao hưởng, opera, ballet và các chương trình sân khấu theo lịch của những đơn vị biểu diễn. Giá trị trải nghiệm gồm quan sát kiến trúc bên ngoài và thưởng thức nghệ thuật trong khán phòng. Việc vào bên trong phụ thuộc vé hoặc chương trình tham quan được tổ chức, không có một mức vé chung cho mọi sự kiện. Số điện thoại phòng vé HBSO phục vụ chương trình của đơn vị này, không đại diện cho tất cả sự kiện tại nhà hát.",
+          "facilities": [
+            "auditorium",
+            "stage",
+            "ticket_office"
+          ],
+          "activities": [
+            "architecture_sightseeing",
+            "historical_learning",
+            "scheduled_classical_concert_attendance",
+            "scheduled_opera_attendance",
+            "scheduled_ballet_attendance"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                990
+              ]
+            ]
+          },
+          "labels": [
+            "bieu_dien_nghe_thuat",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng gần Nhà thờ Đức Bà Sài Gòn để ăn trưa.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "f773cfecd40f4e99c5146ea3",
+        "radius_km": 1.0,
+        "tags": [
+          "cơm_tấm"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "error": "Unknown or wrong-role label.",
+        "valid_tags": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dat_ban",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "mang_di",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "ngoai_troi",
+          "pasta",
+          "phong_rieng",
+          "phong_rieng_cho_nhom",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "quan_an_o_khach_san",
+          "quan_ca_phe",
+          "quan_chuyen_lau_de",
+          "quan_chuyen_lau_de_tiem_chuyen_mon_lau_thit_de",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tiem_banh",
+          "trong_nha",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "wi_fi_mien_phi",
+          "wifi",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ],
+        "valid_dishes": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "pasta",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ]
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán cơm tấm gần Nhà thờ Đức Bà Sài Gòn bằng dishes thay vì tags.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "f773cfecd40f4e99c5146ea3",
+        "radius_km": 1.0,
+        "tags": [],
+        "dishes": [
+          "cơm_tấm"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "error": "Unknown or wrong-role label.",
+        "valid_tags": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dat_ban",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "mang_di",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "ngoai_troi",
+          "pasta",
+          "phong_rieng",
+          "phong_rieng_cho_nhom",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "quan_an_o_khach_san",
+          "quan_ca_phe",
+          "quan_chuyen_lau_de",
+          "quan_chuyen_lau_de_tiem_chuyen_mon_lau_thit_de",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tiem_banh",
+          "trong_nha",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "wi_fi_mien_phi",
+          "wifi",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ],
+        "valid_dishes": [
+          "burger",
+          "bánh bèo",
+          "bánh canh",
+          "bánh cuốn",
+          "bánh mì",
+          "bánh ngọt",
+          "bánh nậm",
+          "bánh tráng",
+          "bánh xèo",
+          "bánh đa",
+          "bánh ướt",
+          "bít tết",
+          "bò",
+          "bò né",
+          "bún bò",
+          "bún chả",
+          "bún mắm",
+          "bún nước",
+          "bún riêu",
+          "bún thịt nướng",
+          "bột chiên",
+          "cháo",
+          "chè",
+          "cua",
+          "cà ri nhật",
+          "cà ri ấn",
+          "cơm",
+          "cơm chiên",
+          "cơm hến",
+          "cơm tấm",
+          "dimsum",
+          "dê",
+          "gà",
+          "gà rán",
+          "hải sản",
+          "hủ tiếu",
+          "hủ tiếu khô",
+          "kem",
+          "lẩu",
+          "lẩu hải sản",
+          "miến",
+          "mì",
+          "mì khô",
+          "mì quảng",
+          "món chay",
+          "món hoa",
+          "món huế",
+          "món hàn",
+          "món khô",
+          "món nhật",
+          "món nước",
+          "món thái",
+          "món âu",
+          "món ấn",
+          "pasta",
+          "phá lấu",
+          "phở",
+          "pizza",
+          "ramen",
+          "sushi",
+          "súp",
+          "sủi cảo",
+          "tráng miệng",
+          "tàu hũ",
+          "tôm",
+          "vịt",
+          "vịt quay",
+          "xiên nướng",
+          "xôi",
+          "ăn vặt",
+          "đặc sản sài gòn",
+          "đồ nướng",
+          "ốc"
+        ]
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn gần Nhà thờ Đức Bà bằng dish 'cơm tấm' không có dấu gạch dưới.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "f773cfecd40f4e99c5146ea3",
+        "radius_km": 1.0,
+        "tags": [],
+        "dishes": [
+          "cơm tấm"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn bất kỳ gần Nhà thờ Đức Bà để ăn trưa.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "f773cfecd40f4e99c5146ea3",
+        "radius_km": 1.0,
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b5e7d71f964a520b49029e3",
+            "name": "Au Parc Saigon",
+            "type": "mediterranean_restaurant",
+            "quality": 86.9,
+            "distance_km": 0.165
+          },
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0,
+            "distance_km": 0.273
+          },
+          {
+            "id": "65db50a52eb04135382a8d47",
+            "name": "Lalaland Hồ Con Rùa",
+            "type": "beer_garden_restaurant",
+            "quality": 51.2,
+            "distance_km": 0.339
+          },
+          {
+            "id": "4ca1e7b754c8a1cd37ceab4b",
+            "name": "Shri Lifestyle Dining",
+            "type": "rooftop_restaurant_bar",
+            "quality": 80.9,
+            "distance_km": 0.354
+          },
+          {
+            "id": "4cf37a8d7e0da1cddbf89c97",
+            "name": "Cơm Gà Xối Mỡ Lý Tự Trọng",
+            "type": "chicken_rice_restaurant",
+            "quality": 56.58,
+            "distance_km": 0.4
+          },
+          {
+            "id": "4ba61b48f964a520fe3339e3",
+            "name": "Bún Bò Thành Nội Huế - Trần Cao Vân",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 59.32,
+            "distance_km": 0.467
+          },
+          {
+            "id": "4e23b7a6d1647406321d9aa4",
+            "name": "Sông Trăng Cháo Vịt Sài Gòn - Trần Cao Vân",
+            "type": "duck_restaurant",
+            "quality": 59.03,
+            "distance_km": 0.478
+          },
+          {
+            "id": "4c835b8e309aef3b296bc881",
+            "name": "Phương Châu Ký - Cơm Tay Cầm",
+            "type": "chinese_restaurant",
+            "quality": 70.81,
+            "distance_km": 0.502
+          },
+          {
+            "id": "4cb71c8e64998cfac8a21aa2",
+            "name": "Opera (Park Hyatt Saigon)",
+            "type": "italian_restaurant",
+            "quality": 79.31,
+            "distance_km": 0.529
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 0.563
+          },
+          {
+            "id": "4e22e3641f6effe84f7fc13d",
+            "name": "Bún Bò Huế 31",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 71.66,
+            "distance_km": 0.57
+          },
+          {
+            "id": "4e48e360814d84e76a9bb25c",
+            "name": "Ebisu Restaurant - Mạc Đĩnh Chi",
+            "type": "japanese_restaurant",
+            "quality": 65.45,
+            "distance_km": 0.588
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Nhà hàng Ngon - 160 Pasteur để dùng làm bữa trưa.",
+        "action": "inspect",
+        "ids": [
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b9c9c1ff964a520a27236e3",
+          "name": "Nhà hàng Ngon - 160 Pasteur",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.7774178,
+          "lon": 106.6996655,
+          "address": "160 Pasteur, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà hàng Ngon tại 160 Pasteur đặt trong một biệt thự có sân và những khoảng không gian mở, đưa nhiều món ăn Việt vào cùng một địa điểm. Cách tổ chức các khu chế biến gợi hình ảnh những quầy món trong chợ, giúp khách vừa dùng bữa vừa quan sát một phần quá trình chuẩn bị và trình bày món ăn.\n\nThực đơn tập hợp món của nhiều vùng, từ các món nước, bánh và cuốn đến những món ăn gia đình. Điểm đáng giới thiệu là sự đặt cạnh nhau của nhiều truyền thống ẩm thực, giúp khách lần đầu đến Việt Nam có cơ hội so sánh nguyên liệu, cách ăn và hương vị mà không phải di chuyển qua nhiều quán chuyên món. Không gian biệt thự, cây xanh và khu bàn ăn tạo bối cảnh khác với một hàng ăn vỉa hè, dù nhiều món có nguồn gốc từ ẩm thực đường phố. Khi thuyết minh nên gắn câu chuyện với món thực sự được phục vụ, tránh coi mọi món trong thực đơn là đặc sản riêng của Sài Gòn.",
+          "facilities": [
+            "outdoor_seating",
+            "garden",
+            "open_kitchen"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "regional_cuisine_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1350
+              ]
+            ]
+          },
+          "labels": [
+            "bún nước",
+            "món nước",
+            "món khô",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 165000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 165000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bún nước",
+            "món nước",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng gần Nhà thờ Đức Bà Sài Gòn để ăn tối.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "f773cfecd40f4e99c5146ea3",
+        "radius_km": 1.0,
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b5e7d71f964a520b49029e3",
+            "name": "Au Parc Saigon",
+            "type": "mediterranean_restaurant",
+            "quality": 86.9,
+            "distance_km": 0.165
+          },
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0,
+            "distance_km": 0.273
+          },
+          {
+            "id": "65db50a52eb04135382a8d47",
+            "name": "Lalaland Hồ Con Rùa",
+            "type": "beer_garden_restaurant",
+            "quality": 51.2,
+            "distance_km": 0.339
+          },
+          {
+            "id": "4ca1e7b754c8a1cd37ceab4b",
+            "name": "Shri Lifestyle Dining",
+            "type": "rooftop_restaurant_bar",
+            "quality": 80.9,
+            "distance_km": 0.354
+          },
+          {
+            "id": "4cf37a8d7e0da1cddbf89c97",
+            "name": "Cơm Gà Xối Mỡ Lý Tự Trọng",
+            "type": "chicken_rice_restaurant",
+            "quality": 56.58,
+            "distance_km": 0.4
+          },
+          {
+            "id": "4ba61b48f964a520fe3339e3",
+            "name": "Bún Bò Thành Nội Huế - Trần Cao Vân",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 59.32,
+            "distance_km": 0.467
+          },
+          {
+            "id": "4e23b7a6d1647406321d9aa4",
+            "name": "Sông Trăng Cháo Vịt Sài Gòn - Trần Cao Vân",
+            "type": "duck_restaurant",
+            "quality": 59.03,
+            "distance_km": 0.478
+          },
+          {
+            "id": "4c835b8e309aef3b296bc881",
+            "name": "Phương Châu Ký - Cơm Tay Cầm",
+            "type": "chinese_restaurant",
+            "quality": 70.81,
+            "distance_km": 0.502
+          },
+          {
+            "id": "4cb71c8e64998cfac8a21aa2",
+            "name": "Opera (Park Hyatt Saigon)",
+            "type": "italian_restaurant",
+            "quality": 79.31,
+            "distance_km": 0.529
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 0.563
+          },
+          {
+            "id": "4e22e3641f6effe84f7fc13d",
+            "name": "Bún Bò Huế 31",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 71.66,
+            "distance_km": 0.57
+          },
+          {
+            "id": "4e48e360814d84e76a9bb25c",
+            "name": "Ebisu Restaurant - Mạc Đĩnh Chi",
+            "type": "japanese_restaurant",
+            "quality": 65.45,
+            "distance_km": 0.588
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết Au Parc Saigon để làm bữa tối.",
+        "action": "inspect",
+        "ids": [
+          "4b5e7d71f964a520b49029e3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b5e7d71f964a520b49029e3",
+          "name": "Au Parc Saigon",
+          "role": "food",
+          "type": "mediterranean_restaurant",
+          "lat": 10.778903743445456,
+          "lon": 106.69779873539372,
+          "address": "23 Hàn Thuyên, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Au Parc Saigon là nhà hàng Địa Trung Hải tại 23 Hàn Thuyên, phục vụ từ năm 2003. Thực đơn kết hợp món Trung Đông, salad, kebab, bánh mì và brunch, với lựa chọn món chay hoặc điều chỉnh thuần chay theo yêu cầu. Nhà hàng nằm giữa khu Dinh Độc Lập và Nhà thờ Đức Bà, trong công trình có gạch lát cũ, tường gạch và cửa sổ mang nét kiến trúc cổ. Không gian gồm nhiều khu ngồi và sân hiên nhỏ. Đây là điểm dừng dùng bữa, uống cà phê hoặc nghỉ chân khi khám phá trung tâm thành phố.",
+          "facilities": [
+            "terrace",
+            "seating",
+            "delivery",
+            "vegetarian_options"
+          ],
+          "activities": [
+            "mediterranean_dining",
+            "brunch",
+            "coffee_drinking"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1380
+              ]
+            ]
+          },
+          "labels": [
+            "bánh mì",
+            "món chay",
+            "món khô",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 207500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 207500.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bánh mì",
+            "món chay",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra tuyến đường di chuyển giữa các điểm: Nhà thờ Đức Bà, Nhà hàng Ngon, Au Parc Saigon và Nhà hát Thành phố.",
+        "action": "route",
+        "ids": [
+          "f773cfecd40f4e99c5146ea3",
+          "4b9c9c1ff964a520a27236e3",
+          "4b5e7d71f964a520b49029e3",
+          "5447fa544792d93be7a5f1d1"
+        ]
+      },
+      "observation": [
+        {
+          "from": "f773cfecd40f4e99c5146ea3",
+          "to": "4b9c9c1ff964a520a27236e3",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 1.092
+        },
+        {
+          "from": "4b9c9c1ff964a520a27236e3",
+          "to": "4b5e7d71f964a520b49029e3",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.278
+        },
+        {
+          "from": "4b5e7d71f964a520b49029e3",
+          "to": "5447fa544792d93be7a5f1d1",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.951
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 1 ngày hoàn chỉnh gồm Nhà thờ Đức Bà, Nhà hàng Ngon cho bữa trưa, Nhà hát Thành phố, và Au Parc Saigon cho bữa tối, đảm bảo đúng khung giờ và thời gian di chuyển.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1170,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 547,
+                  "end": 607,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 660,
+                  "end": 720
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "5447fa544792d93be7a5f1d1",
+                  "start": 751,
+                  "end": 811,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b5e7d71f964a520b49029e3",
+                  "start": 1080,
+                  "end": 1140
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một điểm ở Phường Sài Gòn",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "ward_2025_29_38",
+          "name": "Phường Sài Gòn",
+          "level": "ward",
+          "era": "current_2025"
+        },
+        "matched": [
+          "Nhà thờ Đức Bà Sài Gòn",
+          "Nhà hát Thành phố Hồ Chí Minh"
+        ]
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

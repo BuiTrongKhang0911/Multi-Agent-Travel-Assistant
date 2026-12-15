@@ -1,22 +1,24 @@
-# Publish only the application and its sample configuration.
+# Root allowlist. Keep local archives such as dev/ outside Git.
 /*
 !/.gitignore
 !/README.md
-!/.env.example
-!/frontend/
 !/backend/
+!/frontend/
 !/experiments/
-/experiments/**/checkpoints/
-/experiments/**/cache/
-/experiments/**/runs/
 
-# Expo regenerates the native Android project locally.
-/frontend/android/
-
-# Local configuration, credentials, dependencies and build artifacts
+# Local environment files and shareable templates
 .env
 .env.*
 !/.env.example
+!/experiments/E2E_benchmark/.env.example
+!/experiments/planning_basline/.env.example
+
+# Keep published result/ directories and frozen data in Git.
+/experiments/**/cache/
+/experiments/**/checkpoints/
+/experiments/**/runs/
+
+# Credentials and signing keys
 .npmrc
 .netrc
 credentials.json
@@ -35,13 +37,21 @@ client_secret*.json
 *.jks
 *.keystore
 *.mobileprovision
-*.sqlite*
-*.db
-*.log
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Expo, Android and build outputs
+/frontend/android/
 node_modules/
 .expo/
 .gradle/
-**/build/
+build/
 dist/
 local.properties
 *.apk
@@ -49,14 +59,15 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Local databases and logs
+*.sqlite*
+*.db
+*.log
+
+# Editors and operating systems
 .idea/
 *.iml
 .vscode/
 .DS_Store
 Thumbs.db
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/

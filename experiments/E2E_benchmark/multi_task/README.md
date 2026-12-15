@@ -18,11 +18,12 @@ If gold expects an ambiguous or missing source, the dependent task must return `
 
 ## Run from the repository root
 
+Complete the [E2E setup](../../README.md#e2e) before running the live suite.
+
 ```powershell
 python -B -X utf8 experiments/E2E_benchmark/multi_task/validate.py
 python -B -X utf8 experiments/E2E_benchmark/multi_task/run.py --resume
-python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py
 python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py --verify
 ```
 
-Validation uses simulated upstream results to check reference binding, candidates and grading. Actual schedules can differ when the upstream POIs change. The runner writes [scores](result/summary.json) and local checkpoints under `result/cache/`. Export writes one file per scored case into [cases](result/cases/).
+Validation uses simulated upstream results to check reference binding, candidates and grading. Actual schedules can differ when the upstream POIs change. The runner writes local scores to `runs/summary.json`, checkpoints to `runs/cache/` and case records to `runs/cases/`. The verification command above checks the [published scores](result/summary.json) against the [saved cases](result/cases/). Append `--out experiments/E2E_benchmark/multi_task/runs` to verify your own run.

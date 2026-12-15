@@ -1,0 +1,1032 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_029",
+    "source_case_id": "single_099",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Bọn mình có 4 người lớn, muốn đi chơi ở TP.HCM 1 ngày vào thứ Sáu. Sắp lịch giúp mình nhé. Ghé Chùa Giác Lâm ở 565 Lạc Long Quân. Tham quan thêm một điểm tại Quận 1. Ngày 1 về muộn nhất lúc 20:00. Tránh các chợ. Mỗi chặng đi xe tối đa 45 phút.",
+    "source": "single_agent/result/cases/single_099.json",
+    "sha256": "ba695cc7d7f61446008504acbda914011e8c485fd4025ee60a06085c07b56a86",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4dfa0f8a8130130a73b69168",
+            "start": 540,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4c835b8e309aef3b296bc881",
+            "start": 673,
+            "end": 733,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 747,
+            "end": 1047,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4bdfad600ee3a5933d2335b0",
+            "start": 1060,
+            "end": 1120,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 13,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 4,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "friday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 4,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "friday"
+        },
+        "travellers": 4
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chùa Giác Lâm"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4dfa0f8a8130130a73b69168",
+            "name": "Chùa Giác Lâm",
+            "type": "buddhist_temple",
+            "quality": 83.07
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "di_tich_lich_su"
+        ],
+        "area": {
+          "level": "district",
+          "name": "Quận 1"
+        }
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4dfa0f8a8130130a73b69168",
+          "4b653c9af964a52015ea2ae3"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4dfa0f8a8130130a73b69168",
+          "to": "4b653c9af964a52015ea2ae3",
+          "minutes": 13,
+          "fare": 80302,
+          "distance_km": 7.279
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "4b653c9af964a52015ea2ae3",
+        "radius_km": 2,
+        "tags": [
+          "trong_nha"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c835b8e309aef3b296bc881",
+            "name": "Phương Châu Ký - Cơm Tay Cầm",
+            "type": "chinese_restaurant",
+            "quality": 70.81,
+            "distance_km": 0.367
+          },
+          {
+            "id": "4e23b7a6d1647406321d9aa4",
+            "name": "Sông Trăng Cháo Vịt Sài Gòn - Trần Cao Vân",
+            "type": "duck_restaurant",
+            "quality": 59.03,
+            "distance_km": 0.724
+          },
+          {
+            "id": "505e9a66e4b012985fd24a84",
+            "name": "Buffet Gánh Palace",
+            "type": "buffet_restaurant",
+            "quality": 80.12,
+            "distance_km": 0.949
+          },
+          {
+            "id": "4b86748ef964a520d28a31e3",
+            "name": "BROS Cafe",
+            "type": "cafe_restaurant",
+            "quality": 56.76,
+            "distance_km": 1.032
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57,
+            "distance_km": 1.068
+          },
+          {
+            "id": "4e4514317d8bee2823a4bd29",
+            "name": "July Bistro Lounge",
+            "type": "fusion_restaurant",
+            "quality": 51.08,
+            "distance_km": 1.393
+          },
+          {
+            "id": "6291bae8932ab55cf608fa16",
+            "name": "Papaxốt Garden – Nam Kỳ Khởi Nghĩa",
+            "type": "sizzling_plate_restaurant",
+            "quality": 72.74,
+            "distance_km": 1.595
+          },
+          {
+            "id": "4bdfad600ee3a5933d2335b0",
+            "name": "Cục Gạch Quán",
+            "type": "vietnamese_restaurant",
+            "quality": 86.17,
+            "distance_km": 1.908
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 673,
+                  "end": 733,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 740,
+                  "end": 1040,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1050,
+                  "end": 1170,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Chùa Giác Lâm: thiếu thời gian di chuyển",
+            "ngày 1/Phương Châu Ký - Cơm Tay Cầm: thiếu thời gian di chuyển",
+            "ngày 1/Dinh Độc Lập: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Dinh Độc Lập"
+          ],
+          "costs": [
+            "ngày 1/Dinh Độc Lập: không xác định được tiền vé"
+          ],
+          "tickets": [
+            "ngày 1/Dinh Độc Lập"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4dfa0f8a8130130a73b69168",
+          "4b653c9af964a52015ea2ae3",
+          "4c835b8e309aef3b296bc881",
+          "4bdfad600ee3a5933d2335b0"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4dfa0f8a8130130a73b69168",
+          "name": "Chùa Giác Lâm",
+          "role": "sightseeing",
+          "type": "buddhist_temple",
+          "lat": 10.7787071,
+          "lon": 106.6491914,
+          "address": "565 Lạc Long Quân, Phường Bảy Hiền, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chùa Giác Lâm được xây dựng năm 1744 và là một di tích Phật giáo lâu đời tại Thành phố Hồ Chí Minh. Quần thể có chính điện, giảng đường, nhà trai, khu tháp tổ và bảo tháp nhiều tầng. Kiến trúc chữ Tam, các tượng thờ và chi tiết chạm khắc gỗ là những điểm đáng tìm hiểu trong chuyến tham quan. Chùa được công nhận di tích lịch sử – văn hóa quốc gia năm 1988. Du khách có thể chiêm bái và ngắm kiến trúc, lưu ý lịch nghỉ trưa và xin phép trước khi chụp ảnh trong điện thờ.\n\nVới niên đại từ thế kỷ XVIII, Giác Lâm giúp giải thích sự hình thành các tổ đình Phật giáo ở vùng Gia Định. Hệ thống tượng, hoành phi, câu đối và kết cấu gỗ cung cấp tư liệu về mỹ thuật thờ tự, trong khi các khu tháp tổ ghi nhớ những thế hệ trụ trì. Cách bố trí các nếp nhà nối tiếp nhau khác với mô hình chùa cao tầng hiện đại, làm rõ đặc điểm kiến trúc chùa Nam Bộ. Giá trị của nơi này nằm ở cả dòng truyền thừa, hiện vật và không gian kiến trúc.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "toilets",
+            "main_worship_hall",
+            "dhamma_hall"
+          ],
+          "activities": [
+            "buddhist_worship",
+            "heritage_visit",
+            "architecture_viewing",
+            "buddhist_art_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                390,
+                720
+              ],
+              [
+                810,
+                1200
+              ]
+            ]
+          },
+          "labels": [
+            "chua",
+            "ngoai_troi",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  150
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 320000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4c835b8e309aef3b296bc881",
+          "name": "Phương Châu Ký - Cơm Tay Cầm",
+          "role": "food",
+          "type": "chinese_restaurant",
+          "lat": 10.78014373952084,
+          "lon": 106.69443990605043,
+          "address": "174 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phương Châu Ký – Cơm Tay Cầm là nhà hàng mang phong cách ẩm thực Trung Hoa tại số 174 Nam Kỳ Khởi Nghĩa, Quận 3, Thành phố Hồ Chí Minh. Nhà hàng được biết đến với các món cơm tay cầm, cơm chiên, mì và hủ tiếu xào. Những món từng gồm cơm tay cầm đùi gà, mì xào Singapore, hủ tiếu xào kiểu Thái, mì xá xíu và các món bò. Không gian có tầng trệt và lầu một, được mô tả gọn gàng, có máy lạnh. Quán từng phục vụ cơm trưa văn phòng và các bữa ăn gia đình.",
+          "facilities": [
+            "ground_floor_dining_area",
+            "upper_floor_dining_area",
+            "air_conditioning",
+            "fans",
+            "previously_reported_parking_in_front"
+          ],
+          "activities": [
+            "chinese_claypot_rice_dining",
+            "fried_rice_dining",
+            "rice_dining",
+            "singaporean_fried_noodle_dining",
+            "char_siu_noodle_dining",
+            "stir_fried_noodle_dining",
+            "noodle_dining",
+            "office_lunch",
+            "family_dining",
+            "social_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1380
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "cơm chiên",
+            "mì",
+            "món hoa",
+            "món khô",
+            "trong_nha"
+          ],
+          "meal_cost_per_person_vnd": 60000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 60000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "cơm chiên",
+            "mì",
+            "món hoa",
+            "món khô"
+          ]
+        },
+        {
+          "id": "4bdfad600ee3a5933d2335b0",
+          "name": "Cục Gạch Quán",
+          "role": "food",
+          "type": "vietnamese_restaurant",
+          "lat": 10.792957067150258,
+          "lon": 106.68902047646318,
+          "address": "10 Đặng Tất, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cục Gạch Quán tại 10 Đặng Tất phục vụ món Việt trong không gian nhà cổ được phục hồi bằng nhiều vật liệu tái sử dụng. Thực đơn giới thiệu rau, đậu hũ tự làm, canh và món thịt theo cách nấu truyền thống. Michelin mô tả khu vườn, hồ cá cùng hai khu ăn đối diện nhau; địa điểm có máy lạnh và nhận thẻ tín dụng.",
+          "facilities": [
+            "air_conditioning",
+            "card_payment",
+            "garden",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "group_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1410
+              ]
+            ]
+          },
+          "labels": [
+            "cơm",
+            "món khô",
+            "ngoai_troi",
+            "trong_nha"
+          ],
+          "meal_cost_per_person_vnd": 195000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 195000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm",
+            "món khô"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 540,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 673,
+                  "end": 733,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 747,
+                  "end": 1047,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1060,
+                  "end": 1120,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Chùa Giác Lâm: thiếu thời gian di chuyển",
+            "ngày 1/Phương Châu Ký - Cơm Tay Cầm: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Dinh Độc Lập"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 680,
+                  "end": 740,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 753,
+                  "end": 1053,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1070,
+                  "end": 1130,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Phương Châu Ký - Cơm Tay Cầm: thiếu thời gian di chuyển",
+            "ngày 1/Dinh Độc Lập: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Dinh Độc Lập"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4dfa0f8a8130130a73b69168",
+          "4c835b8e309aef3b296bc881",
+          "4b653c9af964a52015ea2ae3",
+          "4bdfad600ee3a5933d2335b0"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4dfa0f8a8130130a73b69168",
+          "to": "4c835b8e309aef3b296bc881",
+          "minutes": 14,
+          "fare": 81284,
+          "distance_km": 7.379
+        },
+        {
+          "from": "4c835b8e309aef3b296bc881",
+          "to": "4b653c9af964a52015ea2ae3",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.919
+        },
+        {
+          "from": "4b653c9af964a52015ea2ae3",
+          "to": "4bdfad600ee3a5933d2335b0",
+          "minutes": 10,
+          "fare": 43828,
+          "distance_km": 3.564
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 681,
+                  "end": 741,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 748,
+                  "end": 1048,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1058,
+                  "end": 1118,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Dinh Độc Lập: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Dinh Độc Lập"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 681,
+                  "end": 741,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 748,
+                  "end": 1048,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1058,
+                  "end": 1118,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Dinh Độc Lập: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Dinh Độc Lập"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4dfa0f8a8130130a73b69168",
+                  "start": 547,
+                  "end": 667,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c835b8e309aef3b296bc881",
+                  "start": 681,
+                  "end": 741,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 748,
+                  "end": 1048,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1058,
+                  "end": 1118,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Dinh Độc Lập: thiếu thời gian di chuyển"
+          ],
+          "visit_duration": [
+            "ngày 1/Dinh Độc Lập"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Chùa Giác Lâm: thiếu thời gian di chuyển",
+          "ngày 1/Phương Châu Ký - Cơm Tay Cầm: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Chùa Giác Lâm ở 565 Lạc Long Quân",
+        "status": "pass",
+        "evidence": "ngày 1, 09:00–11:00"
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Tham quan thêm một điểm tại Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Dinh Độc Lập"
+        ]
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "day_window",
+        "source_text": "Ngày 1 về muộn nhất lúc 20:00",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 45 phút",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

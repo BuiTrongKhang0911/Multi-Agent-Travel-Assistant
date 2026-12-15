@@ -1,0 +1,1217 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_052",
+    "source_case_id": "multi_014",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Nhóm 4 người lớn đến Sài Gòn vào thứ Ba, xếp giúp mình lịch 1 ngày nhé. Ghé ít nhất một điểm tham quan ở Quận 1. Ghé ít nhất một công viên.",
+    "source": "multi_task/result/cases/multi_014.json",
+    "sha256": "62184dc715393571bc8c6f789591490b52e8ac8935992e8f7ac66f28dd8c704a",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite+gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 547,
+            "end": 727,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 735,
+            "end": 825,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 833,
+            "end": 908,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e159f37b61c42e7c54c7b01",
+            "start": 1020,
+            "end": 1110,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 14,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 1,
+        "adults": 4,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "tuesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 4,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "tuesday"
+        },
+        "travellers": 4
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "69baa45109b02a65c9e590c8",
+            "name": "Công viên số 1 Lý Thái Tổ",
+            "type": "memorial_park",
+            "quality": 78.69
+          },
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "4cef9f6c821254811d786aa1",
+            "name": "Khu du lịch Bình Quới 1",
+            "type": "resort",
+            "quality": 71.84
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4b653c9af964a52015ea2ae3",
+          "4e1d4de3b0fb93d2d0613a66"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 320000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e1d4de3b0fb93d2d0613a66",
+          "name": "Thảo Cầm Viên Sài Gòn",
+          "role": "sightseeing",
+          "type": "zoo_botanical_garden",
+          "lat": 10.7873344,
+          "lon": 106.7050566,
+          "address": "2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Giai đoạn đầu, Louis Adolphe Germain được giao tổ chức khu vườn trên vùng đất gần xưởng hải quân; sau đó nhà thực vật học Jean Baptiste Louis Pierre có vai trò phát triển sưu tập và trồng thử nghiệm nhiều loài cây. Lịch sử nơi đây gắn với quá trình sưu tầm động, thực vật, nghiên cứu thích nghi và hình thành một khu vườn công cộng giữa đô thị. Hiện Thảo Cầm Viên kết hợp chăm sóc, bảo tồn động vật với duy trì bộ sưu tập thực vật và giáo dục cộng đồng về đa dạng sinh học. Cây cổ thụ, những tuyến dạo bộ, khu chuồng nuôi và hệ thống cảnh quan tạo trải nghiệm vừa quan sát thiên nhiên vừa tìm hiểu lịch sử phát triển thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng. Không phải mọi hoạt động đều bao gồm trong vé vào cổng hoặc diễn ra mỗi ngày. Số lượng loài và cá thể có thể thay đổi theo công tác chăm sóc, bảo tồn và trao đổi, nên không dùng một con số cố định để khẳng định cho mọi thời điểm. Đây là điểm đến nổi tiếng nhờ kết hợp giá trị di sản đô thị với vai trò bảo tồn và học tập; khách cần tuân thủ hướng dẫn, không tự ý cho thú ăn hay vượt rào khu chăm sóc.",
+          "facilities": [
+            "electric_cart_tours",
+            "food_outlets",
+            "children_play_area",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking"
+          ],
+          "activities": [
+            "wildlife_viewing",
+            "botanical_garden_walking",
+            "animal_education"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1110
+              ]
+            ]
+          },
+          "labels": [
+            "so_thu_dong_vat",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo",
+            "loi_vao_xe_lan"
+          ],
+          "onsite_meals": [
+            "lunch"
+          ],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": 103500.0,
+          "onsite_cost_for_party_vnd": 414000,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 240000.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  240,
+                  360
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 734,
+                  "end": 824,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 824,
+                  "end": 1064,
+                  "ticket_variant": "cong_vao"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+          ],
+          "unique_pois": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "food",
+        "query": "nhà hàng Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4c5501b6479fc928213d1494",
+            "name": "Nhà hàng Vườn Cau - Phan Văn Trị",
+            "type": "vietnamese_restaurant",
+            "quality": 85.99
+          },
+          {
+            "id": "4c5d66b02815c928279eb467",
+            "name": "Nhà hàng Việt Phố - Lê Quý Đôn",
+            "type": "seafood_restaurant",
+            "quality": 85.57
+          },
+          {
+            "id": "4bf8b4444a67c92895ed25cf",
+            "name": "Nhà hàng Tuấn Mập — Vườn Lài",
+            "type": "vietnamese_restaurant",
+            "quality": 81.84
+          },
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81
+          },
+          {
+            "id": "4e2a542818a80bb0584ced1b",
+            "name": "Nhà hàng Hải Sản 04",
+            "type": "seafood_restaurant",
+            "quality": 78.82
+          },
+          {
+            "id": "4e43d00252b18fcc79925a03",
+            "name": "Nhà hàng Đất Sét - Quán Ăn Hoa Viên",
+            "type": "vietnamese_restaurant",
+            "quality": 78.47
+          },
+          {
+            "id": "4cd6874294848cfadd8aedb1",
+            "name": "Nhà hàng Tư Trì – Chi nhánh Gò Vấp",
+            "type": "vietnamese_restaurant",
+            "quality": 78.33
+          },
+          {
+            "id": "4d1c67418860a0932addba34",
+            "name": "Nhà Hàng Vườn Phố Tân Sơn Nhất",
+            "type": "vietnamese_seafood_restaurant",
+            "quality": 77.69
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01
+          },
+          {
+            "id": "4ba5ec62f964a5207a2939e3",
+            "name": "Nhà hàng Hai Lúa (Tràm Chim cũ)",
+            "type": "seafood_restaurant",
+            "quality": 75.84
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "route",
+        "ids": [
+          "4b653c9af964a52015ea2ae3",
+          "4e1d4de3b0fb93d2d0613a66",
+          "4b9c9c1ff964a520a27236e3"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4b653c9af964a52015ea2ae3",
+          "to": "4e1d4de3b0fb93d2d0613a66",
+          "minutes": 8,
+          "fare": 32783,
+          "distance_km": 2.439
+        },
+        {
+          "from": "4e1d4de3b0fb93d2d0613a66",
+          "to": "4b9c9c1ff964a520a27236e3",
+          "minutes": 8,
+          "fare": 28473,
+          "distance_km": 1.974
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 735,
+                  "end": 825,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 825,
+                  "end": 1065,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1073,
+                  "end": 1163,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "unique_pois": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 735,
+                  "end": 825,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 825,
+                  "end": 1065,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1073,
+                  "end": 1163,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {'dinner': 1}"
+          ],
+          "unique_pois": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "công viên Quận 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "69baa45109b02a65c9e590c8",
+            "name": "Công viên số 1 Lý Thái Tổ",
+            "type": "memorial_park",
+            "quality": 78.69
+          },
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "aae40b2e3bbdc90b54f577e8",
+            "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "type": "amusement_park",
+            "quality": 88.46
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "39e93ae3027973eb76b6fc71",
+            "name": "Công viên Vinhomes Central Park",
+            "type": "park",
+            "quality": 87.15
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31
+          },
+          {
+            "id": "5be7b4b5c0af57002c512e4a",
+            "name": "Công viên Làng Hoa Gò Vấp",
+            "type": "urban_park",
+            "quality": 84.82
+          },
+          {
+            "id": "5f847b57b70817260ceabcc3",
+            "name": "Công viên Sala",
+            "type": "public_park",
+            "quality": 83.78
+          },
+          {
+            "id": "5bfe59f6c36588003997c391",
+            "name": "Công viên Gia Định",
+            "type": "public_park",
+            "quality": 82.96
+          },
+          {
+            "id": "4d0cd85e7d28721e364ff520",
+            "name": "Công viên Hoàng Văn Thụ",
+            "type": "urban_park",
+            "quality": 79.25
+          },
+          {
+            "id": "3aeb6b031f4f99c761b56193",
+            "name": "Công viên Lê Văn Tám",
+            "type": "park",
+            "quality": 78.15
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "752413b5d8cd43263ca52dbf",
+          "4bf20c0b3506ef3bc878bd22",
+          "3aeb6b031f4f99c761b56193"
+        ]
+      },
+      "observation": [
+        {
+          "id": "752413b5d8cd43263ca52dbf",
+          "name": "Công viên Tao Đàn",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.7755796,
+          "lon": 106.6920797,
+          "address": "Trương Định, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Tao Đàn là khoảng xanh lâu đời của trung tâm Sài Gòn, có lịch sử gắn với khu vườn quanh dinh thời Pháp. Năm 1869, việc mở đường đã tách khu vườn khỏi khuôn viên dinh. Qua các thời kỳ, nơi này được người dân gọi bằng những tên như Vườn Ông Thượng, Vườn Bờ Rô và từng mang tên Maurice Long, trước khi được biết đến rộng rãi với tên Tao Đàn.\n\nKhông gian công viên có những hàng cây lớn, lối đi, bãi cỏ và các khu sinh hoạt cộng đồng. Người dân đến đi bộ, tập thể dục, gặp gỡ; các tác phẩm điêu khắc và dấu tích mộ cổ tạo thêm lớp nội dung văn hóa giữa cảnh quan cây xanh. Tao Đàn còn gắn với Hội Hoa Xuân được tổ chức theo dịp, khi hoa, cây cảnh và hoạt động trưng bày làm thay đổi diện mạo công viên. Giá trị thuyết minh nằm ở sự chuyển đổi từ khu vườn gắn với quyền lực hành chính sang không gian công cộng, phản ánh đời sống thường nhật của thành phố.",
+          "facilities": [
+            "walking_paths",
+            "shade_trees",
+            "garden",
+            "outdoor_recreation_area"
+          ],
+          "activities": [
+            "walking",
+            "jogging",
+            "outdoor_relaxation",
+            "nature_observation",
+            "photography",
+            "city_exploration"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bf20c0b3506ef3bc878bd22",
+          "name": "Công viên 23 Tháng 9",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.768756,
+          "lon": 106.691886,
+          "address": "Đường Lê Lai, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên 23 Tháng 9 là dải không gian xanh nằm giữa đường Lê Lai và khu Phạm Ngũ Lão, gần chợ Bến Thành và khu phố du lịch Bùi Viện. Khu vực này gắn với vị trí nhà ga Sài Gòn cũ, vì vậy câu chuyện về công viên cũng liên hệ với quá trình thay đổi giao thông và sử dụng đất ở trung tâm thành phố.\n\nNhững lối đi, hàng cây và khoảng sân tạo nơi nghỉ chân, tập thể dục và gặp gỡ cho cư dân lẫn khách du lịch. Vị trí gần các tuyến xe buýt, khu lưu trú và ga Metro Bến Thành khiến công viên còn đóng vai trò không gian chuyển tiếp giữa nhiều hành trình trong đô thị. Một phần mặt bằng từng phục vụ thi công Metro đã được bàn giao lại để tái lập cảnh quan. Khi thuyết minh có thể đối chiếu ký ức đường sắt với giao thông hiện đại, đồng thời quan sát cách công viên được sử dụng trong đời sống thường ngày. Hội chợ hoặc biểu diễn tại đây là hoạt động theo lịch tổ chức.",
+          "facilities": [
+            "toilets",
+            "benches",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking"
+          ],
+          "activities": [
+            "walking",
+            "outdoor_relaxation"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "loi_di_bo",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              },
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "3aeb6b031f4f99c761b56193",
+          "name": "Công viên Lê Văn Tám",
+          "role": "sightseeing",
+          "type": "park",
+          "lat": 10.7881609,
+          "lon": 106.693773,
+          "address": "Đường Hai Bà Trưng, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Lê Văn Tám là không gian xanh ở khu trung tâm Sài Gòn, được bao quanh bởi các tuyến Hai Bà Trưng, Điện Biên Phủ và Võ Thị Sáu. Khuôn viên có cây bóng mát và các lối đi, phục vụ đi bộ, vận động nhẹ và nghỉ chân trong hành trình khám phá thành phố. Công viên còn là địa điểm tổ chức hội chợ, lễ hội và hoạt động cộng đồng, trong đó có Lễ hội Bánh mì Việt Nam. Các chương trình này diễn ra theo lịch riêng, không phải dịch vụ có sẵn mỗi ngày. Địa điểm phù hợp cho một điểm dừng ngoài trời khi kết hợp với khu Tân Định; không nên suy rằng đang có lễ hội chỉ vì hồ sơ nhắc đến sự kiện trước đây.",
+          "facilities": [
+            "green_space",
+            "walking_paths"
+          ],
+          "activities": [
+            "walking",
+            "exercise",
+            "relaxation",
+            "community_events"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "ghe_bang",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 735,
+                  "end": 825,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 833,
+                  "end": 908,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e159f37b61c42e7c54c7b01",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Công viên Tao Đàn: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 735,
+                  "end": 825,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 833,
+                  "end": 908,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e159f37b61c42e7c54c7b01",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Công viên Tao Đàn: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 735,
+                  "end": 825,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 832,
+                  "end": 907,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e159f37b61c42e7c54c7b01",
+                  "start": 1020,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "routing": [
+            "ngày 1/Công viên Tao Đàn: thiếu thời gian di chuyển"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Tao Đàn: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một điểm tham quan ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Dinh Độc Lập",
+          "Công viên Tao Đàn"
+        ]
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một công viên",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Công viên Tao Đàn"
+        ]
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

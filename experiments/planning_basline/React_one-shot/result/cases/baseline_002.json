@@ -1,0 +1,645 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_002",
+    "source_case_id": "single_072",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Lập lịch đi TP.HCM 1 ngày vào thứ Hai cho 2 người lớn. Ghé ít nhất một bảo tàng. Tránh các chợ.",
+    "source": "single_agent/result/cases/single_072.json",
+    "sha256": "7e99e078537419a07776faa6f7d1185b350e6dd1a9ace66ad87469562259bd52",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 547,
+            "end": 727,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e00856d45dd1e4999dad5d0",
+            "start": 750,
+            "end": 810
+          },
+          {
+            "kind": "sight",
+            "poi_id": "ba672532e1a149ab5366ef24",
+            "start": 840,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4bb1f386f964a520eaac3ce3",
+            "start": 1050,
+            "end": 1110
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 1 ngày cho 2 người lớn vào thứ Hai.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các bảo tàng tại TP.HCM để chọn điểm tham quan chính.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "tags": [
+          "bao_tang"
+        ],
+        "match": "all"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "e71280da1e9f8e6d6cad1540",
+            "name": "Bảo tàng Áo Dài",
+            "type": "heritage_museum",
+            "quality": 78.23
+          },
+          {
+            "id": "649fc692969b3f67ff1de085",
+            "name": "Bảo tàng Nghệ thuật Quang San",
+            "type": "art_museum",
+            "quality": 77.37
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết của Bảo tàng Chứng tích Chiến tranh và Bảo tàng Mỹ thuật để lên lịch.",
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "ba672532e1a149ab5366ef24"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ba672532e1a149ab5366ef24",
+          "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "art_museum",
+          "lat": 10.7699472,
+          "lon": 106.6992162,
+          "address": "97 Phó Đức Chính, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh là thiết chế sưu tầm, bảo quản và giới thiệu mỹ thuật Việt Nam, đặt trong quần thể dinh thự gắn với gia đình thương nhân Hui Bon Hoa, thường được người Sài Gòn gọi là Nhà Chú Hỏa. Bảo tàng được thành lập năm 1987; các tòa nhà của quần thể hình thành vào đầu thế kỷ XX, thể hiện sự giao thoa giữa kiến trúc phương Tây và chi tiết trang trí phương Đông. Mặt đứng màu vàng, hành lang, cầu thang, cửa kính màu, sàn gạch bông và giếng trời là những yếu tố giúp khách tìm hiểu đời sống và thị hiếu kiến trúc Sài Gòn một thời. Không gian trưng bày giới thiệu hội họa, điêu khắc, đồ mỹ nghệ và cổ vật, với các chất liệu như sơn mài, sơn dầu, lụa, gốm và tượng. Các bộ sưu tập cho phép tiếp cận mỹ thuật truyền thống, quá trình phát triển của mỹ thuật Việt Nam hiện đại và những dấu ấn của nghệ thuật Nam Bộ. Bảo tàng còn tổ chức triển lãm chuyên đề và hoạt động giáo dục; tác phẩm được giới thiệu cụ thể phụ thuộc lịch trưng bày. Nơi đây nổi tiếng đồng thời vì giá trị của bộ sưu tập và bản thân quần thể kiến trúc, không chỉ là địa điểm chụp ảnh. Khách có thể xem tác phẩm, quan sát công trình và đăng ký thuyết minh theo dịch vụ của bảo tàng. Có khu gửi hành lý; chụp ảnh dịch vụ cần đăng ký với quầy vé và tuân thủ quy định bảo vệ hiện vật.",
+          "facilities": [
+            "luggage_storage",
+            "guided_tours"
+          ],
+          "activities": [
+            "art_exhibition_viewing",
+            "art_history_learning",
+            "guided_tour"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 60000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  210
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm các quán ăn gần Bảo tàng Chứng tích Chiến tranh để lên lịch bữa trưa và tối.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "5c4bb8657a0eff0032487a79",
+        "radius_km": 1,
+        "tags": [
+          "món nước",
+          "món khô"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c835b8e309aef3b296bc881",
+            "name": "Phương Châu Ký - Cơm Tay Cầm",
+            "type": "chinese_restaurant",
+            "quality": 70.81,
+            "distance_km": 0.266
+          },
+          {
+            "id": "4cc41d853d7fa1cda2e0a95f",
+            "name": "Lẩu dê Trương Định",
+            "type": "goat_hotpot_restaurant",
+            "quality": 77.62,
+            "distance_km": 0.323
+          },
+          {
+            "id": "4e00856d45dd1e4999dad5d0",
+            "name": "Hoàng Ty - Võ Văn Tần",
+            "type": "trang_bang_restaurant",
+            "quality": 82.63,
+            "distance_km": 0.388
+          },
+          {
+            "id": "4d0b438ad823b1f7b059e85c",
+            "name": "Cháo Mực Thanh Sơn",
+            "type": "squid_porridge_restaurant",
+            "quality": 51.08,
+            "distance_km": 0.428
+          },
+          {
+            "id": "4cc96b42d54fa1cd17333729",
+            "name": "Lẩu Cá Kèo Bà Huyện",
+            "type": "fish_hotpot_restaurant",
+            "quality": 64.55,
+            "distance_km": 0.489
+          },
+          {
+            "id": "65db50a52eb04135382a8d47",
+            "name": "Lalaland Hồ Con Rùa",
+            "type": "beer_garden_restaurant",
+            "quality": 51.2,
+            "distance_km": 0.548
+          },
+          {
+            "id": "4b5e7d71f964a520b49029e3",
+            "name": "Au Parc Saigon",
+            "type": "mediterranean_restaurant",
+            "quality": 86.9,
+            "distance_km": 0.627
+          },
+          {
+            "id": "4ba61b48f964a520fe3339e3",
+            "name": "Bún Bò Thành Nội Huế - Trần Cao Vân",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 59.32,
+            "distance_km": 0.642
+          },
+          {
+            "id": "4e23b7a6d1647406321d9aa4",
+            "name": "Sông Trăng Cháo Vịt Sài Gòn - Trần Cao Vân",
+            "type": "duck_restaurant",
+            "quality": 59.03,
+            "distance_km": 0.655
+          },
+          {
+            "id": "4c4596d3dcd61b8d5adc7c56",
+            "name": "Nhà hàng Mưa Rừng — Sư Thiện Chiếu",
+            "type": "hotpot_restaurant",
+            "quality": 76.01,
+            "distance_km": 0.67
+          },
+          {
+            "id": "23a6033532f74adb1bbfb166",
+            "name": "Beefsteak TiTi - Nguyễn Thị Minh Khai",
+            "type": "steakhouse_restaurant",
+            "quality": 59.14,
+            "distance_km": 0.693
+          },
+          {
+            "id": "4bb1f386f964a520eaac3ce3",
+            "name": "Tib - Hue Restaurant",
+            "type": "hue_cuisine_restaurant",
+            "quality": 80.8,
+            "distance_km": 0.742
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết của các quán ăn để chọn bữa trưa và tối, sau đó tính toán lộ trình.",
+        "action": "inspect",
+        "ids": [
+          "4e00856d45dd1e4999dad5d0",
+          "4bb1f386f964a520eaac3ce3"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e00856d45dd1e4999dad5d0",
+          "name": "Hoàng Ty - Võ Văn Tần",
+          "role": "food",
+          "type": "trang_bang_restaurant",
+          "lat": 10.7765967,
+          "lon": 106.6901372,
+          "address": "70-72 Võ Văn Tần, Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Hoàng Ty tại 70–72 Võ Văn Tần phục vụ đặc sản Trảng Bàng, nổi bật với bánh tráng cuốn thịt heo, rau và mắm nêm.",
+          "facilities": [
+            "free_wifi",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "vietnamese_dining",
+            "rice_paper_roll_tasting"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "bánh tráng",
+            "món khô"
+          ],
+          "meal_cost_per_person_vnd": 85000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 85000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bánh tráng",
+            "món khô"
+          ]
+        },
+        {
+          "id": "4bb1f386f964a520eaac3ce3",
+          "name": "Tib - Hue Restaurant",
+          "role": "food",
+          "type": "hue_cuisine_restaurant",
+          "lat": 10.785833799999999,
+          "lon": 106.6942744,
+          "address": "187 Hai Bà Trưng, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Tib - Hue Restaurant nằm tại 187 Hai Bà Trưng. Không gian sân vườn và cách trình bày món ăn gợi nhắc văn hóa xứ kinh kỳ. Menu có các món bánh Huế, bún bò, cơm hến, súp Tib cùng lựa chọn chay và lẩu mắm. Đây là điểm ăn uống để khám phá ẩm thực miền Trung trong chuyến đi thành phố. Nhà hàng phục vụ hai ca 11:00–14:00 và 17:00–22:00.",
+          "facilities": [
+            "garden_seating"
+          ],
+          "activities": [
+            "hue_cuisine_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                660,
+                840
+              ],
+              [
+                1020,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "bún bò",
+            "cơm hến",
+            "súp",
+            "lẩu",
+            "món huế",
+            "món chay",
+            "món nước",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 165000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 165000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "bún bò",
+            "cơm hến",
+            "súp",
+            "lẩu",
+            "món huế",
+            "món chay",
+            "món nước"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch tham quan Bảo tàng Chứng tích Chiến tranh và Bảo tàng Mỹ thuật, kết hợp ăn trưa tại Hoàng Ty và ăn tối tại Tib - Hue Restaurant.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 547,
+                  "end": 727,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e00856d45dd1e4999dad5d0",
+                  "start": 750,
+                  "end": 810
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "ba672532e1a149ab5366ef24",
+                  "start": 840,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bb1f386f964a520eaac3ce3",
+                  "start": 1050,
+                  "end": 1110
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một bảo tàng",
+        "status": "pass",
+        "evidence": "đếm được 2",
+        "matched": [
+          "Bảo tàng Chứng tích Chiến tranh",
+          "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh"
+        ]
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      }
+    },
+    "environment_ok": true,
+    "logical_ok": true,
+    "final_pass": true
+  }
+}

@@ -1,0 +1,797 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_027",
+    "source_case_id": "single_097",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "single_agent",
+    "task_id": "task_1",
+    "request": "Nhóm 2 người lớn đến Sài Gòn vào thứ Bảy, xếp giúp mình lịch 1 ngày nhé. Có ít nhất một bữa tối ăn món Nhật. Ghé Phố đi bộ Nguyễn Huệ. Tránh các chợ. Ghé ít nhất một điểm tham quan ở Quận 1. Mỗi chặng đi xe tối đa 45 phút.",
+    "source": "single_agent/result/cases/single_097.json",
+    "sha256": "88a85d872f6101aaf752c8993b42da128460a781d881545b076cd5527aed54aa",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": null,
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1260,
+        "events": [
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "68c4365bb190fe32acfcf203",
+            "start": 747,
+            "end": 837,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4c7268d88efc370411c6127d",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 10,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 1 ngày cho 2 người lớn vào thứ Bảy.",
+        "action": "set_trip",
+        "days": 1,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "saturday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 1,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "saturday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm Phố đi bộ Nguyễn Huệ để lấy ID.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Phố đi bộ Nguyễn Huệ"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "68c4365bb190fe32acfcf203",
+            "name": "Phố đi bộ Nguyễn Huệ",
+            "type": "pedestrian_street",
+            "quality": 80.74
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng món Nhật gần Phố đi bộ Nguyễn Huệ cho bữa tối.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "68c4365bb190fe32acfcf203",
+        "radius_km": 3,
+        "tags": [],
+        "dishes": [
+          "món nhật"
+        ],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0e22efc700c9b6a755a3dd",
+            "name": "Morico — Lê Lợi",
+            "type": "japanese_restaurant_cafe",
+            "quality": 89.29,
+            "distance_km": 0.336
+          },
+          {
+            "id": "4c7268d88efc370411c6127d",
+            "name": "Curry Shika",
+            "type": "japanese_curry_restaurant",
+            "quality": 77.47,
+            "distance_km": 1.333
+          },
+          {
+            "id": "4e48e360814d84e76a9bb25c",
+            "name": "Ebisu Restaurant - Mạc Đĩnh Chi",
+            "type": "japanese_restaurant",
+            "quality": 65.45,
+            "distance_km": 1.35
+          },
+          {
+            "id": "4e03099ad22d034599edb273",
+            "name": "Morico - Saigon Pearl",
+            "type": "japanese_restaurant_cafe",
+            "quality": 85.86,
+            "distance_km": 2.51
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect các điểm tham quan Quận 1 và quán ăn Nhật để chuẩn bị lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "68c4365bb190fe32acfcf203",
+          "4c0e22efc700c9b6a755a3dd",
+          "4c7268d88efc370411c6127d"
+        ]
+      },
+      "observation": [
+        {
+          "id": "68c4365bb190fe32acfcf203",
+          "name": "Phố đi bộ Nguyễn Huệ",
+          "role": "sightseeing",
+          "type": "pedestrian_street",
+          "lat": 10.7738229,
+          "lon": 106.7036792,
+          "address": "Đường Nguyễn Huệ, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phố đi bộ Nguyễn Huệ là trục không gian công cộng trung tâm nối khu trụ sở chính quyền thành phố về hướng sông Sài Gòn. Tuyến phố được cải tạo và đưa vào hoạt động ngày 29/4/2015, trở thành nơi đi dạo, gặp gỡ và tổ chức các sinh hoạt cộng đồng. Không gian lát đá rộng, cây xanh, đài phun nước và cảnh quan hai bên đường tạo một trục nhìn giữa kiến trúc lịch sử với các tòa nhà thương mại hiện đại. Đầu phố phía trụ sở thành phố có quảng trường và tượng đài Chủ tịch Hồ Chí Minh; dọc phố là khách sạn, cửa hàng và những tòa nhà có quán cà phê, trong đó chung cư 42 Nguyễn Huệ được các cẩm nang du lịch nhắc đến. Sức hấp dẫn của Nguyễn Huệ nằm ở trải nghiệm không gian đô thị và đời sống công cộng hơn là một điểm tham quan có nội thất cố định. Khách có thể đi bộ, chụp ảnh kiến trúc, quan sát sinh hoạt đường phố và nối chuyến dạo bộ về Bến Bạch Đằng. Một số thời điểm có đường hoa, lễ hội, biểu diễn hoặc sự kiện của thành phố, nhưng đây là hoạt động theo lịch, không phải dịch vụ diễn ra hằng ngày. Không gian công cộng được tham quan miễn phí; quán cà phê, cửa hàng và dịch vụ trong các tòa nhà hai bên thu phí riêng. Phạm vi đi bộ và tổ chức giao thông phụ thuộc quy định tại từng thời điểm.",
+          "facilities": [
+            "free_wifi",
+            "toilets",
+            "outdoor_space",
+            "fountain"
+          ],
+          "activities": [
+            "walking",
+            "cityscape_viewing",
+            "street_photography",
+            "street_performance_viewing"
+          ],
+          "hours": {
+            "1": [
+              [
+                1080,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "pho_di_bo",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  45,
+                  90
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4c0e22efc700c9b6a755a3dd",
+          "name": "Morico — Lê Lợi",
+          "role": "food",
+          "type": "japanese_restaurant_cafe",
+          "lat": 10.7743207,
+          "lon": 106.7006484,
+          "address": "30 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Morico Lê Lợi là nhà hàng và café Nhật Bản tại số 30 Lê Lợi, phường Sài Gòn. Khu Khoảng Sân có cầu thang uốn lượn, cây xanh và rèm noren mang dấu ấn Nhật Bản. Khách có thể dùng bữa, thưởng thức đồ uống và món tráng miệng tại chi nhánh trung tâm này.",
+          "facilities": [
+            "free_wifi",
+            "seating",
+            "delivery"
+          ],
+          "activities": [
+            "japanese_dining",
+            "dessert_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                540,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "món nhật",
+            "tráng miệng"
+          ],
+          "meal_cost_per_person_vnd": 117500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 117500.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "món nhật",
+            "tráng miệng"
+          ]
+        },
+        {
+          "id": "4c7268d88efc370411c6127d",
+          "name": "Curry Shika",
+          "role": "food",
+          "type": "japanese_curry_restaurant",
+          "lat": 10.76976196267224,
+          "lon": 106.69219753464095,
+          "address": "1/4 Nguyễn Văn Tráng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Curry Shika là nhà hàng chuyên cơm cà ri Nhật Bản nằm trong một con hẻm nhỏ trên đường Nguyễn Văn Tráng, Quận 1. Quán do đầu bếp người Nhật tên Shika cùng gia đình xây dựng, nổi bật với không gian gỗ ấm cúng, ánh đèn vàng và những món đồ trang trí mang dấu ấn gia đình. Nước sốt cà ri được chế biến thủ công qua nhiều công đoạn, sử dụng hỗn hợp gia vị rang và có thể mất ba ngày để hoàn thiện. Khách có thể thưởng thức cơm cà ri cùng thịt bò, thịt heo, trứng hoặc hamburger kiểu Nhật và khám phá những món tráng miệng Nhật Bản.",
+          "facilities": [
+            "indoor_dining_room",
+            "wooden_furniture",
+            "free_wifi",
+            "table_service",
+            "delivery"
+          ],
+          "activities": [
+            "japanese_curry_dining",
+            "beef_curry_dining",
+            "pork_curry_dining",
+            "egg_curry_dining",
+            "japanese_hamburger_curry_dining",
+            "japanese_dessert_tasting",
+            "japanese_themed_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                660,
+                900
+              ],
+              [
+                1080,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cà ri nhật",
+            "món nhật",
+            "món khô",
+            "tráng miệng"
+          ],
+          "meal_cost_per_person_vnd": 173500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 173500.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cà ri nhật",
+            "món nhật",
+            "món khô",
+            "tráng miệng"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Cần tìm thêm một điểm tham quan hoặc quán ăn trưa để hoàn thiện lịch trình 1 ngày.",
+        "action": "search",
+        "role": "food",
+        "query": "cơm tấm",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e13076645dde6c62de13b02",
+            "name": "Cơm Tấm 321",
+            "type": "com_tam_restaurant",
+            "quality": 77.37
+          },
+          {
+            "id": "4bcc513fcc8cd13a0ba8c0cf",
+            "name": "Cơm Tấm Cali - Nguyễn Văn Trỗi",
+            "type": "broken_rice_restaurant",
+            "quality": 76.39
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39
+          },
+          {
+            "id": "4e2d63a1b0fbc2edac3562c8",
+            "name": "Cơm Tấm Tú Mập - Đồng Đen",
+            "type": "broken_rice_restaurant",
+            "quality": 73.03
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4
+          },
+          {
+            "id": "4e0bceb462e1dc3ed78a103f",
+            "name": "Cơm Tấm Phương",
+            "type": "com_tam_restaurant",
+            "quality": 72.02
+          },
+          {
+            "id": "4cd248080f5a8cfa52c125f6",
+            "name": "Cơm Tấm An Dương Vương",
+            "type": "vietnamese_restaurant",
+            "quality": 70.52
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6
+          },
+          {
+            "id": "4e2f61ba45ddcf0f5c82a3fe",
+            "name": "Cơm Tấm Liên - Tự Cường",
+            "type": "broken_rice_restaurant",
+            "quality": 62.55
+          },
+          {
+            "id": "192c35215ee9f19a9d84d83a",
+            "name": "Cơm Tấm Sánh Kos 3",
+            "type": "restaurant",
+            "quality": 59.18
+          },
+          {
+            "id": "badbda2baf96141298470db8",
+            "name": "Cơm Tấm Thuận Kiều - Suối Tiên",
+            "type": "restaurant",
+            "quality": 55.5
+          },
+          {
+            "id": "d9eadced4872ed428e5f3db0",
+            "name": "Hạnh Dung - Cơm, Các Món Ăn Chay & Mặn",
+            "type": "restaurant",
+            "quality": 83.45
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect Cơm Tấm 321 để kiểm tra làm quán ăn trưa.",
+        "action": "inspect",
+        "ids": [
+          "4e13076645dde6c62de13b02"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e13076645dde6c62de13b02",
+          "name": "Cơm Tấm 321",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.8117619,
+          "lon": 106.6905497,
+          "address": "333–335 Lê Quang Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm 321 tại 333–335 Lê Quang Định phục vụ cơm tấm với sườn nướng, bì, chả và trứng. Quán có các món canh dùng kèm, phù hợp cho bữa trưa hoặc bữa tối theo kiểu ăn uống địa phương. Khách có thể ăn tại chỗ hoặc đặt giao hàng. Khoảng giá tham khảo trên Foody là 25.000–55.000 đồng.",
+          "facilities": [
+            "free_wifi",
+            "delivery"
+          ],
+          "activities": [
+            "com_tam_dining"
+          ],
+          "hours": {
+            "1": [
+              [
+                600,
+                840
+              ],
+              [
+                960,
+                1320
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn"
+          ],
+          "meal_cost_per_person_vnd": 40000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 40000.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm quán cơm tấm ở Quận 1 để tiện đường di chuyển.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "68c4365bb190fe32acfcf203",
+        "radius_km": 3,
+        "tags": [
+          "cơm tấm"
+        ],
+        "dishes": [],
+        "match": "all",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39,
+            "distance_km": 1.652
+          },
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6,
+            "distance_km": 2.046
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4,
+            "distance_km": 2.543
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect Cơm Tấm Thuận Kiều - Tôn Thất Tùng để chuẩn bị làm bữa trưa.",
+        "action": "inspect",
+        "ids": [
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4e4764efb0fb93df27176c3a",
+          "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.769110795314006,
+          "lon": 106.68933758124601,
+          "address": "26 Tôn Thất Tùng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm Thuận Kiều – Tôn Thất Tùng là chi nhánh của hệ thống cơm tấm Việt tại số 26 Tôn Thất Tùng, gần Nhà thờ Huyện Sĩ ở trung tâm Thành phố Hồ Chí Minh. Quán phục vụ cơm tấm với các lựa chọn sườn nướng, sườn ram mặn, bì, chả và thịt heo, cùng nhiều món cơm gà, cá kho, hải sản và canh. Thực khách có thể chọn cơm ba rọi nướng, cơm gà đùi nướng, cơm mực dồn thịt hoặc gọi thêm canh chua, rau và đồ ăn kèm. Quán phục vụ bữa trưa, bữa tối và có dịch vụ mua mang về.",
+          "facilities": [
+            "free_wifi",
+            "takeaway"
+          ],
+          "activities": [
+            "com_tam_dining",
+            "vietnamese_dining",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 77000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 77000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra tuyến đường đi xe giữa Phố đi bộ Nguyễn Huệ, quán cơm trưa và nhà hàng tối Nhật Bản.",
+        "action": "route",
+        "ids": [
+          "4e4764efb0fb93df27176c3a",
+          "68c4365bb190fe32acfcf203",
+          "4c7268d88efc370411c6127d"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4e4764efb0fb93df27176c3a",
+          "to": "68c4365bb190fe32acfcf203",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.963
+        },
+        {
+          "from": "68c4365bb190fe32acfcf203",
+          "to": "4c7268d88efc370411c6127d",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.841
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch trình 1 ngày hoàn chỉnh gồm ăn trưa Cơm Tấm Thuận Kiều, tham quan Phố đi bộ Nguyễn Huệ và ăn tối tại nhà hàng Nhật Curry Shika.",
+        "action": "finish",
+        "plan": {
+          "hotel": null,
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1260,
+              "events": [
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "68c4365bb190fe32acfcf203",
+                  "start": 747,
+                  "end": 837,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4c7268d88efc370411c6127d",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Phố đi bộ Nguyễn Huệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "pass",
+        "errors": []
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "pass",
+        "errors": []
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Có ít nhất một bữa tối ăn món Nhật",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "matched": [
+          "Curry Shika"
+        ]
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Phố đi bộ Nguyễn Huệ",
+        "status": "pass",
+        "evidence": "ngày 1, 12:27–13:57"
+      },
+      "g3": {
+        "id": "g3",
+        "kind": "hard",
+        "template": "avoid",
+        "source_text": "Tránh các chợ",
+        "status": "pass",
+        "evidence": "mọi mục trong phạm vi đều thỏa"
+      },
+      "g4": {
+        "id": "g4",
+        "kind": "hard",
+        "template": "count",
+        "source_text": "Ghé ít nhất một điểm tham quan ở Quận 1",
+        "status": "pass",
+        "evidence": "đếm được 1",
+        "area": {
+          "area_id": "district_legacy_quan_1",
+          "name": "Quận 1",
+          "level": "district",
+          "era": "legacy_22"
+        },
+        "matched": [
+          "Phố đi bộ Nguyễn Huệ"
+        ]
+      },
+      "g5": {
+        "id": "g5",
+        "kind": "hard",
+        "template": "travel_limit",
+        "source_text": "Mỗi chặng đi xe tối đa 45 phút",
+        "status": "pass",
+        "evidence": ""
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

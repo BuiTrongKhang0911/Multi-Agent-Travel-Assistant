@@ -1,0 +1,890 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_094",
+    "source_case_id": "multi_064",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_1",
+    "request": "Xếp cho nhóm mình một chuyến đi TP.HCM 2 ngày cho 3 người lớn, bắt đầu thứ Tư. Ngày 1 ghé Chợ Bà Chiểu ở 40 Diên Hồng. Giới hạn thời gian di chuyển mỗi chặng ở 45 phút. Ngân sách phòng nghỉ tối đa 2.400.000 đồng mỗi phòng mỗi đêm. Dành ít nhất một điểm tham quan cho khu vực Quận 1. Ăn tối ít nhất một lần ở Quận 1.",
+    "source": "multi_task/result/cases/multi_064.json",
+    "sha256": "9d7ad85d564a72a753b2c0b5d1db5008dc1b27d83b9653d8c72ce0f88118db11",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "6529ed95b522f5048042ace9",
+      "room_index": 4,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5cefd967d89e418b2bb23537",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4c2ffa62a0ced13a7392116e",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "f773cfecd40f4e99c5146ea3",
+            "start": 900,
+            "end": 960,
+            "ticket_variant": "ngoai_canh"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4bdfad600ee3a5933d2335b0",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4fb4ddffe282aad0e44b5313",
+            "start": 600,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4c0e22efc700c9b6a755a3dd",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b5e7d71f964a520b49029e3",
+            "start": 900,
+            "end": 1020,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b9c9c1ff964a520a27236e3",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 3 người lớn, bắt đầu thứ Tư.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 3,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 3,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 3
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Chợ Bà Chiểu và các điểm tham quan/nhà hàng tại Quận 1 để lập lịch.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Chợ Bà Chiểu"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5cefd967d89e418b2bb23537",
+            "name": "Chợ Bà Chiểu",
+            "type": "traditional_market",
+            "quality": 73.48
+          },
+          {
+            "id": "4d4a3f12183f224ba87ee6a8",
+            "name": "Lăng Ông Bà Chiểu – Lăng Tả quân Lê Văn Duyệt",
+            "type": "historic_mausoleum",
+            "quality": 78.21
+          },
+          {
+            "id": "4ca28a411ee76dcbfcb0f1dd",
+            "name": "Chợ Bà Hoa",
+            "type": "traditional_market",
+            "quality": 72.66
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "251853307634d7d0bd48c74e",
+            "name": "Chợ hoa Hồ Thị Kỷ",
+            "type": "flower_market",
+            "quality": 84.54
+          },
+          {
+            "id": "e4426eea28b15a31ff5e1579",
+            "name": "Chợ Tân Định",
+            "type": "traditional_market",
+            "quality": 84.11
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "4c5e7c5085a1e21e316e5c11",
+            "name": "Chợ Bình Tây",
+            "type": "traditional_market",
+            "quality": 83.58
+          },
+          {
+            "id": "4c1ca0ce63750f471dd6b667",
+            "name": "Chợ Thủ Đức",
+            "type": "local_market",
+            "quality": 82.44
+          },
+          {
+            "id": "e66f8358872bf529f2892f88",
+            "name": "Chợ Tân Bình",
+            "type": "wholesale_market",
+            "quality": 82.21
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn phù hợp với ngân sách và các điểm tham quan tại Quận 1.",
+        "action": "search",
+        "role": "lodging",
+        "query": "hotel district 1"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn và các điểm tham quan để lập lịch.",
+        "action": "inspect",
+        "ids": [
+          "5cefd967d89e418b2bb23537",
+          "f773cfecd40f4e99c5146ea3",
+          "6529ed95b522f5048042ace9"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5cefd967d89e418b2bb23537",
+          "name": "Chợ Bà Chiểu",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.802215799999999,
+          "lon": 106.6986463,
+          "address": "40 Diên Hồng, Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bà Chiểu là khu chợ truyền thống tại 40 Diên Hồng, gần khu Lăng Ông Bà Chiểu. Chợ có các sạp quần áo, giày dép, phụ kiện, thực phẩm và hàng ăn, phù hợp để tìm hiểu sinh hoạt mua bán địa phương hoặc xem hàng thời trang bình dân, đồ si. Có thể kết hợp chuyến đi với tham quan Lăng Ông ở gần đó. Hoạt động trong nhà chợ, khu đồ si và các hàng quán xung quanh có lịch riêng; khách nên kiểm tra quầy muốn ghé trước khi đi vào buổi tối hoặc cuối tuần. Hỏi giá và kiểm tra chất lượng trước khi mua.",
+          "facilities": [
+            "market_stalls",
+            "food_stalls"
+          ],
+          "activities": [
+            "market_exploration",
+            "clothing_shopping",
+            "secondhand_shopping",
+            "local_food_tasting",
+            "local_culture_exploration"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  60,
+                  120
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "f773cfecd40f4e99c5146ea3",
+          "name": "Nhà thờ Đức Bà Sài Gòn",
+          "role": "sightseeing",
+          "type": "catholic_cathedral",
+          "lat": 10.7797855,
+          "lon": 106.6990189,
+          "address": "01 Công trường Công xã Paris, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Đức Bà Sài Gòn là nhà thờ chính tòa của Tổng Giáo phận Sài Gòn, nằm tại Công trường Công xã Paris và là một dấu mốc kiến trúc của khu trung tâm thành phố. Công trình được xây theo đồ án của kiến trúc sư Bourard, đặt viên đá đầu tiên ngày 7/10/1877 và khánh thành ngày 11/4/1880. Hai chóp tháp chuông được bổ sung năm 1895, tạo nên hình dáng hai tháp đối xứng quen thuộc. Mặt đứng gạch đỏ để trần, các cửa vòm và kính màu làm nên diện mạo nhà thờ; nhiều vật liệu xây dựng được đưa từ Pháp sang. Bên trong là không gian hành lễ với bàn thờ chính, các nhà nguyện bên và hệ thống cửa lấy sáng. Công trình trước hết là nơi thờ phượng, cử hành phụng vụ và sinh hoạt Công giáo, đồng thời được giới thiệu trong các hành trình khám phá di sản kiến trúc Sài Gòn. Quảng trường phía trước có tượng Đức Mẹ, còn Bưu điện Trung tâm và Đường sách Nguyễn Văn Bình nằm gần kề, thuận tiện nối thành tuyến đi bộ tìm hiểu lịch sử đô thị. Việc tham quan bên trong cần tuân theo lịch hành lễ và hướng dẫn của nhà thờ. Quan sát, chụp ảnh bên ngoài không đồng nghĩa được tự do vào mọi khu vực hoặc tham quan trong lúc diễn ra nghi lễ.",
+          "facilities": [
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating",
+            "toilets",
+            "bell_towers"
+          ],
+          "activities": [
+            "architecture_viewing",
+            "church_visit",
+            "christian_worship"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  25,
+                  60
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "ngoai_canh",
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  25,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "6529ed95b522f5048042ace9",
+          "name": "The Concept Hotel HCMC – District 1",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.764161,
+          "lon": 106.697438,
+          "address": "13–15 Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "The Concept Hotel HCMC cung cấp phòng nghỉ trên đường Nguyễn Thái Học, khu Cầu Ông Lãnh. Khách sạn có Wi-Fi, điều hòa, nhà hàng, giặt là và chỗ đậu xe miễn phí. Vị trí phù hợp khách muốn ở gần khu Bùi Viện và các điểm tham quan trung tâm.",
+          "facilities": [
+            "free_wifi",
+            "free_parking",
+            "parking",
+            "air_conditioning",
+            "restaurant",
+            "laundry_service"
+          ],
+          "activities": [
+            "overnight_stay",
+            "on_site_dining"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "bai_do_xe",
+            "nha_hang"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2295000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 17.0,
+              "room_id": "6ca18bc775405237bc6db91e45210262",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 2754000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "911ff599f13f58bd81be52a574f7a502",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 2524500.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "d5f7925ae47053efb994654b9d09f392",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 2524500.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 25.0,
+              "room_id": "bed32dc899125c72a8b5473d780c47fc",
+              "labels": []
+            },
+            {
+              "room_index": 4,
+              "price": 2754000.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar"
+              ],
+              "area_m2": 30.0,
+              "room_id": "7c40b4f040245729851a88be7321b4de",
+              "labels": []
+            },
+            {
+              "room_index": 5,
+              "price": 4250000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi"
+              ],
+              "room_id": "1e20484f8c99539c8feecbbd53c803c8",
+              "labels": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm nhà hàng ăn tối tại Quận 1 để hoàn thiện lịch trình.",
+        "action": "search",
+        "role": "food",
+        "query": "restaurant district 1"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4c0e47e2d64c0f4765e1275d",
+            "name": "Út Liên 1 — Ốc & Hải sản",
+            "type": "seafood_restaurant",
+            "quality": 61.39
+          },
+          {
+            "id": "116dba49d9ec475461647a33",
+            "name": "Texas Chicken - Nguyễn Thái Học",
+            "type": "fried_chicken_restaurant",
+            "quality": 94.29
+          },
+          {
+            "id": "4c2ffa62a0ced13a7392116e",
+            "name": "Hủ Tiếu Hồng Phát — Võ Văn Tần",
+            "type": "hu_tieu_restaurant",
+            "quality": 90.43
+          },
+          {
+            "id": "4c0e22efc700c9b6a755a3dd",
+            "name": "Morico — Lê Lợi",
+            "type": "japanese_restaurant_cafe",
+            "quality": 89.29
+          },
+          {
+            "id": "4b9c9c1ff964a520a27236e3",
+            "name": "Nhà hàng Ngon - 160 Pasteur",
+            "type": "vietnamese_restaurant",
+            "quality": 88.0
+          },
+          {
+            "id": "4c0f7609336220a1fcc0cd77",
+            "name": "KFC — Nguyễn Văn Cừ",
+            "type": "fried_chicken_restaurant",
+            "quality": 87.88
+          },
+          {
+            "id": "4e159f37b61c42e7c54c7b01",
+            "name": "Nhà hàng Hoàng Tâm - Nguyễn Cảnh Chân",
+            "type": "southern_vietnamese_restaurant",
+            "quality": 87.2
+          },
+          {
+            "id": "4e1afa71d4c0993513ea19c0",
+            "name": "KFC - Ngô Gia Tự",
+            "type": "fast_food_restaurant",
+            "quality": 87.12
+          },
+          {
+            "id": "4cbee541a0c4f04d2cb75131",
+            "name": "Ashima Nguyễn Đình Chiểu",
+            "type": "mushroom_hotpot_restaurant",
+            "quality": 87.0
+          },
+          {
+            "id": "4b5e7d71f964a520b49029e3",
+            "name": "Au Parc Saigon",
+            "type": "mediterranean_restaurant",
+            "quality": 86.9
+          },
+          {
+            "id": "4e05690ed1640223a48ff922",
+            "name": "Ốc Như - Điện Biên Phủ",
+            "type": "snail_and_seafood_restaurant",
+            "quality": 86.23
+          },
+          {
+            "id": "4bdfad600ee3a5933d2335b0",
+            "name": "Cục Gạch Quán",
+            "type": "vietnamese_restaurant",
+            "quality": 86.17
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "6529ed95b522f5048042ace9",
+            "room_index": 4,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5cefd967d89e418b2bb23537",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c2ffa62a0ced13a7392116e",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "f773cfecd40f4e99c5146ea3",
+                  "start": 900,
+                  "end": 960,
+                  "ticket_variant": "ngoai_canh"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bdfad600ee3a5933d2335b0",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4fb4ddffe282aad0e44b5313",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4c0e22efc700c9b6a755a3dd",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b5e7d71f964a520b49029e3",
+                  "start": 900,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b9c9c1ff964a520a27236e3",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/4b5e7d71f964a520b49029e3: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "ngày 2/4b5e7d71f964a520b49029e3: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/4b5e7d71f964a520b49029e3: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+          "ngày 2/4b5e7d71f964a520b49029e3"
+        ]
+      },
+      "unique_pois": {
+        "status": "pass",
+        "errors": []
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/4b5e7d71f964a520b49029e3: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/4b5e7d71f964a520b49029e3"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé Chợ Bà Chiểu ở 40 Diên Hồng"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 45 phút"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 2.400.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 1"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Ăn tối ít nhất một lần ở Quận 1"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

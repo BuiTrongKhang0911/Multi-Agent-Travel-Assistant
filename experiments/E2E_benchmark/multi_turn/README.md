@@ -28,7 +28,7 @@ The original run passed 45 conversations. The opening question in [mt_002](resul
 
 | Failed case | What went wrong |
 | --- | --- |
-| [mt_030](result/cases/mt_030.json) | The caf? search used a stop from day two instead of the last attraction on day one. |
+| [mt_030](result/cases/mt_030.json) | The cafe search used a stop from day two instead of the last attraction on day one. |
 | [mt_035](result/cases/mt_035.json) | A follow-up selected Dam Sen instead of Bitexco, the last attraction on day two. |
 | [mt_048](result/cases/mt_048.json) | The router treated the theater references as independent searches. The missing anchor affected later turns. |
 | [mt_050](result/cases/mt_050.json) | Tour Guide interpreted the requested position again after receiving a selected museum. Later turns used the wrong museum. |
@@ -49,7 +49,7 @@ Use the Python environment and services described in the [evaluation guide](../.
 python -B -X utf8 experiments/E2E_benchmark/multi_turn/run.py --resume
 ```
 
-Use the same command after interruptions. Add `--case mt_001 mt_025 mt_048` to select whole conversations. Use `--out` for a separate run. Local checkpoints are stored per turn in `result/cache/`. Completed conversations are exported to `result/cases/` and aggregated in `result/summary.json`. A pending judge can reuse the saved pipeline response. The sandbox and runtime labels are shared across the run while chat history resets between conversations.
+Use the same command after interruptions. Add `--case mt_001 mt_025 mt_048` to select whole conversations. Use `--out` for a separate run. Local checkpoints are stored per turn in `runs/cache/`. Completed conversations are exported to `runs/cases/` and aggregated in `runs/summary.json`. A pending judge can reuse the saved pipeline response. The sandbox and runtime labels are shared across the run while chat history resets between conversations.
 
 ## Offline checks
 

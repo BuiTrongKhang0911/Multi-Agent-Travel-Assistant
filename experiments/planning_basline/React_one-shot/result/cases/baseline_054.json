@@ -1,0 +1,1622 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_054",
+    "source_case_id": "multi_016",
+    "agent": "planning",
+    "difficulty": "easy",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Bọn mình có 2 người lớn, muốn đi chơi ở TP.HCM 2 ngày từ thứ Hai. Sắp lịch giúp mình nhé. Khách sạn cách Chợ Bến Thành tối đa 3 km. Ghé Nhà thờ Tân Định ở 289 Hai Bà Trưng vào ngày 2.",
+    "source": "multi_task/result/cases/multi_016.json",
+    "sha256": "3238a58e1f0e1198e285948669bb7d30062bb6a14aeef044f9e5a1ae1919b256",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "6967db34b6b9b4455272f98b",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "ba672532e1a149ab5366ef24",
+            "start": 547,
+            "end": 637,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4e4764efb0fb93df27176c3a",
+            "start": 670,
+            "end": 730,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 743,
+            "end": 923,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e454c2362e148603b622a3d",
+            "start": 1050,
+            "end": 1110,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4d46718d1911a093d37debd8",
+            "start": 549,
+            "end": 609,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4b8a136ef964a520d75e32e3",
+            "start": 660,
+            "end": 720,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e454c2362e148603b622a3d",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 18,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo thông tin chuyến đi 2 ngày cho 2 người lớn bắt đầu từ thứ Hai.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "monday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "monday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn cách Chợ Bến Thành tối đa 3 km.",
+        "action": "lookup_name",
+        "role": "lodging",
+        "name": "Chợ Bến Thành"
+      },
+      "observation": {
+        "results": [],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID của Chợ Bến Thành bằng search để dùng cho nearby tìm khách sạn.",
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Chợ Bến Thành",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "251853307634d7d0bd48c74e",
+            "name": "Chợ hoa Hồ Thị Kỷ",
+            "type": "flower_market",
+            "quality": 84.54
+          },
+          {
+            "id": "e4426eea28b15a31ff5e1579",
+            "name": "Chợ Tân Định",
+            "type": "traditional_market",
+            "quality": 84.11
+          },
+          {
+            "id": "4fb4ddffe282aad0e44b5313",
+            "name": "Chùa Bà Thiên Hậu – Hội quán Tuệ Thành",
+            "type": "chinese_assembly_hall_temple",
+            "quality": 83.83
+          },
+          {
+            "id": "4c5e7c5085a1e21e316e5c11",
+            "name": "Chợ Bình Tây",
+            "type": "traditional_market",
+            "quality": 83.58
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19
+          },
+          {
+            "id": "4bc13e4af8219c74c52eb310",
+            "name": "Địa đạo Củ Chi - Bến Đình",
+            "type": "historic_tunnel_site",
+            "quality": 82.66
+          },
+          {
+            "id": "4c1ca0ce63750f471dd6b667",
+            "name": "Chợ Thủ Đức",
+            "type": "local_market",
+            "quality": 82.44
+          },
+          {
+            "id": "e66f8358872bf529f2892f88",
+            "name": "Chợ Tân Bình",
+            "type": "wholesale_market",
+            "quality": 82.21
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn quanh Chợ Bến Thành trong bán kính 3 km.",
+        "action": "nearby",
+        "role": "lodging",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 3,
+        "tags": [],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52,
+            "distance_km": 0.103
+          },
+          {
+            "id": "6555d81d70aced171b5d8604",
+            "name": "Silverland Bến Thành",
+            "type": "hotel",
+            "quality": 86.22,
+            "distance_km": 0.128
+          },
+          {
+            "id": "655f62e7847b3304b7751704",
+            "name": "Cochin Sang Hotel",
+            "type": "hotel",
+            "quality": 81.71,
+            "distance_km": 0.133
+          },
+          {
+            "id": "5655e44d498eef2237ef5e9e",
+            "name": "Liberty Central Saigon Centre",
+            "type": "hotel",
+            "quality": 83.66,
+            "distance_km": 0.136
+          },
+          {
+            "id": "5dc66c285841d40008da70bb",
+            "name": "Winsuites Saigon Hotel",
+            "type": "hotel",
+            "quality": 81.42,
+            "distance_km": 0.147
+          },
+          {
+            "id": "4d1d9558e56f6ea88bf35c1d",
+            "name": "Lien An Saigon Hotel",
+            "type": "hotel",
+            "quality": 66.41,
+            "distance_km": 0.149
+          },
+          {
+            "id": "5de545f496092f000813b5e4",
+            "name": "Avanti Boutique Hotel",
+            "type": "hotel",
+            "quality": 73.45,
+            "distance_km": 0.151
+          },
+          {
+            "id": "699a759ef004db14c2d86b58",
+            "name": "Nicecy Hotel - 218 Le Thanh Ton Street",
+            "type": "hotel",
+            "quality": 73.29,
+            "distance_km": 0.151
+          },
+          {
+            "id": "5cc66883031320002cf8adac",
+            "name": "Edoya Hotel Bến Thành",
+            "type": "hotel",
+            "quality": 73.62,
+            "distance_km": 0.169
+          },
+          {
+            "id": "59603d8ca2c00b3de82e03e0",
+            "name": "Sunrise Central Hotel",
+            "type": "hotel",
+            "quality": 77.93,
+            "distance_km": 0.174
+          },
+          {
+            "id": "4cc16304d363721e469c59c9",
+            "name": "Sunrise Central Hotel (trước đây là Thanh Liên Hotel)",
+            "type": "hotel",
+            "quality": 77.93,
+            "distance_km": 0.175
+          },
+          {
+            "id": "5c4c85a09cadd9002cf92896",
+            "name": "Aluna Bến Thành Hotel",
+            "type": "hotel",
+            "quality": 83.01,
+            "distance_km": 0.179
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect khách sạn GRAND HOTEL du LAC Boutique Saigon để lấy thông tin phòng.",
+        "action": "inspect",
+        "ids": [
+          "6967db34b6b9b4455272f98b"
+        ]
+      },
+      "observation": [
+        {
+          "id": "6967db34b6b9b4455272f98b",
+          "name": "GRAND HOTEL du LAC Boutique Saigon",
+          "role": "lodging",
+          "type": "boutique_hotel",
+          "lat": 10.7732734,
+          "lon": 106.6985523,
+          "address": "40–42 Phan Bội Châu, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "GRAND HOTEL du LAC Boutique Saigon là khách sạn boutique tại số 40–42 Phan Bội Châu, ngay gần Chợ Bến Thành. Khách sạn có 80 phòng và suite, được thiết kế theo cảm hứng nghệ thuật Ý, kết hợp nội thất hiện đại với các bộ sưu tập đồng hồ cổ và tác phẩm nghệ thuật. Du khách có thể lựa chọn phòng Classic, Deluxe, Executive hoặc các hạng suite có ban công và tầm nhìn thành phố. Khách sạn có hồ bơi vô cực trên sân thượng, Ozone Sky Lounge, nhà hàng Ding Doong, quán cà phê, spa và phòng gym. Nơi đây cung cấp Wi-Fi, dịch vụ ăn uống, bữa sáng và lễ tân 24 giờ.",
+          "facilities": [
+            "24_hour_front_desk",
+            "free_wifi",
+            "air_conditioning",
+            "rooftop_infinity_pool",
+            "rooftop_bar",
+            "restaurant",
+            "cafe",
+            "spa",
+            "gym",
+            "breakfast_service",
+            "room_service",
+            "elevator",
+            "daily_housekeeping",
+            "laundry_service",
+            "luggage_storage",
+            "airport_shuttle",
+            "family_rooms",
+            "concierge"
+          ],
+          "activities": [
+            "overnight_stay",
+            "hotel_accommodation",
+            "rooftop_pool_relaxation",
+            "rooftop_dining",
+            "spa_relaxation",
+            "fitness_training",
+            "city_exploration"
+          ],
+          "star": [
+            5,
+            "platform_listed"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "dua_don_san_bay",
+            "nha_hang",
+            "quay_bar",
+            "thang_may",
+            "le_tan_24h",
+            "than_thien_tre_em"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 13500000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 20.0,
+              "room_id": "301d523500ce509ead928fe56104e7e2",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 13950000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "a99e020cf7db56279d23dddb8ee468cf",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 14400000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "473332b97a3058eb93229acee5f1ae5c",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 15300000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "hair_dryer"
+              ],
+              "area_m2": 25.0,
+              "room_id": "28cfa414ae7d57f3955129fb857c3208",
+              "labels": [
+                "bua_sang"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 16200000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "f9128ed7dd7856fa9fc480d214576913",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 18000000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 25.0,
+              "room_id": "b352bf7e1ec95c2b8f5a9c588a4c13a8",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 6,
+              "price": 21600000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 30.0,
+              "room_id": "b9ca72fa44bd5abea3844ed7553c0b45",
+              "labels": [
+                "ban_cong",
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 7,
+              "price": 34200000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 60.0,
+              "room_id": "2200009fa99f581ca4467eb08c2f1f41",
+              "labels": [
+                "ban_cong",
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 8,
+              "price": 36000000.0,
+              "capacity_adults": 4,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "balcony",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 50.0,
+              "room_id": "c646d8c3e6f85fedb55354201572b86b",
+              "labels": [
+                "ban_cong",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm Nhà thờ Tân Định để thêm vào ngày 2.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Nhà thờ Tân Định"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d46718d1911a093d37debd8",
+            "name": "Nhà thờ Tân Định",
+            "type": "catholic_church",
+            "quality": 84.82
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect Nhà thờ Tân Định và tìm các điểm tham quan/quán ăn xung quanh để xây dựng lịch trình 2 ngày.",
+        "action": "inspect",
+        "ids": [
+          "4d46718d1911a093d37debd8"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4d46718d1911a093d37debd8",
+          "name": "Nhà thờ Tân Định",
+          "role": "sightseeing",
+          "type": "catholic_church",
+          "lat": 10.788493931166537,
+          "lon": 106.6909837957623,
+          "address": "289 Hai Bà Trưng, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Nhà thờ Tân Định là công trình Công giáo trên đường Hai Bà Trưng, được khánh thành năm 1876 và tiếp tục được mở rộng, tu sửa qua nhiều giai đoạn. Nhà thờ gắn với sự hình thành cộng đồng giáo dân Tân Định cùng những hoạt động giáo dục, bác ái và xuất bản của khu vực. Màu hồng bên ngoài là nét nhận diện nổi bật hiện nay, nhưng không phải màu nguyên thủy của toàn bộ lịch sử công trình.\n\nTháp chuông cao, các cửa vòm, hệ cột và những mảng trang trí sáng màu tạo nên mặt đứng dễ nhận biết giữa phố đông. Cảnh quan bên ngoài giúp quan sát tỷ lệ của tháp với thân nhà thờ; không gian thánh đường phục vụ thờ phượng và sinh hoạt giáo xứ. Công trình được Visit HCMC giới thiệu trong nhóm điểm tham quan tiêu biểu, thường được khách kết hợp với chợ Tân Định và khu phố xung quanh.\n\nGiá trị tham quan gồm kiến trúc, lịch sử Công giáo và đời sống khu phố, không chỉ là chụp ảnh mặt tiền màu hồng. Việc vào sân, vào bên trong và chụp ảnh phụ thuộc quy định của giáo xứ và lịch hành lễ; giờ lễ không đồng nghĩa với giờ tham quan tự do.",
+          "facilities": [],
+          "activities": [
+            "religious_cultural_learning",
+            "architecture_sightseeing"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "nha_tho",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  60
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm thêm điểm tham quan và quán ăn gần Chợ Bến Thành và Nhà thờ Tân Định để hoàn thiện lịch trình 2 ngày.",
+        "action": "nearby",
+        "role": "sightseeing",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 2,
+        "tags": [
+          "di_tich_lich_su",
+          "bao_tang"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71,
+            "distance_km": 0.312
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92,
+            "distance_km": 0.576
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38,
+            "distance_km": 1.014
+          },
+          {
+            "id": "4e1117bd1495c8d31bc43585",
+            "name": "Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Bến Nhà Rồng)",
+            "type": "history_museum",
+            "quality": 83.19,
+            "distance_km": 1.068
+          },
+          {
+            "id": "4eb26b70d3e370c914202b4a",
+            "name": "Bảo tàng Tôn Đức Thắng",
+            "type": "history_museum",
+            "quality": 80.87,
+            "distance_km": 1.071
+          },
+          {
+            "id": "658e99bec7ab2b558e5d8efe",
+            "name": "Hầm Vũ Khí Bí Mật Biệt động Sài Gòn",
+            "type": "historical_bunker",
+            "quality": 69.59,
+            "distance_km": 1.322
+          },
+          {
+            "id": "3f4c29c18234d6211757dbf2",
+            "name": "Bảo tàng Phụ nữ Nam Bộ",
+            "type": "history_museum",
+            "quality": 76.92,
+            "distance_km": 1.684
+          },
+          {
+            "id": "63f9d6bf19c5be091873057a",
+            "name": "Bảo tàng Chiến dịch Hồ Chí Minh",
+            "type": "military_history_museum",
+            "quality": 72.46,
+            "distance_km": 1.748
+          },
+          {
+            "id": "0b1757f59a1b9a010628f093",
+            "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+            "type": "history_museum",
+            "quality": 83.27,
+            "distance_km": 1.88
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa và tối gần khách sạn và các điểm tham quan.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "4bb0afc2f964a520e6543ce3",
+        "radius_km": 1.5,
+        "tags": [],
+        "dishes": [
+          "cơm tấm",
+          "phở",
+          "bún bò"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e427cde45dd4a1e043a809a",
+            "name": "Nhà hàng chay Sen - Nguyễn Thái Học",
+            "type": "vegan_restaurant",
+            "quality": 80.81,
+            "distance_km": 0.579
+          },
+          {
+            "id": "4e454c2362e148603b622a3d",
+            "name": "Phở Hà - Hàm Nghi",
+            "type": "pho_restaurant",
+            "quality": 71.52,
+            "distance_km": 0.702
+          },
+          {
+            "id": "4c471a8b0f5aa59397bb7c76",
+            "name": "Phở Hà — Hải Triều",
+            "type": "pho_restaurant",
+            "quality": 77.82,
+            "distance_km": 0.788
+          },
+          {
+            "id": "4ccf83456449a0935f5ec5cf",
+            "name": "Phở Thái Sơn",
+            "type": "pho_restaurant",
+            "quality": 77.23,
+            "distance_km": 0.85
+          },
+          {
+            "id": "4e4764efb0fb93df27176c3a",
+            "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+            "type": "com_tam_restaurant",
+            "quality": 74.39,
+            "distance_km": 1.022
+          },
+          {
+            "id": "4ba61b48f964a520fe3339e3",
+            "name": "Bún Bò Thành Nội Huế - Trần Cao Vân",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 59.32,
+            "distance_km": 1.205
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 1.379
+          },
+          {
+            "id": "4e22e3641f6effe84f7fc13d",
+            "name": "Bún Bò Huế 31",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 71.66,
+            "distance_km": 1.386
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Inspect các điểm tham quan Dinh Độc Lập, Bảo tàng Mỹ thuật và các nhà hàng để kiểm tra giờ mở cửa và giá cả.",
+        "action": "inspect",
+        "ids": [
+          "4b653c9af964a52015ea2ae3",
+          "ba672532e1a149ab5366ef24",
+          "4e454c2362e148603b622a3d",
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ba672532e1a149ab5366ef24",
+          "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+          "role": "sightseeing",
+          "type": "art_museum",
+          "lat": 10.7699472,
+          "lon": 106.6992162,
+          "address": "97 Phó Đức Chính, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh là thiết chế sưu tầm, bảo quản và giới thiệu mỹ thuật Việt Nam, đặt trong quần thể dinh thự gắn với gia đình thương nhân Hui Bon Hoa, thường được người Sài Gòn gọi là Nhà Chú Hỏa. Bảo tàng được thành lập năm 1987; các tòa nhà của quần thể hình thành vào đầu thế kỷ XX, thể hiện sự giao thoa giữa kiến trúc phương Tây và chi tiết trang trí phương Đông. Mặt đứng màu vàng, hành lang, cầu thang, cửa kính màu, sàn gạch bông và giếng trời là những yếu tố giúp khách tìm hiểu đời sống và thị hiếu kiến trúc Sài Gòn một thời. Không gian trưng bày giới thiệu hội họa, điêu khắc, đồ mỹ nghệ và cổ vật, với các chất liệu như sơn mài, sơn dầu, lụa, gốm và tượng. Các bộ sưu tập cho phép tiếp cận mỹ thuật truyền thống, quá trình phát triển của mỹ thuật Việt Nam hiện đại và những dấu ấn của nghệ thuật Nam Bộ. Bảo tàng còn tổ chức triển lãm chuyên đề và hoạt động giáo dục; tác phẩm được giới thiệu cụ thể phụ thuộc lịch trưng bày. Nơi đây nổi tiếng đồng thời vì giá trị của bộ sưu tập và bản thân quần thể kiến trúc, không chỉ là địa điểm chụp ảnh. Khách có thể xem tác phẩm, quan sát công trình và đăng ký thuyết minh theo dịch vụ của bảo tàng. Có khu gửi hành lý; chụp ảnh dịch vụ cần đăng ký với quầy vé và tuân thủ quy định bảo vệ hiện vật.",
+          "facilities": [
+            "luggage_storage",
+            "guided_tours"
+          ],
+          "activities": [
+            "art_exhibition_viewing",
+            "art_history_learning",
+            "guided_tour"
+          ],
+          "hours": {
+            "1": [
+              [
+                480,
+                1020
+              ]
+            ],
+            "2": [
+              [
+                480,
+                1020
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 60000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  210
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 60000.0,
+                "covers": [],
+                "minutes_range": [
+                  90,
+                  210
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e454c2362e148603b622a3d",
+          "name": "Phở Hà - Hàm Nghi",
+          "role": "food",
+          "type": "pho_restaurant",
+          "lat": 10.7705473,
+          "lon": 106.7041434,
+          "address": "61 Hàm Nghi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Phở Hà – Hàm Nghi là quán ăn Việt trên đường Hàm Nghi, Quận 1, chuyên các món phở và miến theo phong cách miền Bắc. Thực đơn có phở gà, phở bò, miến gà, gỏi gà, phở lòng trứng non, phở áp chảo và các món ăn kèm như xôi chiên. Quán phục vụ từ chiều đến rạng sáng, phù hợp cho bữa tối hoặc ăn khuya khi khám phá trung tâm Sài Gòn. Ngoài các món nước, thực khách có thể chọn mì xào, gỏi gà và đồ uống. Quán có chỗ ngồi ngoài trời và phục vụ mua mang về.",
+          "facilities": [
+            "outdoor_seating",
+            "takeaway"
+          ],
+          "activities": [
+            "pho_dining",
+            "chicken_noodle_dining",
+            "dinner",
+            "late_night_dining",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                330
+              ],
+              [
+                990,
+                1770
+              ]
+            ],
+            "2": [
+              [
+                0,
+                330
+              ],
+              [
+                990,
+                1770
+              ]
+            ]
+          },
+          "labels": [
+            "phở",
+            "miến",
+            "gà",
+            "món nước",
+            "món khô",
+            "mang_di",
+            "ngoai_troi"
+          ],
+          "meal_cost_per_person_vnd": 81500.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 81500.0,
+          "meal_periods": {
+            "breakfast": false,
+            "lunch": false,
+            "dinner": true
+          },
+          "dishes": [
+            "phở",
+            "miến",
+            "gà",
+            "món nước",
+            "món khô"
+          ]
+        },
+        {
+          "id": "4e4764efb0fb93df27176c3a",
+          "name": "Cơm Tấm Thuận Kiều - Tôn Thất Tùng",
+          "role": "food",
+          "type": "com_tam_restaurant",
+          "lat": 10.769110795314006,
+          "lon": 106.68933758124601,
+          "address": "26 Tôn Thất Tùng, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Cơm Tấm Thuận Kiều – Tôn Thất Tùng là chi nhánh của hệ thống cơm tấm Việt tại số 26 Tôn Thất Tùng, gần Nhà thờ Huyện Sĩ ở trung tâm Thành phố Hồ Chí Minh. Quán phục vụ cơm tấm với các lựa chọn sườn nướng, sườn ram mặn, bì, chả và thịt heo, cùng nhiều món cơm gà, cá kho, hải sản và canh. Thực khách có thể chọn cơm ba rọi nướng, cơm gà đùi nướng, cơm mực dồn thịt hoặc gọi thêm canh chua, rau và đồ ăn kèm. Quán phục vụ bữa trưa, bữa tối và có dịch vụ mua mang về.",
+          "facilities": [
+            "free_wifi",
+            "takeaway"
+          ],
+          "activities": [
+            "com_tam_dining",
+            "vietnamese_dining",
+            "lunch",
+            "dinner",
+            "takeaway"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1260
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1260
+              ]
+            ]
+          },
+          "labels": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản",
+            "mang_di"
+          ],
+          "meal_cost_per_person_vnd": 77000.0,
+          "meal_cost_basis": "single_dish_price",
+          "dish_price_vnd": 77000.0,
+          "meal_periods": {
+            "breakfast": true,
+            "lunch": true,
+            "dinner": true
+          },
+          "dishes": [
+            "cơm tấm",
+            "món khô",
+            "đặc sản sài gòn",
+            "hải sản"
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng đường từ khách sạn GRAND HOTEL du LAC Boutique Saigon đến Bảo tàng Mỹ thuật.",
+        "action": "route",
+        "ids": [
+          "6967db34b6b9b4455272f98b",
+          "ba672532e1a149ab5366ef24"
+        ]
+      },
+      "observation": [
+        {
+          "from": "6967db34b6b9b4455272f98b",
+          "to": "ba672532e1a149ab5366ef24",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.464
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng từ Bảo tàng Mỹ thuật đến Cơm Tấm Thuận Kiều.",
+        "action": "route",
+        "ids": [
+          "ba672532e1a149ab5366ef24",
+          "4e4764efb0fb93df27176c3a"
+        ]
+      },
+      "observation": [
+        {
+          "from": "ba672532e1a149ab5366ef24",
+          "to": "4e4764efb0fb93df27176c3a",
+          "minutes": 7,
+          "fare": 28473,
+          "distance_km": 1.662
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra tiếp chặng đường từ Cơm Tấm Thuận Kiều đến Dinh Độc Lập.",
+        "action": "route",
+        "ids": [
+          "4e4764efb0fb93df27176c3a",
+          "4b653c9af964a52015ea2ae3"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4e4764efb0fb93df27176c3a",
+          "to": "4b653c9af964a52015ea2ae3",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 1.51
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng từ Dinh Độc Lập về lại khách sạn cho ngày 1.",
+        "action": "route",
+        "ids": [
+          "4b653c9af964a52015ea2ae3",
+          "6967db34b6b9b4455272f98b"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4b653c9af964a52015ea2ae3",
+          "to": "6967db34b6b9b4455272f98b",
+          "minutes": 6,
+          "fare": 28473,
+          "distance_km": 0.822
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng tiếp theo cho ngày 2 từ khách sạn đến Nhà thờ Tân Định và các điểm ăn uống gần đó.",
+        "action": "route",
+        "ids": [
+          "6967db34b6b9b4455272f98b",
+          "4d46718d1911a093d37debd8"
+        ]
+      },
+      "observation": [
+        {
+          "from": "6967db34b6b9b4455272f98b",
+          "to": "4d46718d1911a093d37debd8",
+          "minutes": 9,
+          "fare": 34766,
+          "distance_km": 2.641
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Tìm quán ăn trưa và tối gần Nhà thờ Tân Định cho ngày 2.",
+        "action": "nearby",
+        "role": "food",
+        "anchor_id": "4d46718d1911a093d37debd8",
+        "radius_km": 1.5,
+        "tags": [],
+        "dishes": [
+          "phở",
+          "bún bò",
+          "cơm tấm"
+        ],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4bf095c2f45ec928180a943c",
+            "name": "Cơm Tấm Bò Kho 114 — Võ Thị Sáu",
+            "type": "com_tam_restaurant",
+            "quality": 64.6,
+            "distance_km": 0.124
+          },
+          {
+            "id": "4b8a136ef964a520d75e32e3",
+            "name": "Cơm Tấm Kiều Giang - Trần Quang Khải",
+            "type": "com_tam_restaurant",
+            "quality": 72.4,
+            "distance_km": 0.403
+          },
+          {
+            "id": "4bb1f386f964a520eaac3ce3",
+            "name": "Tib - Hue Restaurant",
+            "type": "hue_cuisine_restaurant",
+            "quality": 80.8,
+            "distance_km": 0.465
+          },
+          {
+            "id": "4ba61b48f964a520fe3339e3",
+            "name": "Bún Bò Thành Nội Huế - Trần Cao Vân",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 59.32,
+            "distance_km": 0.846
+          },
+          {
+            "id": "4e22e3641f6effe84f7fc13d",
+            "name": "Bún Bò Huế 31",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 71.66,
+            "distance_km": 0.979
+          },
+          {
+            "id": "4cbb948743ec6dcbc2e8ab31",
+            "name": "Phở Cao Vân",
+            "type": "pho_restaurant",
+            "quality": 80.72,
+            "distance_km": 1.002
+          },
+          {
+            "id": "4d05aa8d26adb1f7820fd970",
+            "name": "Bún Bò Tây Lộc",
+            "type": "bun_bo_hue_restaurant",
+            "quality": 71.89,
+            "distance_km": 1.067
+          },
+          {
+            "id": "4c89bc3fe51e6dcb302563de",
+            "name": "Miến gà Sơn Nga",
+            "type": "vietnamese_chicken_noodle_restaurant",
+            "quality": 72.82,
+            "distance_km": 1.152
+          },
+          {
+            "id": "4e0ee9c562843e04afb020fe",
+            "name": "Cơm Hến Huế Thanh Thu - Hẻm 284 Lê Văn Sỹ",
+            "type": "hue_food_stall",
+            "quality": 66.65,
+            "distance_km": 1.202
+          },
+          {
+            "id": "4e0fdf5222711665f62346f0",
+            "name": "Sơn Nga Phở Gà - Hoa Lan",
+            "type": "chicken_noodle_restaurant",
+            "quality": 71.59,
+            "distance_km": 1.227
+          },
+          {
+            "id": "4d0571339d33a14330f6c078",
+            "name": "Quán Ăn Huế Thuận An",
+            "type": "hue_restaurant",
+            "quality": 68.45,
+            "distance_km": 1.491
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chặng từ Nhà thờ Tân Định đến Cơm Tấm Kiều Giang - Trần Quang Khải và chặng về khách sạn.",
+        "action": "route",
+        "ids": [
+          "4d46718d1911a093d37debd8",
+          "4b8a136ef964a520d75e32e3",
+          "6967db34b6b9b4455272f98b"
+        ]
+      },
+      "observation": [
+        {
+          "from": "4d46718d1911a093d37debd8",
+          "to": "4b8a136ef964a520d75e32e3",
+          "minutes": 5,
+          "fare": 28473,
+          "distance_km": 0.615
+        },
+        {
+          "from": "4b8a136ef964a520d75e32e3",
+          "to": "6967db34b6b9b4455272f98b",
+          "minutes": 9,
+          "fare": 39224,
+          "distance_km": 3.095
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Lập lịch hoàn chỉnh 2 ngày cho 2 người lớn, chọn khách sạn GRAND HOTEL du LAC Boutique Saigon, các điểm tham quan và nhà hàng đúng giờ.",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "6967db34b6b9b4455272f98b",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "ba672532e1a149ab5366ef24",
+                  "start": 547,
+                  "end": 637,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4e4764efb0fb93df27176c3a",
+                  "start": 670,
+                  "end": 730,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 743,
+                  "end": 923,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e454c2362e148603b622a3d",
+                  "start": 1050,
+                  "end": 1110,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d46718d1911a093d37debd8",
+                  "start": 549,
+                  "end": 609,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4b8a136ef964a520d75e32e3",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e454c2362e148603b622a3d",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "pass",
+        "errors": []
+      },
+      "opening_hours": {
+        "status": "pass",
+        "errors": []
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh: thiếu thời gian di chuyển",
+          "ngày 2/Nhà thờ Tân Định: thiếu thời gian di chuyển"
+        ]
+      },
+      "meal_service": {
+        "status": "pass",
+        "errors": []
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/4e454c2362e148603b622a3d: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập: không xác định được tiền vé"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Dinh Độc Lập"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "id": "g1",
+        "kind": "hard",
+        "template": "near",
+        "source_text": "Khách sạn cách Chợ Bến Thành tối đa 3 km",
+        "status": "pass",
+        "evidence": ""
+      },
+      "g2": {
+        "id": "g2",
+        "kind": "hard",
+        "template": "visit",
+        "source_text": "Ghé Nhà thờ Tân Định ở 289 Hai Bà Trưng vào ngày 2",
+        "status": "pass",
+        "evidence": "ngày 2, 09:09–10:09"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": true,
+    "final_pass": false
+  }
+}

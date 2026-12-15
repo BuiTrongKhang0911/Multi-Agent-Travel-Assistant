@@ -1,0 +1,913 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_087",
+    "source_case_id": "multi_054",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Lập giúp mình lịch khám phá TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Tư. Cho mình ghé địa điểm đầu tiên bạn gợi ý. Ngày 2 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng. Giới hạn thời gian di chuyển mỗi chặng ở 70 phút. Ngân sách phòng nghỉ tối đa 2.700.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 3 sao.",
+    "source": "multi_task/result/cases/multi_054.json",
+    "sha256": "895b6443b4811c71e971c1801da94ec7560a109c66c3298b7e463fbb835dc206",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "752413b5d8cd43263ca52dbf",
+          "name": "Công viên Tao Đàn"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "687b189735f149799a48506b",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "66265a708e17327be6206535",
+            "start": 690,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "66265a708e17327be6206535",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "752413b5d8cd43263ca52dbf",
+            "start": 600,
+            "end": 660,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "66265a708e17327be6206535",
+            "start": 690,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "66265a708e17327be6206535",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 4,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến 2 ngày cho 2 người lớn, bắt đầu từ thứ Tư.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn 3 sao có giá tối đa 2.700.000 VND.",
+        "action": "filter_labels",
+        "role": "lodging",
+        "tags": [
+          "thang_may"
+        ],
+        "dishes": [],
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "6ef779975f3d4a7cc7dc23e8",
+            "name": "JW Marriott Hotel & Suites Saigon",
+            "type": "luxury_hotel",
+            "quality": 91.98
+          },
+          {
+            "id": "6e1f8355f3024ee2b57e02af",
+            "name": "Caravelle Saigon",
+            "type": "luxury_hotel",
+            "quality": 90.42
+          },
+          {
+            "id": "5bb157d33149b9002ca80ddd",
+            "name": "Renaissance Riverside Hotel Saigon",
+            "type": "hotel",
+            "quality": 90.15
+          },
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52
+          },
+          {
+            "id": "668e310faa9dfe38ce0a5ac2",
+            "name": "A-IN Hotel Del Luna",
+            "type": "hotel",
+            "quality": 88.08
+          },
+          {
+            "id": "66265a708e17327be6206535",
+            "name": "The Concept Hotel HCMC - City Center",
+            "type": "hotel",
+            "quality": 87.7
+          },
+          {
+            "id": "6a532695d6cb361bde154c91",
+            "name": "Me Saigon Boutique Hotel",
+            "type": "boutique_hotel",
+            "quality": 86.95
+          },
+          {
+            "id": "687b189735f149799a48506b",
+            "name": "Express by M Village Lê Văn Sỹ",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "667584d9d1a0267fee7905e9",
+            "name": "Express by M Village Nguyễn Du",
+            "type": "hotel",
+            "quality": 85.29
+          },
+          {
+            "id": "694d2b1c3e9d6a3cff1c77ec",
+            "name": "KAS Ancient Luxury Hotel",
+            "type": "boutique_hotel",
+            "quality": 85.21
+          },
+          {
+            "id": "678b1cfa9dd36e05ebfc740d",
+            "name": "Hotel Indigo Saigon The City",
+            "type": "boutique_hotel",
+            "quality": 84.94
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra thông tin chi tiết các khách sạn để tìm khách sạn 3 sao có giá dưới 2.700.000 VND.",
+        "action": "inspect",
+        "ids": [
+          "668e310faa9dfe38ce0a5ac2",
+          "66265a708e17327be6206535",
+          "6a532695d6cb361bde154c91",
+          "687b189735f149799a48506b"
+        ]
+      },
+      "observation": [
+        {
+          "id": "668e310faa9dfe38ce0a5ac2",
+          "name": "A-IN Hotel Del Luna",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7648821,
+          "lon": 106.6950318,
+          "address": "126 Đề Thám, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "A-IN Hotel Del Luna nằm tại 126 Đề Thám, Phường Cầu Ông Lãnh, gần phố đi bộ Bùi Viện và khu trung tâm Quận 1. Khách sạn có sáu hạng phòng Mini, Standard, Superior, Deluxe, VIP và Royal Suite, với lựa chọn nghỉ hai giờ, qua đêm hoặc ngày đêm. Phòng được trang bị máy lạnh, Wi-Fi, TV thông minh, tủ lạnh nhỏ và phòng tắm riêng; một số hạng phòng có bồn tắm, ghế sofa hoặc tầm nhìn hướng thành phố. Khách có thể sử dụng thang máy, chỗ đỗ xe máy miễn phí và lễ tân trực 24 giờ. Khách sạn phù hợp cho nhu cầu nghỉ ngắn hoặc lưu trú qua đêm.",
+          "facilities": [
+            "free_wifi",
+            "air_conditioning",
+            "private_bathroom",
+            "television",
+            "mini_fridge",
+            "elevator",
+            "free_motorbike_parking",
+            "24_hour_front_desk",
+            "bathtub"
+          ],
+          "activities": [
+            "hotel_stay",
+            "short_stay",
+            "overnight_stay",
+            "city_exploration"
+          ],
+          "star": [
+            2,
+            "text_mention"
+          ],
+          "labels": [
+            "thang_may",
+            "le_tan_24h"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 800000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "tantra_chair",
+                "mini_fridge",
+                "hair_dryer",
+                "television"
+              ],
+              "area_m2": 22.0,
+              "room_id": "2453a478fda657779973038eaa312dfd",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 640000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "tantra_chair",
+                "mini_fridge",
+                "hair_dryer",
+                "television"
+              ],
+              "area_m2": 18.0,
+              "room_id": "6caaf79334b3544685a2a54ff74c1632",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 560000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "city_view",
+                "sofa",
+                "hair_dryer",
+                "television"
+              ],
+              "area_m2": 17.0,
+              "room_id": "b6699a46d2eb5b7abb0bcacc340b4106",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 520000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "air_conditioning",
+                "private_bathroom",
+                "mini_fridge",
+                "hair_dryer",
+                "television"
+              ],
+              "area_m2": 13.0,
+              "room_id": "cd841d808fcf5b87aa3de370ec2e7690",
+              "labels": []
+            },
+            {
+              "room_index": 4,
+              "price": 360000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "air_conditioning",
+                "private_bathroom",
+                "mini_fridge",
+                "hair_dryer",
+                "television"
+              ],
+              "area_m2": 10.0,
+              "room_id": "90492c61b16559c9afa9c7de2342967d",
+              "labels": []
+            },
+            {
+              "room_index": 5,
+              "price": 1200000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "queen_bed",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "city_view",
+                "sofa",
+                "television",
+                "projector",
+                "speakers",
+                "hair_dryer"
+              ],
+              "area_m2": 35.0,
+              "room_id": "30e8daaae5ed5a3e8b370889f3b06aff",
+              "labels": [
+                "bon_tam",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "66265a708e17327be6206535",
+          "name": "The Concept Hotel HCMC - City Center",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7685568,
+          "lon": 106.6869903,
+          "address": "160Bis Bùi Thị Xuân, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "The Concept Hotel HCMC – City Center nằm tại 160Bis Bùi Thị Xuân, gần phố Bùi Viện và công viên 23 Tháng 9. Khách sạn có các loại phòng giường Queen, phòng Twin, phòng đôi cao cấp và suite, với máy lạnh, TV thông minh, Wi-Fi và phòng tắm riêng. Du khách có thể sử dụng phòng tập miễn phí, khu giặt đồ, thang máy và dịch vụ giữ hành lý. Lễ tân trực 24 giờ để hỗ trợ nhận phòng và các nhu cầu lưu trú. Khách sạn phù hợp cho việc khám phá các hàng quán và địa điểm tham quan ở khu trung tâm.",
+          "facilities": [
+            "free_wifi",
+            "air_conditioning",
+            "private_bathroom",
+            "television",
+            "gym",
+            "guest_laundry",
+            "elevator",
+            "luggage_storage",
+            "24_hour_front_desk",
+            "room_service"
+          ],
+          "activities": [
+            "hotel_stay",
+            "gym_workout",
+            "city_exploration"
+          ],
+          "star": [
+            4,
+            "text_mention"
+          ],
+          "labels": [
+            "phong_gym",
+            "thang_may",
+            "le_tan_24h",
+            "giu_hanh_ly"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1576967.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "6cb7860b80895d2eb86751470e970ef4",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 1576967.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 23.0,
+              "room_id": "56732c333d595f3dbb15e32802222c50",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 1663659.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "4fcb0774dd915e3a9e8876255834f344",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 1750609.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 26.0,
+              "room_id": "c48a599ab40c52e3b7437d6f7ae27c5c",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 1967855.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "hot_tub",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 32.0,
+              "room_id": "b7636763ed7153b69d503879eaf74d11",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 5,
+              "price": 2097893.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "air_conditioning",
+                "free_wifi",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "city_view"
+              ],
+              "area_m2": 28.0,
+              "room_id": "27a471066215546a9d4738a4020de3c3",
+              "labels": [
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6a532695d6cb361bde154c91",
+          "name": "Me Saigon Boutique Hotel",
+          "role": "lodging",
+          "type": "boutique_hotel",
+          "lat": 10.7718989,
+          "lon": 106.6953607,
+          "address": "280 Lê Thánh Tôn, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Me Saigon Boutique Hotel là khách sạn boutique tại 280 Lê Thánh Tôn, gần Chợ Bến Thành và các điểm tham quan trung tâm Thành phố Hồ Chí Minh. Khách sạn có 11 hạng phòng và suite diện tích từ 18 đến 52 m², phù hợp cho khách đi một mình, cặp đôi và gia đình. Nhiều phòng có bồn tắm, ban công hoặc tầm nhìn thành phố. Du khách có thể thư giãn tại hồ bơi giữa khu vườn trên cao, spa, phòng gym và thưởng thức ẩm thực tại nhà hàng Me Ta. Khách sạn còn có Wi-Fi tốc độ cao, buffet sáng, dịch vụ phòng, giặt ủi và hỗ trợ tham quan.",
+          "facilities": [
+            "24_hour_front_desk",
+            "free_wifi",
+            "air_conditioning",
+            "outdoor_pool",
+            "hot_tub",
+            "spa",
+            "gym",
+            "restaurant",
+            "breakfast_service",
+            "room_service",
+            "laundry_service",
+            "luggage_storage",
+            "elevator",
+            "private_bathroom",
+            "minibar",
+            "concierge"
+          ],
+          "activities": [
+            "overnight_stay",
+            "hotel_accommodation",
+            "swimming",
+            "spa_relaxation",
+            "fitness_training",
+            "dining",
+            "city_exploration"
+          ],
+          "star": [
+            5,
+            "platform_listed"
+          ],
+          "labels": [
+            "ho_boi",
+            "phong_gym",
+            "spa",
+            "nha_hang",
+            "thang_may",
+            "le_tan_24h",
+            "dich_vu_giat_do",
+            "dich_vu_phuc_vu_tai_phong"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 3143739.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "non_smoking",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 23.0,
+              "room_id": "d2ddb0e92ef750268eb75bf9d3e52e05",
+              "labels": [
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 3417108.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "private_bathroom",
+                "bathtub",
+                "air_conditioning",
+                "free_wifi",
+                "non_smoking",
+                "city_view",
+                "hair_dryer"
+              ],
+              "area_m2": 24.0,
+              "room_id": "89450b4b9551571c9a6278e6dfa6f5d1",
+              "labels": [
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "687b189735f149799a48506b",
+          "name": "Express by M Village Lê Văn Sỹ",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.78838,
+          "lon": 106.676363,
+          "address": "359/1 Lê Văn Sỹ, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Express by M Village Lê Văn Sỹ nằm trong hẻm 359/1 Lê Văn Sỹ, thuộc khu vực Quận 3, Thành phố Hồ Chí Minh. Tòa nhà có thiết kế hiện đại với tông màu xám và cam, cung cấp phòng nghỉ cùng các không gian sinh hoạt chung. Du khách có thể sử dụng bếp chung để chuẩn bị bữa ăn, giặt đồ tại khu giặt miễn phí hoặc thư giãn trong vườn cây trên sân thượng. Cơ sở có Wi-Fi tốc độ cao, dịch vụ dọn phòng hằng tuần và quầy lễ tân 24 giờ. Vị trí trên đường Lê Văn Sỹ cũng thuận tiện khám phá ẩm thực và mua sắm.",
+          "facilities": [
+            "free_wifi",
+            "air_conditioning",
+            "shared_kitchen",
+            "common_area",
+            "free_laundry",
+            "rooftop_garden",
+            "weekly_housekeeping",
+            "24_hour_front_desk",
+            "elevator",
+            "airport_shuttle"
+          ],
+          "activities": [
+            "overnight_stay",
+            "hotel_accommodation",
+            "self_catering",
+            "laundry",
+            "rooftop_garden_relaxation"
+          ],
+          "star": [
+            3,
+            "text_mention"
+          ],
+          "labels": [
+            "dua_don_san_bay",
+            "thang_may",
+            "le_tan_24h",
+            "dich_vu_giat_do"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 1100000.0,
+              "capacity_adults": 2,
+              "capacity_basis": "imputed_peer",
+              "room_id": "5648895442225d6e9d3b99688a284016",
+              "labels": [
+                "bep"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "thought": "Chọn khách sạn 3 sao Express by M Village Lê Văn Sỹ (id: 687b189735f149799a48506b) với giá phòng phù hợp. Tiếp theo, dùng POI đầu tiên được bàn giao: Công viên Tao Đàn (752413b5d8cd43263ca52dbf).",
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "687b189735f149799a48506b",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "66265a708e17327be6206535",
+                  "start": 690,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "66265a708e17327be6206535",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "752413b5d8cd43263ca52dbf",
+                  "start": 600,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "66265a708e17327be6206535",
+                  "start": 690,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "66265a708e17327be6206535",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/66265a708e17327be6206535: sai ID hoặc vai trò",
+          "ngày 1/66265a708e17327be6206535: sai ID hoặc vai trò",
+          "ngày 2/66265a708e17327be6206535: sai ID hoặc vai trò",
+          "ngày 2/66265a708e17327be6206535: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 1/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 2/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 2/66265a708e17327be6206535: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 1/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 2/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 2/66265a708e17327be6206535: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/66265a708e17327be6206535",
+          "ngày 1/66265a708e17327be6206535",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/66265a708e17327be6206535",
+          "ngày 2/66265a708e17327be6206535",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "pass",
+        "errors": []
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/66265a708e17327be6206535: lặp POI",
+          "ngày 2/752413b5d8cd43263ca52dbf: lặp POI",
+          "ngày 2/66265a708e17327be6206535: lặp POI",
+          "ngày 2/66265a708e17327be6206535: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Tao Đàn: không xác định được tiền vé",
+          "ngày 1/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 1/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 2/Công viên Tao Đàn: không xác định được tiền vé",
+          "ngày 2/66265a708e17327be6206535: thiếu POI hợp lệ",
+          "ngày 2/66265a708e17327be6206535: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/Công viên Tao Đàn",
+          "ngày 2/Công viên Tao Đàn"
+        ]
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Cho mình ghé địa điểm đầu tiên bạn gợi ý"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Ngày 2 ghé Công viên Lê Văn Tám ở Đường Hai Bà Trưng"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 70 phút"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 2.700.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Chọn khách sạn đúng 3 sao"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

@@ -1,0 +1,933 @@
+{
+  "method": "react-one-shot",
+  "version": 2,
+  "case": {
+    "case_id": "baseline_084",
+    "source_case_id": "multi_050",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_2",
+    "request": "Làm giúp mình lịch trình ở TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Ba. Mình nhất định muốn ghé địa điểm vừa tra cứu. Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng. Giới hạn thời gian di chuyển mỗi chặng ở 55 phút. Ngân sách phòng nghỉ tối đa 4.200.000 đồng mỗi phòng mỗi đêm. Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành.",
+    "source": "multi_task/result/cases/multi_050.json",
+    "sha256": "69f4f669d21c30706a7d608e9fe88b0f99974fcc2f7cab81a05f224ddfa30bbf",
+    "references": {
+      "ref_1": [
+        {
+          "poi_id": "4bf20c0b3506ef3bc878bd22",
+          "name": "Công viên 23 Tháng 9"
+        }
+      ]
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "react-one-shot"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4e8acbec9a524097dc39a5cc",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "e4426eea28b15a31ff5e1579",
+            "start": 600,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 780,
+            "end": 840,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 840,
+            "end": 960,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4bf20c0b3506ef3bc878bd22",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4bf20c0b3506ef3bc878bd22",
+            "start": 600,
+            "end": 690,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4bb0afc2f964a520e6543ce3",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "e4426eea28b15a31ff5e1579",
+            "start": 1080,
+            "end": 1140,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 6,
+  "history": [
+    {
+      "action": {
+        "thought": "Khai báo chuyến đi 2 ngày cho 2 người lớn, bắt đầu thứ Ba.",
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "tuesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "tuesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm ID cho Chợ Tân Định và các điểm tham quan ở Phường Bến Thành, đồng thời tìm khách sạn phù hợp ngân sách.",
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Chợ Tân Định"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "e4426eea28b15a31ff5e1579",
+            "name": "Chợ Tân Định",
+            "type": "traditional_market",
+            "quality": 84.11
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm các điểm tham quan ở Phường Bến Thành và khách sạn phù hợp ngân sách.",
+        "action": "filter_labels",
+        "role": "sightseeing",
+        "area": {
+          "level": "ward",
+          "name": "Phường Bến Thành"
+        },
+        "match": "any",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "4bb0afc2f964a520e6543ce3",
+            "name": "Chợ Bến Thành",
+            "type": "traditional_market",
+            "quality": 88.0
+          },
+          {
+            "id": "752413b5d8cd43263ca52dbf",
+            "name": "Công viên Tao Đàn",
+            "type": "urban_park",
+            "quality": 87.92
+          },
+          {
+            "id": "4bf20c0b3506ef3bc878bd22",
+            "name": "Công viên 23 Tháng 9",
+            "type": "urban_park",
+            "quality": 85.31
+          },
+          {
+            "id": "4de5a784d22d7fddb9c5da10",
+            "name": "Chợ Thái Bình",
+            "type": "traditional_market",
+            "quality": 80.91
+          },
+          {
+            "id": "ba672532e1a149ab5366ef24",
+            "name": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+            "type": "art_museum",
+            "quality": 79.71
+          },
+          {
+            "id": "4fffd610e4b064f07dc51961",
+            "name": "Đền Bà Mariamman",
+            "type": "hindu_temple",
+            "quality": 76.91
+          },
+          {
+            "id": "b93ba34bc6ee3b9df1f0ec47",
+            "name": "Nhà thờ Huyện Sỹ – Nhà thờ Chợ Đũi",
+            "type": "catholic_church",
+            "quality": 75.94
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "thought": "Tìm khách sạn phù hợp ngân sách và kiểm tra thông tin các điểm tham quan đã chọn.",
+        "action": "search",
+        "role": "lodging",
+        "query": "hotel district 1",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5a1d0de2ca18ea49535d1802",
+            "name": "DDA Hotel District 1",
+            "type": "hotel",
+            "quality": 53.51
+          },
+          {
+            "id": "6529ed95b522f5048042ace9",
+            "name": "The Concept Hotel HCMC – District 1",
+            "type": "hotel",
+            "quality": 85.61
+          },
+          {
+            "id": "4c9343e9332c370443058f64",
+            "name": "TTC Hotel - Airport (formerly Thanh Binh 1 Hotel)",
+            "type": "airport_hotel",
+            "quality": 83.99
+          },
+          {
+            "id": "624289d78421d43b68047d69",
+            "name": "Cherry Airport Hotel & Apartment 1",
+            "type": "serviced_apartment",
+            "quality": 75.71
+          },
+          {
+            "id": "6781be0dd0748c761eb8fcb5",
+            "name": "Milan 1 Hotel HCM",
+            "type": "hotel",
+            "quality": 65.9
+          },
+          {
+            "id": "528cdd6b498e1ee2d31e7d39",
+            "name": "Hoàng Thanh Thủy 1 Hotel",
+            "type": "hotel",
+            "quality": 62.41
+          },
+          {
+            "id": "506c3778e4b00199d6b17272",
+            "name": "Danh Nam Hotel 1",
+            "type": "hotel",
+            "quality": 56.07
+          },
+          {
+            "id": "4e8acbec9a524097dc39a5cc",
+            "name": "Hotel Nikko Saigon",
+            "type": "hotel",
+            "quality": 96.36
+          },
+          {
+            "id": "4b5d410df964a520d55729e3",
+            "name": "Sheraton Saigon Grand Opera Hotel",
+            "type": "five_star_hotel",
+            "quality": 95.05
+          },
+          {
+            "id": "4b52c8e5f964a520018827e3",
+            "name": "Rex Hotel Saigon",
+            "type": "five_star_hotel",
+            "quality": 93.38
+          },
+          {
+            "id": "5195898e498e283d759e3e92",
+            "name": "Pullman Saigon Centre",
+            "type": "hotel",
+            "quality": 92.46
+          },
+          {
+            "id": "598409104febd54744689b31",
+            "name": "Grand Signature by M Village Lê Thánh Tôn",
+            "type": "hotel",
+            "quality": 92.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "thought": "Kiểm tra chi tiết khách sạn và các điểm tham quan để lập lịch trình.",
+        "action": "inspect",
+        "ids": [
+          "e4426eea28b15a31ff5e1579",
+          "4bf20c0b3506ef3bc878bd22",
+          "4bb0afc2f964a520e6543ce3",
+          "4e8acbec9a524097dc39a5cc"
+        ]
+      },
+      "observation": [
+        {
+          "id": "e4426eea28b15a31ff5e1579",
+          "name": "Chợ Tân Định",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.789890999999999,
+          "lon": 106.6900239,
+          "address": "314–336 Hai Bà Trưng, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Tân Định trên đường Hai Bà Trưng là công trình thương mại lâu đời của khu Tân Định, được xây dựng năm 1926 và khánh thành năm 1927. Khu vực có hoạt động chợ từ trước, thường được nhắc đến với tên chợ Phú Hòa. Công trình chợ hiện nay là dấu mốc của quá trình tổ chức lại không gian mua bán trong đô thị Sài Gòn đầu thế kỷ XX.\n\nMặt tiền có các khối tháp và hệ mái tạo dáng đặc trưng, trong khi các cửa và khoảng thông thoáng phục vụ công năng của chợ nhiệt đới. Bên trong, các quầy vải và hàng may mặc là một nét nhận diện, bên cạnh thực phẩm, hàng khô và món ăn phục vụ cư dân. Chợ giúp du khách quan sát đời sống thương mại thường nhật trong cùng khu phố với Nhà thờ Tân Định. Hai địa điểm có tên gần nhau nhưng khác chức năng: chợ là nơi mua bán, nhà thờ là cơ sở tôn giáo. Câu chuyện tham quan có thể kết hợp kiến trúc, nghề bán vải và nhịp sinh hoạt khu phố.",
+          "facilities": [
+            "market_stalls",
+            "food_stalls"
+          ],
+          "activities": [
+            "market_exploration",
+            "fabric_shopping",
+            "clothing_shopping",
+            "local_food_tasting",
+            "heritage_architecture_viewing",
+            "local_culture_exploration",
+            "wooden_clog_shopping"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  150
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  150
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bf20c0b3506ef3bc878bd22",
+          "name": "Công viên 23 Tháng 9",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.768756,
+          "lon": 106.691886,
+          "address": "Đường Lê Lai, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên 23 Tháng 9 là dải không gian xanh nằm giữa đường Lê Lai và khu Phạm Ngũ Lão, gần chợ Bến Thành và khu phố du lịch Bùi Viện. Khu vực này gắn với vị trí nhà ga Sài Gòn cũ, vì vậy câu chuyện về công viên cũng liên hệ với quá trình thay đổi giao thông và sử dụng đất ở trung tâm thành phố.\n\nNhững lối đi, hàng cây và khoảng sân tạo nơi nghỉ chân, tập thể dục và gặp gỡ cho cư dân lẫn khách du lịch. Vị trí gần các tuyến xe buýt, khu lưu trú và ga Metro Bến Thành khiến công viên còn đóng vai trò không gian chuyển tiếp giữa nhiều hành trình trong đô thị. Một phần mặt bằng từng phục vụ thi công Metro đã được bàn giao lại để tái lập cảnh quan. Khi thuyết minh có thể đối chiếu ký ức đường sắt với giao thông hiện đại, đồng thời quan sát cách công viên được sử dụng trong đời sống thường ngày. Hội chợ hoặc biểu diễn tại đây là hoạt động theo lịch tổ chức.",
+          "facilities": [
+            "toilets",
+            "benches",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking"
+          ],
+          "activities": [
+            "walking",
+            "outdoor_relaxation"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ],
+            "2": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "loi_di_bo",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              },
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              },
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4bb0afc2f964a520e6543ce3",
+          "name": "Chợ Bến Thành",
+          "role": "sightseeing",
+          "type": "traditional_market",
+          "lat": 10.772499,
+          "lon": 106.698033,
+          "address": "Chợ Bến Thành, đường Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Chợ Bến Thành là chợ truyền thống và điểm tham quan tiêu biểu của Sài Gòn, gắn với lịch sử giao thương của thành phố. Ngôi chợ hiện nay được xây dựng giai đoạn 1912–1914, khai trương vào tháng 3/1914 sau khi hoạt động chợ được chuyển về vị trí mới. Tên Bến Thành gợi nguồn gốc một khu chợ gần bến sông và thành cũ; cần phân biệt lịch sử tên chợ với tuổi của tòa nhà hiện hữu. Tháp đồng hồ ở cửa Nam là hình ảnh nhận diện thường xuất hiện trong tư liệu và quảng bá du lịch TP.HCM. Chợ có bốn cửa chính theo các hướng, bên trong là mạng lối đi giữa những quầy hàng bán vải, quần áo, đồ thủ công, hàng lưu niệm, cà phê, thực phẩm và đặc sản. Khu ăn uống giới thiệu nhiều món Việt nhưng mỗi sạp là một đơn vị kinh doanh riêng, không có chung thực đơn hay một mức giá áp dụng cho toàn chợ. Giá trị tham quan nằm ở sự kết hợp giữa kiến trúc đầu thế kỷ XX và sinh hoạt mua bán đang tiếp diễn: khách có thể quan sát cách bày hàng, tìm hiểu sản vật, mua quà và chụp ảnh. Vào chợ không đồng nghĩa được dùng miễn phí hàng hóa hay dịch vụ; cần hỏi giá tại từng quầy. Chợ trong nhà và các hoạt động quanh chợ buổi tối có phạm vi, giờ hoạt động khác nhau, không nên đồng nhất thành một địa điểm mở liên tục cả ngày đêm.",
+          "facilities": [
+            "toilets",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_restroom"
+          ],
+          "activities": [
+            "market_shopping",
+            "souvenir_shopping",
+            "local_food_dining",
+            "photography"
+          ],
+          "hours": {
+            "1": [
+              [
+                360,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                360,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "cho",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 0.0,
+                "covers": [],
+                "minutes_range": [
+                  75,
+                  180
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e8acbec9a524097dc39a5cc",
+          "name": "Hotel Nikko Saigon",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.764387,
+          "lon": 106.682954,
+          "address": "235 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Hotel Nikko Saigon trên đường Nguyễn Văn Cừ là khách sạn mang dấu ấn dịch vụ Nhật Bản tại Thành phố Hồ Chí Minh. Tòa nhà cao 23 tầng, được giới thiệu với 334 phòng và suite cùng 53 căn hộ dịch vụ. Thiết kế thiên về đường nét gọn, màu sắc tiết chế và không gian phòng rộng; tinh thần Omotenashi, tức sự chu đáo trong đón tiếp, là một phần bản sắc mà khách sạn sử dụng để giới thiệu dịch vụ.\n\nNgoài lưu trú, nơi đây có nhà hàng La Brasserie, nhà hàng Hoa Ming Court và không gian lounge. Các khu vực hội nghị, phòng tiệc và sân vườn phục vụ sự kiện, trong khi hồ bơi, phòng tập và spa bổ sung hoạt động nghỉ ngơi cho khách. Giá trị giới thiệu nằm ở sự kết hợp giữa phong cách phục vụ Nhật Bản với một khách sạn quốc tế trong đô thị Việt Nam. Các nhà hàng, khu lưu trú và tiện ích có điều kiện tiếp cận riêng; không phải toàn bộ tòa nhà là không gian tham quan công cộng.",
+          "facilities": [
+            "free_wifi",
+            "outdoor_pool",
+            "air_conditioning",
+            "free_parking",
+            "wheelchair_accessible",
+            "24_hour_front_desk"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming"
+          ],
+          "star": [
+            5,
+            "platform_listed"
+          ],
+          "labels": [
+            "ho_boi",
+            "bai_do_xe",
+            "le_tan_24h",
+            "xe_lan",
+            "phong_hop"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2667600.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "shower",
+                "television",
+                "in_room_safe",
+                "hair_dryer",
+                "desk",
+                "bathrobes"
+              ],
+              "area_m2": 40.0,
+              "room_id": "abe9b3a09fa454d1bb6a5636b1018efc",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 4064100.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "shower",
+                "tea_coffee_facilities",
+                "television",
+                "in_room_safe",
+                "hair_dryer",
+                "desk"
+              ],
+              "area_m2": 40.0,
+              "room_id": "2c607e0a64e95cd4aae198f57fbc80a8",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 4064100.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "shower",
+                "tea_coffee_facilities",
+                "television",
+                "in_room_safe",
+                "hair_dryer",
+                "desk"
+              ],
+              "area_m2": 40.0,
+              "room_id": "d6d8b2be2ee85d7a9936a4f9f9474069",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 3,
+              "price": 5323800.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "shower",
+                "tea_coffee_facilities",
+                "television",
+                "in_room_safe",
+                "hair_dryer",
+                "desk"
+              ],
+              "area_m2": 60.0,
+              "room_id": "e99b122f65485dbb948e4d6a3050e9d7",
+              "labels": [
+                "bon_tam"
+              ]
+            },
+            {
+              "room_index": 4,
+              "price": 5916600.0,
+              "capacity_adults": 3,
+              "capacity_basis": "stated",
+              "facilities": [
+                "free_wifi",
+                "air_conditioning",
+                "private_bathroom",
+                "bathtub",
+                "shower",
+                "tea_coffee_facilities",
+                "television",
+                "in_room_safe",
+                "hair_dryer",
+                "desk"
+              ],
+              "area_m2": 69.0,
+              "room_id": "f8a5ea803cba5fd7bfbae1962c8c9e6b",
+              "labels": [
+                "bon_tam"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4e8acbec9a524097dc39a5cc",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "e4426eea28b15a31ff5e1579",
+                  "start": 600,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 780,
+                  "end": 840,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 840,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4bf20c0b3506ef3bc878bd22",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4bf20c0b3506ef3bc878bd22",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4bb0afc2f964a520e6543ce3",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "e4426eea28b15a31ff5e1579",
+                  "start": 1080,
+                  "end": 1140,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò",
+          "ngày 1/4bf20c0b3506ef3bc878bd22: sai ID hoặc vai trò",
+          "ngày 2/4bb0afc2f964a520e6543ce3: sai ID hoặc vai trò",
+          "ngày 2/e4426eea28b15a31ff5e1579: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 1/4bf20c0b3506ef3bc878bd22: thiếu POI hợp lệ",
+          "ngày 2/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 2/e4426eea28b15a31ff5e1579: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 1/4bf20c0b3506ef3bc878bd22: thiếu POI hợp lệ",
+          "ngày 2/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 2/e4426eea28b15a31ff5e1579: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3",
+          "ngày 1/4bf20c0b3506ef3bc878bd22",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4bb0afc2f964a520e6543ce3",
+          "ngày 2/e4426eea28b15a31ff5e1579",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/Công viên 23 Tháng 9"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: lặp POI",
+          "ngày 2/4bf20c0b3506ef3bc878bd22: lặp POI",
+          "ngày 2/4bb0afc2f964a520e6543ce3: lặp POI",
+          "ngày 2/e4426eea28b15a31ff5e1579: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 1/4bf20c0b3506ef3bc878bd22: thiếu POI hợp lệ",
+          "ngày 2/4bb0afc2f964a520e6543ce3: thiếu POI hợp lệ",
+          "ngày 2/e4426eea28b15a31ff5e1579: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Mình nhất định muốn ghé địa điểm vừa tra cứu"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Ngày 1 ghé Chợ Tân Định ở 314–336 Hai Bà Trưng"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 55 phút"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 4.200.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Phường Bến Thành"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

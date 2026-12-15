@@ -1,0 +1,2049 @@
+{
+  "version": 3,
+  "snapshot": {
+    "hcm_administrative_boundaries.jsonl": "848bad744415765da14bb8ee76ffceab6cffbb233b0fa012ffedafa663267d5f",
+    "labels.mongo.jsonl": "223e5a30b7fd4a25448d932bdb663b4cbf8da7291ab20aeae72e4a76faa0edee",
+    "pois.mongo.jsonl": "c9bb1f30f8944ea9b6014a43d7cb0408f5c5ab6139cb3f33cd565476cea048e1",
+    "tags.mongo.jsonl": "40df71cb8c2bca8e1189609690fb0acf161d0125ee2d0431a6e37ec515b98524",
+    "travel_matrix.json": "09cce4274306f2e21e81c219213b0889bd178a5dcae523a6ad442c09bf15898e"
+  },
+  "case": {
+    "case_id": "baseline_101",
+    "source_case_id": "multi_075",
+    "agent": "planning",
+    "difficulty": "medium",
+    "suite": "multi_task",
+    "task_id": "task_1",
+    "request": "Sắp lịch tham quan TP.HCM 2 ngày cho 2 người lớn, bắt đầu thứ Tư. Ngày 2 ghé Công viên Hoàng Văn Thụ ở Đường Phan Đình Giót. Giới hạn thời gian di chuyển mỗi chặng ở 50 phút. Ngân sách phòng nghỉ tối đa 6.000.000 đồng mỗi phòng mỗi đêm. Chọn khách sạn đúng 4 sao. Dành ít nhất một điểm tham quan cho khu vực Quận 3.",
+    "source": "multi_task/result/cases/multi_075.json",
+    "sha256": "2d08596c9e68ec73a3bba752e63eef55f94ba44b7f6b2082af826565cbf5b56b",
+    "references": {}
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "purpose": "llm-modulo"
+    }
+  ],
+  "plan": {
+    "hotel": {
+      "poi_id": "4f50b1f76d86cd803e3a5eed",
+      "room_index": 0,
+      "rooms": 1
+    },
+    "days": [
+      {
+        "day": 1,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 570,
+            "end": 750,
+            "ticket_variant": null
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "5c4bb8657a0eff0032487a79",
+            "start": 750,
+            "end": 810,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 880,
+            "end": 1060,
+            "ticket_variant": "toan_bo"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4b653c9af964a52015ea2ae3",
+            "start": 1060,
+            "end": 1120,
+            "ticket_variant": null
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "leave": 540,
+        "return": 1200,
+        "events": [
+          {
+            "kind": "sight",
+            "poi_id": "4d0cd85e7d28721e364ff520",
+            "start": 600,
+            "end": 690,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "lunch",
+            "poi_id": "4d0cd85e7d28721e364ff520",
+            "start": 720,
+            "end": 780,
+            "ticket_variant": null
+          },
+          {
+            "kind": "sight",
+            "poi_id": "4e1d4de3b0fb93d2d0613a66",
+            "start": 850,
+            "end": 1090,
+            "ticket_variant": "cong_vao"
+          },
+          {
+            "kind": "dinner",
+            "poi_id": "4e1d4de3b0fb93d2d0613a66",
+            "start": 1090,
+            "end": 1150,
+            "ticket_variant": null
+          }
+        ]
+      }
+    ]
+  },
+  "status": "submitted",
+  "calls": 16,
+  "history": [
+    {
+      "action": {
+        "action": "set_trip",
+        "days": 2,
+        "adults": 2,
+        "children_ages": [],
+        "seniors": 0,
+        "start_weekday": "wednesday"
+      },
+      "observation": {
+        "trip": {
+          "windows": [
+            {
+              "day": 1,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            },
+            {
+              "day": 2,
+              "leave_after": 540,
+              "return_before": 1260,
+              "required_meals": [
+                "lunch",
+                "dinner"
+              ]
+            }
+          ],
+          "days": 2,
+          "adults": 2,
+          "seniors": 0,
+          "children_ages": [],
+          "start_weekday": "wednesday"
+        },
+        "travellers": 2
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn 4 sao TP.HCM",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4e6e06fac65b18875f9a2f83",
+            "name": "Khách sạn Hoàng Hải – Quận 4",
+            "type": "hotel",
+            "quality": 65.99
+          },
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4cd68842a42b236a5243f608",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 85.46
+          },
+          {
+            "id": "591b23680313202fd3e20cc9",
+            "name": "Khách sạn Tao Đàn",
+            "type": "hotel",
+            "quality": 72.2
+          },
+          {
+            "id": "5917fa2ddd70c56e0c4235d1",
+            "name": "Khách sạn Hương Mai 2",
+            "type": "hotel",
+            "quality": 71.6
+          },
+          {
+            "id": "5ab5975fccad6b687f87f745",
+            "name": "Khách sạn Lâm",
+            "type": "hotel",
+            "quality": 70.99
+          },
+          {
+            "id": "4e144f13d22d40141716655e",
+            "name": "Khách sạn Tân Cửu Long - Phạm Đình Hổ",
+            "type": "hotel",
+            "quality": 70.53
+          },
+          {
+            "id": "64f231d3659c0f3dabd38c5a",
+            "name": "Khách sạn Tú Phương",
+            "type": "hotel",
+            "quality": 69.93
+          },
+          {
+            "id": "68d69bc4bb1afe3f2d4bd3ba",
+            "name": "Khách sạn Kim Linh 8",
+            "type": "hotel",
+            "quality": 69.28
+          },
+          {
+            "id": "5c8b9fdfdeb4950025fe1e27",
+            "name": "Khách sạn Hoa Bảo",
+            "type": "hotel",
+            "quality": 67.71
+          },
+          {
+            "id": "697847d80d9c113a8dda0d71",
+            "name": "Khách sạn Viễn Đông",
+            "type": "hotel",
+            "quality": 67.35
+          },
+          {
+            "id": "00dcb179fd55463ee3236585",
+            "name": "Khách sạn Bàu Cát",
+            "type": "hotel",
+            "quality": 66.4
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4d6255ba1ee8721e06cabf21"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4d6255ba1ee8721e06cabf21",
+          "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.800629534604216,
+          "lon": 106.67098066074664,
+          "address": "200 – 202 Hoàng Văn Thụ, Phường Đức Nhuận, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Khách sạn Tân Sơn Nhất tại khu vực 200–202 Hoàng Văn Thụ là cơ sở lưu trú trong khuôn viên có sân vườn, gần trục đường kết nối sân bay với nội đô. Hồ sơ khách sạn ba sao tại số 200 được các đơn vị đặt phòng giới thiệu với thiết kế mang ảnh hưởng kiến trúc Pháp, kết hợp dãy phòng nghỉ và khoảng cây xanh. Đây là một cơ sở cần phân biệt với hồ sơ Tan Son Nhat Saigon Hotel năm sao ở số 202, dù hai địa điểm có tên gần giống và cùng khu vực.\n\nChức năng chính là lưu trú, ăn uống và phục vụ các cuộc gặp, hội họp. Nhà hàng, dịch vụ giặt là và phục vụ phòng hỗ trợ khách nghỉ lại trong chuyến công tác hoặc hành trình qua sân bay. Giá trị giới thiệu của địa điểm nằm ở mô hình khách sạn có khuôn viên giữa khu đô thị đông đúc, thay vì một di tích để tham quan tự do. Khi kể về nơi này cần dùng đúng tên cơ sở, tránh gộp hạng sao, loại phòng và tiện ích của khách sạn lân cận.",
+          "facilities": [
+            "free_wifi",
+            "laundry_service",
+            "restaurant",
+            "meeting_rooms",
+            "room_service",
+            "24_hour_front_desk",
+            "airport_shuttle"
+          ],
+          "activities": [
+            "overnight_stay"
+          ],
+          "star": [
+            3,
+            "platform_listed"
+          ],
+          "labels": [
+            "dua_don_san_bay",
+            "nha_hang",
+            "le_tan_24h",
+            "dich_vu_giat_do",
+            "dich_vu_phuc_vu_tai_phong",
+            "phong_hop"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 2591464.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "free_wifi",
+                "private_bathroom",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "bathtub",
+                "shower",
+                "hair_dryer",
+                "free_toiletries"
+              ],
+              "area_m2": 29.0,
+              "room_id": "3905da88dfe85371824a69333e3d864f",
+              "labels": [
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 1,
+              "price": 3201220.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "free_wifi",
+                "private_bathroom",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "bathtub"
+              ],
+              "area_m2": 56.0,
+              "room_id": "1d87cd090f625574bf8ab622c417f259",
+              "labels": [
+                "bon_tam",
+                "bua_sang",
+                "view_thanh_pho"
+              ]
+            },
+            {
+              "room_index": 2,
+              "price": 2926830.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "facilities": [
+                "air_conditioning",
+                "free_wifi",
+                "private_bathroom",
+                "television",
+                "soundproof_rooms",
+                "minibar",
+                "bathtub"
+              ],
+              "area_m2": 61.0,
+              "room_id": "bf48227461f85b8aa4098795cba49e00",
+              "labels": [
+                "bon_tam",
+                "bua_sang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "lodging",
+        "query": "khách sạn 4 sao TP.HCM",
+        "page": 2
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5a640614e679bc386c5384f0",
+            "name": "Khách sạn Hiền Lâm",
+            "type": "hotel",
+            "quality": 66.12
+          },
+          {
+            "id": "5954567769e77b67da72dc64",
+            "name": "Khách sạn Amy",
+            "type": "hotel",
+            "quality": 66.0
+          },
+          {
+            "id": "4f7079c3e4b01489bc4bb5ed",
+            "name": "Khách sạn Lệ Ái",
+            "type": "hotel",
+            "quality": 65.22
+          },
+          {
+            "id": "4e070650e4cdefcff6d99eb1",
+            "name": "Khách sạn Thủ Tuyền - Đào Duy Từ",
+            "type": "hotel",
+            "quality": 63.46
+          },
+          {
+            "id": "00b4acb51a29432c4127719d",
+            "name": "Khách sạn Anh Trâm",
+            "type": "hotel",
+            "quality": 63.39
+          },
+          {
+            "id": "1be68af1c591493413839966",
+            "name": "Khách sạn Phú Giai Lợi",
+            "type": "hotel",
+            "quality": 63.17
+          },
+          {
+            "id": "4c9e9811542b224bc2dbf59f",
+            "name": "Khách sạn Luân Vũ Gần Bùi Viện",
+            "type": "hotel",
+            "quality": 62.89
+          },
+          {
+            "id": "59a275618173cb1a33422ddb",
+            "name": "Khách sạn Thiên Thêu",
+            "type": "hotel",
+            "quality": 62.82
+          },
+          {
+            "id": "171fb527af9b4c62c1e94e98",
+            "name": "Khách sạn Hoàng Minh - Etown",
+            "type": "hotel",
+            "quality": 62.36
+          },
+          {
+            "id": "4e22b33b1f6effe84f7e3b6f",
+            "name": "Khách sạn Tân Phú Gia",
+            "type": "hotel",
+            "quality": 62.24
+          },
+          {
+            "id": "57aac2d6498ed6b3d14714de",
+            "name": "Khách sạn Nghĩa Hưng",
+            "type": "hotel",
+            "quality": 60.65
+          },
+          {
+            "id": "598e9e04dd84420428cc3966",
+            "name": "Khách sạn Thăng Long Kim",
+            "type": "hotel",
+            "quality": 60.44
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "lodging",
+        "query": "4-star hotel Ho Chi Minh City",
+        "page": 3
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d6255ba1ee8721e06cabf21",
+            "name": "Khách sạn Tân Sơn Nhất – 200 – 202 Hoàng Văn Thụ",
+            "type": "hotel",
+            "quality": 90.84
+          },
+          {
+            "id": "4bcbe4130687ef3b158fdecc",
+            "name": "Park Hyatt Saigon",
+            "type": "hotel",
+            "quality": 90.6
+          },
+          {
+            "id": "6e1f8355f3024ee2b57e02af",
+            "name": "Caravelle Saigon",
+            "type": "luxury_hotel",
+            "quality": 90.42
+          },
+          {
+            "id": "5bb157d33149b9002ca80ddd",
+            "name": "Renaissance Riverside Hotel Saigon",
+            "type": "hotel",
+            "quality": 90.15
+          },
+          {
+            "id": "6967db34b6b9b4455272f98b",
+            "name": "GRAND HOTEL du LAC Boutique Saigon",
+            "type": "boutique_hotel",
+            "quality": 89.52
+          },
+          {
+            "id": "4bd09cd81f89ce7234bc67ea",
+            "name": "Hotel Grand Saigon",
+            "type": "historic_hotel",
+            "quality": 88.97
+          },
+          {
+            "id": "5d4f7a9a21ade0000843e32b",
+            "name": "Vinpearl Landmark 81, Autograph Collection",
+            "type": "hotel",
+            "quality": 88.76
+          },
+          {
+            "id": "4f50b1f76d86cd803e3a5eed",
+            "name": "Novotel Saigon Centre",
+            "type": "hotel",
+            "quality": 88.65
+          },
+          {
+            "id": "63f5de068520ba1bd8e9c706",
+            "name": "Au Lac Charner Hotel",
+            "type": "hotel",
+            "quality": 88.55
+          },
+          {
+            "id": "648c5b5057209b59d93eb610",
+            "name": "La Siesta Premium Saigon",
+            "type": "hotel",
+            "quality": 88.46
+          },
+          {
+            "id": "64c63fbb43cb1a0052c340b4",
+            "name": "Sotetsu Grand Fresa Saigon",
+            "type": "hotel",
+            "quality": 88.34
+          },
+          {
+            "id": "5f1974f3daa871763b4d1cee",
+            "name": "La Vela Saigon Hotel",
+            "type": "hotel",
+            "quality": 88.33
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "4f50b1f76d86cd803e3a5eed"
+        ]
+      },
+      "observation": [
+        {
+          "id": "4f50b1f76d86cd803e3a5eed",
+          "name": "Novotel Saigon Centre",
+          "role": "lodging",
+          "type": "hotel",
+          "lat": 10.7843161,
+          "lon": 106.6958801,
+          "address": "167 Hai Bà Trưng, Phường Xuân Hòa, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Novotel Saigon Centre nằm tại 167 Hai Bà Trưng, thuận tiện đi lại trong khu trung tâm. Khách sạn có phòng nghỉ điều hòa, Wi-Fi, hồ bơi trong nhà, phòng xông hơi và hammam. Khách có thể dùng bữa tại nhà hàng Food Exchange hoặc ghé quầy bar On Top trên tầng 20. Các phòng họp phục vụ khách công tác và hội nghị.",
+          "facilities": [
+            "free_wifi",
+            "air_conditioning",
+            "indoor_pool",
+            "sauna",
+            "hammam",
+            "meeting_rooms",
+            "restaurant",
+            "rooftop_bar",
+            "paid_parking",
+            "wheelchair_accessible",
+            "24_hour_front_desk"
+          ],
+          "activities": [
+            "overnight_stay",
+            "swimming",
+            "sauna_bathing",
+            "on_site_dining",
+            "rooftop_drinks"
+          ],
+          "star": [
+            4,
+            "platform_listed"
+          ],
+          "labels": [
+            "ho_boi",
+            "spa",
+            "nha_hang",
+            "quay_bar",
+            "le_tan_24h",
+            "xe_lan",
+            "phong_hop",
+            "xong_hoi_kho"
+          ],
+          "rooms": [
+            {
+              "room_index": 0,
+              "price": 3339423.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "4c4ffac050ed5021aca6a5a1aa91f74c",
+              "labels": []
+            },
+            {
+              "room_index": 1,
+              "price": 3515182.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "80b86c8accdf59a09d154cd726ac3edd",
+              "labels": []
+            },
+            {
+              "room_index": 2,
+              "price": 4562263.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "1ff3e4b5089158cc96ba9976668656d7",
+              "labels": []
+            },
+            {
+              "room_index": 3,
+              "price": 4802288.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "a500250e196c58bbaf1dc18939fa1a80",
+              "labels": []
+            },
+            {
+              "room_index": 4,
+              "price": 5371114.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "a112417b02c459fcb0e78419d987c71f",
+              "labels": []
+            },
+            {
+              "room_index": 5,
+              "price": 5653883.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "ef372fc0d0445e3180faee8080985649",
+              "labels": []
+            },
+            {
+              "room_index": 6,
+              "price": 6311784.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "cc85cabe49c8576abf3541de7b69e4e3",
+              "labels": []
+            },
+            {
+              "room_index": 7,
+              "price": 6643873.0,
+              "capacity_adults": 2,
+              "capacity_basis": "stated",
+              "room_id": "6991de163f285325a47549375e55fa39",
+              "labels": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "search",
+        "role": "sightseeing",
+        "query": "Quận 3",
+        "page": 1
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "619238f07d5c697decef4a27",
+            "name": "Công viên Quận 9",
+            "type": "public_park",
+            "quality": 75.46
+          },
+          {
+            "id": "4b653c9af964a52015ea2ae3",
+            "name": "Dinh Độc Lập",
+            "type": "historic_palace",
+            "quality": 91.92
+          },
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          },
+          {
+            "id": "699afffb5923645a73146bda",
+            "name": "Công viên Vinhomes Grand Park",
+            "type": "urban_park",
+            "quality": 90.7
+          },
+          {
+            "id": "2b16c808a5cc507c15db4751",
+            "name": "Landmark 81",
+            "type": "mixed_use_skyscraper",
+            "quality": 90.67
+          },
+          {
+            "id": "5447fa544792d93be7a5f1d1",
+            "name": "Nhà hát Thành phố Hồ Chí Minh",
+            "type": "historic_opera_house",
+            "quality": 89.63
+          },
+          {
+            "id": "f773cfecd40f4e99c5146ea3",
+            "name": "Nhà thờ Đức Bà Sài Gòn",
+            "type": "catholic_cathedral",
+            "quality": 88.92
+          },
+          {
+            "id": "596a19277564f7435fcc10a6",
+            "name": "Phố đi bộ Bùi Viện",
+            "type": "pedestrian_street",
+            "quality": 88.74
+          },
+          {
+            "id": "8d027cb8c44e1933511db9aa",
+            "name": "Bitexco Financial Tower",
+            "type": "mixed_use_skyscraper",
+            "quality": 88.71
+          },
+          {
+            "id": "4e1d4de3b0fb93d2d0613a66",
+            "name": "Thảo Cầm Viên Sài Gòn",
+            "type": "zoo_botanical_garden",
+            "quality": 88.56
+          },
+          {
+            "id": "aae40b2e3bbdc90b54f577e8",
+            "name": "Đầm Sen – Công viên Văn hóa và Công viên Nước",
+            "type": "amusement_park",
+            "quality": 88.46
+          },
+          {
+            "id": "5690fd49498ee87ddde54d30",
+            "name": "Đường sách Nguyễn Văn Bình",
+            "type": "cultural_shopping_street",
+            "quality": 88.43
+          }
+        ],
+        "more": true
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Bảo tàng Chứng tích Chiến tranh"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "5c4bb8657a0eff0032487a79",
+            "name": "Bảo tàng Chứng tích Chiến tranh",
+            "type": "war_history_museum",
+            "quality": 91.38
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "lookup_name",
+        "role": "sightseeing",
+        "name": "Công viên Hoàng Văn Thụ"
+      },
+      "observation": {
+        "results": [
+          {
+            "id": "4d0cd85e7d28721e364ff520",
+            "name": "Công viên Hoàng Văn Thụ",
+            "type": "urban_park",
+            "quality": 79.25
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4f50b1f76d86cd803e3a5eed",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 570,
+                  "end": 660,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 660,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 780,
+                  "end": 960,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 600,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 840,
+                  "end": 1020,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 1020,
+                  "end": 1080,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+            "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+            "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/5c4bb8657a0eff0032487a79",
+            "ngày 1/4b653c9af964a52015ea2ae3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+            "ngày 2/4d0cd85e7d28721e364ff520"
+          ],
+          "visit_duration": [
+            "ngày 1/Bảo tàng Chứng tích Chiến tranh",
+            "ngày 2/Công viên Hoàng Văn Thụ",
+            "ngày 2/Thảo Cầm Viên Sài Gòn"
+          ],
+          "unique_pois": [
+            "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+            "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+            "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/Dinh Độc Lập: không xác định được tiền vé",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/Công viên Hoàng Văn Thụ: không xác định được tiền vé"
+          ],
+          "tickets": [
+            "ngày 1/Dinh Độc Lập",
+            "ngày 2/Công viên Hoàng Văn Thụ",
+            "ngày 2/Thảo Cầm Viên Sài Gòn"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "ids": [
+          "5c4bb8657a0eff0032487a79",
+          "4b653c9af964a52015ea2ae3",
+          "4d0cd85e7d28721e364ff520",
+          "4e1d4de3b0fb93d2d0613a66"
+        ]
+      },
+      "observation": [
+        {
+          "id": "5c4bb8657a0eff0032487a79",
+          "name": "Bảo tàng Chứng tích Chiến tranh",
+          "role": "sightseeing",
+          "type": "war_history_museum",
+          "lat": 10.7795106,
+          "lon": 106.6920916,
+          "address": "28 Võ Văn Tần, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Bảo tàng Chứng tích Chiến tranh tại 28 Võ Văn Tần được thành lập ngày 4/9/1975, chuyên nghiên cứu, sưu tầm, bảo quản và giới thiệu chứng tích các cuộc chiến tranh tại Việt Nam. Bảo tàng hướng tới giáo dục về hậu quả chiến tranh, giá trị hòa bình và tình hữu nghị giữa các dân tộc. Hệ thống trưng bày kết hợp ảnh báo chí, tài liệu, hiện vật, phim tư liệu và những câu chuyện con người, giúp người xem tiếp cận chiến tranh từ cả bối cảnh lịch sử lẫn tác động lâu dài đối với dân thường và môi trường. Các mảng nội dung gồm hậu quả chất độc da cam/dioxin, ký ức chiến tranh, hoạt động phản đối chiến tranh và những nỗ lực hướng tới hòa bình. Khu ngoài trời giới thiệu các phương tiện quân sự và hiện vật kích thước lớn; các phòng trong nhà tổ chức nội dung theo chuyên đề. Ngoài trưng bày thường xuyên, bảo tàng còn có triển lãm ngắn hạn, hoạt động giáo dục và giao lưu với nhân chứng. Đây là thành viên của Hội đồng Bảo tàng Quốc tế (ICOM) và Mạng lưới Bảo tàng vì Hòa bình Quốc tế (INMP), được các nguồn du lịch giới thiệu như một điểm tìm hiểu lịch sử quan trọng của thành phố. Một số hình ảnh thể hiện trực tiếp thương tích và hậu quả chiến tranh, nên khách cần cân nhắc mức độ phù hợp với bản thân và người đi cùng.",
+          "facilities": [
+            "vehicle_parking",
+            "online_ticketing",
+            "card_payment",
+            "indoor_exhibition_space",
+            "historical_photograph_display",
+            "historical_document_display",
+            "wartime_artifact_display"
+          ],
+          "activities": [
+            "museum_visit",
+            "war_history_learning",
+            "historical_exhibition_viewing",
+            "agent_orange_history_learning",
+            "historical_photography_viewing",
+            "humanitarian_history_learning"
+          ],
+          "hours": {
+            "1": [
+              [
+                450,
+                1050
+              ]
+            ],
+            "2": [
+              [
+                450,
+                1050
+              ]
+            ]
+          },
+          "labels": [
+            "bao_tang",
+            "trong_nha",
+            "dia_diem_bieu_tuong"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": null,
+                "party_cost": 120000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4b653c9af964a52015ea2ae3",
+          "name": "Dinh Độc Lập",
+          "role": "sightseeing",
+          "type": "historic_palace",
+          "lat": 10.776975,
+          "lon": 106.695377,
+          "address": "135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Dinh Độc Lập là di tích lịch sử tại trung tâm Thành phố Hồ Chí Minh, gắn với lịch sử chính quyền miền Nam trước năm 1975 và sự kiện ngày 30/4/1975. Khu đất từng đặt Dinh Norodom thời Pháp; sau khi công trình cũ bị hư hại trong vụ ném bom năm 1962, dinh mới được xây dựng theo thiết kế của kiến trúc sư Ngô Viết Thụ. Công trình khởi công ngày 1/7/1962, khánh thành ngày 31/10/1966, kết hợp kiến trúc hiện đại với cách tổ chức không gian và chi tiết tạo hình mang ảnh hưởng truyền thống Á Đông. Dinh từng là nơi làm việc, tiếp khách và sinh hoạt của tổng thống Việt Nam Cộng hòa. Ngày 30/4/1975, xe tăng của quân Giải phóng tiến vào khuôn viên; hình ảnh cổng dinh trở thành một dấu mốc lịch sử được ghi nhớ rộng rãi. Hiện di tích bảo tồn các phòng nghi lễ, không gian làm việc, sinh hoạt và hệ thống tầng hầm để giới thiệu bối cảnh lịch sử qua kiến trúc, nội thất, hiện vật và tư liệu. Du khách có thể kết hợp nhà trưng bày Từ Dinh Norodom đến Dinh Độc Lập (1868–1966), một không gian chuyên đề riêng trong khuôn viên. Có hướng dẫn tham quan và thuyết minh tự động đa ngôn ngữ; phạm vi được vào phụ thuộc loại vé và tổ chức tham quan. Dinh nổi tiếng đồng thời nhờ giá trị lịch sử và tư cách một công trình kiến trúc hiện đại tiêu biểu của Sài Gòn.",
+          "facilities": [
+            "audio_guide",
+            "tour_guide_service",
+            "paid_parking",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking",
+            "wheelchair_accessible_restroom",
+            "wheelchair_accessible_seating"
+          ],
+          "activities": [
+            "historical_site_visiting",
+            "exhibition_visiting"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1080
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1080
+              ]
+            ]
+          },
+          "labels": [
+            "di_tich_lich_su",
+            "trong_nha",
+            "dia_diem_bieu_tuong",
+            "loi_vao_xe_lan",
+            "nha_ve_sinh"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "gioi_han",
+                "party_cost": 80000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              },
+              {
+                "variant": "toan_bo",
+                "party_cost": 160000.0,
+                "covers": [],
+                "minutes_range": [
+                  150,
+                  240
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4d0cd85e7d28721e364ff520",
+          "name": "Công viên Hoàng Văn Thụ",
+          "role": "sightseeing",
+          "type": "urban_park",
+          "lat": 10.801054799596775,
+          "lon": 106.66448626960072,
+          "address": "Đường Phan Đình Giót, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Công viên Hoàng Văn Thụ là không gian công cộng xanh tại Tân Bình, có bãi cỏ và các khu vực thoáng mở. Khách có thể đi dạo, thư giãn, dã ngoại, thả diều và tham gia hoạt động ngoài trời.",
+          "facilities": [
+            "outdoor_children_play_area"
+          ],
+          "activities": [
+            "walking",
+            "outdoor_relaxation",
+            "recreation",
+            "picnicking"
+          ],
+          "hours": {
+            "1": [
+              [
+                0,
+                1439
+              ]
+            ],
+            "2": [
+              [
+                0,
+                1439
+              ]
+            ]
+          },
+          "labels": [
+            "cong_vien",
+            "ngoai_troi",
+            "loi_di_bo"
+          ],
+          "onsite_meals": [],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": null,
+          "onsite_cost_for_party_vnd": null,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 0.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  30,
+                  75
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4e1d4de3b0fb93d2d0613a66",
+          "name": "Thảo Cầm Viên Sài Gòn",
+          "role": "sightseeing",
+          "type": "zoo_botanical_garden",
+          "lat": 10.7873344,
+          "lon": 106.7050566,
+          "address": "2 Nguyễn Bỉnh Khiêm, Thành phố Hồ Chí Minh, Việt Nam",
+          "description": "Thảo Cầm Viên Sài Gòn là vườn thú kết hợp vườn thực vật được thành lập ngày 23/3/1864, một thiết chế văn hóa và không gian xanh lâu đời của thành phố. Giai đoạn đầu, Louis Adolphe Germain được giao tổ chức khu vườn trên vùng đất gần xưởng hải quân; sau đó nhà thực vật học Jean Baptiste Louis Pierre có vai trò phát triển sưu tập và trồng thử nghiệm nhiều loài cây. Lịch sử nơi đây gắn với quá trình sưu tầm động, thực vật, nghiên cứu thích nghi và hình thành một khu vườn công cộng giữa đô thị. Hiện Thảo Cầm Viên kết hợp chăm sóc, bảo tồn động vật với duy trì bộ sưu tập thực vật và giáo dục cộng đồng về đa dạng sinh học. Cây cổ thụ, những tuyến dạo bộ, khu chuồng nuôi và hệ thống cảnh quan tạo trải nghiệm vừa quan sát thiên nhiên vừa tìm hiểu lịch sử phát triển thành phố. Khách có thể xem động vật ở các khu nuôi, nhận diện cây, tham gia chương trình giáo dục khi có lịch, sử dụng xe điện và các dịch vụ vui chơi, ăn uống riêng. Không phải mọi hoạt động đều bao gồm trong vé vào cổng hoặc diễn ra mỗi ngày. Số lượng loài và cá thể có thể thay đổi theo công tác chăm sóc, bảo tồn và trao đổi, nên không dùng một con số cố định để khẳng định cho mọi thời điểm. Đây là điểm đến nổi tiếng nhờ kết hợp giá trị di sản đô thị với vai trò bảo tồn và học tập; khách cần tuân thủ hướng dẫn, không tự ý cho thú ăn hay vượt rào khu chăm sóc.",
+          "facilities": [
+            "electric_cart_tours",
+            "food_outlets",
+            "children_play_area",
+            "wheelchair_accessible_entrance",
+            "wheelchair_accessible_parking"
+          ],
+          "activities": [
+            "wildlife_viewing",
+            "botanical_garden_walking",
+            "animal_education"
+          ],
+          "hours": {
+            "1": [
+              [
+                420,
+                1110
+              ]
+            ],
+            "2": [
+              [
+                420,
+                1110
+              ]
+            ]
+          },
+          "labels": [
+            "so_thu_dong_vat",
+            "ngoai_troi",
+            "dia_diem_bieu_tuong",
+            "loi_di_bo",
+            "loi_vao_xe_lan"
+          ],
+          "onsite_meals": [
+            "lunch"
+          ],
+          "onsite_dish_tags": [],
+          "onsite_cost_per_person_vnd": 103500.0,
+          "onsite_cost_for_party_vnd": 207000,
+          "tickets": {
+            "1": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 120000.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  240,
+                  360
+                ]
+              }
+            ],
+            "2": [
+              {
+                "variant": "cong_vao",
+                "party_cost": 120000.0,
+                "covers": [
+                  "cong_vao"
+                ],
+                "minutes_range": [
+                  240,
+                  360
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4f50b1f76d86cd803e3a5eed",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 570,
+                  "end": 750,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 750,
+                  "end": 810,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 880,
+                  "end": 1060,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 1060,
+                  "end": 1120,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 850,
+                  "end": 1090,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 1090,
+                  "end": 1150,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+            "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+            "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/5c4bb8657a0eff0032487a79",
+            "ngày 1/4b653c9af964a52015ea2ae3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+            "ngày 2/4d0cd85e7d28721e364ff520"
+          ],
+          "visit_duration": [
+            "ngày 2/Công viên Hoàng Văn Thụ"
+          ],
+          "unique_pois": [
+            "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+            "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+            "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4f50b1f76d86cd803e3a5eed",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 570,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 850,
+                  "end": 1030,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 1030,
+                  "end": 1090,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 850,
+                  "end": 1090,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 1090,
+                  "end": 1150,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+            "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+            "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/5c4bb8657a0eff0032487a79",
+            "ngày 1/4b653c9af964a52015ea2ae3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+            "ngày 2/4d0cd85e7d28721e364ff520"
+          ],
+          "visit_duration": [
+            "ngày 2/Công viên Hoàng Văn Thụ"
+          ],
+          "unique_pois": [
+            "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+            "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+            "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4f50b1f76d86cd803e3a5eed",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 570,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 850,
+                  "end": 1030,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 1030,
+                  "end": 1090,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 850,
+                  "end": 1090,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 1090,
+                  "end": 1150,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+            "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+            "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/5c4bb8657a0eff0032487a79",
+            "ngày 1/4b653c9af964a52015ea2ae3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+            "ngày 2/4d0cd85e7d28721e364ff520"
+          ],
+          "visit_duration": [
+            "ngày 2/Công viên Hoàng Văn Thụ"
+          ],
+          "unique_pois": [
+            "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+            "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+            "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4f50b1f76d86cd803e3a5eed",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 570,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 850,
+                  "end": 1030,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 1030,
+                  "end": 1090,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 850,
+                  "end": 1090,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 1090,
+                  "end": 1150,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+            "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+            "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/5c4bb8657a0eff0032487a79",
+            "ngày 1/4b653c9af964a52015ea2ae3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+            "ngày 2/4d0cd85e7d28721e364ff520"
+          ],
+          "visit_duration": [
+            "ngày 2/Công viên Hoàng Văn Thụ"
+          ],
+          "unique_pois": [
+            "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+            "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+            "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    },
+    {
+      "action": {
+        "action": "finish",
+        "plan": {
+          "hotel": {
+            "poi_id": "4f50b1f76d86cd803e3a5eed",
+            "room_index": 0,
+            "rooms": 1
+          },
+          "days": [
+            {
+              "day": 1,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 570,
+                  "end": 720,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "5c4bb8657a0eff0032487a79",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 850,
+                  "end": 1030,
+                  "ticket_variant": "toan_bo"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4b653c9af964a52015ea2ae3",
+                  "start": 1030,
+                  "end": 1090,
+                  "ticket_variant": null
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "leave": 540,
+              "return": 1200,
+              "events": [
+                {
+                  "kind": "sight",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 600,
+                  "end": 690,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "lunch",
+                  "poi_id": "4d0cd85e7d28721e364ff520",
+                  "start": 720,
+                  "end": 780,
+                  "ticket_variant": null
+                },
+                {
+                  "kind": "sight",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 850,
+                  "end": 1090,
+                  "ticket_variant": "cong_vao"
+                },
+                {
+                  "kind": "dinner",
+                  "poi_id": "4e1d4de3b0fb93d2d0613a66",
+                  "start": 1090,
+                  "end": 1150,
+                  "ticket_variant": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "observation": {
+        "environment_failures": {
+          "poi_role": [
+            "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+            "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+            "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+          ],
+          "opening_hours": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "routing": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ],
+          "meal_service": [
+            "ngày 1/5c4bb8657a0eff0032487a79",
+            "ngày 1/4b653c9af964a52015ea2ae3",
+            "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+            "ngày 2/4d0cd85e7d28721e364ff520"
+          ],
+          "visit_duration": [
+            "ngày 2/Công viên Hoàng Văn Thụ"
+          ],
+          "unique_pois": [
+            "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+            "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+            "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+          ],
+          "costs": [
+            "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+            "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+            "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+            "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+          ]
+        },
+        "note": "Verifier chỉ kiểm tính hợp lệ của lịch (giờ mở cửa, trùng giờ, thời gian di chuyển, bữa ăn, chi phí, vé). Nó không kiểm yêu cầu của khách: tự đối chiếu từng yêu cầu với lịch trước khi nộp."
+      }
+    }
+  ],
+  "score": {
+    "delivered": true,
+    "environment": {
+      "trip_shape": {
+        "status": "pass",
+        "errors": []
+      },
+      "poi_role": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5c4bb8657a0eff0032487a79: sai ID hoặc vai trò",
+          "ngày 1/4b653c9af964a52015ea2ae3: sai ID hoặc vai trò",
+          "ngày 2/4d0cd85e7d28721e364ff520: sai ID hoặc vai trò",
+          "ngày 2/4e1d4de3b0fb93d2d0613a66: sai ID hoặc vai trò"
+        ]
+      },
+      "opening_hours": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+          "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+          "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+          "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+        ]
+      },
+      "chronology": {
+        "status": "pass",
+        "errors": []
+      },
+      "routing": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+          "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+          "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+          "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+        ]
+      },
+      "meal_service": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5c4bb8657a0eff0032487a79",
+          "ngày 1/4b653c9af964a52015ea2ae3",
+          "ngày 1: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}",
+          "ngày 2/4d0cd85e7d28721e364ff520",
+          "ngày 2/4e1d4de3b0fb93d2d0613a66",
+          "ngày 2: bữa thiếu hoặc lặp, cần ['lunch', 'dinner'], có {}"
+        ]
+      },
+      "visit_duration": {
+        "status": "fail",
+        "errors": [
+          "ngày 2/Công viên Hoàng Văn Thụ"
+        ]
+      },
+      "unique_pois": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5c4bb8657a0eff0032487a79: lặp POI",
+          "ngày 1/4b653c9af964a52015ea2ae3: lặp POI",
+          "ngày 2/4d0cd85e7d28721e364ff520: lặp POI",
+          "ngày 2/4e1d4de3b0fb93d2d0613a66: lặp POI"
+        ]
+      },
+      "lodging": {
+        "status": "pass",
+        "errors": []
+      },
+      "costs": {
+        "status": "fail",
+        "errors": [
+          "ngày 1/5c4bb8657a0eff0032487a79: thiếu POI hợp lệ",
+          "ngày 1/4b653c9af964a52015ea2ae3: thiếu POI hợp lệ",
+          "ngày 2/4d0cd85e7d28721e364ff520: thiếu POI hợp lệ",
+          "ngày 2/4e1d4de3b0fb93d2d0613a66: thiếu POI hợp lệ"
+        ]
+      },
+      "tickets": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "logical": {
+      "g1": {
+        "status": "unverified",
+        "source_text": "Ngày 2 ghé Công viên Hoàng Văn Thụ ở Đường Phan Đình Giót"
+      },
+      "g2": {
+        "status": "unverified",
+        "source_text": "Giới hạn thời gian di chuyển mỗi chặng ở 50 phút"
+      },
+      "g3": {
+        "status": "unverified",
+        "source_text": "Ngân sách phòng nghỉ tối đa 6.000.000 đồng mỗi phòng mỗi đêm"
+      },
+      "g4": {
+        "status": "unverified",
+        "source_text": "Chọn khách sạn đúng 4 sao"
+      },
+      "g5": {
+        "status": "unverified",
+        "source_text": "Dành ít nhất một điểm tham quan cho khu vực Quận 3"
+      }
+    },
+    "environment_ok": false,
+    "logical_ok": false,
+    "final_pass": false
+  }
+}

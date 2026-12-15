@@ -1,5 +1,7 @@
 """Sequential E2E benchmark. Cache generation and final-answer judgments separately."""
 import argparse
+import os
+from dotenv import dotenv_values
 import asyncio
 from collections import Counter
 from hashlib import sha256
@@ -7,6 +9,7 @@ import json
 from pathlib import Path
 from statistics import mean
 import sys
+import subprocess
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
@@ -15,6 +18,11 @@ from pydantic import BaseModel, StrictBool, ValidationError
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'backend'), str(HERE.parents[1])]
+from benchmark_runtime import DATA, bind_snapshot, input_path, output_path
+
+ENV_FILE = HERE.parent / '.env'
+SNAPSHOT = bind_snapshot(ENV_FILE)
+
 from app.repositories import typesense_search
 from app.repositories.pois import MongoPoiRepository
 from scripts.import_pois import restore, snapshot
@@ -22,7 +30,6 @@ from travel_agent.mongo import mongo_database
 from travel_agent.orchestrator import execution
 from travel_agent.orchestrator.orchestrator import GeminiApiError
 from travel_agent.orchestrator.result_files import save_report
-from travel_agent.paths import env_path
 from travel_agent.shared.labels.repository import MongoLabelRepository
 from metrics import final_answer, planning, recommendation, single, tour_guide
 
@@ -34,6 +41,49 @@ AGENTS = (*JUDGE_KEYS, 'planning')
 SUITES = {'single': ('.', single)}
 
 
+def configure_environment(*required):
+    # Standalone CLI only. Do not inherit provider or database keys from the shell.
+    if not ENV_FILE.is_file():
+        raise ValueError(f'Copy {ENV_FILE}.example to {ENV_FILE} and fill in the keys')
+    values = dotenv_values(ENV_FILE, interpolate=False)
+    missing = [name for name in required if not (values.get(name) or '').strip()]
+    if missing:
+        raise ValueError(f"Configure {', '.join(missing)} in {ENV_FILE}")
+
+
+def compose_settings():
+    """Read the same local endpoints as Docker, only when a live sandbox is needed."""
+    compose = DATA.parent / 'compose.yaml'
+    try:
+        config = subprocess.check_output(
+            ['docker', 'compose', '-f', str(compose), 'config', '--format', 'json'],
+            env={**os.environ, 'COMPOSE_DISABLE_ENV_FILE': '1'}, timeout=30)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f'Cannot read {compose} with Docker Compose') from exc
+    services = json.loads(config)['services']
+
+    def endpoint(service):
+        port, = services[service]['ports']
+        if port['host_ip'] != '127.0.0.1':
+            raise ValueError('Benchmark services must bind to localhost')
+        return f"127.0.0.1:{int(port['published'])}"
+
+    return {
+        'MONGO_URI': f"mongodb://{endpoint('mongo')}/?directConnection=true",
+        'TYPESENSE_URL': f"http://{endpoint('typesense')}",
+        'TYPESENSE_API_KEY': services['typesense']['environment']['TYPESENSE_API_KEY'],
+    }
+
+
+def run_cli(main, args):
+    # Limit the environment override to the standalone benchmark invocation.
+    prefixes = ('GEMINI_', 'TYPESENSE_', 'MONGO_', 'PLANNINGV2_')
+    clean = {k: v for k, v in os.environ.items()
+             if not k.startswith(prefixes) and k != 'GOOGLE_API_KEY'}
+    with patch.dict(os.environ, clean, clear=True):
+        return asyncio.run(main(args))
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -42,7 +92,7 @@ def dataset(suite):
     folder = HERE / SUITES[suite][0]
     manifest = read(folder / 'manifest.json')
     for filename, digest in manifest['sha256'].items():
-        if sha256((ROOT / filename).read_bytes().replace(b'\r\n', b'\n')).hexdigest() != digest:
+        if sha256(input_path(filename).read_bytes().replace(b'\r\n', b'\n')).hexdigest() != digest:
             raise ValueError(f'Snapshot mismatch: {filename}')
     def rows(name):
         return [json.loads(line) for line in (folder / name).read_bytes().splitlines()]
@@ -76,9 +126,10 @@ async def judge(payload, *, feedback=None):
     if feedback:
         instructions += '\nPhản hồi trước bị từ chối: ' + feedback + '. Trả lại toàn bộ phiếu đã sửa.'
     key_name = JUDGE_KEYS[payload['agent']]
+    configure_environment(key_name)
     caller = execution.SdkCaller(provider='gemini', model=execution.AGENT_GEMINI_MODEL,
                                  api_key_variable=key_name,
-                                 env_file=env_path(), output_type=Judgment, max_output_tokens=32768)
+                                 env_file=ENV_FILE, output_type=Judgment, max_output_tokens=32768)
     data = {k: v for k, v in payload.items() if k not in ('review_id', 'rubric')}
     reply = await caller(instructions, json.dumps(data, ensure_ascii=False))
     return dict(reply.model_dump(), review_id=payload['review_id'])
@@ -127,6 +178,8 @@ class Pipeline:
 
     def prepare(self):
         # One private Mongo database and search alias per benchmark run.
+        configure_environment(*execution.AGENT_GEMINI_KEYS.values())
+        os.environ.update(compose_settings())
         marker = self.cache / 'sandbox.json'
         state = read(marker) if marker.exists() else {}
         run_id = UUID(state['id']).hex if state else uuid4().hex
@@ -137,7 +190,7 @@ class Pipeline:
         self.alias = name
         if not state:
             print('| Initializing benchmark MongoDB + Typesense ...', flush=True)
-            restore(db, snapshot(ROOT / 'backend/data'))
+            restore(db, snapshot(DATA))
             save_report(marker, {'id': run_id})
         self.repo.exists()
         with patch.object(typesense_search, 'ALIAS', name):
@@ -153,7 +206,7 @@ class Pipeline:
         if self.repo is None:
             self.prepare()
         args = execution.parser().parse_args(['--query', case['query'], '--mongo', '--quiet',
-                                              '--gemini-agent-keys', '--out', str(self.cache)])
+                                              '--gemini-agent-keys', '--env-file', str(ENV_FILE), '--out', str(self.cache)])
         request = dict(case_id=cid, query=case['query'], context={'current_time': now})
         if memory is not None:
             request['memory'] = memory
@@ -164,7 +217,7 @@ class Pipeline:
                     errors.append((stage, data.get('error_type'), data.get('http_status')))
         async def finished(_):
             pass
-        # Bind the backend's two global providers only during this sequential CLI call.
+        # Isolate data providers and keep the production task scheduler.
         with patch.object(typesense_search, 'ALIAS', self.alias), \
                 patch.object(execution, 'mongo_label_repository', lambda: self.labels):
             await execution.execute(args, [], [request], self.cache, poi_repository=self.repo,
@@ -177,6 +230,32 @@ class Pipeline:
                 raise GeminiApiError(http)
             raise RuntimeError('Incomplete pipeline')
         return record['result']
+
+
+def review_variant(payload, evidence):
+    if not payload:
+        return 'code'
+    if any('eligible_rooms' in p or 'eligible_ticket_options' in p for p in evidence.values()):
+        return 'v8_price_options'
+    return 'v8'
+
+
+def case_record(folder, case, result, row, *, single_case=False):
+    filenames = ('agent1_output.json', 'place_lookup_input.json', 'place_lookup_output.json',
+                 'spec.json', 'grounding.json', 'candidates.json', 'check.json', 'feasibility.json')
+    artifacts = {}
+    for task in result['task_results']:
+        path = folder / 'tasks' / task['id']
+        artifacts[task['id']] = {f: read(path / f) for f in filenames if (path / f).exists()}
+    record = dict(case=case, routing=result['routing'], task_results=result['task_results'],
+                  artifacts=artifacts, score=row)
+    if single_case:
+        path = folder / 'judgment.json'
+        record['judgment'] = read(path) if path.exists() else None
+    else:
+        record['judgment'] = {a: read(folder / f'{a}_judgment.json') for a in JUDGE_KEYS
+                              if (folder / f'{a}_judgment.json').exists()}
+    return record
 
 
 def summarize(rows):
@@ -200,9 +279,6 @@ def summarize(rows):
 
 async def run(args):
     manifest, cases, refs = dataset(args.suite)
-    if worker := getattr(args, 'worker', None):
-        cases = [c for c in cases if c['agent'] == worker]
-        refs = {c['case_id']: refs[c['case_id']] for c in cases}
     if args.case:
         unknown = set(args.case) - refs.keys()
         if unknown:
@@ -212,11 +288,12 @@ async def run(args):
     if args.dry_run:
         print(f'{len(cases)} cases | {manifest["current_time"]} | no API calls')
         return 0
+    args.out = output_path(args.out)
     cache = args.out / 'cache' / args.suite
     cache.mkdir(parents=True, exist_ok=True)
     marker = cache / 'manifest.json'
-    summary = args.out / (args.suite + '_summary.json')
-    config = dict(dataset=manifest, model=execution.AGENT_GEMINI_MODEL)
+    summary = args.out / 'summary.json'
+    config = dict(dataset=manifest, snapshot=SNAPSHOT, model=execution.AGENT_GEMINI_MODEL)
     if marker.exists():
         if not args.resume or read(marker) != config:
             raise ValueError('Existing cache. Use --resume for the same dataset or select another --out.')
@@ -236,7 +313,8 @@ async def run(args):
 
     def publish():
         ordered = [rows[k] for k in sorted(rows)]
-        save_report(summary, dict(summarize(ordered), total_cases=len(refs), results=ordered))
+        save_report(summary, dict(summarize(ordered), total_cases=len(refs), manifest=manifest,
+                                  model=execution.AGENT_GEMINI_MODEL, results=ordered))
     for index, case in enumerate(cases, 1):
         cid = case['case_id']
         folder = cache / cid
@@ -244,8 +322,7 @@ async def run(args):
         stage = 'pipeline'
         try:
             prefix = f'[{index}/{len(cases)}] {cid} | {case["agent"]}'
-            if not worker:
-                print(prefix, end=' ', flush=True)
+            print(prefix, end=' ', flush=True)
             result = await pipeline(case, now)
             stage = 'metrics'
             branch = await scorer.grade(case, ref, result, store, now)
@@ -269,6 +346,9 @@ async def run(args):
                        grounding_version=final_answer.GROUNDING_VERSION)
             stage = 'save'
             save_report(folder / 'score.json', row)
+            record = case_record(folder, case, result, row, single_case=True)
+            record['review_variant'] = review_variant(payload, evidence)
+            save_report(args.out / 'cases' / f'{cid}.json', record)
             rows[cid] = row
             publish()
             (folder / 'last_error.json').unlink(missing_ok=True)
@@ -278,12 +358,12 @@ async def run(args):
                 ac = final['answer_correctness']
                 groundedness = final['groundedness']
                 line += f' | AC {ac} | Groundedness {groundedness}' if ac is not None else ' | Judge pending'
-            print((prefix + ' ' if worker else '') + line, flush=True)
+            print(line, flush=True)
         except Exception as exc:
             info = execution.model_error_details(exc)
             deferred = isinstance(exc, GeminiApiError) and exc.status_code != 429
             action = 'PENDING' if deferred else 'STOP'
-            print((prefix + ' ' if worker else '') + f'| {action} {stage} {info["error_type"]} HTTP {info.get("http_status", "-")} | --resume', flush=True)
+            print(f'| {action} {stage} {info["error_type"]} HTTP {info.get("http_status", "-")} | --resume', flush=True)
             if isinstance(exc, (KeyError, FileNotFoundError)) or str(exc).startswith('Configure GEMINI_'):
                 print(str(exc), flush=True)
             if stage == 'judge' and isinstance(exc, ValueError):
@@ -309,7 +389,7 @@ async def run(args):
 def parse_args(description=__doc__):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--suite', choices=SUITES, default='single')
-    parser.add_argument('--out', type=Path, default=HERE / 'result')
+    parser.add_argument('--out', type=Path, default=HERE / 'runs')
     parser.add_argument('--case', nargs='+')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--resume', action='store_true')
@@ -323,6 +403,6 @@ def parse_args(description=__doc__):
 
 if __name__ == '__main__':
     try:
-        sys.exit(asyncio.run(run(parse_args())))
+        sys.exit(run_cli(run, parse_args()))
     except KeyboardInterrupt:
         sys.exit('Interrupted. Continue with --resume.')

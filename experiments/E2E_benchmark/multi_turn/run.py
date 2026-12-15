@@ -19,7 +19,7 @@ R, G, P = core.AGENTS
 def dataset():
     manifest = core.read(HERE / 'manifest.json')
     for path, digest in manifest['sha256'].items():
-        if sha256((core.ROOT / path).read_bytes().replace(b'\r\n', b'\n')).hexdigest() != digest:
+        if sha256(core.input_path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest() != digest:
             raise ValueError('Snapshot mismatch: ' + path)
     cases, gold = [[json.loads(line) for line in (HERE / file).read_bytes().splitlines()]
                    for file in ('cases.jsonl','gold.jsonl')]
@@ -65,9 +65,10 @@ async def main(args):
     if args.dry_run:
         print(len(cases), 'conversations,', sum(len(c['turns']) for c in cases), 'turns')
         return 0
+    args.out = core.output_path(args.out)
     cache = args.out / 'cache'
     marker = cache / 'manifest.json'
-    config = dict(manifest=manifest, model=core.execution.AGENT_GEMINI_MODEL)
+    config = dict(manifest=manifest, snapshot=core.SNAPSHOT, model=core.execution.AGENT_GEMINI_MODEL)
     if marker.exists():
         if not args.resume or core.read(marker) != config:
             raise ValueError('Use --resume or a fresh --out')
@@ -121,10 +122,10 @@ async def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=HERE/'result')
+    parser.add_argument('--out',type=Path,default=HERE / 'runs')
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--no-judge',action='store_true')
     parser.add_argument('--case',nargs='+')
     parser.add_argument('--limit',type=int)
-    sys.exit(asyncio.run(main(parser.parse_args())))
+    sys.exit(core.run_cli(main, parser.parse_args()))
