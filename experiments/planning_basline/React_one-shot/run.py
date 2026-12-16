@@ -83,13 +83,13 @@ async def worker(number, ids, cases, references, args):
 
 
 async def main(args):
-    args.out = output_path(args.out)
     cases = records('cases.jsonl')
     references = records('gold.jsonl')
     batches = {i: json.loads((HERE / 'batches' / f'batch_{i}.json').read_bytes()) for i in range(1,6)}
     if (any(len(ids) != 30 for ids in batches.values()) or
             sum(batches.values(), []) != list(cases) or cases.keys() != references.keys()):
         raise ValueError('Invalid batches or gold IDs')
+    args.out = output_path(args.out, suite=None if args.score_only else HERE, resume=args.resume)
     selected = [args.batch] if args.batch else list(batches)
     results = await asyncio.gather(*(worker(i, batches[i], cases, references, args)
                                      for i in selected), return_exceptions=True)
@@ -113,7 +113,7 @@ if __name__ == '__main__':
     parser.add_argument('--limit', type=int, choices=range(1,31), default=30)
     parser.add_argument('--model', default='gemini-3.1-flash-lite')
     parser.add_argument('--fallback-model', default='gemini-3.5-flash-lite')
-    parser.add_argument('--out', type=Path, default=HERE / 'runs')
-    parser.add_argument('--resume', action='store_true', help='Reuse completed predictions (default)')
+    parser.add_argument('--out', type=Path, default=HERE / 'result_local')
+    parser.add_argument('--resume', action='store_true', help='Reuse local checkpoints')
     parser.add_argument('--score-only', action='store_true')
     sys.exit(asyncio.run(main(parser.parse_args())))

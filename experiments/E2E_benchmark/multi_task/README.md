@@ -26,4 +26,4 @@ python -B -X utf8 experiments/E2E_benchmark/multi_task/run.py --resume
 python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py --verify
 ```
 
-Validation uses simulated upstream results to check reference binding, candidates and grading. Actual schedules can differ when the upstream POIs change. The runner writes local scores to `runs/summary.json`, checkpoints to `runs/cache/` and case records to `runs/cases/`. The verification command above checks the [published scores](result/summary.json) against the [saved cases](result/cases/). Append `--out experiments/E2E_benchmark/multi_task/runs` to verify your own run.
+Validation uses simulated upstream results to check reference binding, candidates and grading. Actual schedules can differ when the upstream POIs change. The runner writes local scores to `result_local/summary.json`, checkpoints to `result_local/cache/` and case records to `result_local/cases/`. The verification command above checks the [published scores](result/summary.json) against the [saved cases](result/cases/). Use `--out` to verify a separate run.

@@ -1271,7 +1271,8 @@
           ],
           "review_id": "e5e6a43ea0a4eb804630e3cc21fb7f8bb5f60c81477de7631b32d565dc8da30a"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Quán giữa danh sách mở cửa vào giờ nào?",
@@ -1773,6 +1774,20 @@
           ],
           "review_id": "d3bd860accdd831a0632eb1da9a6bd17d8666a2655a2dd4a4b8aa755c3a6ce0c"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "4c6e7e1a4d24b60cb1bed8d8"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4c6e7e1a4d24b60cb1bed8d8"
+          ]
+        }
       }
     },
     {
@@ -2099,6 +2114,20 @@
           ],
           "review_id": "2e366c2b66bc4ece0d56227c3b4187bc4b3e3ff3417683312d9cb72ab1139180"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "4e224f8e1f6effe84f7b2406"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4e224f8e1f6effe84f7b2406"
+          ]
+        }
       }
     }
   ],
@@ -2169,7 +2198,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_021_02",
@@ -2201,7 +2257,59 @@
               "4c6e7e1a4d24b60cb1bed8d8"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4c6e7e1a4d24b60cb1bed8d8"
+              ],
+              "actual": [
+                "4c6e7e1a4d24b60cb1bed8d8"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_021_03",
@@ -2233,8 +2341,85 @@
               "4e224f8e1f6effe84f7b2406"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4e224f8e1f6effe84f7b2406"
+              ],
+              "actual": [
+                "4e224f8e1f6effe84f7b2406"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 2,
+        "total": 2,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

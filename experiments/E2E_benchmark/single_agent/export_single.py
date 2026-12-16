@@ -48,6 +48,8 @@ async def main(verify, root):
             final = run.final_answer.score(payload, judgment, code_pass=final['code_pass'])
         status = 'passed' if final['code_pass'] else 'failed'
         row = data['score']
+        if json.loads(json.dumps(run.orchestration.score(ref['orchestration'], [data]))) != row['orchestration']:
+            raise ValueError('Orchestration mismatch ' + cid)
         if (row['case_id'], row['agent'], row['status'], row['final']) != (cid, agent, status, final):
             raise ValueError('Score mismatch ' + cid)
         if json.loads(json.dumps(branch)) != row['branch']:
@@ -59,8 +61,7 @@ async def main(verify, root):
             data['review_variant'] = variant
             run.save_report(path, data)
         rows.append(row)
-    summary = dict(run.summarize(rows), total_cases=len(cases), manifest=manifest,
-                   model=run.execution.AGENT_GEMINI_MODEL, results=rows)
+    summary = run.single_summary(rows, len(cases), manifest)
     path = root / 'summary.json'
     if verify:
         if run.read(path) != json.loads(json.dumps(summary)):
@@ -75,7 +76,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify', action='store_true', help='Use only published files and snapshots')
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    root = args.out or run.HERE / ('result' if args.verify else 'runs')
+    root = args.out or run.HERE / ('result' if args.verify else 'result_local')
     if not args.verify:
         root = run.output_path(root)
     asyncio.run(main(args.verify, root))

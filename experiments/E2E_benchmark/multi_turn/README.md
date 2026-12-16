@@ -49,7 +49,7 @@ Use the Python environment and services described in the [evaluation guide](../.
 python -B -X utf8 experiments/E2E_benchmark/multi_turn/run.py --resume
 ```
 
-Use the same command after interruptions. Add `--case mt_001 mt_025 mt_048` to select whole conversations. Use `--out` for a separate run. Local checkpoints are stored per turn in `runs/cache/`. Completed conversations are exported to `runs/cases/` and aggregated in `runs/summary.json`. A pending judge can reuse the saved pipeline response. The sandbox and runtime labels are shared across the run while chat history resets between conversations.
+Use the same command after interruptions. Add `--case mt_001 mt_025 mt_048` to select whole conversations. Use `--out` for a separate run. Local checkpoints are stored per turn in `result_local/cache/`. Completed conversations are exported to `result_local/cases/` and aggregated in `result_local/summary.json`. A pending judge can reuse the saved pipeline response. The sandbox and runtime labels are shared across the run while chat history resets between conversations.
 
 ## Offline checks
 

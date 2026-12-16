@@ -407,7 +407,8 @@
           ],
           "review_id": "2fb57af361aa626d3de8d118cc43f4f59adbf46cb998813447fa8b9c5c17e963"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Khoan chọn Morico, hãy kể về Chợ Bến Thành trước đã.",
@@ -729,7 +730,8 @@
           ],
           "review_id": "e1ad05cbca799131bd4f237430f41ba25c2f536cacd9f8357cbc1565a028ea54"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Giờ chọn Morico số 30 Lê Lợi cho phần giới thiệu còn dang dở.",
@@ -979,6 +981,11 @@
             }
           ],
           "review_id": "ba549dd2a6fad8c82be33c85ded0b83114b73559bb67fc516defb49ba602d827"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
         }
       }
     },
@@ -1466,6 +1473,20 @@
           ],
           "review_id": "9fb829c835dcc14f5857372118ef663ee21c735fc5cc389ae4647cbbed72292d"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "4bb0afc2f964a520e6543ce3"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4bb0afc2f964a520e6543ce3"
+          ]
+        }
       }
     }
   ],
@@ -1503,7 +1524,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_045_02",
@@ -1533,7 +1581,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_045_03",
@@ -1563,7 +1638,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_045_04",
@@ -1593,8 +1709,85 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4bb0afc2f964a520e6543ce3"
+              ],
+              "actual": [
+                "4bb0afc2f964a520e6543ce3"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 4,
+      "node": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 1,
+        "total": 1,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

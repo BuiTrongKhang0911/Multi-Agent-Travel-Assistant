@@ -1052,7 +1052,8 @@
           ],
           "review_id": "a1d1b710d5845562bebb1ca86428a8ac06adb15344df5d839e22a83e51eddb29"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Chuyển sang sáng thứ Năm để mình đi cùng bạn.",
@@ -2083,6 +2084,11 @@
             }
           ],
           "review_id": "2cce8af4196764e7eb6af7c6e9049c6533927ee6d74d55cb8705b515b25db7a5"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
         }
       }
     },
@@ -3128,6 +3134,11 @@
           ],
           "review_id": "810a332ed2fe2f0128b648a8fa5e437c654e1510c86adb26e1c9ebb94b5a1771"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t2_task_1"
+        }
       }
     }
   ],
@@ -3192,7 +3203,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_018_02",
@@ -3249,7 +3287,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_018_03",
@@ -3306,8 +3385,74 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              2,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              2,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 0,
+        "total": 0,
+        "unavailable": 0,
+        "exact_match": null
+      }
+    }
   }
 }

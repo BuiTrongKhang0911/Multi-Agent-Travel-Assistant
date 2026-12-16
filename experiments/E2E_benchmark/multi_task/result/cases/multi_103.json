@@ -9798,6 +9798,94 @@
           "4b653c9af964a52015ea2ae3"
         ]
       }
-    ]
+    ],
+    "orchestration": {
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 2,
+        "total": 2,
+        "unavailable": 0,
+        "exact_match": 1.0
+      },
+      "expected_edges": [
+        [
+          "reference",
+          1,
+          "recommendation",
+          "planning"
+        ],
+        [
+          "reference",
+          1,
+          "planning",
+          "tour_guide"
+        ]
+      ],
+      "actual_edges": [
+        [
+          "reference",
+          1,
+          "recommendation",
+          "planning"
+        ],
+        [
+          "reference",
+          1,
+          "planning",
+          "tour_guide"
+        ]
+      ],
+      "checks": [
+        {
+          "agent": "planning",
+          "expected": [
+            "4bb0afc2f964a520e6543ce3"
+          ],
+          "actual": [
+            "4bb0afc2f964a520e6543ce3"
+          ],
+          "match": true
+        },
+        {
+          "agent": "tour_guide",
+          "expected": [
+            "4b653c9af964a52015ea2ae3"
+          ],
+          "actual": [
+            "4b653c9af964a52015ea2ae3"
+          ],
+          "match": true
+        }
+      ]
+    }
+  },
+  "orchestration_trace": {
+    "task_2": {
+      "status": "ready",
+      "selected_ids": [
+        "4bb0afc2f964a520e6543ce3"
+      ]
+    },
+    "task_3": {
+      "status": "ready",
+      "selected_ids": [
+        "4b653c9af964a52015ea2ae3"
+      ]
+    }
   }
 }

@@ -2174,7 +2174,8 @@
           ],
           "review_id": "a27b96c6ad1f945b6c0e42911a40d94d7890c6ba6747c552e7d162ac60fccca3"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Đoàn mình còn hai người thôi, thêm tiêu chí khách sạn 4 sao nhé.",
@@ -4662,6 +4663,11 @@
           ],
           "review_id": "b6181d68038b9d70454e48887c954508b92373ae74b56d013f1c04d6d1e022be"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
+        }
       }
     }
   ],
@@ -4744,7 +4750,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_003_02",
@@ -4801,8 +4834,74 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 2,
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 0,
+        "total": 0,
+        "unavailable": 0,
+        "exact_match": null
+      }
+    }
   }
 }

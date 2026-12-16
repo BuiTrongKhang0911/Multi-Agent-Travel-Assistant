@@ -19,10 +19,19 @@ def digest(path):
     return sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
+def planning_digest(path):
+    # Preserve the original frozen case hash across the additive routing audit.
+    record = json.loads(path.read_bytes())
+    record.pop('orchestration_trace', None)
+    record['score'].pop('orchestration', None)
+    original = json.dumps(record, ensure_ascii=False, indent=2) + '\n'
+    return sha256(original.encode()).hexdigest()
+
+
 def load_input(case):
     """Return only the frozen Planning input. Excludes gold and output schedules."""
     path = SOURCE / case['source']
-    if digest(path) != case['sha256']:
+    if planning_digest(path) != case['sha256']:
         raise ValueError(f"Source changed for {case['case_id']}")
     artifacts = multi.core.read(path)['artifacts'][case['task_id']]
     return dict(request=case['request'], spec=artifacts['spec.json']['spec'],
@@ -61,7 +70,7 @@ async def build(verify):
             baseline_id = f'baseline_{len(cases)+1:03d}'
             case = dict(case_id=baseline_id, source_case_id=cid, agent=multi.P, difficulty=data['case']['difficulty'],
                         suite=suite, task_id=task['id'], request=task['request'],
-                        source=path.relative_to(SOURCE).as_posix(), sha256=digest(path))
+                        source=path.relative_to(SOURCE).as_posix(), sha256=planning_digest(path))
             inputs = load_input(case)
             case['references'] = {k: [dict(poi_id=i, name=store.pois[i].name) for i in ids]
                                   for k, ids in inputs['grounding']['resolved'].items() if k.startswith('ref_')}

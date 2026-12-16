@@ -24,6 +24,7 @@ async def main(verify, root):
     lookup = {c['case_id']: c for c in cases}
     report = read(root / 'summary.json')
     store = run.core.recommendation.catalogue() if verify else None
+    graphs = run.core.orchestration.load_gold(run.HERE)
     rows = []
     for row in report['results']:
         cid = row['case_id']
@@ -42,6 +43,7 @@ async def main(verify, root):
                         save(Path(tmp) / f'{a}_judgment.json', data['judgment'][a])
                 actual = await run.evaluate(case, refs[cid], data, store,
                                             manifest['current_time'], Path(tmp), True)
+                actual['orchestration'] = run.core.orchestration.score(graphs[cid], [data])
                 if json.loads(json.dumps(actual)) != row:
                     raise ValueError(f'Score mismatch for {cid}')
         rows.append(row)
@@ -55,7 +57,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    root = args.out or run.HERE / ('result' if args.verify else 'runs')
+    root = args.out or run.HERE / ('result' if args.verify else 'result_local')
     if not args.verify:
         root = run.core.output_path(root)
     asyncio.run(main(args.verify, root))

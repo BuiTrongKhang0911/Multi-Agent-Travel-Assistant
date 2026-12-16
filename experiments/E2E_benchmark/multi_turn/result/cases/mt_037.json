@@ -1370,7 +1370,8 @@
           ],
           "review_id": "7cb447ffdb7ec5562a19d3fac9ae53d5a0c12419672b4afdd770f7af972b293f"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Bỏ yêu cầu hồ bơi nhưng đừng đổi hạng sao.",
@@ -2716,6 +2717,11 @@
             }
           ],
           "review_id": "70c07bae35057938f14dc58a05d8d14e4f595fad300424dd0a7256f9216e85fe"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
         }
       }
     },
@@ -5215,6 +5221,11 @@
           ],
           "review_id": "25099220696b14daaecd869fbff07ff32fa76d02e68c6b5d2a7f2726f83f2197"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t2_task_1"
+        }
       }
     },
     {
@@ -6114,6 +6125,11 @@
           ],
           "review_id": "261b5fff4187fa974f914642d5e561cf19411f15d059b8d8a3669db83592fa74"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t3_task_1"
+        }
       }
     }
   ],
@@ -6184,7 +6200,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_037_02",
@@ -6244,7 +6287,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_037_03",
@@ -6301,7 +6385,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              2,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              2,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_037_04",
@@ -6348,8 +6473,74 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              3,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              3,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 4,
+      "node": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 0,
+        "total": 0,
+        "unavailable": 0,
+        "exact_match": null
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
 """Shared paths for standalone experiment processes."""
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,12 +8,30 @@ EXPERIMENTS = Path(__file__).resolve().parent
 DATA = EXPERIMENTS / 'data'
 
 
-def output_path(path):
+def output_path(path, *, suite=None, resume=False):
+    """Start a fresh default result tree or continue a locally initialized run."""
     path = Path(path).resolve()
-    for suite in ('E2E_benchmark', 'planning_basline'):
-        for folder in (EXPERIMENTS / suite).iterdir():
-            if path.is_relative_to((folder / 'result').resolve()):
-                raise ValueError(f'Published results are read-only. Choose another --out: {path}')
+    # Reject writes even for custom --out, offline regrading and cache exports.
+    suites = ('E2E_benchmark/single_agent', 'E2E_benchmark/multi_task',
+              'E2E_benchmark/multi_turn', 'planning_basline/LLM_Modulo',
+              'planning_basline/React_one-shot', 'LLM_Judge_benchmark')
+    for name in suites:
+        frozen = (EXPERIMENTS / name / 'result').resolve()
+        if path.is_relative_to(frozen) or frozen.is_relative_to(path):
+            raise ValueError(f'Published results are read-only. Choose another --out: {path}')
+    if suite is not None and path == Path(suite).resolve() / 'result_local':
+        marker = path / 'cache' / 'local-run'
+        if resume and marker.is_file():
+            return path
+        if path.exists() and any(path.iterdir()):
+            stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            backup = path.parent / 'runs' / 'backups' / stamp
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            path.rename(backup)
+            print(f'Previous results preserved in {backup}', flush=True)
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.touch()
+        return path
     return path
 
 

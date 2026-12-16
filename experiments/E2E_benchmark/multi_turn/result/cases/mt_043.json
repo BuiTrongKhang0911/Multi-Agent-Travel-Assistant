@@ -3461,7 +3461,8 @@
           }
         }
       ],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {}
     },
     {
       "query": "Sửa thành đi từ thứ Năm, vẫn hai ngày đó nha.",
@@ -6912,7 +6913,12 @@
           }
         }
       ],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
+        }
+      }
     },
     {
       "query": "Đổi Bảo tàng Mỹ thuật thành Công viên Tao Đàn.",
@@ -10392,7 +10398,12 @@
           }
         }
       ],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t2_task_1"
+        }
+      }
     },
     {
       "query": "Hạ hạng khách sạn còn ba sao và trần phòng còn hai triệu rưỡi.",
@@ -13719,7 +13730,12 @@
           }
         }
       ],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t3_task_1"
+        }
+      }
     }
   ],
   "score": {
@@ -13855,7 +13871,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_043_02",
@@ -13984,7 +14027,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "planning",
+              "planning"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "planning",
+              "planning"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_043_03",
@@ -14113,7 +14197,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              2,
+              "planning",
+              "planning"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              2,
+              "planning",
+              "planning"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_043_04",
@@ -14243,8 +14368,74 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              3,
+              "planning",
+              "planning"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              3,
+              "planning",
+              "planning"
+            ]
+          ],
+          "checks": []
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 4,
+      "node": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 0,
+        "total": 0,
+        "unavailable": 0,
+        "exact_match": null
+      }
+    }
   }
 }

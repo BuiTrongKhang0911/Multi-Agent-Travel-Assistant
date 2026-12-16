@@ -70,14 +70,19 @@ def score(payload, review=None, *, code_pass):
                           for v in payload.get('evidence', {}).values() if isinstance(v, dict)):
         raise ValueError('Extract factual claims from the named places, including listed addresses')
     bad_quotes, bad_verdicts, bad_evidence = [], [], []
+    questions = []
     for index, claim in enumerate(claims, 1):
-        if claim['quote'].strip().endswith('?') or not claim['quote'].strip() or claim['quote'] not in answer:
+        if claim['quote'].strip().endswith('?'):
+            questions.append(index)
+        elif not claim['quote'].strip() or claim['quote'] not in answer:
             bad_quotes.append(index)
         if type(claim['supported']) is not bool:
             bad_verdicts.append(index)
         if claim['supported'] and claim.get('evidence_id') not in payload['evidence']:
             bad_evidence.append(index)
     errors = []
+    if questions:
+        errors.append(f'Remove questions from claims {questions}. Clarification questions are not factual claims. Keep the listed names and addresses.')
     if bad_quotes:
         errors.append(f'Quote must be an exact substring of final_answer for claims {bad_quotes}')
     if bad_verdicts:

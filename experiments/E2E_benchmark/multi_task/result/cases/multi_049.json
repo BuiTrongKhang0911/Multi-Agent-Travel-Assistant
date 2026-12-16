@@ -122,6 +122,61 @@
         "code_pass": true,
         "expected_skip": true
       }
-    ]
+    ],
+    "orchestration": {
+      "node": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 0,
+        "total": 0,
+        "unavailable": 1,
+        "exact_match": null
+      },
+      "expected_edges": [
+        [
+          "reference",
+          1,
+          "tour_guide",
+          "recommendation"
+        ]
+      ],
+      "actual_edges": [
+        [
+          "reference",
+          1,
+          "tour_guide",
+          "recommendation"
+        ]
+      ],
+      "checks": [
+        {
+          "agent": "recommendation",
+          "expected": null,
+          "actual": [],
+          "match": null
+        }
+      ]
+    }
+  },
+  "orchestration_trace": {
+    "task_2": {
+      "status": "skipped_dependency",
+      "selected_ids": [],
+      "reason": "not_found"
+    }
   }
 }

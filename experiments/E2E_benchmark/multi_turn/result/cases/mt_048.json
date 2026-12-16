@@ -591,7 +591,8 @@
           ],
           "review_id": "d3df3f24656f2ab356329b97d746ee410ec8fdd98a2f0dabb3772d8c61313670"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Riêng phần cà phê, giảm khoảng cách từ nhà hát còn 2 km và lấy ba quán.",
@@ -730,6 +731,11 @@
           ],
           "review_id": "973fcc71dd5c73c663436e3b833bffcb5c03b35e31d4dd3bebcbeb2553397b6d"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
+        }
       }
     },
     {
@@ -740,7 +746,8 @@
         "message": "Bạn muốn tiếp tục yêu cầu nào, hay bắt đầu một yêu cầu mới?"
       },
       "task_results": [],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {}
     },
     {
       "query": "Quay lại lịch, đổi Bưu điện sang Chợ Bến Thành, vẫn ghé nhà hát và Dinh.",
@@ -957,7 +964,12 @@
           }
         }
       ],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_3"
+        }
+      }
     },
     {
       "query": "Nói rõ hơn về điểm tham quan cuối ngày đầu của lịch vừa đổi.",
@@ -967,7 +979,8 @@
         "message": "Bạn muốn tiếp tục yêu cầu nào, hay bắt đầu một yêu cầu mới?"
       },
       "task_results": [],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {}
     }
   ],
   "score": {
@@ -1150,7 +1163,64 @@
               "5447fa544792d93be7a5f1d1"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 2,
+            "unavailable": 0,
+            "exact_match": 0.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "tour_guide",
+              "planning"
+            ],
+            [
+              "reference",
+              1,
+              "tour_guide",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [],
+          "checks": [
+            {
+              "agent": "planning",
+              "expected": [
+                "5447fa544792d93be7a5f1d1"
+              ],
+              "actual": [],
+              "match": false
+            },
+            {
+              "agent": "recommendation",
+              "expected": [
+                "5447fa544792d93be7a5f1d1"
+              ],
+              "actual": [],
+              "match": false
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_048_02",
@@ -1189,7 +1259,57 @@
               "5447fa544792d93be7a5f1d1"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 0.0
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "recommendation",
+              "expected": [
+                "5447fa544792d93be7a5f1d1"
+              ],
+              "actual": [],
+              "match": false
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_048_03",
@@ -1204,7 +1324,48 @@
             "code_pass": false,
             "error": "missing_upstream_poi"
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 1,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": null,
+              "actual": [],
+              "match": null
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_048_04",
@@ -1327,7 +1488,57 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 0.0
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "planning",
+              "planning"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "planning",
+              "planning"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "planning",
+              "expected": [
+                "5447fa544792d93be7a5f1d1"
+              ],
+              "actual": [],
+              "match": false
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_048_05",
@@ -1342,8 +1553,74 @@
             "code_pass": false,
             "error": "missing_upstream_poi"
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 1,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "reference",
+              4,
+              "planning",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": null,
+              "actual": [],
+              "match": null
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 5,
+      "node": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333334
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "handoff": {
+        "correct": 0,
+        "total": 4,
+        "unavailable": 2,
+        "exact_match": 0.0
+      }
+    }
   }
 }

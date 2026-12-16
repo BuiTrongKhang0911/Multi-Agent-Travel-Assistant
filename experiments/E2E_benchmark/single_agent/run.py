@@ -31,7 +31,7 @@ from travel_agent.orchestrator import execution
 from travel_agent.orchestrator.orchestrator import GeminiApiError
 from travel_agent.orchestrator.result_files import save_report
 from travel_agent.shared.labels.repository import MongoLabelRepository
-from metrics import final_answer, planning, recommendation, single, tour_guide
+from metrics import orchestration, final_answer, planning, recommendation, single, tour_guide
 
 JUDGE_KEYS = {
     'recommendation': 'GEMINI_LABEL_API_KEY_1',
@@ -145,10 +145,11 @@ def judge_error_reason(error):
     return type(error).__name__
 
 
-async def grade_with_judge(payload, code_pass):
+async def grade_with_judge(payload, code_pass, *, max_repairs=2, on_rejection=None):
     feedback = None
     repairs = retries = 0
     while True:
+        judgment = None
         try:
             judgment = await judge(payload, feedback=feedback)
             return judgment, final_answer.score(payload, judgment, code_pass=code_pass)
@@ -159,11 +160,13 @@ async def grade_with_judge(payload, code_pass):
             print(f'| Judge HTTP 503 retry {retries}/3 in 7s', end=' ', flush=True)
             await asyncio.sleep(7)
         except ValueError as error:
-            if repairs >= 2:
+            feedback = judge_error_reason(error)
+            if on_rejection is not None:
+                on_rejection(repairs + 1, feedback, judgment or getattr(error, 'model_output_text', None))
+            if repairs >= max_repairs:
                 raise
             repairs += 1
-            feedback = judge_error_reason(error)
-            print(f'| Judge retry {repairs}/2 ({feedback})', end=' ', flush=True)
+            print(f'| Judge retry {repairs}/{max_repairs} ({feedback})', end=' ', flush=True)
 
 
 def evidence_for(result, store, agent):
@@ -248,7 +251,7 @@ def case_record(folder, case, result, row, *, single_case=False):
         path = folder / 'tasks' / task['id']
         artifacts[task['id']] = {f: read(path / f) for f in filenames if (path / f).exists()}
     record = dict(case=case, routing=result['routing'], task_results=result['task_results'],
-                  artifacts=artifacts, score=row)
+                  artifacts=artifacts, score=row, orchestration_trace=orchestration.capture(folder, result))
     if single_case:
         path = folder / 'judgment.json'
         record['judgment'] = read(path) if path.exists() else None
@@ -277,6 +280,14 @@ def summarize(rows):
                 conflicts=dict(Counter(str(p['conflict_detected']) for p in plans if 'conflict_detected' in p)))
 
 
+def single_summary(rows, total_cases, manifest):
+    stats = summarize(rows)
+    return dict(cases=stats['cases'], code_statuses=stats['code_statuses'], statuses=stats['statuses'],
+                orchestration=orchestration.aggregate(r['orchestration'] for r in rows if 'orchestration' in r),
+                **{key: stats[key] for key in (*AGENTS, 'conflicts')},
+                total_cases=total_cases, manifest=manifest, model=execution.AGENT_GEMINI_MODEL, results=rows)
+
+
 async def run(args):
     manifest, cases, refs = dataset(args.suite)
     if args.case:
@@ -288,7 +299,7 @@ async def run(args):
     if args.dry_run:
         print(f'{len(cases)} cases | {manifest["current_time"]} | no API calls')
         return 0
-    args.out = output_path(args.out)
+    args.out = output_path(args.out, suite=HERE, resume=args.resume)
     cache = args.out / 'cache' / args.suite
     cache.mkdir(parents=True, exist_ok=True)
     marker = cache / 'manifest.json'
@@ -313,8 +324,7 @@ async def run(args):
 
     def publish():
         ordered = [rows[k] for k in sorted(rows)]
-        save_report(summary, dict(summarize(ordered), total_cases=len(refs), manifest=manifest,
-                                  model=execution.AGENT_GEMINI_MODEL, results=ordered))
+        save_report(summary, single_summary(ordered, len(refs), manifest))
     for index, case in enumerate(cases, 1):
         cid = case['case_id']
         folder = cache / cid
@@ -345,8 +355,9 @@ async def run(args):
                        branch=branch, final=final, status=status,
                        grounding_version=final_answer.GROUNDING_VERSION)
             stage = 'save'
-            save_report(folder / 'score.json', row)
             record = case_record(folder, case, result, row, single_case=True)
+            row['orchestration'] = orchestration.score(ref['orchestration'], [record])
+            save_report(folder / 'score.json', row)
             record['review_variant'] = review_variant(payload, evidence)
             save_report(args.out / 'cases' / f'{cid}.json', record)
             rows[cid] = row
@@ -389,7 +400,7 @@ async def run(args):
 def parse_args(description=__doc__):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--suite', choices=SUITES, default='single')
-    parser.add_argument('--out', type=Path, default=HERE / 'runs')
+    parser.add_argument('--out', type=Path, default=HERE / 'result_local')
     parser.add_argument('--case', nargs='+')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--resume', action='store_true')

@@ -252,7 +252,8 @@
           ],
           "review_id": "d454b0b2bd1b3ae8759e865bdc9013ff18c06b20563c05cf9f1ef1a990afe086"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Lấy bảo tàng này làm tâm, tìm hai công viên trong vòng 5 km. Nhân tiện tra giúp giờ mở cửa công viên đầu tiên trong hai công viên đó.",
@@ -1714,6 +1715,32 @@
           ],
           "review_id": "4a5c99f9dc69858c14dbc8c42bdae58c3508d21ec168eb059819ee529edd527c"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "ba672532e1a149ab5366ef24"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "ba672532e1a149ab5366ef24"
+          ]
+        },
+        "task_2": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "752413b5d8cd43263ca52dbf"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "752413b5d8cd43263ca52dbf"
+          ]
+        }
       }
     },
     {
@@ -2144,6 +2171,20 @@
           ],
           "review_id": "e01529898eda5ed49cf36b2863529a1f4d3a02fb592369d9f8664a36913a007f"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "39e93ae3027973eb76b6fc71"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "39e93ae3027973eb76b6fc71"
+          ]
+        }
       }
     }
   ],
@@ -2181,7 +2222,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_022_02",
@@ -2260,7 +2328,81 @@
               "752413b5d8cd43263ca52dbf"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 2,
+            "total": 2,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "tour_guide",
+              "recommendation"
+            ],
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "tour_guide",
+              "recommendation"
+            ],
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "recommendation",
+              "expected": [
+                "ba672532e1a149ab5366ef24"
+              ],
+              "actual": [
+                "ba672532e1a149ab5366ef24"
+              ],
+              "match": true
+            },
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "752413b5d8cd43263ca52dbf"
+              ],
+              "actual": [
+                "752413b5d8cd43263ca52dbf"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_022_03",
@@ -2292,8 +2434,85 @@
               "39e93ae3027973eb76b6fc71"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "39e93ae3027973eb76b6fc71"
+              ],
+              "actual": [
+                "39e93ae3027973eb76b6fc71"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 3,
+        "total": 3,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

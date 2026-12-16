@@ -406,7 +406,8 @@
           ],
           "review_id": "8b58ff86a8e863b3841996656870d2758dee163d948fee42884f4ca809ed7d25"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Chỗ trên đường Lê Lợi nhé, không phải bên Saigon Pearl.",
@@ -636,6 +637,11 @@
             }
           ],
           "review_id": "70dbb1f63637285cf6f315f607518e34a65471cae2b3412150086f44ad5d31e5"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
         }
       }
     },
@@ -1647,6 +1653,20 @@
           ],
           "review_id": "6ed4b93434c4a2b3dec26a3437a94cb6ddbac205587c61066ffb6a5fd9af70c1"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "4c0e22efc700c9b6a755a3dd"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4c0e22efc700c9b6a755a3dd"
+          ]
+        }
       }
     }
   ],
@@ -1684,7 +1704,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_025_02",
@@ -1714,7 +1761,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_025_03",
@@ -1770,8 +1858,85 @@
               "4c0e22efc700c9b6a755a3dd"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "tour_guide",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "tour_guide",
+              "recommendation"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "recommendation",
+              "expected": [
+                "4c0e22efc700c9b6a755a3dd"
+              ],
+              "actual": [
+                "4c0e22efc700c9b6a755a3dd"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 1,
+        "total": 1,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

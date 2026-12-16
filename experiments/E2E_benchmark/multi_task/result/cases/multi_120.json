@@ -9479,6 +9479,81 @@
           "39106c545339c434c95abaa3"
         ]
       }
-    ]
+    ],
+    "orchestration": {
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 1,
+        "total": 1,
+        "unavailable": 0,
+        "exact_match": 1.0
+      },
+      "expected_edges": [
+        [
+          "reference",
+          1,
+          "planning",
+          "tour_guide"
+        ],
+        [
+          "reference",
+          1,
+          "recommendation",
+          "tour_guide"
+        ]
+      ],
+      "actual_edges": [
+        [
+          "reference",
+          1,
+          "recommendation",
+          "tour_guide"
+        ],
+        [
+          "reference",
+          1,
+          "planning",
+          "tour_guide"
+        ]
+      ],
+      "checks": [
+        {
+          "agent": "tour_guide",
+          "expected": [
+            "39106c545339c434c95abaa3",
+            "4cbacc4890c9a143f4f590d6"
+          ],
+          "actual": [
+            "4cbacc4890c9a143f4f590d6",
+            "39106c545339c434c95abaa3"
+          ],
+          "match": true
+        }
+      ]
+    }
+  },
+  "orchestration_trace": {
+    "task_3": {
+      "status": "ready",
+      "selected_ids": [
+        "4cbacc4890c9a143f4f590d6",
+        "39106c545339c434c95abaa3"
+      ]
+    }
   }
 }

@@ -1,10 +1,32 @@
-# Travel Assistant benchmarks
+# Travel Assistant experiments
 
-Two experiments answer different questions. The **E2E evaluation** measures how often the backend handles a complete request or conversation correctly. The **[Planning comparison](#planning-comparison)** measures itinerary quality on 150 tasks drawn from those same runs. The comparison reuses cases and does not increase the E2E sample size.
+The **thesis-v1.0** release packages the benchmark inputs, evaluation code and published outputs. Start with the question you want to investigate.
 
-[Dataset design](#dataset-design) ? [Metrics](#metrics) ? [Run the benchmarks](#run-the-benchmarks) ? [Verify saved scores](#inspect-and-reproduce-a-score)
+| Question | Evaluation | Published result |
+| --- | --- | --- |
+| Can the assistant complete a request or conversation? | [End-to-end evaluation](#published-e2e-results) | 276 of 300 cases passed |
+| Does the router select the right tasks, dependencies and places? | [Orchestration](#orchestration) | 405 turns, 173 of 192 eligible handoffs correct |
+| How often do the answer judges agree with controlled references? | [Judge validation](#judge-validation) | 98 of 100 binary decisions correct |
+| How does constrained planning compare with tool-using agents? | [Planning comparison](#planning-comparison) | 141 of 150 plans passed for DSL + CP-SAT |
 
-These benchmarks run the backend pipeline directly. Each case starts a fresh conversation. Single-agent cases test one specialist through the router. Multi-task cases also test routing and place handoffs within the same turn. The [multi-turn suite](E2E_benchmark/multi_turn/README.md) adds 50 conversations with 155 messages to test context across turns. None of these suites tests the Android UI.
+The orchestration analysis and Planning comparison reuse E2E outputs. The judge validation uses a separate synthetic dataset.
+
+[Dataset design](#dataset-design) | [Metrics](#metrics) | [Run the benchmarks](#run-the-benchmarks) | [Verify saved scores](#inspect-and-reproduce-a-score)
+
+## Reproducing the release
+
+To work from the tagged snapshot in a fresh directory, run
+
+```sh
+git clone --branch thesis-v1.0 https://github.com/BuiTrongKhang0911/Multi-Agent-Travel-Assistant.git
+cd Multi-Agent-Travel-Assistant
+```
+
+Each suite keeps its published cases and summary in `result/`. Offline verification recomputes scores from saved outputs. Live runs call Gemini and may produce different answers or scores. The tag preserves the released files, including historical outputs from earlier runner versions.
+
+All six runners write to a Git-ignored `result_local/` beside the published results. Use `--resume` to continue a local run or `--out` to choose a different directory. Starting fresh archives the previous default local run under `runs/backups/`. Runners do not automatically compare scores.
+
+The E2E benchmarks run the backend pipeline directly. Each case starts a fresh conversation. Single-agent cases test one specialist through the router. Multi-task cases also test routing and place handoffs within the same turn. The [multi-turn suite](E2E_benchmark/multi_turn/README.md) adds 50 conversations with 155 messages to test context across turns. None of these suites tests the Android UI.
 
 ## Published E2E results
 
@@ -79,6 +101,28 @@ The [scorers](metrics/) join cases to gold by case ID. The pipeline receives the
 
 **Planning.** DR is the fraction of feasible cases with a delivered plan. EPR checks environmental rules, such as opening hours. LPR checks user constraints. Micro counts individual checks. Macro counts cases passing every check in the group. C-LPR credits satisfied user constraints only in environmentally valid plans, divided by all user constraints across feasible cases. FPR requires both groups to pass. The three suites include 48, 102 and 33 feasible planning tasks respectively. The first two suites separately report two and four detected conflicts.
 
+### Orchestration
+
+Each suite stores an `orchestration` graph in each row of `gold.jsonl`. Single-agent and multi-task cases have one graph. Multi-turn conversations have one graph per user turn, including short edits and clarification replies. The evaluator scores routing separately from the existing specialist and E2E verdicts. These gold annotations were added retrospectively to the published benchmark.
+
+| Suite | Turns | Node micro-F1 | Edge micro-F1 | POI handoff exact match | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Single-agent | 120 | 99.17% | N/A | N/A | 0 |
+| Multi-task | 130 | 99.69% | 96.64% | 121/131 (92.37%) | 7 |
+| Multi-turn | 155 | 99.44% | 96.52% | 52/61 (85.25%) | 2 |
+| Overall | 405 | 99.52% | 96.59% | 173/192 (90.10%) | 9 |
+
+- **Nodes** count logical tasks by agent within a turn. Each gold graph contains at most one task per agent. For explicitly allowed splits, distinct Tour Guide requests can count as one task, with disjoint sources when references are required. This metric does not evaluate request wording.
+- **Edges** identify the source turn, source agent, destination agent and link type for the current turn. A `modify_turn` continues an earlier task. Each distinct source in `references` supplies a POI. A `reuse` edit retains previous input IDs without requiring a new reference edge.
+- **Micro-F1** pools true positives (TP), false positives (FP) and false negatives (FN) over turns before computing `2 TP / (2 TP + FP + FN)`. A zero denominator is reported as N/A. Single-agent cases can incur false edges but none were observed.
+- **POI handoff exact match** compares the delivered IDs against the IDs selected from the actual source output by the gold rule. Turns and positions start at 1, with negative positions counting from the end. Planning positions count sightseeing events in time order on the specified day. Each required logical recipient counts once. Missing, extra or duplicate IDs fail. Order is ignored. Split deliveries must also match each source. If the source cannot supply the required POI, the evaluator reports the handoff as unavailable and excludes it from the denominator. This measures selection conditional on available source results.
+
+Published cases include `orchestration_trace` alongside task results and `score.orchestration` for the case. Multi-turn files also store each turn's score under `score.turns` and trace under `outputs`. Each suite pools its counts in `result/summary.json`. To verify all scores offline from the repository root, run
+
+```sh
+python -B -X utf8 experiments/E2E_benchmark/verify_orchestration.py
+```
+
 ### Answer evaluation
 
 | Suite | Branch | Reviews | AC | Groundedness |
@@ -95,6 +139,18 @@ Two expected Tour Guide tasks were missing in the multi-turn run. Their turns fa
 [Branch-specific judges](metrics/final_answer.py) receive the task question, displayed answer, programmatic checks and selected POI evidence. Recommendation includes the selected price and relevant options. Tour Guide uses place facts for matches, names and addresses for ambiguous choices, and lookup status for missing places. Raw gold stays outside the judge prompt.
 
 Answer Correctness (AC) is 1 only when both the code checks and the answer review pass. Groundedness measures the fraction of supported claims per answer. A valid empty claim list scores zero. Planning uses programmatic checks only.
+
+## Judge validation
+
+The [judge benchmark](LLM_Judge_benchmark/README.md) uses 50 controlled answers per specialist, evenly split between correct and incorrect answers. Answer Correctness accuracy measures agreement with the binary reference. Groundedness mean absolute error (MAE) averages the absolute difference between predicted and reference scores on a 0 to 1 scale. Lower MAE indicates closer agreement.
+
+| Specialist | AC accuracy | Groundedness MAE |
+| --- | ---: | ---: |
+| Recommendation | 50/50 (100%) | 0.0020 |
+| Tour Guide | 48/50 (96%) | 0.0317 |
+| [Overall](LLM_Judge_benchmark/result/summary.json) | 98/100 (98%) | 0.0168 |
+
+These figures measure agreement on synthetic examples. They do not estimate agreement with human reviewers on live conversations.
 
 ## Planning comparison
 
@@ -136,7 +192,7 @@ docker compose -f experiments/compose.yaml up -d --wait
 
 [Benchmark Compose](compose.yaml) hosts MongoDB on localhost port 27019 and Typesense on port 18108 with dedicated volumes. The runners read the published ports and local Typesense key directly from Compose. The key is public and intended only for local experiments. Each suite seeds a private database and search index from [the frozen snapshot](data/README.md). To stop the services, run `docker compose -f experiments/compose.yaml down`. Keep the volumes for resume.
 
-Each E2E runner processes one case at a time. Multi-turn conversations also run one turn at a time. Within a case, the backend schedules independent tasks and label workers concurrently, waits for dependencies and runs at most one Planning task at a time. Published single-agent scores came from the earlier parallel runner. Each suite keeps the authors' results in `result/` and writes local comparisons to `runs/summary.json`, `runs/cases/` and `runs/cache/`. Git ignores these local runs.
+Each E2E runner processes one case at a time. Multi-turn conversations also run one turn at a time. Within a case, the backend schedules independent tasks and label workers concurrently, waits for dependencies and runs at most one Planning task at a time. Published single-agent scores came from the earlier parallel runner.
 
 ```powershell
 python -B -X utf8 experiments/E2E_benchmark/single_agent/run.py --resume
@@ -146,7 +202,21 @@ python -B -X utf8 experiments/E2E_benchmark/multi_turn/run.py --resume
 
 Use `--dry-run` to validate inputs without model calls, `--limit 3` for a small run or `--case single_001` to select a case. With `--no-judge`, the pipeline still calls Gemini. Resume reuses compatible answers and judgments, including completed failures. Use a fresh output directory with `--out` for an independent run.
 
+### Judge validation
+
+Fill in the two Gemini keys after copying the template. The two specialist judges run concurrently without Docker.
+
+```powershell
+if (!(Test-Path experiments/LLM_Judge_benchmark/.env)) {
+    Copy-Item experiments/LLM_Judge_benchmark/.env.example experiments/LLM_Judge_benchmark/.env
+}
+# Fill in both keys before continuing.
+python -B -X utf8 experiments/LLM_Judge_benchmark/run.py --resume
+```
+
 ### Planning baselines
+
+Both baseline runners default to Gemini 3.1 Flash Lite with Gemini 3.5 Flash Lite as fallback. Published case files record individual model attempts.
 
 Copy the separate template once and fill in the five Gemini keys before launching either method. Each command runs five parallel batches of 30 cases. Run the two commands in sequence to avoid competing for the same keys.
 
@@ -159,7 +229,7 @@ python -B -X utf8 experiments/planning_basline/React_one-shot/run.py --resume
 python -B -X utf8 experiments/planning_basline/LLM_Modulo/run.py --resume
 ```
 
-For a smoke test, append `--batch 1 --limit 1`. Each method keeps its own `runs/cases/` checkpoints and writes `runs/summary.json` once all 150 cases finish. The baseline directory is spelled `planning_basline` in this repository.
+For a smoke test, append `--batch 1 --limit 1`. Each method keeps its own `result_local/cases/` checkpoints and writes `result_local/summary.json` once all 150 cases finish. The baseline directory is spelled `planning_basline` in this repository.
 
 ## Inspect and reproduce a score
 
@@ -168,7 +238,8 @@ Open a [single-agent case](E2E_benchmark/single_agent/result/cases/single_001.js
 ```powershell
 python -B -X utf8 experiments/E2E_benchmark/single_agent/export_single.py --verify
 python -B -X utf8 experiments/E2E_benchmark/multi_task/export_cases.py --verify
+python -B -X utf8 experiments/LLM_Judge_benchmark/run.py --verify
 python -B -X utf8 experiments/planning_basline/build.py --verify
 ```
 
-The two E2E exporters recompute scores using saved judgments without requesting new answers. The Planning build check verifies the cohort and regrades the 150 reference plans. It does not generate baseline predictions. By default, the E2E exporters read the published results in verification mode. To check a completed local E2E run, also supply `--out` with its `runs/` path. Exporting from cache without `--verify` targets local runs only.
+The two E2E exporters recompute scores using saved judgments without requesting new answers. The Planning build check verifies the cohort and regrades the 150 reference plans. It does not generate baseline predictions. By default, the E2E exporters read the published results in verification mode. To check a completed local E2E run, also supply `--out` with its `result_local/` path. Exporting from cache without `--verify` targets local runs only.

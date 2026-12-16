@@ -1552,6 +1552,20 @@
           ],
           "review_id": "a8e10239125f4da4334b6c523d9eb26c160ca6e0223023522725d9723d696ef2"
         }
+      },
+      "orchestration_trace": {
+        "task_2": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ]
+        }
       }
     },
     {
@@ -2728,6 +2742,20 @@
           ],
           "review_id": "ebd6e4fdcc335bb1ea337088b828837d1d26a4ac0fd83669f8b4a86ec45b37b9"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ]
+        }
       }
     },
     {
@@ -3235,6 +3263,20 @@
           ],
           "review_id": "a2ec8d081c55c128c715bf220924d6e1ce4bcfaa85afefd50a375e8a7a5bc60f"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "4c6e7e1a4d24b60cb1bed8d8"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4c6e7e1a4d24b60cb1bed8d8"
+          ]
+        }
       }
     }
   ],
@@ -3319,7 +3361,59 @@
               "5c4bb8657a0eff0032487a79"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "actual": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_034_02",
@@ -3384,7 +3478,59 @@
               "5c4bb8657a0eff0032487a79"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "tour_guide",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "recommendation",
+              "expected": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "actual": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_034_03",
@@ -3416,8 +3562,85 @@
               "4c6e7e1a4d24b60cb1bed8d8"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4c6e7e1a4d24b60cb1bed8d8"
+              ],
+              "actual": [
+                "4c6e7e1a4d24b60cb1bed8d8"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "handoff": {
+        "correct": 3,
+        "total": 3,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

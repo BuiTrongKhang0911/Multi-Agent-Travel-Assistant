@@ -160,6 +160,8 @@ def summary(rows):
               for row in rows for t in row['tasks'] if 'branch' in t]
     report = core.summarize(scored)
     return dict(cases=len(rows), statuses=dict(Counter(row['status'] for row in rows)),
+                orchestration=core.orchestration.aggregate(
+                    row['orchestration'] for row in rows if 'orchestration' in row),
                 by_difficulty={level: dict(Counter(r['status'] for r in rows if r['difficulty'] == level))
                                for level in ('easy', 'medium', 'hard')},
                 task_statuses=dict(Counter('expected_skip' if t.get('expected_skip') and t['code_pass']
@@ -180,7 +182,7 @@ async def main(args):
     if args.dry_run:
         print(len(cases), Counter(c['difficulty'] for c in cases))
         return 0
-    args.out = core.output_path(args.out)
+    args.out = core.output_path(args.out, suite=HERE, resume=args.resume)
     cache = args.out / 'cache'
     marker = cache / 'manifest.json'
     config = dict(manifest=manifest, snapshot=core.SNAPSHOT, model=core.execution.AGENT_GEMINI_MODEL,
@@ -189,10 +191,11 @@ async def main(args):
         if not args.resume or core.read(marker) != config:
             raise ValueError('Use --resume for this dataset or a fresh --out')
     else:
-        if args.out.exists() and any(args.out.iterdir()):
+        if args.out.exists() and any(p != cache/'local-run' for p in args.out.rglob('*') if p.is_file()):
             raise ValueError('Choose an empty --out')
         cache.mkdir(parents=True, exist_ok=True)
         core.save_report(marker, config)
+    graphs = core.orchestration.load_gold(HERE)
     pipeline = core.Pipeline(cache)
     store = core.recommendation.catalogue()
     rows = {p.parent.name: core.read(p) for p in cache.glob('multi_*/score.json')}
@@ -206,9 +209,11 @@ async def main(args):
         except core.GeminiApiError as exc:
             print(f'| STOP HTTP {exc.status_code} | --resume')
             return 1
+        record = core.case_record(folder, case, result, row)
+        row['orchestration'] = core.orchestration.score(graphs[cid], [record])
         rows[cid] = row
         core.save_report(folder / 'score.json', row)
-        core.save_report(args.out / 'cases' / f'{cid}.json', core.case_record(folder, case, result, row))
+        core.save_report(args.out / 'cases' / f'{cid}.json', record)
         core.save_report(args.out / 'summary.json', summary([rows[k] for k in sorted(rows)]))
         for t in row['tasks']:
             status = 'PASS' if t['code_pass'] else 'FAIL'
@@ -224,7 +229,7 @@ async def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=HERE / 'runs')
+    parser.add_argument('--out', type=Path, default=HERE / 'result_local')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--no-judge', action='store_true')

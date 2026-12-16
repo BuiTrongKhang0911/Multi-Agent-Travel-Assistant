@@ -50,6 +50,7 @@ def report(rows):
     turns = [t for c in rows for t in c['turns']]
     stats = multi.summary(turns)
     return dict(cases=len(rows), turns=len(turns), statuses=dict(Counter(c['status'] for c in rows)),
+                orchestration=stats['orchestration'],
                 by_difficulty={d:dict(Counter(c['status'] for c in rows if c['difficulty']==d))
                                for d in ('easy','medium','hard')},
                 metrics=stats['metrics'], judge_pending=stats['judge_pending'], results=rows)
@@ -65,19 +66,20 @@ async def main(args):
     if args.dry_run:
         print(len(cases), 'conversations,', sum(len(c['turns']) for c in cases), 'turns')
         return 0
-    args.out = core.output_path(args.out)
+    args.out = core.output_path(args.out, suite=HERE, resume=args.resume)
     cache = args.out / 'cache'
     marker = cache / 'manifest.json'
     config = dict(manifest=manifest, snapshot=core.SNAPSHOT, model=core.execution.AGENT_GEMINI_MODEL)
     if marker.exists():
         if not args.resume or core.read(marker) != config:
             raise ValueError('Use --resume or a fresh --out')
-    elif args.out.exists() and any(args.out.iterdir()):
+    elif args.out.exists() and any(p != cache/'local-run' for p in args.out.rglob('*') if p.is_file()):
         raise ValueError('Choose an empty --out')
     else:
         cache.mkdir(parents=True, exist_ok=True)
         core.save_report(marker, config)
     store = core.recommendation.catalogue()
+    graphs = core.orchestration.load_gold(HERE)
     pipeline = core.Pipeline(cache)
     now = manifest['current_time']
     rows = {p.stem:core.read(p)['score'] for p in (args.out/'cases').glob('mt_*.json')}
@@ -98,11 +100,13 @@ async def main(args):
                 return 1
             turns.append(dict(result, query=query))
             past.update(indexing(n, result['task_results']))
-            scores.append(score)
-            core.save_report(folder/'score.json', score)
-            outputs.append(dict(query=query, routing=result['routing'], task_results=result['task_results'],
+            outputs.append(dict(orchestration_trace=core.orchestration.capture(folder, result),
+                                query=query, routing=result['routing'], task_results=result['task_results'],
                                 judgments={a:core.read(folder/f'{a}_judgment.json') for a in (R,G)
                                            if (folder/f'{a}_judgment.json').exists()}))
+            score['orchestration'] = core.orchestration.score(graphs[cid][n-1], outputs)
+            scores.append(score)
+            core.save_report(folder/'score.json', score)
             for t in score['tasks']:
                 final = t.get('final', {})
                 status = 'PASS' if t['code_pass'] else 'FAIL'
@@ -111,7 +115,8 @@ async def main(args):
                     print('AC',final['answer_correctness'],'Ground',final['groundedness'],end=' ')
             print('| Turn',score['status'],flush=True)
         status = 'passed' if all(s['status']=='passed' for s in scores) else 'failed'
-        rows[cid] = dict(case_id=cid, difficulty=c['difficulty'], pattern=c['pattern'], status=status, turns=scores)
+        rows[cid] = dict(case_id=cid, difficulty=c['difficulty'], pattern=c['pattern'], status=status, turns=scores,
+                         orchestration=core.orchestration.aggregate(t['orchestration'] for t in scores))
         (args.out/'cases').mkdir(exist_ok=True)
         core.save_report(args.out/'cases'/f'{cid}.json', dict(case=c,outputs=outputs,score=rows[cid]))
         summary = report([rows[k] for k in sorted(rows)])
@@ -122,7 +127,7 @@ async def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=HERE / 'runs')
+    parser.add_argument('--out',type=Path,default=HERE / 'result_local')
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--no-judge',action='store_true')

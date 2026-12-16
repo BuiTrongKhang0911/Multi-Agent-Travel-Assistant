@@ -9462,6 +9462,114 @@
           "4e03099ad22d034599edb273"
         ]
       }
-    ]
+    ],
+    "orchestration": {
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 2,
+        "total": 2,
+        "unavailable": 0,
+        "exact_match": 1.0
+      },
+      "expected_edges": [
+        [
+          "reference",
+          1,
+          "planning",
+          "recommendation"
+        ],
+        [
+          "reference",
+          1,
+          "planning",
+          "tour_guide"
+        ],
+        [
+          "reference",
+          1,
+          "recommendation",
+          "tour_guide"
+        ]
+      ],
+      "actual_edges": [
+        [
+          "reference",
+          1,
+          "planning",
+          "recommendation"
+        ],
+        [
+          "reference",
+          1,
+          "planning",
+          "tour_guide"
+        ],
+        [
+          "reference",
+          1,
+          "recommendation",
+          "tour_guide"
+        ]
+      ],
+      "checks": [
+        {
+          "agent": "recommendation",
+          "expected": [
+            "62a6f28df8f79c5a1f29c109"
+          ],
+          "actual": [
+            "62a6f28df8f79c5a1f29c109"
+          ],
+          "match": true
+        },
+        {
+          "agent": "tour_guide",
+          "expected": [
+            "4e03099ad22d034599edb273",
+            "62a6f28df8f79c5a1f29c109"
+          ],
+          "actual": [
+            "62a6f28df8f79c5a1f29c109",
+            "4e03099ad22d034599edb273"
+          ],
+          "match": true
+        }
+      ]
+    }
+  },
+  "orchestration_trace": {
+    "task_2": {
+      "status": "ready",
+      "selected_ids": [
+        "62a6f28df8f79c5a1f29c109"
+      ]
+    },
+    "task_3": {
+      "status": "ready",
+      "selected_ids": [
+        "62a6f28df8f79c5a1f29c109"
+      ]
+    },
+    "task_4": {
+      "status": "ready",
+      "selected_ids": [
+        "4e03099ad22d034599edb273"
+      ]
+    }
   }
 }

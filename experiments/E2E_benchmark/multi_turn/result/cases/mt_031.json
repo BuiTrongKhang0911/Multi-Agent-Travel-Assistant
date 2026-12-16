@@ -1408,6 +1408,20 @@
           ],
           "review_id": "d4f3142266f37102dc284e438d2a83f41064653843d9d6cbf702d77ae7fb35d9"
         }
+      },
+      "orchestration_trace": {
+        "task_2": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "4c6e7e1a4d24b60cb1bed8d8"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4c6e7e1a4d24b60cb1bed8d8"
+          ]
+        }
       }
     },
     {
@@ -1750,7 +1764,8 @@
           ],
           "review_id": "94337d492a21f5f10387feea782a36ed8665d238a0af721e21dcd7aac7009cd2"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Quay về chuyện cà phê lúc đầu, mở rộng phạm vi thành 5 km giúp mình.",
@@ -2478,6 +2493,11 @@
           ],
           "review_id": "8c1fe38ca5103d9d12b4b75c1db5a8ae54533aa183f2e0e191a68be9a9dcd38b"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
+        }
       }
     }
   ],
@@ -2562,7 +2582,59 @@
               "4c6e7e1a4d24b60cb1bed8d8"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4c6e7e1a4d24b60cb1bed8d8"
+              ],
+              "actual": [
+                "4c6e7e1a4d24b60cb1bed8d8"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_031_02",
@@ -2592,7 +2664,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_031_03",
@@ -2646,8 +2745,74 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "recommendation",
+              "recommendation"
+            ]
+          ],
+          "checks": []
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 1,
+        "total": 1,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

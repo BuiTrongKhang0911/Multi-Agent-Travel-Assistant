@@ -57,4 +57,4 @@ python -B -X utf8 experiments/planning_basline/LLM_Modulo/run.py --resume
 python -B -X utf8 experiments/planning_basline/React_one-shot/run.py --resume
 ```
 
-Each method stores the authors' outputs in `result/`. New runs write checkpoints to `runs/cases/` and produce `runs/summary.json` after all 150 cases finish. Use `--out` to choose another directory or `--score-only` to regrade local checkpoints without Gemini. Published results are protected against writes.
+A fresh run backs up existing local results under `runs/backups/`. Use `--resume` to continue a locally initialized run. New runs write checkpoints to `result_local/cases/` and produce `result_local/summary.json` after all 150 cases finish. Use `--out` to choose another directory or `--score-only` to regrade local checkpoints without Gemini.

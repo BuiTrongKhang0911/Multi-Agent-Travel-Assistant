@@ -67,7 +67,8 @@
           ],
           "review_id": "8a41c6b3062309d3c8da2c62247c04d736f1d317124d938882e2470e55dd9e8c"
         }
-      }
+      },
+      "orchestration_trace": {}
     },
     {
       "query": "Mình sửa lại cả tên lẫn thành phố, Bảo tàng Lịch sử Thành phố Hồ Chí Minh nhé.",
@@ -321,6 +322,11 @@
             }
           ],
           "review_id": "0d82f7254580c7d118edd5b8ff8c504c0352869fa7f981b3ca894e0e3e3c8e8e"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_1"
         }
       }
     },
@@ -744,6 +750,20 @@
           ],
           "review_id": "2e897875c2253b10e82755e1288cbdae4dc9665e03c35f3cdee6dc97618ef750"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "0b1757f59a1b9a010628f093"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "0b1757f59a1b9a010628f093"
+          ]
+        }
       }
     }
   ],
@@ -781,7 +801,34 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [],
+          "actual_edges": [],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_026_02",
@@ -811,7 +858,48 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 0,
+            "total": 0,
+            "unavailable": 0,
+            "exact_match": null
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "checks": []
+        }
       },
       {
         "case_id": "mt_026_03",
@@ -841,8 +929,85 @@
             },
             "resolved_ids": []
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "tour_guide",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "0b1757f59a1b9a010628f093"
+              ],
+              "actual": [
+                "0b1757f59a1b9a010628f093"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 3,
+      "node": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "handoff": {
+        "correct": 1,
+        "total": 1,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }

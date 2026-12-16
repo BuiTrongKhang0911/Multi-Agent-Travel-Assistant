@@ -4784,6 +4784,32 @@
           ],
           "review_id": "692cdb84f648a1699a25bae37598822e60d2104bbdaa9fb0f7b6939cf27cd453"
         }
+      },
+      "orchestration_trace": {
+        "task_2": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ]
+        },
+        "task_3": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ]
+        }
       }
     },
     {
@@ -7935,7 +7961,15 @@
           }
         }
       ],
-      "judgments": {}
+      "judgments": {},
+      "orchestration_trace": {
+        "task_1": {
+          "previous": "t1_task_3",
+          "input_ids": [
+            "5c4bb8657a0eff0032487a79"
+          ]
+        }
+      }
     },
     {
       "query": "Điểm tham quan cuối ngày hai của lịch thứ Năm ở địa chỉ nào?",
@@ -8313,6 +8347,20 @@
             }
           ],
           "review_id": "f267ef676c90b41682d4de9739b06c8df8327822c0b9c2734d0060e6e77bf1e8"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "4da12364bf22a1433a9495f8"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4da12364bf22a1433a9495f8"
+          ]
         }
       }
     },
@@ -8740,6 +8788,20 @@
             }
           ],
           "review_id": "65d93d885b8d2fa641b41166033c5838ca250d1fb43469791ef2c4e6027303cb"
+        }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t1_task_1"
+          ],
+          "input_ids": [
+            "0b1757f59a1b9a010628f093"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "0b1757f59a1b9a010628f093"
+          ]
         }
       }
     },
@@ -9377,6 +9439,20 @@
           ],
           "review_id": "4af670b9a69b3039f589255a2de22fb81a37b66910afd505271022dc1bbf2625"
         }
+      },
+      "orchestration_trace": {
+        "task_1": {
+          "sources": [
+            "t2_task_1"
+          ],
+          "input_ids": [
+            "4b653c9af964a52015ea2ae3"
+          ],
+          "status": "ready",
+          "selected_ids": [
+            "4b653c9af964a52015ea2ae3"
+          ]
+        }
       }
     }
   ],
@@ -9590,7 +9666,81 @@
               "5c4bb8657a0eff0032487a79"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "handoff": {
+            "correct": 2,
+            "total": 2,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "tour_guide",
+              "planning"
+            ],
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "planning"
+            ],
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "planning",
+              "expected": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "actual": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "match": true
+            },
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "actual": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_047_02",
@@ -9722,7 +9872,59 @@
               "5c4bb8657a0eff0032487a79"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "modify",
+              1,
+              "planning",
+              "planning"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "modify",
+              1,
+              "planning",
+              "planning"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "planning",
+              "expected": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "actual": [
+                "5c4bb8657a0eff0032487a79"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_047_03",
@@ -9754,7 +9956,59 @@
               "4da12364bf22a1433a9495f8"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "planning",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "planning",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4da12364bf22a1433a9495f8"
+              ],
+              "actual": [
+                "4da12364bf22a1433a9495f8"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_047_04",
@@ -9786,7 +10040,59 @@
               "0b1757f59a1b9a010628f093"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              1,
+              "recommendation",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "0b1757f59a1b9a010628f093"
+              ],
+              "actual": [
+                "0b1757f59a1b9a010628f093"
+              ],
+              "match": true
+            }
+          ]
+        }
       },
       {
         "case_id": "mt_047_05",
@@ -9818,8 +10124,85 @@
               "4b653c9af964a52015ea2ae3"
             ]
           }
-        ]
+        ],
+        "orchestration": {
+          "node": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "handoff": {
+            "correct": 1,
+            "total": 1,
+            "unavailable": 0,
+            "exact_match": 1.0
+          },
+          "expected_edges": [
+            [
+              "reference",
+              2,
+              "planning",
+              "tour_guide"
+            ]
+          ],
+          "actual_edges": [
+            [
+              "reference",
+              2,
+              "planning",
+              "tour_guide"
+            ]
+          ],
+          "checks": [
+            {
+              "agent": "tour_guide",
+              "expected": [
+                "4b653c9af964a52015ea2ae3"
+              ],
+              "actual": [
+                "4b653c9af964a52015ea2ae3"
+              ],
+              "match": true
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "orchestration": {
+      "turns": 5,
+      "node": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edge": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334
+      },
+      "handoff": {
+        "correct": 6,
+        "total": 6,
+        "unavailable": 0,
+        "exact_match": 1.0
+      }
+    }
   }
 }
