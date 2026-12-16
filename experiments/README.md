@@ -101,6 +101,12 @@ The [scorers](metrics/) join cases to gold by case ID. The pipeline receives the
 
 **Planning.** DR is the fraction of feasible cases with a delivered plan. EPR checks environmental rules, such as opening hours. LPR checks user constraints. Micro counts individual checks. Macro counts cases passing every check in the group. C-LPR credits satisfied user constraints only in environmentally valid plans, divided by all user constraints across feasible cases. FPR requires both groups to pass. The three suites include 48, 102 and 33 feasible planning tasks respectively. The first two suites separately report two and four detected conflicts.
 
+### Metric references
+
+- **Planning.** We adapt DR, EPR, LPR, C-LPR and FPR from Shao et al., [ChinaTravel: An Open-Ended Travel Planning Benchmark with Compositional Constraint Validation for Language Agents](https://openreview.net/pdf?id=0YRVlxY9BH) (ICLR 2026). Our [Planning scorer](metrics/planning.py) applies these measures to the Ho Chi Minh City snapshot and the constraints in our gold data. We report deliberate conflicts separately from feasible trips.
+- **Orchestration.** We adapt Node F1 and Edge F1 from the TaskEval framework in Shen et al., [TaskBench: Benchmarking Large Language Models for Task Automation](https://proceedings.neurips.cc/paper_files/paper/2024/hash/085185ea97db31ae6dcac7497616fd3e-Abstract.html) (NeurIPS 2024). Our [graph scorer](metrics/orchestration.py) treats specialist tasks as nodes and dependencies as directed edges. We pool counts across turns before computing micro-F1.
+- **POI Handoff Exact Match** is specific to this project. It checks whether each dependent task receives exactly the expected place IDs when the source provides enough information to evaluate the handoff.
+
 ### Orchestration
 
 Each suite stores an `orchestration` graph in each row of `gold.jsonl`. Single-agent and multi-task cases have one graph. Multi-turn conversations have one graph per user turn, including short edits and clarification replies. The evaluator scores routing separately from the existing specialist and E2E verdicts. These gold annotations were added retrospectively to the published benchmark.
