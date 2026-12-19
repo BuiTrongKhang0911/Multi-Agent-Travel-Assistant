@@ -146,7 +146,7 @@ export function useChat(session: Session) {
       if (permission.status !== 'granted') {
         throw new Error('Bạn có thể nhập tên đường hoặc khu vực vào câu hỏi.');
       }
-      const { coords } = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const { coords } = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       setPoint({ latitude: coords.latitude, longitude: coords.longitude });
     } catch (cause) {
       setError((cause as Error).message);
