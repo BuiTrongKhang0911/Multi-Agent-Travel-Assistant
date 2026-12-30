@@ -16,7 +16,7 @@ from travel_agent.planning.candidates import ZONE_OF_TAG
 from travel_agent.planning.kb import poi_facts
 from travel_agent.shared.labels import tagging as labels
 from travel_agent.planning.kb.store import Poi, Store
-from travel_agent.planning.kb.ticket_select import applicable, select_ticket
+from travel_agent.planning.kb.ticket_select import applicable, select_ticket, visit_prices
 from travel_agent.planning.text import to_clock
 from travel_agent.orchestrator.dependencies import (
     DependencyError, ordinal, reference_context, requested_meal, require_condition, scheduled_sight_at,
@@ -44,7 +44,7 @@ except ImportError:
 SECTION_TITLES = {'meal': ('Ăn uống', 'Food and drink'), 'hotel': ('Lưu trú', 'Accommodation'),
                   'sight': ('Tham quan', 'Sightseeing')}
 PRICE_UNITS = {'dish': ('món đại diện', 'representative item'), 'room': ('phòng/đêm', 'room/night'),
-               'adult_ticket': ('vé người lớn', 'adult ticket')}
+               'person': ('người', 'person'), 'adult_ticket': ('vé người lớn', 'adult ticket')}
 VI_WORDS = {'goi y', 'quan', 'khach san', 'tham quan', 'tim', 'cho minh', 'dia diem'}
 LINKED_FACTS_REQUIRED = re.compile(
     r'\b(?:neu|chi khi|mien la|voi dieu kien|truong hop|tuong tu|giong|cung loai|cung mon|'
@@ -365,15 +365,15 @@ def _sight_prices(poi, day, zones):
     """List ticket options for one adult on the search date."""
     weekday = DAYS[day.weekday()]
     date = day.isoformat()
-    for ticket in poi.raw.get('costs') or []:
-        if ticket.get('type') not in ('entrance', 'performance') or ticket.get('variant') in ('su_kien', 'ngoai_canh'):
+    for _, ticket in visit_prices(poi.raw, weekday, date):
+        if ticket.get('variant') == 'ngoai_canh':
             continue
         option = select_ticket({'costs': [ticket]}, [{'kind': 'adult'}], weekday=weekday, on_date=date,
                                require_covers=zones)
         if option is None or option['total_vnd'] < 0:
             continue
         selected = option['per_person'][0]
-        yield {**ticket, 'amount': option['total_vnd'], 'unit': 'adult_ticket', 'variant': option['variant'],
+        yield {**ticket, 'amount': option['total_vnd'], 'unit': 'person' if ticket['type'] == 'estimated_spending' else 'adult_ticket', 'variant': option['variant'],
                'covers': option['covers'], 'date': date,
                'assumed_residency': selected.get('assumed_residency', False)}, ticket
 
@@ -436,7 +436,7 @@ def _project_poi(poi, target, options):
         return projected
 
     cost_types, key = ({'room'}, 'eligible_rooms') if target == 'hotel' else (
-        {'entrance', 'performance'}, 'eligible_ticket_options')
+        {'entrance', 'performance', 'estimated_spending'}, 'eligible_ticket_options')
     projected[key] = [price for price, _ in options]
     projected['costs'] = [source for _, source in options] + [
         cost for cost in poi.raw.get('costs') or [] if cost.get('type') not in cost_types

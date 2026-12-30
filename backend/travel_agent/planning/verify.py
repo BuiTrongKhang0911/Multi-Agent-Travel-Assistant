@@ -295,6 +295,9 @@ def environment(store, g, plan):
                 errors.append(f'{poi.name}: bắt đầu trước khi tới')
             if not any(a <= e['start'] and e['end'] <= b for a, b in poi.intervals(day.weekday)):
                 errors.append(f'{poi.name}: ngoài giờ mở cửa')
+            for slot in e.get('onsite_meals') or []:
+                if slot not in poi.onsite_meals or not config.allows_onsite(g.requirements, d['day'], slot):
+                    errors.append(f"{poi.name}: bữa nội khu {slot} không phù hợp yêu cầu")
             if e['kind'] in config.MEALS:
                 lo, hi, dur = config.MEALS[e['kind']]
                 if not lo <= e['start'] <= hi:

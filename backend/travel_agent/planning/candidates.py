@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from travel_agent.planning.kb.ticket_select import select_ticket
+from travel_agent.planning.kb.ticket_select import select_ticket, visit_prices
 from travel_agent.planning import config
 from travel_agent.planning.kb import travel
 from travel_agent.shared.labels import tagging as labels
@@ -179,8 +179,8 @@ def _covers_needed(g, poi):
 
 def ticket_options(poi, day, people, zones_wanted):
     """One option per ticket package that admits the whole party on that weekday."""
-    variants = {c.get('variant') for c in poi.raw.get('costs') or [] if c.get('type') in ('entrance', 'performance')
-                and c.get('variant') not in ('su_kien', 'ngoai_canh')}
+    variants = {c.get('variant') for _, c in visit_prices(poi.raw, day.weekday)
+                if c.get('variant') not in ('su_kien', 'ngoai_canh')}
     out, seen = [], set()
     for variant in variants or {None}:
         plan = select_ticket(poi.raw, people, weekday=day.weekday, variant=variant)
@@ -190,7 +190,8 @@ def ticket_options(poi, day, people, zones_wanted):
         lo, hi = poi.duration_for(plan['variant'])
         items = [poi.raw['costs'][x['item']] for x in plan['per_person']]
         out.append(TicketOption(plan['variant'], int(round(plan['total_vnd'])), plan['covers'], int(lo), int(hi),
-                                any((c.get('price_basis') or '').startswith('project_') for c in items)
+                                any(c.get('type') == 'estimated_spending' or (c.get('price_basis') or '').startswith('project_')
+                                    for c in items)
                                 or any(x.get('assumed_residency') for x in plan['per_person']),
                                 max_person(plan)))
     if not out:     # free place or no package data: default ticket for everybody

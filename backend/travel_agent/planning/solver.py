@@ -196,14 +196,21 @@ class TripModel:
         n.present = self.m.NewBoolVar(f's_{s.id}_{day.index}')
         n.opt = [self.m.NewBoolVar(f'o_{s.id}_{day.index}_{i}') for i in range(len(options))]
         self.m.Add(sum(n.opt) == n.present)
-        max_dur = max(o.max_minutes for o in options)
+        # A short market visit excludes time spent eating. Only extend it for selected meals.
+        market = s.category.endswith('_market')
+        slots = {meal: config.MEALS[meal] for meal in s.onsite_meals
+                 if meal in day.meals and config.allows_onsite(self.g.requirements, day.index, meal)}
+        for meal in slots:
+            n.onsite[meal] = self.m.NewBoolVar(f'on_{s.id}_{day.index}_{meal}')
+        extra = sum(slots[m][2] * lit for m, lit in n.onsite.items()) if market else 0
+        max_dur = max(o.max_minutes for o in options) + (sum(v[2] for v in slots.values()) if market else 0)
         n.lo, n.hi = min(a for a, _ in windows), max(b for _, b in windows)
         n.start = self.m.NewIntVar(day.start, day.end, f'st_{s.id}_{day.index}')
         n.dur = self.m.NewIntVar(0, max_dur, f'du_{s.id}_{day.index}')
         self.m.Add(n.dur == 0).OnlyEnforceIf(n.present.Not())
         for lit, o in zip(n.opt, options):
-            self.m.Add(n.dur >= o.min_minutes).OnlyEnforceIf(lit)
-            self.m.Add(n.dur <= o.max_minutes).OnlyEnforceIf(lit)
+            self.m.Add(n.dur >= o.min_minutes + extra).OnlyEnforceIf(lit)
+            self.m.Add(n.dur <= o.max_minutes + extra).OnlyEnforceIf(lit)
             self.cost['tickets'].append(o.total_vnd * lit)
             self.forbid_unless_relaxed(lit, o.violates)      # a required place over the ticket cap
         self._windows(n, windows, f'{s.id}_{day.index}')
@@ -212,20 +219,16 @@ class TripModel:
         mid = int((base_lo + base_hi) / 2)
         d1 = self.m.NewIntVar(0, mid, '')
         d2 = self.m.NewIntVar(0, max_dur, '')
-        self.m.Add(d1 + d2 == n.dur)
+        self.m.Add(d1 + d2 + extra == n.dur)
         q = int(round(s.quality))
         self.objective.append(config.W_VISIT_VALUE * q * d1 + int(0.4 * config.W_VISIT_VALUE * q) * d2)
         # on-site meals
-        for meal in s.onsite_meals:
-            if meal not in day.meals:
-                continue
-            lo, hi, dur = config.MEALS[meal]
-            lit = self.m.NewBoolVar(f'on_{s.id}_{day.index}_{meal}')
+        for meal, lit in n.onsite.items():
+            lo, hi, dur = slots[meal]
             self.m.AddImplication(lit, n.present)
             self.m.Add(n.start + n.dur >= lo + dur).OnlyEnforceIf(lit)
             self.m.Add(n.start <= hi).OnlyEnforceIf(lit)
-            self.m.Add(n.dur >= dur + 30).OnlyEnforceIf(lit)
-            n.onsite[meal] = lit
+            self.m.Add(n.dur >= dur + (min(30, n.min_dur) if market else 30)).OnlyEnforceIf(lit)
             cost = int(round((s.onsite_cost or 0) * self.g.travelers))
             self.cost['food'].append(cost * lit)
         return n

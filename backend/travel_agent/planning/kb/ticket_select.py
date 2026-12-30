@@ -18,6 +18,15 @@ from .poi_facts import cost_amount
 _UNSET = 99
 
 
+def visit_prices(poi, weekday=None, on_date=None):
+    """An applicable default spend is the whole visit, including any cover charge."""
+    estimates = [(i, c) for i, c in enumerate(poi.get('costs') or [])
+                 if c.get('type') == 'estimated_spending' and c.get('is_default')
+                 and c.get('unit') == 'person' and c.get('variant') != 'su_kien'
+                 and (cost_amount(c) or 0) > 0 and applicable(c, weekday, on_date)]
+    return estimates or [(i, c) for i, c in _tickets(poi) if applicable(c, weekday, on_date)]
+
+
 def _tickets(poi):
     return [(i, c) for i, c in enumerate(poi.get('costs') or [])
             if c.get('type') in ('entrance', 'performance') and c.get('variant') != 'su_kien'
@@ -69,7 +78,7 @@ def fits_person(item, person, *, assume_residency=False):
 def select_ticket(poi, party, *, weekday=None, on_date=None, require_covers=(), variant=None, prefer='default'):
     """Return {'variant', 'total_vnd', 'covers', 'per_person': [{'person', 'item', 'amount_vnd'}]} or None."""
     need = set(require_covers or ())
-    items = [(i, c) for i, c in _tickets(poi) if applicable(c, weekday, on_date)]
+    items = visit_prices(poi, weekday, on_date)
     if variant:
         items = [(i, c) for i, c in items if c.get('variant') == variant or _universal(c)]
     if need:

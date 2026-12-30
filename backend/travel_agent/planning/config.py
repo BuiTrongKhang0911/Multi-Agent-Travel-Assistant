@@ -32,6 +32,28 @@ PACE_MAX_VISITS = {'relaxed': 3, 'normal': 4, 'packed': 6}
 MAX_CONTINUOUS_ACTIVITY_MINUTES = 300     # comfort rule: a meal or the hotel must break longer stretches
 
 # Meals: start window [lo, hi) and eating duration, minutes from midnight.
+def allows_onsite(requirements, day, meal):
+    """No dish evidence is attached to generic meals inside a sight."""
+    import re
+    for req in requirements:
+        params = req.get('params') or {}
+        scope = params.get('scope') or {}
+        if (scope.get('days') and day not in scope['days']) or params.get('day') not in (None, day):
+            continue
+        if (scope.get('meals') and meal not in scope['meals']) or params.get('meal') not in (None, meal):
+            continue
+        if req['template'] == 'custom':
+            expr = params.get('expr', '')
+            if re.search(r'\bmeals\b', expr) and re.search(r'\b(label|name)\s*\(', expr):
+                return False
+        if params.get('target') != 'meal':
+            continue
+        flt = params.get('filter') or {}
+        if params.get('name') or any(flt.get(k) for k in ('dishes', 'tags', 'new_tags', 'names')):
+            return False
+    return True
+
+
 MEALS = {'breakfast': (6 * 60, 9 * 60, 30), 'lunch': (11 * 60, 13 * 60 + 30, 60), 'dinner': (17 * 60, 19 * 60 + 30, 60)}
 ACCESS_MINUTES = 7                         # parking, ticket queue, walking to the entrance (sightseeing only)
 MEAL_RETURN_MARGIN = 30                    # a meal is required only if it ends at least this long before the day ends
